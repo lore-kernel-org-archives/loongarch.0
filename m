@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.182.119.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.165.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955282;
-	b=f5W7yAVYzUJlzH7FNWjaT26wstJZF9cCmBMeuCNF1oB+v6+eCunVGZ7AxbrsWK/hQKuj
-	 M/WmVFuQtg7vutyHsM4cqoPR2QIK9YT6NrxyxzOg77kQZhKag933y4jXssCNQ18NxXGw2
-	 rxltdQZRxvz9pJSZapzr0/e81VEMDEx/WvK7N3f2R1015gb+5J2VC9sZJ0h5gRonnwYxp
-	 IGWsNI+EiLssXgZ/QSe+KyVBDX/1Qai7hLsT5l8JbxDW0onphrnPsJpRj+mnz7ZVc7FRE
-	 PReqCigYzLzuxH3+xNXEfKBN78O+MC+doUNh549V927eDAH0X2MlUt+/b9XhwR/IfMA==
+	t=1795955284;
+	b=Lzqq27NGn4R0il164eX96B/e6ROmnN1N5Hd5mCJxg4BdIrErGxFeo7rs7/ld0JRFmoLC
+	 IuoypOGuy+uXo7GUlaUA5jQgVPpzAWLGsmaMitAEx5YmO06k1+YWgZz/qNioqfx48Q+fP
+	 ZRzPfLloPQ8pJC2yqNI0yjyz81d3URmvcUmmpJCymg3tVdb7nhME7E0M/YYxwn6Hd5qi8
+	 8+SLV2nP/uP2KRdjduMVp2ACMQbyc4y+u0wI4PaUxgnxbEpSZShkin3XKNfTwv68c55i2
+	 8yhy87ws55fD3F0d15XUWaY8+w7QUyTa6Rhs4mFcw+/ZWDo5hKGa4nyQLnKoo50jcJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955284;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
 	 X-Spamd-Result:X-Rspamd-Action;
-	bh=+xTy4LQx+o6jXr0jgGZdg9068xyoJrT/fXGmNfN7Sjw=;
-	b=GiomDVUctdywdCR979oNwh+IaMPAnKU9qBsroRIv54qj5EZW7H6MjDE0jUUgdEGIOflK
-	 Hhx37UmmQhKzQ29g+g6d3VP9V/VpvBsI1sUFSUbGlBw3kRRTztL9wHFVtIEBhc5kXwVW/
-	 8DTmmLREpqPR0vqTV9xBchmFCjnY9kOhpfnNSuB0cXRctnGshMQgwiC7eR8QzN8tQdu4P
-	 lAEA//tUZF08Bj06f1652IHUR9wxz1C5uWvloMGeCxofvFm6vyqK9iUuHhPR6AYbFsD9y
-	 0/fjLADJDOl/VFbbeLCWoBVhQZyBPxc4TM/vRCqTDNjvkvFBHxa3VtIJzWNdPdGcZxg==
+	bh=/laMlyqlOATCZJ+5j2WxYptWaWr1PJnqVLx9mhkohx8=;
+	b=rN3WPrupebHZ0iCN/C6JnxyIPdJgAzju2/EE5un0cq+1RUjo0u+xJ7HxcvLc18FmAJ4w
+	 stVblcnWgKyp5t6bDlrcMTndL/QR4QanMyn0q4zH7xpMytFLQwAV9o1fDnQtOInObBa6e
+	 dkC5wgWwn9GEOy9TSS4nXRDgrc5g0bMvRrcapv+XIcYHVsjTCjym6XOBMaKwz9dBLxs67
+	 0Hpv6U/3V9I29jVHVfo2HDV7TsJHexY/1qEuJFOA4lZ+V7Nb/9Z46jKvsmJR41+F8EGMv
+	 1v8h0pw7gVmw3Zd8xKfQzigHfDikGK7q3tlHGVoHmkRuGxXrlRt8ebZjuJ9Xnany5FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aosc.io;
 	spf=pass smtp.mailfrom=aosc.io;
-	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=bxWQgkpl;
-	arc=none smtp.remote-ip=217.182.119.155
-Received: from relay3.mymailcheap.com (relay3.mymailcheap.com [217.182.119.155])
+	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b="p1zYhU/M";
+	arc=none smtp.remote-ip=151.80.165.199
+Received: from relay2.mymailcheap.com (relay2.mymailcheap.com [151.80.165.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26A7606A327
-	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 12:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C26A7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D0D606A325
+	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 12:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83D0D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=bxWQgkpl
-Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
-	by relay3.mymailcheap.com (Postfix) with ESMTPS id CC450407D6;
-	Sun, 29 Nov 2026 12:27:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=p1zYhU/M
+Received: from nf1.mymailcheap.com (nf1.mymailcheap.com [51.75.14.91])
+	by relay2.mymailcheap.com (Postfix) with ESMTPS id A77DD3E984;
+	Sun, 29 Nov 2026 12:27:55 +0000 (UTC)
 Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
-	by nf2.mymailcheap.com (Postfix) with ESMTPSA id E5C9440070;
-	Sun, 29 Nov 2026 12:27:48 +0000 (UTC)
+	by nf1.mymailcheap.com (Postfix) with ESMTPSA id 3F0D440083;
+	Sun, 29 Nov 2026 12:27:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
-	t=1795955268; bh=+xTy4LQx+o6jXr0jgGZdg9068xyoJrT/fXGmNfN7Sjw=;
+	t=1795955271; bh=/laMlyqlOATCZJ+5j2WxYptWaWr1PJnqVLx9mhkohx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bxWQgkplWBEvj5OFmWwm0Vc9v7JkkoWOh7Nn3q6IZPoaphadzLsFa7U0qqdPCbkP+
-	 Wcy5NGBGhDrXABhIrvcFob6NXfTfK+85hccn8sUYSfrO6rrt6L+3/e1thYsOyT5SJ+
-	 BEJRNB45v+QIgi7M0vn//Ax7Xf5b5Ndb26ZLkxC4=
+	b=p1zYhU/MfmS2xyGYSE0HvbryuRBOPy0e0XbukSWurYuRWgW+5oqVYhrwFvMXufza+
+	 f6gdwufU8hRHYxT3Fji9kX2TKH4QS+o54yXVtsc91NZZhV9P6ci5O5JsTFA0js/ICM
+	 CpulR+7ISfBKCwHX/9Y5h0Pi614Su/H0nQW2tMg0=
 Received: from aosc-loongarch (unknown [113.200.174.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by mail20.mymailcheap.com (Postfix) with ESMTPSA id 6D2C2E200A;
-	Sun, 29 Nov 2026 12:27:46 +0000 (UTC)
+	by mail20.mymailcheap.com (Postfix) with ESMTPSA id 9FAD6E200B;
+	Sun, 29 Nov 2026 12:27:48 +0000 (UTC)
 From: Haoyu Sun <shyliuli@aosc.io>
 To: Huacai Chen <chenhuacai@kernel.org>
 Cc: WANG Xuerui <kernel@xen0n.name>,
 	Hanlu Li <lihanlu@loongson.cn>,
 	loongarch@lists.linux.dev,
 	Haoyu Sun <shyliuli@aosc.io>
-Subject: [PATCH v2 1/3] LoongArch: Enforce 16-byte alignment for rt_sigreturn() frames
-Date: Sun, 29 Nov 2026 20:27:26 +0800
-Message-ID: <20261129122728.48472-2-shyliuli@aosc.io>
+Subject: [PATCH v2 2/3] LoongArch: Probe ftop instead of eflags when retrying LBT sigcontext access
+Date: Sun, 29 Nov 2026 20:27:27 +0800
+Message-ID: <20261129122728.48472-3-shyliuli@aosc.io>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261129122728.48472-1-shyliuli@aosc.io>
 References: <20261129122728.48472-1-shyliuli@aosc.io>
@@ -74,8 +74,8 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: nf2.mymailcheap.com
-X-Rspamd-Queue-Id: E5C9440070
+X-Rspamd-Server: nf1.mymailcheap.com
+X-Rspamd-Queue-Id: 3F0D440083
 X-Spamd-Result: default: False [1.20 / 10.00];
 	MID_CONTAINS_FROM(1.00)[];
 	R_MISSING_CHARSET(0.50)[];
@@ -99,57 +99,78 @@ X-Spamd-Result: default: False [1.20 / 10.00];
 	RCVD_TLS_ALL(0.00)[]
 X-Rspamd-Action: no action
 
-On LoongArch, get_sigframe() and extframe_alloc() align the rt_sigframe
-and sctx_info records to 16 bytes, but the rt_sigreturn() path does not
-check this alignment. However, the retry touch logic such as in
-protected_restore_lbt_context() relies on this assumption, allowing
-userspace to craft a misaligned signal context and trigger a soft lockup
-in the kernel.
+In protected_save_lbt_context() and protected_restore_lbt_context(), the
+retry loop touches user memory outside lock_lbt_owner() to handle faults
+(such as COW) that cannot be resolved while page faults are disabled.
+Currently it probes regs[0] and eflags, but struct lbt_context is laid
+out as:
+  struct lbt_context {
+      __u64 regs[4];
+      __u32 eflags;
+      /* what if a page boundary falls here? */
+      __u32 ftop;
+  };
+On the save path, extframe_alloc() enforces 16-byte alignment, so eflags
+and ftop stay on the same page and this cannot happen. On the restore
+path (rt_sigreturn), the context comes from userspace, where a misaligned
+frame could place ftop on a separate page.
+Although the previous patch adds 16-byte alignment checks to reject
+misaligned frames, probing ftop instead of eflags makes the code clearer
+and avoids relying implicitly on alignment to cover the end of the
+struct. Since sizeof(struct lbt_context) is much smaller than a page,
+probing regs[0] and ftop covers the entire struct.
 
-Follow arm64's approach and reject misaligned frames early with SIGSEGV:
-check IS_ALIGNED(regs->regs[3], 16) in rt_sigreturn() and
-IS_ALIGNED((unsigned long)info, 16) for every record in
-parse_extcontext().
-
-Antigravity assisted with code analysis, checking alignment handling
-across architectures, writing the reproducer, and translating this
-commit message.
+Antigravity assisted with code analysis, writing the reproducer,
+and translating this commit message.
 
 Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Suggested-by: Hanlu Li <lihanlu@loongson.cn>
 Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
 Cc: stable@vger.kernel.org
 Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
 ---
- arch/loongarch/kernel/signal.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/loongarch/kernel/signal.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/arch/loongarch/kernel/signal.c b/arch/loongarch/kernel/signal.c
-index d4151d2fb..4ea6138c5 100644
+index 4ea6138c5..57231a4d5 100644
 --- a/arch/loongarch/kernel/signal.c
 +++ b/arch/loongarch/kernel/signal.c
-@@ -700,6 +700,9 @@ static int parse_extcontext(struct sigcontext __user *sc, struct extctx_layout *
- 	struct sctx_info __user *info = (struct sctx_info __user *)&sc->sc_extcontext;
+@@ -597,7 +597,7 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
+ 	struct lbt_context __user *lbt_ctx =
+ 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
+ 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
+-	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
++	uint32_t __user *ftop	= &lbt_ctx->ftop;
  
- 	while(1) {
-+		if (!IS_ALIGNED((unsigned long)info, 16))
-+			goto invalid;
-+
- 		err |= __get_user(magic, &info->magic);
- 		err |= __get_user(size, &info->size);
+ 	while (1) {
+ 		lock_lbt_owner();
+@@ -617,7 +617,7 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LBT context and try again */
+-		err = __put_user(0, &regs[0]) | __put_user(0, eflags);
++		err = __put_user(0, &regs[0]) | __put_user(0, ftop);
+ 
  		if (err)
-@@ -907,6 +910,11 @@ SYSCALL_DEFINE0(rt_sigreturn)
- 	struct rt_sigframe __user *frame;
+ 			return err;
+@@ -633,7 +633,7 @@ static int protected_restore_lbt_context(struct extctx_layout *extctx)
+ 	struct lbt_context __user *lbt_ctx =
+ 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
+ 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
+-	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
++	uint32_t __user *ftop	= &lbt_ctx->ftop;
  
- 	regs = current_pt_regs();
-+
-+	/* Signal frames are 16-byte aligned by get_sigframe(). */
-+	if (!IS_ALIGNED(regs->regs[3], 16))
-+		goto badframe;
-+
- 	frame = (struct rt_sigframe __user *)regs->regs[3];
- 	if (!access_ok(frame, sizeof(*frame)))
- 		goto badframe;
+ 	while (1) {
+ 		lock_lbt_owner();
+@@ -650,7 +650,7 @@ static int protected_restore_lbt_context(struct extctx_layout *extctx)
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LBT context and try again */
+-		err = __get_user(tmp, &regs[0]) | __get_user(tmp, eflags);
++		err = __get_user(tmp, &regs[0]) | __get_user(tmp, ftop);
+ 
+ 		if (err)
+ 			return err;
 -- 
 2.56.0
 
