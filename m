@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.165.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795930958;
-	b=mQFw/jnBvt9otZ/wfam09o+EhOv1mWn4zJWDJQoTyIIcTf7BmEnk6bm4P02oarF80L2C
-	 V2CWBCBbFkHpBNLY8/D8fL6XZOAlUy6XP5vLU1eAiuXCmbXnt0ZJvfddU73Xo5mNUtbC5
-	 U63kfQayGReMo01s7NdnHhaVRX4snlL3IFfZlD66hv9fAnV23IRxdKfsAj4AlVTsFcoBs
-	 lBWAvf/abqnY9NVUqyxHfe6YaL3rlE/jqR2tL0WMfzqI3rtc2r9tpnkRu4Due5S5fCF9F
-	 jm7OWrhgt1D54p4UbwrgieMEXnWlzS9eX34pJI+CqarEp2yMNOBCsHXelXuXXit5qMA==
+	t=1795955280;
+	b=yEJsx5R5SvhObJ5kPgIsYq0Xs0AGKVR8/QBk+XlOXx2PI7kYhsCn30NHEUKkCPHEvUa2
+	 QKCSRDI8sqcx/mhr3+0GGvJxr1AYiK7huV3+s/9NCtDEX6UL2nKc+iBuq/xetODnx9oDA
+	 h3UyWffm1nJIpUW2X19PVpQBcQmSfnyhkr41UjdeyROv5TVTEysQ7Kf8NuL7F/FcrBiyq
+	 I0T/vE/6CziiTc8EZcC9VK7kuvMTTXTekPxrSsfsxwwB4XO0grkRZsSGsrJcKcHJ5D3Mp
+	 gcZBX/k4Q4zTyY9pm7O1MsfCXY5ajULOXfFFrVFyaZa1u8OaWoFanAPNHmQBASGa+NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930958;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=OmGj7K0oVkr/GAxn/bB3QLc8t4yy9pnIfqXEjxkqGmI=;
-	b=u7RY4dRSVW2zNAhxz2VpIkgEvLYGMYSa/e9Ezi58Q5ywaU4O3CJ4iAbs0IvE+LH9qr5H
-	 yheic16bJAyzE5jzps5tVapM4fmfndoWUpRB+KZmgtt74muSMQnVz0ZDakUhyccoEnavG
-	 wxZlJno5QEuaKA5oH9DoDjoWIx7wuRBt11RFgGVB3AWYFdXx3JHmjSq2PnsrUUcri/3nk
-	 t4eO9aaZuS/Idh8cfQai3aaplWnpf/0LhWHwwEMJ0uXslrwbaEgdk1d13yJM2aRFclJDi
-	 JXOWuN9gZ74QPV7/K1r1OT7FXiHZbHn3X7yWR0kWlMIsuC7SF48QoeGEGfGrZfD7Y3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955280;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Spamd-Result:X-Rspamd-Action;
+	bh=+0rQdl1inLkl/WymZ64nviHV1YZbMVPtcDa6xQ1UuOw=;
+	b=tcnJ3RriWyeXuAJrck9MidBm2ky6fizfRwgO30JE7Y0QSEAqQM9OHLlhNQaf4AaHC5ih
+	 RuTo5WEIFAeGVI1RNHlOPihA6RZ2jz/HUZAw9ktD37GGHKTKR9NCfd/JCLsn3jMKiFaib
+	 DIEKlJD+y9uE8hYetNZ4JXaDNCsBremLtJxIsPBO+goeH1BRED36rp6oSzY9NgtaXhl+B
+	 kbKeYYDuTS5SHidRyWyfh3043Sk9cOutNHbVW+ZJtwTHMtnXX12m2W3NkiHG+CSqphVW0
+	 R72AdZBB6zeciW+6lV4Tm1r4ATIM874eIAvYgbsqPv2qKHBIUKoWyuQYqwU2gPrjxAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 620F7606A31C
-	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 05:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 620F7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [112.96.228.60])
-	by gateway (Coremail) with SMTP id _____8DxjdJIuwtrU+8jAA--.35857S3;
-	Sun, 29 Nov 2026 13:42:33 +0800 (CST)
-Received: from localhost.localdomain (unknown [112.96.228.60])
-	by front1 (Coremail) with SMTP id qMiowJAx2c0+uwtrIAU4AA--.45364S2;
-	Sun, 29 Nov 2026 13:42:31 +0800 (CST)
-From: Hanlu Li <lihanlu@loongson.cn>
-To: chenhuacai@kernel.org
-Cc: kernel@xen0n.name,
-	loongarch@lists.linux.dev
-Subject: Re: [PATCH] LoongArch: Handle faults when saving and restoring FTOP
-Date: Sun, 29 Nov 2026 13:42:23 +0800
-Message-Id: <20261129054223.87070-1-lihanlu@loongson.cn>
-In-Reply-To: <20261129034433.95323-1-lihanlu@loongson.cn>
-References: <20261129034433.95323-1-lihanlu@loongson.cn>
+	dmarc=pass header.from=aosc.io;
+	spf=pass smtp.mailfrom=aosc.io;
+	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=YuaoVfQm;
+	arc=none smtp.remote-ip=151.80.165.199
+Received: from relay2.mymailcheap.com (relay2.mymailcheap.com [151.80.165.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6070E606A323
+	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 12:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6070E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=YuaoVfQm
+Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
+	by relay2.mymailcheap.com (Postfix) with ESMTPS id 247123E88C;
+	Sun, 29 Nov 2026 12:27:52 +0000 (UTC)
+Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
+	by nf2.mymailcheap.com (Postfix) with ESMTPSA id C19FA40102;
+	Sun, 29 Nov 2026 12:27:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
+	t=1795955266; bh=+0rQdl1inLkl/WymZ64nviHV1YZbMVPtcDa6xQ1UuOw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=YuaoVfQmmFpcDp4bzRnETfUY+VbsXNlhHhIEarr8Q50VMjdlnOvCAAXSqD+fIpLt6
+	 WA/dgw17fMR+O5CiSttR9Nf+10Fg5ABgYA6rieLBx7cM7FqBT1kZW6zwOjDwoIeHxd
+	 zhnqzE5tAY3JGzLiCRd4o4bRnF/tiaxgxSfJAhj0=
+Received: from aosc-loongarch (unknown [113.200.174.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by mail20.mymailcheap.com (Postfix) with ESMTPSA id 7D2BEE2009;
+	Sun, 29 Nov 2026 12:27:43 +0000 (UTC)
+From: Haoyu Sun <shyliuli@aosc.io>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>,
+	Hanlu Li <lihanlu@loongson.cn>,
+	loongarch@lists.linux.dev,
+	Haoyu Sun <shyliuli@aosc.io>
+Subject: [PATCH v2 0/3] LoongArch: Fix LBT signal frame fault handling
+Date: Sun, 29 Nov 2026 20:27:25 +0800
+Message-ID: <20261129122728.48472-1-shyliuli@aosc.io>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -52,30 +72,77 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAx2c0+uwtrIAU4AA--.45364S2
-X-CM-SenderInfo: polkt0tox6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29K
-	BjDU0xBIdaVrnRJUUUyCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26c
-	xKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vE
-	j48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxV
-	AFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAF
-	wI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64
-	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
-	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2I
-	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
-	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
-	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07UNvtZUUUUU=
+X-Rspamd-Server: nf2.mymailcheap.com
+X-Rspamd-Queue-Id: C19FA40102
+X-Spamd-Result: default: False [1.20 / 10.00];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	MIME_GOOD(-0.10)[text/plain];
+	R_SPF_ALLOW(-0.10)[+mx];
+	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
+	LOCAL_OUTBOUND(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
+	MIME_TRACE(0.00)[0:+];
+	R_DKIM_ALIGNED(0.00)[strict];
+	TO_DN_SOME(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
+	ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[aosc.io:+];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[]
+X-Rspamd-Action: no action
 
-Hi Huacai,
+During the discussion of v1 [1] and the related issue [2], we noticed
+that once _restore_ftop_context() returns -EFAULT via EX instead of
+oopsing, a userspace program can craft a misaligned context laid out as:
 
-Haoyu confirmed his preferred attribution after I posted v1. Please
-include the following tag when applying the fix:
+  struct lbt_context {
+      __u64 regs[4];
+      __u32 eflags;
+      /* ---- page boundary ---- */
+      __u32 ftop;
+  };
 
-Reported-by: Haoyu Sun <shyliuli@aosc.io>
+and trigger a soft lockup in protected_restore_lbt_context(). This
+happens because rt_sigreturn() does not check 16-byte alignment, and the
+retry path only probes regs[0] and eflags instead of ftop, implicitly
+relying on 16-byte alignment for correctness.
 
-Thanks,
-Hanlu
+To avoid introducing a soft lockup in the middle of the series (e.g.
+during git bisect), this series is ordered as follows:
+
+  1/3: Follow arm64 to check 16-byte alignment for sp in rt_sigreturn()
+       and for each extended context record in parse_extcontext().
+  2/3: Probe ftop instead of eflags in protected_{save,restore}_lbt_context().
+  3/3: Hanlu Li's original v1 patch adding EX entries for FTOP save and
+       restore (with the Reported-by tag from the v1 thread).
+
+Tested on LoongArch64 (CONFIG_CPU_HAS_LBT=y): both the FTOP oops
+reproducer and the misaligned rt_sigreturn() reproducer (see [2]) now
+exit cleanly with SIGSEGV (exit status 139) with no kernel oops or hang.
+
+[1] https://lore.kernel.org/loongarch/20261129034433.95323-1-lihanlu@loongson.cn/
+[2] https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
+
+Hanlu Li (1):
+  LoongArch: Handle faults when saving and restoring FTOP
+
+Haoyu Sun (2):
+  LoongArch: Enforce 16-byte alignment for rt_sigreturn() frames
+  LoongArch: Probe ftop instead of eflags when retrying LBT sigcontext
+    access
+
+ arch/loongarch/kernel/lbt.S    |  4 ++--
+ arch/loongarch/kernel/signal.c | 16 ++++++++++++----
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.56.0
 
