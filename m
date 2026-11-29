@@ -1,67 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.165.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955280;
-	b=yEJsx5R5SvhObJ5kPgIsYq0Xs0AGKVR8/QBk+XlOXx2PI7kYhsCn30NHEUKkCPHEvUa2
-	 QKCSRDI8sqcx/mhr3+0GGvJxr1AYiK7huV3+s/9NCtDEX6UL2nKc+iBuq/xetODnx9oDA
-	 h3UyWffm1nJIpUW2X19PVpQBcQmSfnyhkr41UjdeyROv5TVTEysQ7Kf8NuL7F/FcrBiyq
-	 I0T/vE/6CziiTc8EZcC9VK7kuvMTTXTekPxrSsfsxwwB4XO0grkRZsSGsrJcKcHJ5D3Mp
-	 gcZBX/k4Q4zTyY9pm7O1MsfCXY5ajULOXfFFrVFyaZa1u8OaWoFanAPNHmQBASGa+NQ==
+	t=1795955281;
+	b=y5DvDhARb+HbshiWN7h3TBOO1U0NSR0wlWh6fJtnqF+PqHuKtfYvYYo8B8cP8X3WluYa
+	 YSZwNLIKXbujP6XEoAvbs9/NOISYcSDKSTToKbC14eLaf+voic1ALJI5NZsmxUIBqDksE
+	 uHr9N0SSyc3H7ksazvKeqUIA2uSkgEzmu35+kPSY+dt2Nn4IBBUbg8tQZaEvUkGJRNgCN
+	 NiwSNsNdON6Wz7o8DIxQ5SCkNOqEvP275SMCgrwJJCNU4fQBnKkS9P2uohw+4StcpgZ5W
+	 cKNfIRFJ0k1DQucm+r/er+Q7AwWLPtQpXAQynfMWMeKMrWiPo19S0xNnqypwnQQW+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955281;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
 	 X-Spamd-Result:X-Rspamd-Action;
-	bh=+0rQdl1inLkl/WymZ64nviHV1YZbMVPtcDa6xQ1UuOw=;
-	b=tcnJ3RriWyeXuAJrck9MidBm2ky6fizfRwgO30JE7Y0QSEAqQM9OHLlhNQaf4AaHC5ih
-	 RuTo5WEIFAeGVI1RNHlOPihA6RZ2jz/HUZAw9ktD37GGHKTKR9NCfd/JCLsn3jMKiFaib
-	 DIEKlJD+y9uE8hYetNZ4JXaDNCsBremLtJxIsPBO+goeH1BRED36rp6oSzY9NgtaXhl+B
-	 kbKeYYDuTS5SHidRyWyfh3043Sk9cOutNHbVW+ZJtwTHMtnXX12m2W3NkiHG+CSqphVW0
-	 R72AdZBB6zeciW+6lV4Tm1r4ATIM874eIAvYgbsqPv2qKHBIUKoWyuQYqwU2gPrjxAw==
+	bh=z16xqD56dgG1P+y9+KhdpiEM6FYTYKySbwPnpV0QOho=;
+	b=yPV838/fWNbGlBf2i5iMfEG09OtCJ2TVWCj0v/BeQEpAH6NEpUw65kumuwMIQcHIH/2T
+	 v5dBeDXEa4AxZkGA+KrrhGSLyPFR+h4QPo25qrqEMyHktY0SFszhPH8GKhsUZdE9gZOcX
+	 WKb7b7EoNIvanVGLXZBXUsugp880nwJlxhVsIsrQ7Kv+Yku7mOQ7ASq6q5NYAmnOb0IP9
+	 ivDp18jvKa68TMeexAbmA5C3C6LVrN2uySggYKOqYNq2WkxIBrGzF5flRVEyZuPT/GhGd
+	 q8T4FUlrYDcSCVF73BddTrsYqAOtmip/A4OKhih00ja1AOLEnxff62Exx2zA1aUeWww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aosc.io;
 	spf=pass smtp.mailfrom=aosc.io;
-	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=YuaoVfQm;
+	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b="hqwqXg/y";
 	arc=none smtp.remote-ip=151.80.165.199
 Received: from relay2.mymailcheap.com (relay2.mymailcheap.com [151.80.165.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6070E606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60666606A31C
 	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 12:28:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6070E606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60666606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=YuaoVfQm
+	dkim=pass (1024-bit key) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hqwqXg/y
 Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
-	by relay2.mymailcheap.com (Postfix) with ESMTPS id 247123E88C;
-	Sun, 29 Nov 2026 12:27:52 +0000 (UTC)
+	by relay2.mymailcheap.com (Postfix) with ESMTPS id C87AC3E99B;
+	Sun, 29 Nov 2026 12:27:58 +0000 (UTC)
 Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
-	by nf2.mymailcheap.com (Postfix) with ESMTPSA id C19FA40102;
-	Sun, 29 Nov 2026 12:27:46 +0000 (UTC)
+	by nf2.mymailcheap.com (Postfix) with ESMTPSA id DB12840102;
+	Sun, 29 Nov 2026 12:27:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
-	t=1795955266; bh=+0rQdl1inLkl/WymZ64nviHV1YZbMVPtcDa6xQ1UuOw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=YuaoVfQmmFpcDp4bzRnETfUY+VbsXNlhHhIEarr8Q50VMjdlnOvCAAXSqD+fIpLt6
-	 WA/dgw17fMR+O5CiSttR9Nf+10Fg5ABgYA6rieLBx7cM7FqBT1kZW6zwOjDwoIeHxd
-	 zhnqzE5tAY3JGzLiCRd4o4bRnF/tiaxgxSfJAhj0=
+	t=1795955273; bh=z16xqD56dgG1P+y9+KhdpiEM6FYTYKySbwPnpV0QOho=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=hqwqXg/yfQ2YLX/RNREGC3vn6NvSXkLrXC7LaNXZTw/gUIOu9326Q1oQoV3IUvDVr
+	 SExoXdW2VsWvO8ESvH8hTpU9R1UrUqsu2VKsnByPmkGY7k00xLB0AdI2GoUYl5W86z
+	 pI4biwDgz3Tp5Vt4PqBuORkjl3ZjcxhIUvKaXEzI=
 Received: from aosc-loongarch (unknown [113.200.174.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by mail20.mymailcheap.com (Postfix) with ESMTPSA id 7D2BEE2009;
-	Sun, 29 Nov 2026 12:27:43 +0000 (UTC)
+	by mail20.mymailcheap.com (Postfix) with ESMTPSA id 7F0D0E2009;
+	Sun, 29 Nov 2026 12:27:51 +0000 (UTC)
 From: Haoyu Sun <shyliuli@aosc.io>
 To: Huacai Chen <chenhuacai@kernel.org>
 Cc: WANG Xuerui <kernel@xen0n.name>,
 	Hanlu Li <lihanlu@loongson.cn>,
 	loongarch@lists.linux.dev,
 	Haoyu Sun <shyliuli@aosc.io>
-Subject: [PATCH v2 0/3] LoongArch: Fix LBT signal frame fault handling
-Date: Sun, 29 Nov 2026 20:27:25 +0800
-Message-ID: <20261129122728.48472-1-shyliuli@aosc.io>
+Subject: [PATCH v2 3/3] LoongArch: Handle faults when saving and restoring FTOP
+Date: Sun, 29 Nov 2026 20:27:28 +0800
+Message-ID: <20261129122728.48472-4-shyliuli@aosc.io>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261129122728.48472-1-shyliuli@aosc.io>
+References: <20261129122728.48472-1-shyliuli@aosc.io>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -73,76 +75,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: nf2.mymailcheap.com
-X-Rspamd-Queue-Id: C19FA40102
+X-Rspamd-Queue-Id: DB12840102
 X-Spamd-Result: default: False [1.20 / 10.00];
 	MID_CONTAINS_FROM(1.00)[];
 	R_MISSING_CHARSET(0.50)[];
-	MIME_GOOD(-0.10)[text/plain];
-	R_SPF_ALLOW(-0.10)[+mx];
+	R_SPF_ALLOW(-0.10)[+mx:c];
 	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
-	LOCAL_OUTBOUND(0.00)[];
-	RCVD_COUNT_ONE(0.00)[1];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
 	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
+	RCVD_COUNT_ONE(0.00)[1];
+	TO_DN_SOME(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	R_DKIM_ALIGNED(0.00)[strict];
-	TO_DN_SOME(0.00)[];
-	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[aosc.io:+];
+	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
 	RCPT_COUNT_FIVE(0.00)[5];
 	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
+	LOCAL_OUTBOUND(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[aosc.io:+]
 X-Rspamd-Action: no action
 
-During the discussion of v1 [1] and the related issue [2], we noticed
-that once _restore_ftop_context() returns -EFAULT via EX instead of
-oopsing, a userspace program can craft a misaligned context laid out as:
+From: Hanlu Li <lihanlu@loongson.cn>
 
-  struct lbt_context {
-      __u64 regs[4];
-      __u32 eflags;
-      /* ---- page boundary ---- */
-      __u32 ftop;
-  };
+Shyliuli reported a kernel oops in _save_ftop_context() during signal
+delivery on a Loongson 3B6000. The FTOP store to the user signal frame
+runs with page faults disabled and has no exception table entry. The
+corresponding load on sigreturn has the same problem.
 
-and trigger a soft lockup in protected_restore_lbt_context(). This
-happens because rt_sigreturn() does not check 16-byte alignment, and the
-retry path only probes regs[0] and eflags instead of ftop, implicitly
-relying on 16-byte alignment for correctness.
+Use the existing EX macro for both accesses so the helpers return -EFAULT
+to the signal code when the user access faults.
 
-To avoid introducing a soft lockup in the middle of the series (e.g.
-during git bisect), this series is ordered as follows:
+In a LoongArch KVM guest, a boot-time test observed -EFAULT from both
+helpers. On the kernel with just the fix, all eight FTOP values were
+saved and restored correctly across 64 signal deliveries.
 
-  1/3: Follow arm64 to check 16-byte alignment for sp in rt_sigreturn()
-       and for each extended context record in parse_extcontext().
-  2/3: Probe ftop instead of eflags in protected_{save,restore}_lbt_context().
-  3/3: Hanlu Li's original v1 patch adding EX entries for FTOP save and
-       restore (with the Reported-by tag from the v1 thread).
+OpenAI Codex assisted with the patch, testing and commit message.
 
-Tested on LoongArch64 (CONFIG_CPU_HAS_LBT=y): both the FTOP oops
-reproducer and the misaligned rt_sigreturn() reproducer (see [2]) now
-exit cleanly with SIGSEGV (exit status 139) with no kernel oops or hang.
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Reported-by: Haoyu Sun <shyliuli@aosc.io>
+Closes: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
+Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594#issuecomment-7242272873
+Cc: stable@vger.kernel.org
+Signed-off-by: Hanlu Li <lihanlu@loongson.cn>
+Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+---
+ arch/loongarch/kernel/lbt.S | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[1] https://lore.kernel.org/loongarch/20261129034433.95323-1-lihanlu@loongson.cn/
-[2] https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
-
-Hanlu Li (1):
-  LoongArch: Handle faults when saving and restoring FTOP
-
-Haoyu Sun (2):
-  LoongArch: Enforce 16-byte alignment for rt_sigreturn() frames
-  LoongArch: Probe ftop instead of eflags when retrying LBT sigcontext
-    access
-
- arch/loongarch/kernel/lbt.S    |  4 ++--
- arch/loongarch/kernel/signal.c | 16 ++++++++++++----
- 2 files changed, 14 insertions(+), 6 deletions(-)
-
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+diff --git a/arch/loongarch/kernel/lbt.S b/arch/loongarch/kernel/lbt.S
+index 71678912d..208abc829 100644
+--- a/arch/loongarch/kernel/lbt.S
++++ b/arch/loongarch/kernel/lbt.S
+@@ -118,7 +118,7 @@ EXPORT_SYMBOL_GPL(_restore_lbt_context)
+  */
+ SYM_FUNC_START(_save_ftop_context)
+ 	x86mftop	t1
+-	st.w		t1, a0, 0
++	EX	st.w	t1, a0, 0
+ 	li.w		a0, 0			# success
+ 	jr		ra
+ SYM_FUNC_END(_save_ftop_context)
+@@ -128,7 +128,7 @@ EXPORT_SYMBOL_GPL(_save_ftop_context)
+  * a0: ftop
+  */
+ SYM_FUNC_START(_restore_ftop_context)
+-	ld.w		t1, a0, 0
++	EX	ld.w	t1, a0, 0
+ 	andi		t1, t1, 0x7
+ 	la.pcrel	a0, 1f
+ 	alsl.d		a0, t1, a0, 3
 -- 
 2.56.0
 
