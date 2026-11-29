@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983732;
-	b=ZQJ331ALNvSw5scUxZvcZvHync2LGOWuKceUcOhqFczmzEQtqHkMRLenZGGwuZwK/rVk
-	 Djf/Zi4/09X1i9e32qhSm2J8VILgQVClPxxzO8mdNBPN8K26x9YQkl4NK1kh9pxS1WpPu
-	 vaGF5plbZfJskmMGTwOV56um7mLy4EWpHNmGZQk1VRhcAOiCqc39EV6ugfJDSemoLvjR9
-	 ydZhasedLrWcpzhATxO1rRhIheW9p2qAoKZY6IliV1FiY/WsjLI8T3QpotAwKF46lm5c+
-	 e6Qi+bJmK2Q5ASBpfytzLzgzavVFZgioXJEQMH0Fv+5QQZyCu/wnLqR0UC84HFO8ytQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=+I087uAHFfr3vIi2QzJD6zDcj5fneQUT1cINxigykdY=;
-	b=BydBSeEaQ61e3k6PWoI6ddwCYyoDY23E1hwffCxJ91L32lEMv0J1ALbOn3cbet7Ehvfu
-	 L9N3+42WI1vrldtB+e9JaDOXukEJtxlkN+IqCHihy9kgIEbUQj+kQWAPAuQ3FQhzg5FyJ
-	 gzGIbKD/DNC4u47FEa1lX9Zyk77O43je3VgKPFfDHKx5pm3d09M6aQYffYT5r398SOfhb
-	 sX8qsa0jorsU4Y3rnpwXHvgNSHyVmFuaUP5zNKnRDSeZl9vCZBkSvDr+qHNCVxsmyfanV
-	 ZkCUkMwvRoxgI/PCPVN1FWzixcj3asflTmhHiMRXC9WBRQNMQf6WuIkQjUQWUVMexXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WMmOQKG4;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.74.77
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795984298;
+	b=ICqzHFjLVjHNEoJiX2PUCEk4L0YbhtTFfkHYVTyzlMxAepdm5RjGW4YMscLEqplbVDal
+	 prCd96bxCUFvoShGM0pjrpdv0pJkjJEjaahfPFRg4HKbrBIPbqdJ4TjmmXO1m97HVGp9L
+	 wKWR7yewylEhVFsVcl4/6Ms/BEMzwl0TmuWdbQnqRic/I2A1wGiAdAbxgiLdMeljRvOYu
+	 D9eCTAQcgiE+9sefBbrITEAPzU4FfRXKbdq1bZpVyZbxdnYusATJS9L94bzCvjtlK7Azy
+	 tk9V4+vI7QL1y/Do6RH+c9A9rVorElSvlzkS08lelc2VamCin4Mm5eiEXUW1fY/p4vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984298;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LToB2a60+RI4GrNKL5b8A2apS+5oPA/nX3aSBU50yrY=;
+	b=z+Z8jNYWykWMKCkjlXWotzE1pILFrAJvd5S7BUoY9hC4IRCxxiuFXH7YUCw1ibKX7qHT
+	 XGVEMJFQNIUwfipcVkGkq3xRHzs7Vp03ZHKkcyxd0JU87YyWmZ8m9irGnp2UQPPjAJ3vR
+	 W2mDU4gm2crDNT3p/vPdhLRgLtQzFD5YHDHhQtvhvoWJ21RakFxRI2OanVIktv/ihO1zs
+	 lzTG/ueQDxq86pHuMzmSde7/lcfhAku6NgBbPaOaVTu7Ph2PD+qdUfHJPM6IRUy+zRkeh
+	 qXp7b++IiHS2/4UR2ER4QESNsvJyAt4G33s6MZF4rXdEaGen/exkIaxfcfoZRl0FOFA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="fA/IRdZg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.74.77
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazolkn19013077.outbound.protection.outlook.com [52.103.74.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643EA606A690
-	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 20:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643EA606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C38C606A331
+	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 20:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C38C606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WMmOQKG4
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3846d5f54c1so10664798eec.1
-        for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 12:22:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795983732; x=1796588532; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+I087uAHFfr3vIi2QzJD6zDcj5fneQUT1cINxigykdY=;
-        b=WMmOQKG4NgsCgLklJTIAg8ROrSWbkIjD0z2Sz/YicCogz6eyXl9NzFs/udmgU3y+Tm
-         KPD03f1n2RHH1Fj07+on6wXAnUC2sK0NTaGZRvD9dBQCgpLkz1Kvp6y/EMUUlONUYN/7
-         jPmxdE/BHV+28/NbFooC/Upav3U24v3bTpbAX7M6AUNSaP0/co2s2xIAWc/75dPXl1nY
-         qZ/389yT6gk3H3SRXHJn18EX9LWv/Mx94bYGh+XQEGJxCrpJ7WXLOqFrg/Fag/dg9t/D
-         DP4fe/nkwRMW4Q1QG4eSombTZbhHYyD+t1DIi6Gkf6TlysY0yx78OVB2bTWUxu3INyPX
-         7snw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795983732; x=1796588532;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+I087uAHFfr3vIi2QzJD6zDcj5fneQUT1cINxigykdY=;
-        b=dynqzTWVo6mKpZf4BLp1bWvPxoQEWdcCYDjRQSZJ5eAvSEQG+f0foBK8/nYodLw3sf
-         DZCyQ5UJLUBIPJtf3//jP22lvX5lXF6JLxRLzidPPynITkWDJDCc2BdIIa1RAGUwD65N
-         pZBf7edx7edWv4/GO+fuHeUIOV/mqAmD82JX9422YPCDNVugnrysDyTw28s1IygdXNzq
-         VMahnouy7cytohRLWdMmWRjyNwQiYADpQO8baEBMTeV8W+hdNcP39kjLh9jyS9V9ZibD
-         Q49HqrtC8Idx0N6+KdmxCmYrYYKMtL9+NYSAtHIGcHxT6PgINcJIgDTOF4btQynpbULm
-         A9OQ==
-X-Forwarded-Encrypted: i=1; AL+hErEXVYu/miiZa+OsrBF+YHguch9kQqmJortKsmcs3g2WUWBAcySp5rvp5RTZKMj+sgq+kDqUoRtzLwA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+9lZ4qn0Ba3XjzK2lS+746EBUVKV7IOi3iEpsHAQiSjo9bcZk0
-	ALxSr0QS4U5kn/zp5nMRa3uIb2CDVnQkiXJwlMbbAKjZ5VUzKCY0d2HhJb4nJCIgK2p0/I2WHRu
-	r82gSRg==
-X-Received: from dybgk2.prod.google.com ([2002:a05:7301:182:b0:385:e49a:dd09])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6486:b0:378:1191:43ca
- with SMTP id 5a478bee46e88-3863f1355b2mr25913017eec.18.1795983731013; Sun, 29
- Nov 2026 12:22:11 -0800 (PST)
-Date: Sun, 29 Nov 2026 12:22:03 -0800
-In-Reply-To: <20261129202203.1183277-1-surenb@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fA/IRdZg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mKsVu+E2AbimmYUV2dQFgJgtC7apanY0a4Ep70Y0J2r83usaDZbAwwELmOhxz5O+/LTUtpGmgtN6QXtHFfU9fyxpZ4xU+w7Y+0D6fdLWgr/aBOJ0/nZZFm9tC7hAIVbUuMXxY3O0i3O7EDMf/dV565eRKrGS/kXTiNBU8QXsbWl7TaUW9mkb2vTF82xMHa2IwNWoNE8Z2azlI7dwIwoFCJzMOmco3j8o1qewX1yrjTqs1xLC4PqcFZQFCQ0qjPdh0sVeGtmyWeGh9+RNICq2paur3rV6YGI0VmeZvxt72Y/iyumPNqYwUoezzV/ddRwhsdaz0oqTWdxTTLtGPVwZug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LToB2a60+RI4GrNKL5b8A2apS+5oPA/nX3aSBU50yrY=;
+ b=yZqhf2N/p2ZVAQG21jCoklyCY9cKNmY4H10+JE8CYIbMJxAPt+9RZ6MBABEbZ3F0QZatIhXSJivy67CAdtCVizQy3QGHIRPpE9FvbALnUmjYj9y6En7bkfa7oLSZw/KbNZTKG75nnpnBkBZq/cAG5rVCUgTHGY4BdnrENDGwao+vbCELLUF3AqsqSv7+E3keULiufcaeFT5LfXfgy2cBUoXqeqo1+d9C7mTliJicJX51PddTJYwD8SSqKLpjYSxyh/CbaP5s9pVV6/w0C2IApHxqLlQSK6uOeVBle11DqB2xmKy+IqbfPA6muNk/MYCe0RMOzBevYPG7YxbqhqEP6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LToB2a60+RI4GrNKL5b8A2apS+5oPA/nX3aSBU50yrY=;
+ b=fA/IRdZg3tlFvfwrxnxHVBBYBRWvxyF1FpxFrRuMbHIA80VUv4oW61CLE2AYdbWg29QzH73MmtlJLsgEzQ/CO4PP/RVhL9HtxbnUb3oDDXQOT1GnWAabjE+5C80KjP4CHIBwS24y7Emkheq47+LG33sJFMf1aRTzF1hOtIU4Yu8hXEVYXOv3YN7sotedk9JbE5OoZpgnY2/QGKgU16+CqN2/yuOPf2KAsYDR6hUPOPwwBKtnwdXtefkl6sTyzsKMsyMlDHHhk2HY1ijBuy1/oUVhP/PSZam+BKDTDfanedplZGbq5p5WkGlD4f2EjLQosNMsOehGJJbwFAJyznw3Jw==
+Received: from PSAPR03MB5640.apcprd03.prod.outlook.com (2603:1096:301:61::12)
+ by TYUPR03MB7086.apcprd03.prod.outlook.com with HTTP via P2P; Sun, 29 Nov
+ 2026 20:31:33 +0000
+Received: from PSAPR03MB5640.apcprd03.prod.outlook.com
+ ([fe80::a7a8:9b1:b466:b1ea]) by PSAPR03MB5640.apcprd03.prod.outlook.com
+ ([fe80::a7a8:9b1:b466:b1ea%4]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 20:31:33 +0000
+From: Shirong Qu <qc_n3ep@outlook.com>
+To: Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>
+Cc: loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] LoongArch: Mask FCSR Cause bits against Enable bits in do_fpe()
+Date: Mon, 30 Nov 2026 04:31:09 +0800
+Message-ID:
+ <PSAPR03MB5640B343B6FB08C5B15BE2E2D94F2@PSAPR03MB5640.apcprd03.prod.outlook.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TY4PR01CA0015.jpnprd01.prod.outlook.com
+ (2603:1096:405:2bf::10) To PSAPR03MB5640.apcprd03.prod.outlook.com
+ (2603:1096:301:61::12)
+X-Microsoft-Original-Message-ID: <20261129203109.630102-1-qc_n3ep@outlook.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -78,254 +90,143 @@ List-Subscribe: <mailto:loongarch+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129202203.1183277-1-surenb@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129202203.1183277-3-surenb@google.com>
-Subject: [RFC PATCH 2/2] mm: split VM_FAULT_RETRY_LOCK_MM out of VM_FAULT_RETRY
-From: Suren Baghdasaryan <surenb@google.com>
-To: akpm@linux-foundation.org
-Cc: david@kernel.org, willy@infradead.org, ljs@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, rppt@kernel.org, jannh@google.com, ziy@nvidia.com, 
-	baolin.wang@linux.alibaba.com, nico.pache@linux.dev, ryan.roberts@arm.com, 
-	dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev, 
-	usama.arif@linux.dev, kas@kernel.org, muchun.song@linux.dev, 
-	osalvador@suse.de, dave.hansen@linux.intel.com, luto@kernel.org, 
-	peterz@infradead.org, linux@armlinux.org.uk, catalin.marinas@arm.com, 
-	will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org, 
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	agordeev@linux.ibm.com, gerald.schaefer@linux.ibm.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Suren Baghdasaryan <surenb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: PSAPR03MB5640:EE_|TYUPR03MB7086:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d7571200-ff58-449b-91fb-00226a76271b
+request-id: 7c6b63e1-c1fd-47d7-b2ec-08df4e57c1d6
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|4140399003|39105399006|260925184616899003|19101099003|19110799012|20031999006|8060799015|25010399006|5062599005|41001999006|15080799012|23021999003|5072599009|12091999003|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?o9dQknX44PeFdIeADNZu9G+iu1TSFqwMaE0gcJ7pUGjRhLgOLJ/WQX3yimzO?=
+ =?us-ascii?Q?tNMibFtX2J3G0s2ykGPVuVsK9rRV+01r9PX+xvAEHvjaGqGhAmsJ87Grph+V?=
+ =?us-ascii?Q?zrYMGr8pmBHXszOglBcC0069Ab6A9hW0lR87TMkNSC/EdL906ej4aBTn1aeG?=
+ =?us-ascii?Q?wZbUdKTpLcrmSPrFVDQDQdA+zPX8mCZ5+orLFY72akORDjtTlJlyq51HHKMQ?=
+ =?us-ascii?Q?GXQleUkBA4OVOS8AhCCCqGC3DS+/5nOcN5mP5z+Rq3YvUOK+OCctLDmaT2Rd?=
+ =?us-ascii?Q?LPhUJIBV3kok3KkRTAtDGPfocojEZVLZF4MAVZvgyS+eMjFAbHynIwwGNRsK?=
+ =?us-ascii?Q?wIBwobHg63J0CHkf7beDRMbDYRxpyNWfenUpUZ1u3ANBgumZvoI2Zrp1TdXd?=
+ =?us-ascii?Q?1eyyd+W7Ofvf1Ws48Pf2VPA2hL02z3JKTLkSk7c3XsWjpxSfmzdf5TrQ64MT?=
+ =?us-ascii?Q?IDKAq1BCS0GgdYjHnVq1HNAZymWn0Vj86ADBi7sypPXjqVoxZB8AMgILjB6K?=
+ =?us-ascii?Q?Qf6t5WQtej6SJvBW9yuhMtPpWWYyaDjYN79aczHHR1q6GyNGaTXguo2s4yLD?=
+ =?us-ascii?Q?EHNimqEahqMIC6VBvjZHlrZ1hwY9Izi+xXvuLCH029hQy2pY5ijeIz4c4aN0?=
+ =?us-ascii?Q?WTqp1uQpOrp98PNBy7AOobjZQ/bLfNMXMavONGx2cQgm75lUtYToBn+OZt8X?=
+ =?us-ascii?Q?YObZW3l7SfYpniN+Y5rw4JjpIbl1p8XvUiCXgwRVsYyt25Xwb3Chs1y61/Ox?=
+ =?us-ascii?Q?g4cLXlDuRKjSbL//bSSi4187+8uhFCDd0u3lvIBQSndrkJYelwkw0Lq0qGoF?=
+ =?us-ascii?Q?f3Dglh1DnO0uT0u+/fax3TkC/ImLJdD2W977QAnyz4GhH+8TUe1uzVisPZ0h?=
+ =?us-ascii?Q?/mUDo08KRk+CvkodToVzsCCzIZdAaFwV+nGF9P3qJjOcRSEO/W1pxnVBvJGk?=
+ =?us-ascii?Q?4mOXGh0PJf1KPghbwmqDL+b5UhNNeuM5f6wQfaugSmKxwGY6f5hv4gmXyJQ/?=
+ =?us-ascii?Q?8CwUSe+tPtnno0j6TISyqlrQAlb7TIIAiRYodBAeH6JXUk00sIsFMHFCU0BU?=
+ =?us-ascii?Q?+6wOhcui?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?J3FNuEOKEtQetD4lI+ojkUU2RiOQ7QL5AWwrid2aFW6oFw9yu4ayREs3auWj?=
+ =?us-ascii?Q?fs+3E3e0+Z4FDX4FtXcjSMHxSGbSK6nNU9jidyBS72/hGMUUhD3/HmiKULYG?=
+ =?us-ascii?Q?WodUsRK18XcQBNkFWLFu6dm+s+AsPv7u1Mf+qv4+pvMgfGcBK7oGMg0+EvMd?=
+ =?us-ascii?Q?bjJbYf4XIrqugFE0Dd5DX6vnUkh55lxnw+uZkn2WjyTnpYvRf34X99t1cLQG?=
+ =?us-ascii?Q?WCzVmfWnGGdq2T548987JKhvcZ3q7afOsCEc+Q/tXgiN0IQHPqXg+0WicoZq?=
+ =?us-ascii?Q?XiiNcZF/a1JAHQkm/IUV8aGYQoPJ2ryPGLV5uSOQALvkRM1pXOznJxhSXknx?=
+ =?us-ascii?Q?Tt45DnPARoYdQ5JS89tSOEzv0QUENwPgjmz/HBNiJd2Dxq2MTbu6YDzAcOvW?=
+ =?us-ascii?Q?x4E6omlXd56FpjBuMFarwMufGuEmvoXIDguC/0pXokMGUuk97lSdgAAc1Cpk?=
+ =?us-ascii?Q?oUpVIP+mKUo5aS/q5DkBCwvkaODVL6c2d/G7+GgY9rlBlmysCpqFv2Zi5dUv?=
+ =?us-ascii?Q?4lxVNh9Z2OaWLcnOWchU3t2uBnIinn0NrSXrNzLQJDOf1ts5SONr18CL/alR?=
+ =?us-ascii?Q?ptkh5eznm+2157M5fgdmtD5rR0yMjegMNCyClsNv4zCSU0lyLFzMt4+9VkPz?=
+ =?us-ascii?Q?wY5sOb1HBEVjTehgEfjMckFVNkorRUQxVEu4wTogJm7TSEZ6qCPU2f/Pg3UO?=
+ =?us-ascii?Q?7P1SKGCl6sgaW5dM2t13d74IXSpftrQoUh7shA2Zch1F1lrTUGbfkl+RBBNG?=
+ =?us-ascii?Q?EIUr2X1I1CTDjHJBHkaaYqCsh1P5hU61tYZBLH81n15JNtQ7I2I2d8qIknT1?=
+ =?us-ascii?Q?oCahRSzVhWRL2nau4b6zI6qAH1guRwOOpyvmHg4+97Xy6kKSZGVuhLOwakTt?=
+ =?us-ascii?Q?5wqtjDxEj9ocq1Ge4met1a/2k3DZATcOQpDUEHiCZ48l6kiwIGwkV7HqEGN9?=
+ =?us-ascii?Q?ADKwYZ31h/S783Kv4Ax3m/fLqQIuVxyCEhTVeKZ5tLYamkpvzqY4GkpqYaZc?=
+ =?us-ascii?Q?Ec9XIjyoZm8A2Mu5D5vN4pbz35VMZximSS+iWfsMQtyjNDrv3SvcfKyRe4Xf?=
+ =?us-ascii?Q?btwbQFqwwZWplDk331MRV+liPtYE7WPiA0Z3lzqHVYAwTAkkzSspqk6YT/yx?=
+ =?us-ascii?Q?ciboW4qpijVxGqbGm2YLO4k2AmBi9MXw7h1dHfAVrtli1XL6PxAkBHmtDPO3?=
+ =?us-ascii?Q?XWCqAO2OXX+XOp0o2Jb4GDt8clFavL3weke0L1E8Qd5z4aEFI8MF5mkWGJtK?=
+ =?us-ascii?Q?cCGW1ChEOX/pe/vA+UGbNHCN381C6+oz2G+oiV3oexj4vM5ZcI7guvodeWvF?=
+ =?us-ascii?Q?NdFXkBxZFE7magHjX+2zJ7NWOWfAoQ3jbPCf7zruned5DuEagV+Ow/yzOW4V?=
+ =?us-ascii?Q?O+EKeI7HwHPPmSwPBPpSo5Yk/GGW?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c6b63e1-c1fd-47d7-b2ec-08df4e57c1d6
+X-MS-Exchange-CrossTenant-AuthSource: PSAPR03MB5640.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 20:31:33.3076
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYUPR03MB7086
 
-VM_FAULT_RETRY is returned for two different reasons.  It tells the
-caller that the fault handler had to drop its lock, usually to wait for
-something, so the fault has to be handled again.  With per-VMA locks it
-is also returned when the fault can not be handled under the per-VMA
-lock at all and has to be handled under mmap_lock.  The caller can not
-tell these two cases apart.
+force_fcsr_sig() expects its fcsr argument to contain only Cause bits
+that are enabled in FCSR0, as documented in the comment right above it.
+However, do_fpe() clears FCSR0 using mask_fcsr_x(fcsr) and then passes
+the raw unmasked fcsr to process_fpemu_return() and force_fcsr_sig().
 
-Introduce VM_FAULT_RETRY_LOCK_MM for the second case and return it where
-the fault handler falls back from the per-VMA lock to mmap_lock. Those
-cases are:
-- vmf_can_call_fault(), when the VMA has ->fault but no ->map_pages;
-- __vmf_anon_prepare(), when the VMA has no anon_vma yet and mmap_lock
-  can not be taken without blocking;
-- do_swap_page() and do_huge_pmd_device_private(), because
-  migrate_to_ram() is not ready to operate under the per-VMA lock.
+Per the LoongArch Reference Manual (Volume 1, Section 3.1.3.3,
+"Floating-point Control and Status Register", and Section 3.1.4,
+"Floating-Point Exceptions"), FPU instructions update the Cause field in
+FCSR0 for all exceptions raised by the last operation regardless of the
+Enables field, and trigger an FPE trap when any Cause bit and its
+corresponding Enable bit are both 1.
 
-VM_FAULT_RETRY keeps being returned in all the other cases.
+Because force_fcsr_sig() checks Cause bits in fixed priority order, an
+unmasked higher-priority Cause bit can shadow the enabled exception that
+actually triggered the trap. For example, enabling only Inexact
+(FPU_CSR_INE_E) and executing DBL_MAX * 2.0 sets both Cause.O and
+Cause.I, causing force_fcsr_sig() to report FPE_FLTOVF instead of
+FPE_FLTRES.
 
-vmf_anon_prepare() and hugetlb release the per-VMA lock based on the
-result of __vmf_anon_prepare(), so make them check the new code.
+Save mask_fcsr_x(fcsr) in a local variable and pass it to
+process_fpemu_return() so SIGFPE si_code is selected only from enabled
+Cause bits.
 
-should_retry_mm_fault() accepts both codes, so page fault handlers keep
-retrying under mmap_lock in both cases.  VM_FAULT_RETRY_LOCK_MM is never
-returned for a fault that is handled under mmap_lock, so the checks done
-after such a fault are left unchanged.
-
-No functional change intended.
-
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+Cc: stable@vger.kernel.org
+Fixes: 0603839b18f4 ("LoongArch: Add exception/interrupt handling")
+Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
 ---
- Documentation/filesystems/porting.rst |  4 ++--
- include/linux/mm_types.h              | 13 +++++++++++--
- mm/huge_memory.c                      |  2 +-
- mm/hugetlb.c                          |  9 +++++----
- mm/internal.h                         |  2 +-
- mm/memory.c                           | 18 ++++++++++--------
- 6 files changed, 30 insertions(+), 18 deletions(-)
+Tested on QEMU loongarch64 (virt) with a standalone user-space test that
+enables only FPU_CSR_INE_E and evaluates DBL_MAX * 2.0: si_code changes
+from FPE_FLTOVF (4) before this patch to FPE_FLTRES (6) after this patch.
 
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index e41466904501..94db82f2195f 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -944,8 +944,8 @@ Calling convention for ->huge_fault has changed.  It now takes a page
- order instead of an enum page_entry_size, and it may be called without the
- mmap_lock held.  All in-tree users have been audited and do not seem to
- depend on the mmap_lock being held, but out of tree users should verify
--for themselves.  If they do need it, they can return VM_FAULT_RETRY to
--be called with the mmap_lock held.
-+for themselves.  If they do need it, they can drop the per-VMA lock and
-+return VM_FAULT_RETRY_LOCK_MM to be called with the mmap_lock held.
- 
- ---
- 
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 7a80c904eab9..b46a9dbfe2c8 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1711,6 +1711,8 @@ typedef __bitwise unsigned int vm_fault_t;
-  *				fsync() to complete (for synchronous page faults
-  *				in DAX)
-  * @VM_FAULT_COMPLETED:		->fault completed, meanwhile mmap lock released
-+ * @VM_FAULT_RETRY_LOCK_MM:	fault can not be handled under per-VMA lock,
-+ *				must retry under mmap_lock
-  * @VM_FAULT_HINDEX_MASK:	mask HINDEX value
-  *
-  */
-@@ -1728,6 +1730,7 @@ enum vm_fault_reason {
- 	VM_FAULT_DONE_COW       = (__force vm_fault_t)0x001000,
- 	VM_FAULT_NEEDDSYNC      = (__force vm_fault_t)0x002000,
- 	VM_FAULT_COMPLETED      = (__force vm_fault_t)0x004000,
-+	VM_FAULT_RETRY_LOCK_MM  = (__force vm_fault_t)0x008000,
- 	VM_FAULT_HINDEX_MASK    = (__force vm_fault_t)0x0f0000,
- };
- 
-@@ -1743,12 +1746,17 @@ enum vm_fault_reason {
-  * should_retry_mm_fault - Check whether a page fault has to be retried.
-  * @fault: The fault result returned by handle_mm_fault().
-  *
-+ * A fault handled under the per-VMA lock can fail with either
-+ * VM_FAULT_RETRY_LOCK_MM, when it has to be handled under mmap_lock, or with
-+ * VM_FAULT_RETRY for all the other reasons to retry.  A fault handled under
-+ * mmap_lock can only fail with the latter.
-+ *
-  * Return: true if the fault was not handled and the caller has to retry it,
-  * false otherwise.
-  */
- static inline bool should_retry_mm_fault(vm_fault_t fault)
+AI assistance (Gemini) was used to help investigate the issue, draft the
+patch and changelog, and build the QEMU test harness; the author reviewed
+all changes and verified the test results.
+
+ arch/loongarch/kernel/traps.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 20ce2c8d77a1..160d9c19d540 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -516,6 +516,7 @@ static int process_fpemu_return(int sig, void __user *fault_addr, unsigned long
+ asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
  {
--	return !!(fault & VM_FAULT_RETRY);
-+	return !!(fault & (VM_FAULT_RETRY | VM_FAULT_RETRY_LOCK_MM));
- }
+ 	int sig;
++	unsigned long cause;
+ 	void __user *fault_addr;
+ 	irqentry_state_t state = irqentry_enter(regs);
  
- #define VM_FAULT_RESULT_TRACE						\
-@@ -1764,7 +1772,8 @@ static inline bool should_retry_mm_fault(vm_fault_t fault)
- 	{ (__force u32)VM_FAULT_FALLBACK,            "FALLBACK" },	\
- 	{ (__force u32)VM_FAULT_DONE_COW,            "DONE_COW" },	\
- 	{ (__force u32)VM_FAULT_NEEDDSYNC,           "NEEDDSYNC" },	\
--	{ (__force u32)VM_FAULT_COMPLETED,           "COMPLETED" }
-+	{ (__force u32)VM_FAULT_COMPLETED,           "COMPLETED" },	\
-+	{ (__force u32)VM_FAULT_RETRY_LOCK_MM,       "RETRY_LOCK_MM" }
+@@ -524,7 +525,8 @@ asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
+ 		goto out;
  
- struct vm_special_mapping {
- 	const char *name;	/* The name, e.g. "[vdso]". */
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 4fc888ddfb69..23a5dfe05824 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1479,7 +1479,7 @@ vm_fault_t do_huge_pmd_device_private(struct vm_fault *vmf)
+ 	/* Clear FCSR.Cause before enabling interrupts */
+-	write_fcsr(LOONGARCH_FCSR0, fcsr & ~mask_fcsr_x(fcsr));
++	cause = mask_fcsr_x(fcsr);
++	write_fcsr(LOONGARCH_FCSR0, fcsr & ~cause);
+ 	local_irq_enable();
  
- 	if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
- 		vma_end_read(vma);
--		return VM_FAULT_RETRY;
-+		return VM_FAULT_RETRY_LOCK_MM;
- 	}
+ 	die_if_kernel("FP exception in kernel code", regs);
+@@ -533,7 +535,7 @@ asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
+ 	fault_addr = (void __user *) regs->csr_era;
  
- 	ptl = pmd_lock(vma->vm_mm, vmf->pmd);
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 4386425b5ce5..4f3eea0b1e67 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6130,9 +6130,9 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 	/* Send a signal if required.  */
+-	process_fpemu_return(sig, fault_addr, fcsr);
++	process_fpemu_return(sig, fault_addr, cause);
  
- 	/*
- 	 * We must check to release the per-VMA lock. __vmf_anon_prepare() is
--	 * the only way ret can be set to VM_FAULT_RETRY.
-+	 * the only way ret can be set to VM_FAULT_RETRY_LOCK_MM.
- 	 */
--	if (unlikely(ret & VM_FAULT_RETRY))
-+	if (unlikely(ret & VM_FAULT_RETRY_LOCK_MM))
- 		vma_end_read(vma);
- 
- 	mutex_unlock(&hugetlb_fault_mutex_table[hash]);
-@@ -6391,9 +6391,10 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
- 
- 	/*
- 	 * We must check to release the per-VMA lock. __vmf_anon_prepare() in
--	 * hugetlb_wp() is the only way ret can be set to VM_FAULT_RETRY.
-+	 * hugetlb_wp() is the only way ret can be set to
-+	 * VM_FAULT_RETRY_LOCK_MM.
- 	 */
--	if (unlikely(ret & VM_FAULT_RETRY))
-+	if (unlikely(ret & VM_FAULT_RETRY_LOCK_MM))
- 		vma_end_read(vma);
- 
- 	mutex_unlock(&hugetlb_fault_mutex_table[hash]);
-diff --git a/mm/internal.h b/mm/internal.h
-index f865d7b0c94b..a65192d8358d 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -574,7 +574,7 @@ static inline vm_fault_t vmf_anon_prepare(struct vm_fault *vmf)
- {
- 	vm_fault_t ret = __vmf_anon_prepare(vmf);
- 
--	if (unlikely(ret & VM_FAULT_RETRY))
-+	if (unlikely(ret & VM_FAULT_RETRY_LOCK_MM))
- 		vma_end_read(vmf->vma);
- 	return ret;
- }
-diff --git a/mm/memory.c b/mm/memory.c
-index e0f1aeed713c..682d1167eb49 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4021,7 +4021,7 @@ static inline vm_fault_t vmf_can_call_fault(const struct vm_fault *vmf)
- 	if (vma->vm_ops->map_pages || !(vmf->flags & FAULT_FLAG_VMA_LOCK))
- 		return 0;
- 	vma_end_read(vma);
--	return VM_FAULT_RETRY;
-+	return VM_FAULT_RETRY_LOCK_MM;
- }
- 
- /**
-@@ -4037,7 +4037,8 @@ static inline vm_fault_t vmf_can_call_fault(const struct vm_fault *vmf)
-  * do with only the per-VMA lock held for this VMA.
-  *
-  * Return: 0 if fault handling can proceed.  Any other value should be
-- * returned to the caller.
-+ * returned to the caller.  VM_FAULT_RETRY_LOCK_MM is returned with the
-+ * per-VMA lock still held if the fault has to be retried under mmap_lock.
-  */
- vm_fault_t __vmf_anon_prepare(struct vm_fault *vmf)
- {
-@@ -4048,7 +4049,7 @@ vm_fault_t __vmf_anon_prepare(struct vm_fault *vmf)
- 		return 0;
- 	if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
- 		if (!mmap_read_trylock(vma->vm_mm))
--			return VM_FAULT_RETRY;
-+			return VM_FAULT_RETRY_LOCK_MM;
- 	}
- 	if (__anon_vma_prepare(vma))
- 		ret = VM_FAULT_OOM;
-@@ -5046,7 +5047,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 				 * under VMA lock.
- 				 */
- 				vma_end_read(vma);
--				ret = VM_FAULT_RETRY;
-+				ret = VM_FAULT_RETRY_LOCK_MM;
- 				goto out;
- 			}
- 
-@@ -6744,9 +6745,9 @@ static vm_fault_t handle_pte_fault(struct vm_fault *vmf)
- 
- /*
-  * On entry, we hold either the VMA lock or the mmap_lock
-- * (see FAULT_FLAG_VMA_LOCK).  If VM_FAULT_RETRY is set in
-- * the result, the lock is not held on exit.  See filemap_fault()
-- * and __folio_lock_or_retry().
-+ * (see FAULT_FLAG_VMA_LOCK).  If VM_FAULT_RETRY or
-+ * VM_FAULT_RETRY_LOCK_MM is set in the result, the lock is not held
-+ * on exit.  See filemap_fault() and __folio_lock_or_retry().
-  */
- static vm_fault_t __handle_mm_fault(struct vm_area_struct *vma,
- 		unsigned long address, unsigned int flags)
-@@ -6966,7 +6967,8 @@ static vm_fault_t sanitize_fault_flags(struct vm_area_struct *vma,
- 	}
- 	/*
- 	 * Per-VMA locks can't be used with FAULT_FLAG_RETRY_NOWAIT because of
--	 * the assumption that lock is dropped on VM_FAULT_RETRY.
-+	 * the assumption that lock is dropped on VM_FAULT_RETRY and
-+	 * VM_FAULT_RETRY_LOCK_MM.
- 	 */
- 	if (WARN_ON_ONCE((*flags &
- 			(FAULT_FLAG_VMA_LOCK | FAULT_FLAG_RETRY_NOWAIT)) ==
+ out:
+ 	local_irq_disable();
+
+base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
 -- 
-2.56.1.839.g22a8290db9-goog
+2.56.1
 
