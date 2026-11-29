@@ -1,58 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795834714;
-	b=MlaakqpFvouXzuiMg8qczU+VX3cmgeWW7E9WiQ3oTOwRFYRJdfN3ux9uU/Wj2M8lxUau
-	 Ka0ilrt9xP1D1wEMRiaPmFp7X2kwFiBfVvBxrPNPaqZoisfbuUaNo6ZZFY2n3kkmm2CwC
-	 HUzdGmNhRYBfg4ocCqOhm2j/dAAP/01u/kYy1JWx+6DQTW4Mzccxw0kA1EJmSUIHnRhHL
-	 mf+9PNMdIudCUYfMGz2mTk4uBiFAIkPW9OV3hNSZczQUvCeBc3GjAusJK+tSqtnftr9V+
-	 CY9db4zdCCiDvjFkmIn0rBWEoxtxumRdD8rU6h3xrymlMSIsoP7WndwWfCDa8t8G9TQ==
+	t=1795923888;
+	b=2f2HidhjzO9z6HOw/Ft9rH31sbqSb5WalLRXKjI9ctRRzRqp7af97sPmZiVTD1YNx10g
+	 mU1MxhL81Z7OJ47PkvYpnxTBDKZk/a3VtFnsfiBe2YI2VOxH+Z96TuFDw32W05f8kSWKO
+	 wpyz6ApaR8FWbDA0QkAHlWTokv/Gplwm+AVtQkWvVWViFH9CwQd4IR2ziihGHDHpNb6na
+	 Gr1URR5Bdx+5fbHOfO2gCU4MLv1SwK5lc3Rw6WXeNJnDnc1i1+vnRLocsjzk4jxbv0Nvd
+	 Aro5oJ77AtR8zbJtPGwIOddqj0rLYB19jQ+bdG7jsj4kQ4khpRyXA3R9bUjrJyeG+WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795834714;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=iXm9bjNklHkCJkXC6cXS/6l9msjPSXzfutfiuU6LTJE=;
-	b=SJ4wSmLRkBRdJZTkR0hj36byuxtsj/VBHhPYqH5isE5rgUZF4DnCH43L7LI0ffbdhmrg
-	 KFrd0ugUspGGh5WFPev4YKUxB9WAcXusOvo4XH3vhUy6QtgfERpS5M0Undsu8ElvuS3mq
-	 zd2soEXZFBV9WD5ODcKIMqt40CJMPQZ7Sd7o3ezaejdpL20jpUdyZw6BE1CRdtROrTxaU
-	 WW89Jje1Kyji5F/02Foabi/KaKLab1WqrxFmHMJqrCKX9E4u/4GB9qLbXS0GJsf/7n6y+
-	 4UiXBDd8rvTv3FEC4fQducWhf60MifJ9spP2oliQEpJnvLOJxXE/HundlZVZbsf/FmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795923888;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=GreEItQ/PJ13Nv/8NIN8EKNImfDsGOaL4BvE9uIvNiY=;
+	b=K0zBKyOEjDiBe7pfON3jKxbEiQ5T1TYgtV71f8WS1L+9DsL5UK/+1iIMfI9sE+9WZHVz
+	 xEQiQH/QJwrbTgTWwNlrMH1Tfn651SR1/iWQKa9w8Ss4t6E3SdrQnbK5ZJ4jL7OksKwhD
+	 JcrsNBAqQPWwTwu0HAQw06CSnEpByLdkNjnIJIAfdxyTVRE6XmlPkIpcP3nb33a8DzqGh
+	 hLXgFhwzdoFlzWwIu1DXxJUZ/Tu0O7If6ZgKSqcvheYVthSfUYXotYbnKBtrKpopaYbb0
+	 XJNkUi/V7f1hbg6wbVdPW79TZ0Xdkem0pvdYXU6oxY+aBXKFm8ixKbFloRzmNcPsVPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SfKvHHDA;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ADE606A31C;
-	Sat, 28 Nov 2026 02:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34ADE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SfKvHHDA
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=iXm9bjNklHkCJkXC6cXS/6l9msjPSXzfutfiuU6LTJE=;
-	b=SfKvHHDA5DZy5PHVuUfUp7ZJIYPFO/O1wYHgqxN6U4/eJpLR+3Ela1UpPw9XS8p/TtJJrEZrr
-	gDPn1UZB2A8lTM0A3I9jkCqzQxTZVWI0Nmo8f3SKrZ6KPSFo+ihxjnn+PVobzzgk/65BELmIsiR
-	LEeIYm+6onwT1S/RxJyVyGY=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jbw1Y64lPzpStH;
-	Sat, 28 Nov 2026 10:57:21 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 102B5202E6;
-	Sat, 28 Nov 2026 10:58:29 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 28 Nov
- 2026 10:58:28 +0800
-Message-ID: <ad0126a1-0d5d-47eb-87fd-1df6ccfece02@huawei.com>
-Date: Sat, 28 Nov 2026 10:58:27 +0800
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D511E606A323
+	for <loongarch@lists.linux.dev>; Sun, 29 Nov 2026 03:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D511E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [112.96.228.60])
+	by gateway (Coremail) with SMTP id _____8Dxl7WrnwtrPusjAA--.8191S3;
+	Sun, 29 Nov 2026 11:44:43 +0800 (CST)
+Received: from localhost.localdomain (unknown [112.96.228.60])
+	by front1 (Coremail) with SMTP id qMiowJBxJs2gnwtrzAM4AA--.3027S2;
+	Sun, 29 Nov 2026 11:44:43 +0800 (CST)
+From: Hanlu Li <lihanlu@loongson.cn>
+To: chenhuacai@kernel.org
+Cc: kernel@xen0n.name,
+	loongarch@lists.linux.dev
+Subject: [PATCH] LoongArch: Handle faults when saving and restoring FTOP
+Date: Sun, 29 Nov 2026 11:44:33 +0800
+Message-Id: <20261129034433.95323-1-lihanlu@loongson.cn>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -62,102 +49,69 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 4/8] crash_core: replace for_each_mem_range() with
- for_each_mem_region()
-To: Wandun Chen <chenwandun1@gmail.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<robh@kernel.org>, <baoquan.he@linux.dev>, <rppt@kernel.org>,
-	<m.szyprowski@samsung.com>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <saravanak@kernel.org>,
-	<akpm@linux-foundation.org>, <pasha.tatashin@soleen.com>,
-	<pratyush@kernel.org>, <ruirui.yang@linux.dev>, <robin.murphy@arm.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<loongarch@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <kexec@lists.infradead.org>,
-	<linux-mm@kvack.org>, <iommu@lists.linux.dev>
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <20261127090723.741253-5-chenwandun1@gmail.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261127090723.741253-5-chenwandun1@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+X-CM-TRANSID:qMiowJBxJs2gnwtrzAM4AA--.3027S2
+X-CM-SenderInfo: polkt0tox6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxJr1fWrWrCrWxGw4UGr47WrX_yoW8ArWrpr
+	nrCFn8Kr4kKFyfAa4kta1UXa98Wa95GF1aganxtw1rJrn8XF1DZr1IyrsrWFya93s3CF4r
+	WF4rWa1a9a1DCagCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUyGb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Jr0_Gr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4
+	xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v2
+	6r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCF04k20xvY0x0EwIxGrw
+	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
+	14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2
+	IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxK
+	x2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI
+	0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUUUUU==
 
+Shyliuli reported a kernel oops in _save_ftop_context() during signal
+delivery on a Loongson 3B6000. The FTOP store to the user signal frame
+runs with page faults disabled and has no exception table entry. The
+corresponding load on sigreturn has the same problem.
 
+Use the existing EX macro for both accesses so the helpers return
+-EFAULT to the signal code when the user access faults.
 
-在 2026/11/27 17:07, Wandun Chen 写道:
-> From: Wandun Chen <chenwandun@lixiang.com>
-> 
-> for_each_mem_range() skips MEMBLOCK_NOMAP regions implicitly. Switch the
-> weak defaults to for_each_mem_region(), which exposes struct
-> memblock_region and per-region flags, and filter NOMAP regions explicitly
-> via the new crash_should_skip_region() helper. This prepares for a
-> subsequent patch to extend the skip filter.
-> 
-> No functional change.
-> 
-> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-> Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
-> Acked-by: Baoquan He <baoquan.he@linux.dev>
-> ---
->  kernel/crash_core.c | 25 +++++++++++++++++--------
->  1 file changed, 17 insertions(+), 8 deletions(-)
-> 
-> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-> index 8a861a946e26..e161c8b65e00 100644
-> --- a/kernel/crash_core.c
-> +++ b/kernel/crash_core.c
-> @@ -283,25 +283,34 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
->  }
->  
->  #ifdef CONFIG_ARCH_KEEP_MEMBLOCK
-> +/* Exclude NOMAP regions from the vmcore. */
-> +static bool crash_should_skip_region(struct memblock_region *reg)
-> +{
-> +	return memblock_is_nomap(reg);
+In a LoongArch KVM guest, a boot-time test observed -EFAULT from both
+helpers. On the kernel with just the fix, all eight FTOP values were
+saved and restored correctly across 64 signal deliveries.
 
+OpenAI Codex assisted with the patch, testing and commit message.
 
-LGTM
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Closes: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
+Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594#issuecomment-7242272873
+Cc: stable@vger.kernel.org
+Signed-off-by: Hanlu Li <lihanlu@loongson.cn>
+---
+ arch/loongarch/kernel/lbt.S | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> +}
-> +
->  unsigned int __weak arch_get_system_nr_ranges(void)
->  {
->  	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* crashk_res + crashk_low_res, +CMA splits */
-> -	phys_addr_t start, end;
-> -	u64 i;
-> +	struct memblock_region *reg;
->  
-> -	for_each_mem_range(i, &start, &end)
-> +	for_each_mem_region(reg) {
-> +		if (crash_should_skip_region(reg))
-> +			continue;
->  		nr_ranges++;
-> +	}
->  	return nr_ranges;
->  }
->  
->  int __weak arch_crash_populate_cmem(struct crash_mem *cmem)
->  {
-> -	phys_addr_t start, end;
-> -	u64 i;
-> +	struct memblock_region *reg;
->  
-> -	for_each_mem_range(i, &start, &end) {
-> -		cmem->ranges[cmem->nr_ranges].start = start;
-> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
-> +	for_each_mem_region(reg) {
-> +		if (crash_should_skip_region(reg))
-> +			continue;
-> +		cmem->ranges[cmem->nr_ranges].start = reg->base;
-> +		cmem->ranges[cmem->nr_ranges].end = reg->base + reg->size - 1;
->  		cmem->nr_ranges++;
->  	}
->  	return 0;
+diff --git a/arch/loongarch/kernel/lbt.S b/arch/loongarch/kernel/lbt.S
+index 71678912d24c..208abc82960d 100644
+--- a/arch/loongarch/kernel/lbt.S
++++ b/arch/loongarch/kernel/lbt.S
+@@ -118,7 +118,7 @@ EXPORT_SYMBOL_GPL(_restore_lbt_context)
+  */
+ SYM_FUNC_START(_save_ftop_context)
+ 	x86mftop	t1
+-	st.w		t1, a0, 0
++	EX	st.w	t1, a0, 0
+ 	li.w		a0, 0			# success
+ 	jr		ra
+ SYM_FUNC_END(_save_ftop_context)
+@@ -128,7 +128,7 @@ EXPORT_SYMBOL_GPL(_save_ftop_context)
+  * a0: ftop
+  */
+ SYM_FUNC_START(_restore_ftop_context)
+-	ld.w		t1, a0, 0
++	EX	ld.w	t1, a0, 0
+ 	andi		t1, t1, 0x7
+ 	la.pcrel	a0, 1f
+ 	alsl.d		a0, t1, a0, 3
 
