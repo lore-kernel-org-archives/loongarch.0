@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006038;
-	b=0lzR95uBT1G2KjIQ2EqdICQ8qOKYlnEGjnPtdiVx+7KFskGM/v8JytVO5KFWVhVyI2g+
-	 HfPKdwiicXmN1V1SFzrj24bh/NXlc8jTUX7y9AUxXQusdbLgt0AUtLLdRMs/E9qBO4ELR
-	 GXIOtOhQKFObKFYjtQK+JmeXbXk+zXWPD+rcFGgJubebvYdkP/r8hxDe9+pvUMGJStY/F
-	 En818kg5Rft9d802bU4fdgpjad0cvuYVp+YPh54W5VVT+pYLyVqkjBbvLncWQCuJgRKbQ
-	 +SGXZvQ9xRgo+PXU6nn/wAWnASJWuB61zHRj6xJIy2AQelT3sW0j1MP12rTwqFyEwJQ==
+	t=1796030679;
+	b=oJJLjfibM9Bil5wR2csr1k1wKRgBkBE7dsnPda5ZD/SYbmsLZKYtJCQ7tgX97rBXgqAK
+	 3ZaLAmVO1HqaZt/k8LzQAyT4fdQRwje1j/IqKfMm/1sWmWGmGxe6x8sE9ZlP1CuclErOq
+	 tMu0lemhvQw8Jse3y5f0k6XNBDAPjiSX9np3HTXzhneqF1YB+YdiBHQXhkDbI2nJOhcGf
+	 h4GczGMGWymCPJUzTKvtouDpA/8yEis/Ne4F5vYxwB7f4q9gyOOn1rYTQeC0bGHrekQB6
+	 LPVphmSZq2Uxgq52s8x6M54cPrskUENmEk7iBi7LTzaxnXcr+PPlTPT6PCBAo2DQaWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006038;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=QYZRjnFM2gXm/Pmcv5FPYlj2zPmRuMjTa0ye+SYewPc=;
-	b=mFXkps9GAal7PMptnyqtJSn83W0Ekb1TjvoKnQZ/WtCMGUH0FzD26GzNYzh885524hrc
-	 ihlfQ6uZN7+rZ3Fg9ZfhhA2pL7ACqsgwJEKUYvACEJPyyL8H7gwjW1agrZo6Owd0K+TKD
-	 j/E9aeawMTLW75zcV0kyK02l3y9CKEDbJHjUTZ/6DqSOZMLeG3Yp6xfaEdRgZv7nHDqC2
-	 aA9dnAnAIBWZKho6PKInqQEdfe4QlvBA01X6sNLbuPWL2UFUP9Mh+B09FD+zPNDD8z0Ij
-	 sy7XzjdbFmnSiwM79itcAc1MtPtRhUna46oWD1mF/qqo6ifb1y6fJsiutzDaHueWdnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030679;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xjCSHAAkLKJaEB2Gg+8AZI8YU1vk1RDGQX60X0jFLKY=;
+	b=Q5Rt44Iz14LZIZJZIeBHVx4HH+GZxKSzbVLNumSN9K3e4/V/VvAbXbwoJ4q7CRvJxalq
+	 MDfqwGi0U14md9aa5S6ZymENQD6xiHbKAdqJcSXKsd6PuKjr7V1LrB4a1HmwxhfX1Kr+U
+	 f/KXOEiP9IpwF8Bbc4zcg7D+zq9xzo/yv9mSAUlWqpS+1itFc4ufp91mP1rhEJ5Sgj11u
+	 oPww5ld7h3+ulu38QNCT/sMEZfTmImhUcdf4k2BlKxM9N2P+FeVQaMNFhsNlhBmciitt7
+	 r+HTZFTsBZFmYZj09RnE6HzLAQYmUEjYgWg1XUK+C3zaUv7QqjgICr+NASVj8RTcJPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D7B2606A31D
-	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 02:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D7B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8BxrtKU4AxrfyEkAA--.36649S3;
-	Mon, 30 Nov 2026 10:33:56 +0800 (CST)
-Received: from kernelserver (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJAxmM2S4AxrXyk4AA--.44194S3;
-	Mon, 30 Nov 2026 10:33:55 +0800 (CST)
-From: Binbin Zhou <zhoubinbin@loongson.cn>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>,
-	Mark Brown <broonie@kernel.org>
-Cc: Huacai Chen <chenhuacai@kernel.org>,
-	Xuerui Wang <kernel@xen0n.name>,
-	loongarch@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bingxiong Li <libingxiong@loongson.cn>,
-	Binbin Zhou <zhoubinbin@loongson.cn>
-Subject: [PATCH v2 5/5] MAINTAINERS: Add myself as Loongson SPI maintainer
-Date: Mon, 30 Nov 2026 10:33:38 +0800
-Message-ID: <cc4427b388c3c197bc3830acc96fb715852ae410.1796005812.git.zhoubinbin@loongson.cn>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <cover.1796005812.git.zhoubinbin@loongson.cn>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39ED9606A31C
+	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 09:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39ED9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5941916F2;
+	Mon, 30 Nov 2026 01:24:34 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B29483F7D8;
+	Mon, 30 Nov 2026 01:24:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796030677; bh=HCA4yE+LMsZ57xUyWdEZlfGUWpiZA6iNg+H1Y5tZilc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Qr2HI0A24+YJM0AH7TblJV4bFPhRhP+2YF9faODLXzhDXpYGfwmkG7Vm4YeW51HEX
+	 00nhHDXu2cp6eZm5dlNAdZbvNKiUgxFYn7JVqt4tpjiseAZqC5OPdc3CsVCnh2uVfW
+	 dXUc5mqxxO64NCfwR/x4ESGNtsassOD/YCZ/qNXc=
+Date: Mon, 30 Nov 2026 09:24:28 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw1AzFgKKoBU6X2u@e129823.arm.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -64,48 +97,172 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxmM2S4AxrXyk4AA--.44194S3
-X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEHCGsM2X0AhgAAsK
-X-Coremail-Antispam: 1Uk129KBj9xXoW7Gr4UAw1Utw1rKFy8Ar47GFX_yoW3Jwc_A3
-	4xJa1xWr1kAF17C3yvvFZ2vFyaqa1xZ3WfC3ZFqwsrAa4kt3s8tryqk3ZrKa43CrZ8urnx
-	ua1xGryxurWfZosvyTuYvTs0mTUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbIAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_JF0_JFyl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
-	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7
-	AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
-	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GF
-	ylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
-	W8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU
-	cCJPDUUUU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 
-Add myself as a maintainer for the Loongson SPI driver. I have been
-working on the Loongson SPI and SPI IO controller drivers and would
-like to help review and maintain them.
+Hi David,
 
-Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+> On 11/2/26 12:21, Yeoreum Yun wrote:
+> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+> > 
+> > The default helpers fallback to pud_offset(), passing a pointer to the
+> > stack value.
+> > 
+> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> > pointer to the stack value like the default handlers would.
+> > 
+> > With this patch, Drop the arm64 custom variant that did that. As it documents:
+> > 
+> > 	Note: reusing the original pointer means that it may be
+> > 	dereferenced the same (live) page-table entry multiple times.
+> > 	This is safe because it is still only loaded once in the
+> > 	context of each level and the CPU guarantees same-address
+> > 	read-after-read ordering.
+> > 
+> > Do not document this, as the double read will be removed in the next patch.
+> > 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > ---
+> >  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+> >  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopud.h |  7 +++++++
+> >  4 files changed, 21 insertions(+), 23 deletions(-)
+> > 
+> > diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> > index 763c5a411d64e..b391f325670f8 100644
+> > --- a/arch/arm64/include/asm/pgtable.h
+> > +++ b/arch/arm64/include/asm/pgtable.h
+> > @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+> >  #define p4d_clear_fixmap()
+> >  
+> >  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+> > -
+> > -static inline
+> > -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+> > -{
+> > -	/*
+> > -	 * With runtime folding of the pud, pud_offset_lockless() passes
+> > -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+> > -	 * will offset the pointer assuming that it points into
+> > -	 * a page-table page. However, the fast GUP path passes us a
+> > -	 * pgd_t allocated on the stack and so we must use the original
+> > -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+> > -	 * using the generic p4d_offset_lockless() implementation.
+> > -	 *
+> > -	 * Note: reusing the original pointer means that we may
+> > -	 * dereference the same (live) page-table entry multiple times.
+> > -	 * This is safe because it is still only loaded once in the
+> > -	 * context of each level and the CPU guarantees same-address
+> > -	 * read-after-read ordering.
+> > -	 */
+> > -	return p4d_offset(pgdp, addr);
+> > -}
+> > -#define p4d_offset_lockless p4d_offset_lockless_folded
+> > -
+> >  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+> >  
+> >  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index c6a5a43899b50..019c3f074b771 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+> >  	return (p4d_t *)pgd;
+> >  }
+> >  
+> > +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+> > +		unsigned long address)
+> > +{
+> > +	return (p4d_t *)pgdp;
+> > +}
+> > +#define p4d_offset_lockless p4d_offset_lockless
+> > +
+> >  #define p4d_val(x)				(pgd_val((x).pgd))
+> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> > index 4e5aaf253b6a5..1dd5b165234be 100644
+> > --- a/include/asm-generic/pgtable-nopmd.h
+> > +++ b/include/asm-generic/pgtable-nopmd.h
+> > @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+> >  }
+> >  #define pmd_offset pmd_offset
+> >  
+> > +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+> > +		unsigned long address)
+> > +{
+> > +	return (pmd_t *)pudp;
+> > +}
+> > +#define pmd_offset_lockless pmd_offset_lockless
+> > +
+> >  #define pmd_val(x)				(pud_val((x).pud))
+> >  #define __pmd(x)				((pmd_t) { __pud(x) } )
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> > index 6c9bca78047c4..5a2b0a81ae197 100644
+> > --- a/include/asm-generic/pgtable-nopud.h
+> > +++ b/include/asm-generic/pgtable-nopud.h
+> > @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+> >  }
+> >  #define pud_offset pud_offset
+> >  
+> > +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+> > +		unsigned long address)
+> > +{
+> > +	return (pud_t *)p4dp;
+> > +}
+> > +#define pud_offset_lockless pud_offset_lockless
+> > +
+> >  #define pud_val(x)				(p4d_val((x).p4d))
+> >  #define __pud(x)				((pud_t) { __p4d(x) })
+> >  
+> > 
+> 
+> This commit seems to fix a real issue as reported by sashiko.
+> 
+> @Levi, can you identify the correct Fixes: tag?
+> 
+> 
+> "On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+> CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+> pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+> check into a no-op.
+> arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+> CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+> p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+> pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+> pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+> evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+> stack of gup_fast_pud_range() rather than the live page table entry.
+> CPU0                                  CPU1
+> gup_fast_pud_range()
+>   pudp = pud_offset_lockless(p4dp, p4d, addr)
+>     /* pudp = (pud_t *)&p4d */
+>   pud = pudp_get(pudp)
+>   gup_fast_pud_leaf(pud, pudp, ...)
+>                                       munmap() / mprotect()
+>                                         /* zaps or write-protects
+>                                            live PUD entry */
+>     folio = try_grab_folio_fast(...)
+>     pud_val(orig) != pud_val(pudp_get(pudp))
+>       /* reads stack p4d; always false */
+> When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+> DAX PUD page) races with munmap(), mprotect(), COW fork() or
+> __split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+> instead of the live entry and fails to detect that the PUD changed before
+> try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+> or write to an unmapped or write-protected 1GB folio, causing memory or
+> data corruption."
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index fd12d7e68774..3acc7a7ebf72 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15732,6 +15732,7 @@ F:	include/dt-bindings/clock/loongson,ls2k-clk.h
- 
- LOONGSON SPI DRIVER
- M:	Yinbo Zhu <zhuyinbo@loongson.cn>
-+M:	Binbin Zhou <zhoubinbin@loongson.cn>
- L:	linux-spi@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+Thanks. I'll add with
+
+  Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+
+where applied pXd_offset_lockless() with stack value in the generic implemenation.
+
 -- 
-2.52.0
-
+Sincerely,
+Yeoreum Yun
