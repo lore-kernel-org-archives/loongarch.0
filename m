@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059203;
-	b=j4lHinLOFXuZlBfIA6G5gSpRNAFiHJhwcn1m3l5cXiw/CfK+EMUhETScLbyU8JiW6Rp1
-	 2UrTpgRlMlPy4I13MmUUaF+KP2zTmEtPAuXcUN84iOieNDpiFQg/5BO3cMD99sShgyFdc
-	 2AnEywKCfcGA1Hrb7b3MmIsgPFvEWkJR25Fjw5HNwAL6RXPUbiPlEX/26WCuQZ0Ktwuls
-	 FLd05JEGE9qHlyJs+9GQisCdLEkon0pMf//0TRcj5skaImJn0o49QcwMMXyEnY3Ryekpo
-	 C8783t+obuYVl3BwbIDY30I8pqcfdFPkBoyhscF6B1f3Z3YEhgQizLPkx0BaCByUvWQ==
+	t=1796059211;
+	b=dwId7N9hrIZCxgBMJC6M0JfXjZAy+gVI6PMnvfkrFVXh/rkW1CD01JkUa2xfdLtZNnAO
+	 OGey9Gj0k+buOxisMkpv3C5X+Re5Ex2UrYrYDGgnhGic4Qu69LYoGtyzsv5p3mRwBBXWZ
+	 7oLN/7Ekdc5mi0IdKNgqc73znxup9ZzCeKe1Ae5vBkyh3jW2gNqZq6FO+ZCyj5xQ8J5Hr
+	 orT700hYVOIA+Zipz8MIAzpU+dw36Nz8lAnzyn0LbmgCLm+lB0dhPAkg566ibOlOgMk3D
+	 V97En4Sqn1ZreV8qE/rh7BZ7X/8GCL5SK3IDDZ3MWxblVN7DbmntOMmT+vinVE0r+Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059211;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=JJr4pyTBUPDwtFxqouKNlkLHudO0sOE1ps0QHQE9jbo=;
-	b=oZ0ZRY0kRO0QPM8Q1V+TdlziG5VXhl4W4MaDDRtAt8XZk/oiToZr+lFYKotYrIaTCqwh
-	 Dr3J4zghmOMBtXvYWnJsteYKRAL21uK2Mgfn6kjX9hxpa39tXwUakTCYpvilws5Z08Ufv
-	 S63pHnAwVmpf6NheZKq/QbAR82AFtWHdxKBFdhtxLto8w+FBkafZjucJX+ntMHPFSmsw8
-	 qAfp0WDQhRbAULEBAiOIKIEy2t7jQVegKDI/dGigqtqabWgdrT5SKVye1G4F6U1BNL6Jc
-	 TXU+nFXrnPwAV/awW20fE6eyNlBKnQQaZ+m5n9rGsRdTp7r+RBTnL7frN4P6JZc5xVg==
+	bh=OIY1t0oPGMjY8wdeN25SmhCvTiQ+irrDhx4HcT07Fl8=;
+	b=VM87Qu7s/GwTouwET7OgP//4llo79jciffP4XgoktlfTNAf9QO6OfclIUzhFLAChVvIc
+	 mhLMmEV519OtWgaZBqvQKEUTxe4XYScAv0lT74qxV/t9IBw4L9y/Pk1wZ07TRGwkbC/jY
+	 aixM6hwvczcSuB3X2WzATzqcSMDJtoIV6IiVD3A9HyncX9N+919Nc50CyeyVMht/y7epm
+	 DEHcDLrzh3viZ5xqwdxvRHInImM8cUv0SBhopA97uhhtGgDt2Jx3kI28JCEWD89CZrUtI
+	 lyeWjKuXvQYeVix2njZT8wp7tbybrtIGl85kjHreBodoW6nBBCQeHwdULwP3opuMQSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oTLTjevk;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BNRHqoGJ;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80085606A683
-	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 17:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80085606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B195D606A681
+	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 17:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B195D606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oTLTjevk
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BNRHqoGJ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0ECD21595;
-	Mon, 30 Nov 2026 09:19:59 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 48C341655;
+	Mon, 30 Nov 2026 09:20:07 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 19E573F86F;
-	Mon, 30 Nov 2026 09:19:52 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DDA623F86F;
+	Mon, 30 Nov 2026 09:20:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059201; bh=pfH49/wekZWH0tUlmAGPYfXLPMYhwWIki53rOu3JrVc=;
+	t=1796059209; bh=kV7fmntEBngzWjlRtt0fXgbabk4vgoYlOIhmmgX++kY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=oTLTjevkRafjX8BViYqMrJSCIVaxL0gHMTpkLACc5RZyEj6SboR6yVxqRSDJQEPi8
-	 MT8oNaOKfDyWuBNPp+wlJaIASeI68RY6BMcF6beBPJ9kQFW5usa3M+AGiM6OJFxIH9
-	 0EAVoNYGDvqCMRaKnxow2meIcesBWtxGPHZtvv1o=
+	b=BNRHqoGJ8eeCogRSmkhXrM4BVpZaAK9ieH9kq/YWSsdzo2uu5d5QPn1N/NHWEoGm4
+	 pbk4pOmUdDeirvwrYfejgn1R9siheZYYi1vS73bLBDBOj8QmoweAuin+0WTvI5hiI1
+	 sRrQns+7FpIN59UGMd82fQuyGm3k2mJFn9CEwEkM=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:37 +0000
-Subject: [PATCH v3 04/20] ARM: mm: remove custom pgdp_get()
+Date: Mon, 30 Nov 2026 17:18:38 +0000
+Subject: [PATCH v3 05/20] LoongArch: mm: define pud_leaf() only when PUD
+ exists
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-4-456081a8ed0e@arm.com>
+Message-Id: <20261130-dummy_ptxp3-v3-5-456081a8ed0e@arm.com>
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -90,43 +91,48 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
  linux-openrisc@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=794; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=yi3BzhiHjasTHpKXh1MmDEBzfM1jM8lRPSh1W8s2lTo=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/3Ixq0Zgr1ANiPlHZQ8eUk2mV2nlDLPL6rj
- 5TP/2LXZvuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9wAKCRBt1cPRWsUx
- M40gC/oDf4LbrvXFGaSoOxdnFQdllBU5V8g4dbgyuwVmlsgPXv+9roiZUajoZgXG2VopgrsdgBO
- c+GNDn4yVVpL/iZTVRoaqmLVa00Gq93vW9Aj4UZ9F91Wh3BU/phliewTJMKyMazggjE8aEIUF/F
- mjal+X2ZrrGsSRSdfsQZiRMiwxK0rI7cyZD2ovKBYOBpitRvkQNav4mMVa6Rv19nlQ6uCJnBfJj
- Tvg9ZFrp7wCkaA/rzb1kuI9WBiaLQ0Qp9njH16brf04TCbS/2Sl5BIxuCaTlFkyRhuC2szSt2dT
- 6H6fIzTooFXfzefLDVfVsmHcms7iaDiQeO/4YIK/L/0OI3ULryA2aNnyos52+RdJNJ4ujA8cnii
- fImgvRLglo6bQX/qvg8SJZHKfCYmVKeCEmtws3sNe9JqxurswAM4VnqO9WaEtrS5sXURbevbh+/
- TvmdmaFpXFY190zX8md/VaqYIPPuxB4FGwoULkBvJ+NcC9r5yNrMnGWP4hkPATOuuMi1k=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=993; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=u7CkBygp3t9kTReuMDaCmZH0s2byLy+RqHAVuQrH24I=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/3cmZC7Dgk+09w1+LspIYSW8om9eXprgaIa
+ UdngVxUfN+JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9wAKCRBt1cPRWsUx
+ M/TvC/4pgHqQy8d660U0D1Ijvvo8RZvcP/+4cCzHYHn/fWKXXFS8Kkq3I8ShsZic9mn5xTVrTHJ
+ GHrd47XaQyINaju4/xa+Z0plBpAdZrM2XSbqreRfzRQo/KZ1b13xk4TENc6PWQG5doUvu/8nCcb
+ AWbr+5O1+G56rr+76QowXl1MDnHYJe8RpRxd6OtZUg0OaWnkvhbwr7tXlqvKdElD3FrcgJgRYpB
+ 6m/J9c9Myodg7fhwb2XKE6aVHje9G8ZR26vFgMbv7dzCsKByKagBIx71h4Dht1OXh3Kp2R+M+pi
+ ZWPsQc9aJu2L8+R3JKlRo5b58EvUqSPzEOefrnPddp5wlf34+utQI5yizOJrWW2BYWwRwoVIuvS
+ i97ul4kx5VLXLR+Ym1qdNaitrpE2AM4gCns9Ro+Plpk3gTTlpD/LgoUkOsYfdW6gcx2rJeiideW
+ oZTGImDziMiR66kzG1KFvor0Bgl5p4+VqG40MwQCR9/ym1Ww7noS0aw1+6yUYh4cYM2DE=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Now that pgd_t is no longer an array and rely on the common
-code pgdp_get(), which is a static inline function that returns pgd_t.
+In include/asm-generic/pgtable-nopmd.h, pud_leaf() is hardcoded
+to return false as inline function, but it misses the "define pud_leaf
+pud_leaf" part.
+
+To prepare for fixing that, define pud_leaf() only when
+__PAGETABLE_PMD_FOLDED isn't defined.
 
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- arch/arm/include/asm/pgtable.h | 2 --
- 1 file changed, 2 deletions(-)
+ arch/loongarch/include/asm/pgtable.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm/include/asm/pgtable.h b/arch/arm/include/asm/pgtable.h
-index 8dd17d20faa33..ff3868acea945 100644
---- a/arch/arm/include/asm/pgtable.h
-+++ b/arch/arm/include/asm/pgtable.h
-@@ -134,8 +134,6 @@ extern pgprot_t phys_mem_access_prot(struct file *file, unsigned long pfn,
+diff --git a/arch/loongarch/include/asm/pgtable.h b/arch/loongarch/include/asm/pgtable.h
+index f876031351319..9a62b87c246de 100644
+--- a/arch/loongarch/include/asm/pgtable.h
++++ b/arch/loongarch/include/asm/pgtable.h
+@@ -631,7 +631,9 @@ static inline long pmd_protnone(pmd_t pmd)
+ #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
  
- extern pgd_t swapper_pg_dir[PTRS_PER_PGD];
+ #define pmd_leaf(pmd)		((pmd_val(pmd) & _PAGE_HUGE) != 0)
++#ifndef __PAGETABLE_PMD_FOLDED
+ #define pud_leaf(pud)		((pud_val(pud) & _PAGE_HUGE) != 0)
++#endif
  
--#define pgdp_get(pgpd)		READ_ONCE(*pgdp)
--
- #define pud_page(pud)		pmd_page(__pmd(pud_val(pud)))
- #define pud_write(pud)		pmd_write(__pmd(pud_val(pud)))
- 
+ /*
+  * We provide our own get_unmapped area to cope with the virtual aliasing
 
 -- 
 2.43.0
