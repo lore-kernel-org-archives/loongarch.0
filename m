@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030679;
-	b=oJJLjfibM9Bil5wR2csr1k1wKRgBkBE7dsnPda5ZD/SYbmsLZKYtJCQ7tgX97rBXgqAK
-	 3ZaLAmVO1HqaZt/k8LzQAyT4fdQRwje1j/IqKfMm/1sWmWGmGxe6x8sE9ZlP1CuclErOq
-	 tMu0lemhvQw8Jse3y5f0k6XNBDAPjiSX9np3HTXzhneqF1YB+YdiBHQXhkDbI2nJOhcGf
-	 h4GczGMGWymCPJUzTKvtouDpA/8yEis/Ne4F5vYxwB7f4q9gyOOn1rYTQeC0bGHrekQB6
-	 LPVphmSZq2Uxgq52s8x6M54cPrskUENmEk7iBi7LTzaxnXcr+PPlTPT6PCBAo2DQaWw==
+	t=1796032263;
+	b=FnCMTfQIL4oquzt/zbvrD9H6LJ37izkZ4pXnZtfhUHix5Fq2U+V1gdxfE7b6D00TNYrK
+	 56bzSMEW8UgFaYW4HN1ZZeqFNYdDCpbQrSYcJrLHkAQ7eii+lo5o+8xlownhbLykN6bjw
+	 cNSLtyLGB+y6RwgHsu5zxW83rQavLXV1kGjaClKMa0G2IoN+yU/yQNzE9Uf+B4h3qep4L
+	 o/o2ZrMTT06TV5k80qDZyDXj008uNa9HkVKRux0tfXPH3RFzLMsSdyO54gmL1Jnj1lsB3
+	 OJ/FOPFKNry1QEcbVdCJaedlDF5iqWL2JBlrICFKyvr+31yOTPkxfp7+lOThBUUIkUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030679;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xjCSHAAkLKJaEB2Gg+8AZI8YU1vk1RDGQX60X0jFLKY=;
-	b=Q5Rt44Iz14LZIZJZIeBHVx4HH+GZxKSzbVLNumSN9K3e4/V/VvAbXbwoJ4q7CRvJxalq
-	 MDfqwGi0U14md9aa5S6ZymENQD6xiHbKAdqJcSXKsd6PuKjr7V1LrB4a1HmwxhfX1Kr+U
-	 f/KXOEiP9IpwF8Bbc4zcg7D+zq9xzo/yv9mSAUlWqpS+1itFc4ufp91mP1rhEJ5Sgj11u
-	 oPww5ld7h3+ulu38QNCT/sMEZfTmImhUcdf4k2BlKxM9N2P+FeVQaMNFhsNlhBmciitt7
-	 r+HTZFTsBZFmYZj09RnE6HzLAQYmUEjYgWg1XUK+C3zaUv7QqjgICr+NASVj8RTcJPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032263;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=Hu7CqjJm1ASOq89K1ALmbiEQL/VVELUyjwr6ve/PlE8=;
+	b=00EBgwEF6Rz2XYuGWIkIN0frPfg3V3WxPcV8/ikohoxUTs5MRnLWYpQrEDhGucPooBU5
+	 xaukdehUSfiHMr0dTqZFnex2i82nMh59+Aq76EVb4QvrsCNoiYw5zTY2lZKWDTiOiHSQg
+	 tWYVfTnX9vX/9pijZSmrNkJDgCiiR/2AptmilyR2dX4XeuAJ29j983drzg5Es9ordl2Du
+	 K1nIJTXiASnQ+TVlU6IRWZXmUZ8zef3cqbtx2O/Ybak/w7n9riuTZvigWiKt5f/WcHVeK
+	 juw29lLUoVI81oRuHv/W96OQtVGpulKCeWiprTLBEoOgNMckAmvzS4JBf+yYv8oV0mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39ED9606A31C
-	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 09:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39ED9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5941916F2;
-	Mon, 30 Nov 2026 01:24:34 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B29483F7D8;
-	Mon, 30 Nov 2026 01:24:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796030677; bh=HCA4yE+LMsZ57xUyWdEZlfGUWpiZA6iNg+H1Y5tZilc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Qr2HI0A24+YJM0AH7TblJV4bFPhRhP+2YF9faODLXzhDXpYGfwmkG7Vm4YeW51HEX
-	 00nhHDXu2cp6eZm5dlNAdZbvNKiUgxFYn7JVqt4tpjiseAZqC5OPdc3CsVCnh2uVfW
-	 dXUc5mqxxO64NCfwR/x4ESGNtsassOD/YCZ/qNXc=
-Date: Mon, 30 Nov 2026 09:24:28 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw1AzFgKKoBU6X2u@e129823.arm.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
- <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CC77606A332
+	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 09:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC77606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxX9MCRw1rcT0kAA--.36496S3;
+	Mon, 30 Nov 2026 17:50:58 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAxFs3_Rg1r9D04AA--.53616S2;
+	Mon, 30 Nov 2026 17:50:57 +0800 (CST)
+Subject: Re: [PATCH v3 5/5] LoongArch: BPF: Add support for arena atomics
+To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
+Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261126034048.7370-1-dongtai.guo@linux.dev>
+ <20261126034048.7370-6-dongtai.guo@linux.dev>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <12faac41-62be-eeb6-5706-7788e0a923d1@loongson.cn>
+Date: Mon, 30 Nov 2026 17:50:55 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -97,172 +54,116 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+In-Reply-To: <20261126034048.7370-6-dongtai.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJAxFs3_Rg1r9D04AA--.53616S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrZF48Jr47Wr1fKw4fXrc_yoW5Gr1xpF
+	4kG39Ykay8JFW2gaykJF1UCw43Kr4rCrZxJ345Jayxt3y3Xr13WFy8KFySv3s8CrWvkryx
+	Xr1q9r9Iv3W3JFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
+	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
+	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
+	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw
+	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
+	4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jY
+	SoJUUUUU=
 
-Hi David,
-
-> On 11/2/26 12:21, Yeoreum Yun wrote:
-> > From: "David Hildenbrand (Arm)" <david@kernel.org>
-> > 
-> > The default helpers fallback to pud_offset(), passing a pointer to the
-> > stack value.
-> > 
-> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> > pointer to the stack value like the default handlers would.
-> > 
-> > With this patch, Drop the arm64 custom variant that did that. As it documents:
-> > 
-> > 	Note: reusing the original pointer means that it may be
-> > 	dereferenced the same (live) page-table entry multiple times.
-> > 	This is safe because it is still only loaded once in the
-> > 	context of each level and the CPU guarantees same-address
-> > 	read-after-read ordering.
-> > 
-> > Do not document this, as the double read will be removed in the next patch.
-> > 
-> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > ---
-> >  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
-> >  include/asm-generic/pgtable-nop4d.h |  7 +++++++
-> >  include/asm-generic/pgtable-nopmd.h |  7 +++++++
-> >  include/asm-generic/pgtable-nopud.h |  7 +++++++
-> >  4 files changed, 21 insertions(+), 23 deletions(-)
-> > 
-> > diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-> > index 763c5a411d64e..b391f325670f8 100644
-> > --- a/arch/arm64/include/asm/pgtable.h
-> > +++ b/arch/arm64/include/asm/pgtable.h
-> > @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
-> >  #define p4d_clear_fixmap()
-> >  
-> >  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
-> > -
-> > -static inline
-> > -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
-> > -{
-> > -	/*
-> > -	 * With runtime folding of the pud, pud_offset_lockless() passes
-> > -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
-> > -	 * will offset the pointer assuming that it points into
-> > -	 * a page-table page. However, the fast GUP path passes us a
-> > -	 * pgd_t allocated on the stack and so we must use the original
-> > -	 * pointer in 'pgdp' to construct the p4d pointer instead of
-> > -	 * using the generic p4d_offset_lockless() implementation.
-> > -	 *
-> > -	 * Note: reusing the original pointer means that we may
-> > -	 * dereference the same (live) page-table entry multiple times.
-> > -	 * This is safe because it is still only loaded once in the
-> > -	 * context of each level and the CPU guarantees same-address
-> > -	 * read-after-read ordering.
-> > -	 */
-> > -	return p4d_offset(pgdp, addr);
-> > -}
-> > -#define p4d_offset_lockless p4d_offset_lockless_folded
-> > -
-> >  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
-> >  
-> >  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
-> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> > index c6a5a43899b50..019c3f074b771 100644
-> > --- a/include/asm-generic/pgtable-nop4d.h
-> > +++ b/include/asm-generic/pgtable-nop4d.h
-> > @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
-> >  	return (p4d_t *)pgd;
-> >  }
-> >  
-> > +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-> > +		unsigned long address)
-> > +{
-> > +	return (p4d_t *)pgdp;
-> > +}
-> > +#define p4d_offset_lockless p4d_offset_lockless
-> > +
-> >  #define p4d_val(x)				(pgd_val((x).pgd))
-> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
-> >  
-> > diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-> > index 4e5aaf253b6a5..1dd5b165234be 100644
-> > --- a/include/asm-generic/pgtable-nopmd.h
-> > +++ b/include/asm-generic/pgtable-nopmd.h
-> > @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
-> >  }
-> >  #define pmd_offset pmd_offset
-> >  
-> > +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-> > +		unsigned long address)
-> > +{
-> > +	return (pmd_t *)pudp;
-> > +}
-> > +#define pmd_offset_lockless pmd_offset_lockless
-> > +
-> >  #define pmd_val(x)				(pud_val((x).pud))
-> >  #define __pmd(x)				((pmd_t) { __pud(x) } )
-> >  
-> > diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-> > index 6c9bca78047c4..5a2b0a81ae197 100644
-> > --- a/include/asm-generic/pgtable-nopud.h
-> > +++ b/include/asm-generic/pgtable-nopud.h
-> > @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
-> >  }
-> >  #define pud_offset pud_offset
-> >  
-> > +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
-> > +		unsigned long address)
-> > +{
-> > +	return (pud_t *)p4dp;
-> > +}
-> > +#define pud_offset_lockless pud_offset_lockless
-> > +
-> >  #define pud_val(x)				(p4d_val((x).p4d))
-> >  #define __pud(x)				((pud_t) { __p4d(x) })
-> >  
-> > 
+On 11/26/26 11:40 AM, George Guo wrote:
+> From: George Guo <guodongtai@kylinos.cn>
 > 
-> This commit seems to fix a real issue as reported by sashiko.
-> 
-> @Levi, can you identify the correct Fixes: tag?
-> 
-> 
-> "On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
-> CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
-> pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
-> check into a no-op.
-> arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
-> CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
-> p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
-> pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
-> pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
-> evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
-> stack of gup_fast_pud_range() rather than the live page table entry.
-> CPU0                                  CPU1
-> gup_fast_pud_range()
->   pudp = pud_offset_lockless(p4dp, p4d, addr)
->     /* pudp = (pud_t *)&p4d */
->   pud = pudp_get(pudp)
->   gup_fast_pud_leaf(pud, pudp, ...)
->                                       munmap() / mprotect()
->                                         /* zaps or write-protects
->                                            live PUD entry */
->     folio = try_grab_folio_fast(...)
->     pud_val(orig) != pud_val(pudp_get(pudp))
->       /* reads stack p4d; always false */
-> When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
-> DAX PUD page) races with munmap(), mprotect(), COW fork() or
-> __split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
-> instead of the live entry and fails to detect that the PUD changed before
-> try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
-> or write to an unmapped or write-protected 1GB folio, causing memory or
-> data corruption."
+> In order to support the atomic instructions on arena pointers
+> (BPF_PROBE_ATOMIC), add the arena base held in REG_ARENA to the address
+> and add an exception table entry for the memory access instruction of
+> read-modify-write, fetch, xchg, cmpxchg, load-acquire and store-release.
 
-Thanks. I'll add with
+...
 
-  Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+>   static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   {
+>   	const u8 t1 = LOONGARCH_GPR_T1;
+> @@ -429,9 +436,15 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   	const s16 off = insn->off;
+>   	const s32 imm = insn->imm;
+>   	const bool isdw = BPF_SIZE(insn->code) == BPF_DW;
 
-where applied pXd_offset_lockless() with stack value in the generic implemenation.
+...
 
--- 
-Sincerely,
-Yeoreum Yun
+> +	bool zext = false;
+> +	u8 zext_reg = src;
+
+...
+
+>   	switch (imm) {
+> @@ -502,15 +515,14 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amadddbd, src, t1, t3);
+>   			break;
+>   		}
+> -		if (!isdw)
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +		zext = !isdw;
+>   		break;
+>   	case BPF_AND | BPF_FETCH:
+>   		if (isdw) {
+>   			emit_insn(ctx, amanddbd, src, t1, t3);
+>   		} else {
+>   			emit_insn(ctx, amanddbw, src, t1, t3);
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +			zext = true;
+>   		}
+>   		break;
+>   	case BPF_OR | BPF_FETCH:
+> @@ -518,7 +530,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amordbd, src, t1, t3);
+>   		} else {
+>   			emit_insn(ctx, amordbw, src, t1, t3);
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +			zext = true;
+>   		}
+>   		break;
+>   	case BPF_XOR | BPF_FETCH:
+> @@ -526,7 +538,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amxordbd, src, t1, t3);
+>   		} else {
+>   			emit_insn(ctx, amxordbw, src, t1, t3);
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +			zext = true;
+>   		}
+>   		break;
+>   	/* src = atomic_xchg(dst + off, src); */
+> @@ -553,11 +565,30 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amswapdbd, src, t1, t3);
+>   			break;
+>   		}
+> -		if (!isdw)
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +		zext = !isdw;
+
+...
+
+> +
+> +	if (zext)
+> +		emit_insn(ctx, bstrpickd, zext_reg, zext_reg, 31, 0);
+> +
+>   	return 0;
+>   }
+
+To make this patch easier to review, please split the refactoring
+of the 5 bstrpick.d zero-extensions on src (using the zext flag)
+into a separate preparatory cleanup patch right before this one.
+
+That way, the preparatory patch is a pure no-op refactoring, and
+this patch will focus solely on the arena atomics additions.
+
+Thanks,
+Tiezhu
+
