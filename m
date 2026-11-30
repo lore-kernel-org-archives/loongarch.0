@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038083;
-	b=fTGYyvmlzEliWzgHob18juiobaHaaZDUpBl4UqLAS/lTKKXS10NOEph+9gXUWXQ9mHLZ
-	 cSHqnV9rXHc88AcNUgL9fecR4iiqmF83z7cKARqqU4yxk9if5QnBwADDCtR3/qbiU+Stl
-	 nZ3pbeou41e3MOSxocJ6t5KkByrX54UQz5uTRAHlM/OMRPJhElFenziP1s1S2dC5PrF9F
-	 +YroufoI8mRrTz+a173Md3VDq+XqBKq1YMhPuLC63USm8SW22npXnXWzzewAneiKUIt9n
-	 6qtqXvNr1sG4kC7CZ2NjOjBeoivkJVb1yqfTHUOupW8oC3ZS14oBUv198cHLolLPG1Q==
+	t=1796038611;
+	b=G38rsvhaB6eVzCEMyA7MlQFksF7gFQVLfyo2J9tDJE5kb3UKF0cLgHwGYtxBosp3G3XG
+	 j5Pl9vSPomDoX82EaFTCMvEcHLq8ZjaZqVnuetZ2CEOB2WjvAoAULDeudxyig6sJQelzP
+	 cJs1fakToh6BU0DUW/SKVg3W3LLVbly8TUed9SdVywbromeYeaaS1jjZWv3gfBeQdFu3g
+	 EvkBACtLssCXvIHrQL8iUEFCYkXtboNNUBUoIN/E68Wdnl8l7BUGPhXQvsL9zst9r+Kjb
+	 dUwXmzRHygLPvQoh53joWqGsoRY1AmfSRIuC0V0t/IPYC7BqqfzaNsiToSeeyEz/7Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038611;
 	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
 	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
 	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=LQQiapfj1xRCZTZPGltGUJanOrK6qiABJ2Dp7EHBfPg=;
-	b=LpDJOXOkjHSBwhFgURAlh5Ei7ewfcxc6/uq7TG7yivVoQOD17OmR79TPbPihjsRN0u9B
-	 W3N5x6d0VHlNwm+TvJo/EHKiXXJF2zARuQbJZz5efB7iV5MQPyhSwD6Zv4B7dLkMVo3JY
-	 mtHxM1Kj84J1EhOyrA83UaetZCr4V2kdoXjiDIkJeW3A0joBgQB467kdFM/IFBv6kJIrQ
-	 03TQOMQpTpxeycg0/2hDfak5LRgKv+fgIM8nfX1HLvzZHGFK2oszgaN2DJ02fqlqLBkKu
-	 cARsohjHGzf0rosnIceKIHcj3J4f+iJ7+W5vztj8TaAbEnxJlKxykJeWi0T7EvpQ2bA==
+	bh=GY8H+EtTlAUtMCEGmVvRSWqmjn5l50f4H8HEDaJG4t8=;
+	b=pBUk8vg/biFFvBngh9S4ceEu9jAGUqwpjdlkqkzbLQh1mIehlm75qHrHhf393TWPHaL8
+	 BrybtbIQhTOjL+oC58/G/xkncXjeKIra9RvOPfZBA7KCpOucOx+41i7uR8Egio31QbU2k
+	 HLy+Z2fmp6P19CgLkzSkgUSHajB1i1vo4ezq7Z8kfYvnUUJ74bkzDytjXA1+cxLJXZCJJ
+	 NPB0mn0e5IUdkqfUKc/cHa33Rvzthc9pXfa8YAByV6jl5p++s4vNtllooj2/iojRVNAil
+	 DRblq5LruBpeccdgmYbNGO04t2jg9ncWvfBrYQDUkB9i7z2zODcvMkVGiXUqBSniIcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 706A2606A31C
-	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 11:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 706A2606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42A48606A338
+	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 11:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A48606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxPtO+XQ1r9kQkAA--.36640S3;
-	Mon, 30 Nov 2026 19:27:58 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8CxPtPMXw1rpEUkAA--.36647S3;
+	Mon, 30 Nov 2026 19:36:44 +0800 (CST)
 Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJCx9cy5XQ1rWkM4AA--.18133S2;
-	Mon, 30 Nov 2026 19:27:55 +0800 (CST)
-Subject: Re: [PATCH v3 2/5] LoongArch: BPF: Add support for exceptions
+	by front1 (Coremail) with SMTP id qMiowJAx1czGXw1r4UM4AA--.17281S2;
+	Mon, 30 Nov 2026 19:36:40 +0800 (CST)
+Subject: Re: [PATCH v3 3/5] LoongArch: BPF: Allow programs 2 KiB of stack
 To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
 Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
  loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
 References: <20261126034048.7370-1-dongtai.guo@linux.dev>
- <20261126034048.7370-3-dongtai.guo@linux.dev>
+ <20261126034048.7370-4-dongtai.guo@linux.dev>
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <b4b1b7d5-4c9b-3772-b616-110f74d1f303@loongson.cn>
-Date: Mon, 30 Nov 2026 19:27:53 +0800
+Message-ID: <a4e07c34-3cb7-caf0-002b-63386b80f726@loongson.cn>
+Date: Mon, 30 Nov 2026 19:36:38 +0800
 User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
  Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
@@ -54,38 +54,64 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261126034048.7370-3-dongtai.guo@linux.dev>
+In-Reply-To: <20261126034048.7370-4-dongtai.guo@linux.dev>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJCx9cy5XQ1rWkM4AA--.18133S2
+X-CM-TRANSID:qMiowJAx1czGXw1r4UM4AA--.17281S2
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29K
-	BjDU0xBIdaVrnRJUUUvIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26c
-	xKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vE
-	j48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxV
-	AFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x02
-	67AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6x
-	ACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E
-	87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0V
-	AS07AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s02
-	6c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF
-	0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvE
-	c7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
-	v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x
-	07jYSoJUUUUU=
+X-Coremail-Antispam: 1Uk129KBj9xXoWrKF17Jr4fGr1UJr1rAr4rCrX_yoWkGrgEkw
+	nFvrW8WrZYyr4kAr1rKF47XrW8Ka13ArW0qr1UXryxJ3y3t3y09rWvvF1UZa47JF48tr4f
+	Cas2qayDAasFqosvyTuYvTs0mTUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbS8YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
+	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q
+	6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr4
+	1lc7I2V7IY0VAS07AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
+	JVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
+	vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IY
+	x2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26c
+	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAF
+	wI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jz2NtUUUUU=
 
 On 11/26/26 11:40 AM, George Guo wrote:
 > From: George Guo <guodongtai@kylinos.cn>
-> 
-> In order to implement JIT support for BPF exceptions, bpf_throw() needs
-> to find the frame of the exception boundary program by walking the
-> stack, and then call the exception callback with the stack pointer and
-> frame pointer of that frame.
 
-Please reply to the Sashiko AI review comments:
-https://lore.kernel.org/bpf/sashiko-outbox-234712@kernel.org/
+...
+
+> @@ -140,27 +144,25 @@ static void build_prologue(struct jit_ctx *ctx)
+>   	 */
+>   	const bool is_exception_prog = prog->aux->exception_boundary ||
+>   				       prog->aux->exception_cb;
+> -
+> -	bpf_stack_adjust = round_up(ctx->prog->aux->stack_depth, 16);
+> -
+> -	/* To store ra, fp, s0, s1, s2, s3, s4, s5 */
+> -	stack_adjust += sizeof(long) * 8;
+> -
+> -	/* To store tcc and tcc_ptr */
+> -	stack_adjust += sizeof(long) * 2;
+> +	/* To store ra, fp, s0, s1, s2, s3, s4, s5, tcc and tcc_ptr */
+> +	int size = sizeof(long) * 10;
+>   
+>   	if (ctx->arena_vm_start || is_exception_prog)
+> -		stack_adjust += sizeof(long);
+> +		size += sizeof(long);
+>   
+> -	stack_adjust = round_up(stack_adjust, 16);
+> +	return round_up(size, 16);
+> +}
+
+Patch 2 modifies the frame size calculation and this patch
+immediately refactors it into jit_save_area_size(). Please
+order the 2 KiB stack patch before the exceptions patch.
+
+That way, the exception frame changes (s6-s8) only need to
+be added once in jit_save_area_size(), IMO.
 
 Thanks,
 Tiezhu
