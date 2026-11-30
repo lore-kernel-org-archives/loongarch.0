@@ -1,97 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037578;
-	b=alY1Km9JkGc/lWy7tIk+6x14pYDQQZVQqia+jmSwepAXEcJ5PXtfXzYNUdUX/KOW9gZd
-	 4KySHJTL8GYaJTsQT1misBwthZcFZL4AhqUaWX+Y4GbQXpiz+mGdsvLMzECdkuoRoH2RI
-	 lEp7fnub8GoU+gnvYoRp0/B0/+0ohlquLPxDe21QiCdST76yX3L++5uJNYbJwgYnCabsp
-	 UHsoEUzfYVinmw9yiexuKXGoQf14aoLY45FlGnHgUYGxbzqxnt1iu9I2L1oaomUMYAmCB
-	 Xrc+NDnWvxtIl4fb1H7SiSd9OR/goLLJcFfHdYOuKoRvxKG6f9EGtAxekV+zm8uo1gw==
+	t=1796038083;
+	b=fTGYyvmlzEliWzgHob18juiobaHaaZDUpBl4UqLAS/lTKKXS10NOEph+9gXUWXQ9mHLZ
+	 cSHqnV9rXHc88AcNUgL9fecR4iiqmF83z7cKARqqU4yxk9if5QnBwADDCtR3/qbiU+Stl
+	 nZ3pbeou41e3MOSxocJ6t5KkByrX54UQz5uTRAHlM/OMRPJhElFenziP1s1S2dC5PrF9F
+	 +YroufoI8mRrTz+a173Md3VDq+XqBKq1YMhPuLC63USm8SW22npXnXWzzewAneiKUIt9n
+	 6qtqXvNr1sG4kC7CZ2NjOjBeoivkJVb1yqfTHUOupW8oC3ZS14oBUv198cHLolLPG1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037578;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=p7Y1DyV/kqbUizIYGmYMaLKFuXDHQS8eT4F2KcCSr2Q=;
-	b=AUzWY5VGMWUKIzsQQK+22iwCpjoflZjG6x1RIBqvWZ4IbkNwf49mJCgbGIOnhxSCZo/9
-	 wcod7t9Y6sh8BguBGuFbt64WHBjaA+HCI7UgPBUwUTYBY3ZzhMj3bhgF6J0suACMENuH6
-	 ywx5Pibs4L2q2VZ2yQ/1OU5qXFGDnKSWWEbut2WxDADfW8Th6nquP5V/RDJ7NGbe5hZ0U
-	 q3Cp0bb9//Sv01/hY9EneJkp9QMadiw33WfgyO+ftPC27/y5SvDE2/5sUpEAtlw/lXW59
-	 576t1kovsY30L/K5viSWqQh1iyHDugVaK+TrEAMm7yEezyBsGsQZPi7209dxr+ReGYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038083;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=LQQiapfj1xRCZTZPGltGUJanOrK6qiABJ2Dp7EHBfPg=;
+	b=LpDJOXOkjHSBwhFgURAlh5Ei7ewfcxc6/uq7TG7yivVoQOD17OmR79TPbPihjsRN0u9B
+	 W3N5x6d0VHlNwm+TvJo/EHKiXXJF2zARuQbJZz5efB7iV5MQPyhSwD6Zv4B7dLkMVo3JY
+	 mtHxM1Kj84J1EhOyrA83UaetZCr4V2kdoXjiDIkJeW3A0joBgQB467kdFM/IFBv6kJIrQ
+	 03TQOMQpTpxeycg0/2hDfak5LRgKv+fgIM8nfX1HLvzZHGFK2oszgaN2DJ02fqlqLBkKu
+	 cARsohjHGzf0rosnIceKIHcj3J4f+iJ7+W5vztj8TaAbEnxJlKxykJeWi0T7EvpQ2bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B5C7606A33B
-	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 11:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B5C7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CA2711691;
-	Mon, 30 Nov 2026 03:19:32 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3766A3F86F;
-	Mon, 30 Nov 2026 03:19:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796037575; bh=FHz9TzexS7b1JesroGotDL2fwEiG/DgFhwJzUINF25o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=VomwTzKOlLNr87M+zHTd2j8tR780i09lFu6fZDR9+QSiS3NiBwOSUyxZuZly4udBM
-	 iN2HnPVUFaRWZxFAEsi3THSIbwdx/nIF4PqM7vOeTdAdF8+AKQNGX6GsNOxkHd15Er
-	 hRW516ochssZeju7Ill66Da8jZ6J6IY9YjTZZJWY=
-Date: Mon, 30 Nov 2026 11:19:25 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw1bvZVSJ9qoXNdM@e129823.arm.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
- <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
- <aw1AzFgKKoBU6X2u@e129823.arm.com>
- <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
- <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
- <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 706A2606A31C
+	for <loongarch@lists.linux.dev>; Mon, 30 Nov 2026 11:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 706A2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8CxPtO+XQ1r9kQkAA--.36640S3;
+	Mon, 30 Nov 2026 19:27:58 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJCx9cy5XQ1rWkM4AA--.18133S2;
+	Mon, 30 Nov 2026 19:27:55 +0800 (CST)
+Subject: Re: [PATCH v3 2/5] LoongArch: BPF: Add support for exceptions
+To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
+Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261126034048.7370-1-dongtai.guo@linux.dev>
+ <20261126034048.7370-3-dongtai.guo@linux.dev>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <b4b1b7d5-4c9b-3772-b616-110f74d1f303@loongson.cn>
+Date: Mon, 30 Nov 2026 19:27:53 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -101,68 +54,39 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+In-Reply-To: <20261126034048.7370-3-dongtai.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJCx9cy5XQ1rWkM4AA--.18133S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29K
+	BjDU0xBIdaVrnRJUUUvIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26c
+	xKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vE
+	j48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxV
+	AFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x02
+	67AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6x
+	ACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E
+	87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0V
+	AS07AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s02
+	6c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF
+	0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvE
+	c7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+	v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x
+	07jYSoJUUUUU=
 
-On Mon, Nov 30, 2026 at 12:07:17PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 11:53, Yeoreum Yun wrote:
-> > On Mon, Nov 30, 2026 at 11:40:18AM +0100, David Hildenbrand (Arm) wrote:
-> >> On 11/30/26 10:24, Yeoreum Yun wrote:
-> >>> Hi David,
-> >>>
-> >>>
-> >>> Thanks. I'll add with
-> >>>
-> >>>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-> >>>
-> >>> where applied pXd_offset_lockless() with stack value in the generic implemenation.
-> >>
-> >> Is this something we want to CC stable and merge early?
-> > 
-> > Agree. But I'm testing build on the latest mm-unstable again.
+On 11/26/26 11:40 AM, George Guo wrote:
+> From: George Guo <guodongtai@kylinos.cn>
 > 
-> Please send against mm-core/for-next :)
-> 
-> > After above. I'd like to send the v3 series with below commit message
-> > for this patch:
-> > 
-> >   mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-> > 
-> >   The default helpers fallback to pud_offset(), passing a pointer to the
-> >   stack value.
-> > 
-> >   Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> >   but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> >   pointer to the stack value like the default handlers would.
-> > 
-> >   With this patch, Drop the arm64 custom variant that did that. As it documents:
-> > 
-> >           Note: reusing the original pointer means that it may be
-> >           dereferenced the same (live) page-table entry multiple times.
-> >           This is safe because it is still only loaded once in the
-> >           context of each level and the CPU guarantees same-address
-> >           read-after-read ordering.
-> > 
-> >   Do not document this, as the double read will be removed in the next patch.
-> > 
-> >   Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
-> >   entry rather than a stack copy, ensuring that concurrent mapping changes
-> >   are detected when the pXd level is folded.
-> > 
-> >   Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-> >   Cc: <stable@vger.kernel.org>
-> >   Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > 
-> > Or, do you want to post this patch separately first?
-> 
-> Is it possible to move this fix to #1 in the series? then we can easily decide
-> what to do.
+> In order to implement JIT support for BPF exceptions, bpf_throw() needs
+> to find the frame of the exception boundary program by walking the
+> stack, and then call the exception callback with the stack pointer and
+> frame pointer of that frame.
 
-Okay. once checked based on mm-core/for-next, I'll post v3 with above.
+Please reply to the Sashiko AI review comments:
+https://lore.kernel.org/bpf/sashiko-outbox-234712@kernel.org/
 
-Thanks ;)
+Thanks,
+Tiezhu
 
--- 
-Sincerely,
-Yeoreum Yun
