@@ -1,61 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061188;
-	b=I3IdPbzH0GtjAqCN4cibt2/t116oHv7WYUf2J7zriO9obGtzaVB/7r3TFiGzoXJJj7p6
-	 IlTwhhQLM11YmqWtmthxikJt/9Cnz6zMrRg7V4gGaGRvPsOB7F2Fw2AZ7ntRa7t8bQg7s
-	 DJ1rjJi7I4QtK+hF6Ne8Cu7MbS3jxxqYfG8hDBsLo5HmYP7YOzCGKxfwCO1VMjn+Owxbz
-	 NbJSQ/X9b81FaBWSgY+w1j96V6uzTC7lAkbRyTl1v5bBFWZGRKLK6uaT4xWZ20wF5F8Ve
-	 Qj62F4z8N+z0mfNJzxYtxuGbjEiWzYQKQCOsNKo4Kmbj5/U1VeCadGYgP6DYo/0Lweg==
+	t=1796083516;
+	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
+	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
+	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
+	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
+	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061188;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4L1CDh6++3dFcpcftxpcVaTbia6Fhckg1/ASMuKBM3I=;
-	b=KoXrTmVPRDosIDl2i0H5igBNYudQE+g0e0XgrnAEMzabq3A5AAl2yGac2a9SsbOC3Mvq
-	 sFwB/N08UiSveFgh41vaXXjCpazIu1OwXJBqgXRtA/EOts3+8ch1WT75J0zWPI/fRA3Vz
-	 /HfbShhfwTDhuIDzvN8yy7tOh43+9UH8/5LUcfDXdWrX4pkce0cpC1TRdI3JgbZQk+lT8
-	 RtenVveDXKiwXBJ/ou98ombZRXxgF1Y1y0jxW/uletw7z0l9oNY8h7hpHW1Fl/c31JzTK
-	 vICCnw2VqYzg/CN5W8xsa4AVuwgunOgAdFXirJ5eNvaV+nbb6GwT0j4Q4cSBRVnmRUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
+	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
+	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
+	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
+	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOpk5S9Y;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7218606A31C;
-	Mon, 30 Nov 2026 17:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
+	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOpk5S9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF64A1F0089B;
-	Mon, 30 Nov 2026 17:53:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796061187;
-	bh=4L1CDh6++3dFcpcftxpcVaTbia6Fhckg1/ASMuKBM3I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hOpk5S9YhvmaWPgTRzW8vB8Bag5t6mbjGa6tv93Bz0OAIPkSWsZFZ0mNet7m5OcLi
-	 veYqLbAawfoSG3apkwm/az2+OiYRVxAMQFjmBqTL9aPbbBiX/tnBiQLFsJZlDaQEya
-	 BweL98Lor2tF6qHvYeE6hHGGwjrQKoxqP2SODzxLlAsQyC+Bh36dYjyhtF2Hlh3chv
-	 pO2q3YmrijYMfT3ucQh8FtWHo65v51B2+7f8TjBdDNldLjecm4wACOFZCSgn+ZfH71
-	 97h785qC22SNBzgzcSq5y5HKym11CfvPljuUqH1iCIVO8OsZWoWfvHpwZV3GBT+dZw
-	 f5w6M/3m6koDQ==
-Date: Mon, 30 Nov 2026 17:53:01 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Binbin Zhou <zhoubb.aaron@gmail.com>,
-	Huacai Chen <chenhuacai@loongson.cn>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
-	Bingxiong Li <libingxiong@loongson.cn>
-Subject: Re: [PATCH v2 1/5] spi: dt-bindings: loongson,ls2k-spi: Document
- loongson,ls2k0300-spi compatible
-Message-ID: <20261130-rocket-broken-44afed17c091@spud>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
- <2e9e45a031c4b65e36756cfdf0e575b46ccb34ea.1796005812.git.zhoubinbin@loongson.cn>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
+	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796083515;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
+	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
+	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
+Date: Mon, 30 Nov 2026 16:05:13 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
+ <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
+ <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
+ <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
+ <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
+ <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
+ <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
+ Bonn <jonas@southpole.se>, Stefan Kristiansson
+ <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
+ <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
+ in compile-time folded pgtable
+Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -64,79 +82,42 @@ List-Subscribe: <mailto:loongarch+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fFpGE9J82gEk9wA1"
-Content-Disposition: inline
-In-Reply-To: <2e9e45a031c4b65e36756cfdf0e575b46ccb34ea.1796005812.git.zhoubinbin@loongson.cn>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---fFpGE9J82gEk9wA1
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
 
-On Mon, Nov 30, 2026 at 10:33:00AM +0800, Binbin Zhou wrote:
-> The SPI flash controller on Loongson-2K0300 shares the same register
-> layout and functionality as the one on Loongson-2K1000. Add a dedicated
-> compatible string `loongson,ls2k0300-spi` with
-> `loongson,ls2k1000-spi` as fallback to allow proper DT binding.
->=20
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
+> 
 
-> Also add an optional interrupts property, now that the driver supports
-> interrupt-driven transfers in addition to polling.
+lazy drive-by comment:
 
-Driver has no relevance to whether or not the hardware can do it, so the
-explanation should use that as a basis.
+>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>  arch/arm/include/asm/pgtable.h              |  2 -
+>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>  arch/mips/include/asm/pgtable.h             |  2 +
+>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>  arch/x86/kernel/cpu/common.c                |  2 +-
+>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>  arch/x86/mm/init.c                          |  2 +-
+>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>  21 files changed, 369 insertions(+), 140 deletions(-)
 
-I assume 2k1000, 2k0500 and 2k0300 all support interrupts?
-
-
-Cheers,
-Conor.
-
->=20
-> Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
-> ---
->  Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml=
- b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-> index de9d32feadf5..8a36dbece788 100644
-> --- a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-> +++ b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-> @@ -19,6 +19,7 @@ properties:
->            - loongson,ls2k1000-spi
->        - items:
->            - enum:
-> +              - loongson,ls2k0300-spi
->                - loongson,ls2k0500-spi
->            - const: loongson,ls2k1000-spi
-> =20
-> @@ -28,6 +29,9 @@ properties:
->    clocks:
->      maxItems: 1
-> =20
-> +  interrupts:
-> +    maxItems: 1
-> +
->  required:
->    - compatible
->    - reg
-> --=20
-> 2.52.0
->=20
->=20
-
---fFpGE9J82gEk9wA1
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw23+gAKCRB4tDGHoIJi
-0nS1AQCKK3gzVOeA26rzt2dZXx3ZDLDOdiN8ohvB0l/3CinqfwEAmyYgzeYPUfGp
-f3p6/Y/PrrNX6xI5RkvvMI3M/APU2Ao=
-=TkPo
------END PGP SIGNATURE-----
-
---fFpGE9J82gEk9wA1--
+afaict, this series is an unquantified speed/.text improvement?  That's
+a lot of churn!  What actual benefit are we getting from it?
