@@ -1,76 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138463;
-	b=IjWykXpIfXvVP+G+x75G3oKnfa4SSYeimghhQL3dCdx0n9uY9V1rwGEMX5aLyOdk0WY1
-	 HXpWl9SHdmewZ6yBXwzENPmHOTkMVD5FPbr4IOrk4nI5hBXmLbJfo7BYbl4CEAG/LUWFk
-	 W0TeVSEWOtM/m8iIxRFfUZlZyovIWY+jR1q8gedADLsSLFtiJ9I3kJbTlJ2+blbxZSycg
-	 BixAzIBLe9JsJEsceqF3T6MKkToWYECIfcypz/rWOeXVrWYU8bcbvlbQ19fnWS34OADIQ
-	 GC6M3OMKVmgA/B4GfgxuLa8pH6IXLYHTBbyO/y/vjDEwjE7E3L0wkaH3NVecGXciyRA==
+	t=1796140941;
+	b=MqeMNsU8Y581HgNSs1Kn5+LxatDqc0lM4awlMq6FbAx7zzREKtMfvKoMicgMwlg9efMc
+	 f1MgqczUVpXiNb2ggLvW4qrpqEE2VnoPv6ezb+tfZamWUqe8julH2Y5QJMAOZ7uncp9nT
+	 aud7EIJ0U7jNl/iXOsiyqYFtiTKI04cWysOV6fAqN7/uhb5ZjuBsCO8qCKUVGsLyIy/P1
+	 C9XgIkDZIFY+wlQMGkxvFZ32+dJg6PfSD4e7Nbcf75mNExMYyeLAUuQjeKLcqGalA6MhC
+	 OxWnEOPfjJmCwL3YIF+FUaSnCq5vFUtkwSb0dwg+kv26UEMPlUtdjEpndYZfaUmTQpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138463;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=majpTt+IcV65Kn3ekh/MFsNmwr21KjrB/iiqft6T8LE=;
-	b=U0fWsfKtX6XUHGfaHv9uzA6bbxdGFkvQcmABIjUKvjBjGmvo6ORTLf9xQUURPQ6fEZBj
-	 KCcK2l3Q7NaCjB11ks0xhVvn9UrZgyu1NCzrsQurHvN1qdrkICzvIPmI/sve/HHtAeVTJ
-	 OeAWq6R3Wlnv4CoxMfIpCEqU5xG/KVRjUDdregfdOJXNhNzjvKom38qIkNM8LHayN2reb
-	 gXjr13AW2A7b3D1mSxHYaSbeW0tVA6iF6OCCYd208mpVllKGT7nMnon5Ng/rsUoTi+cH5
-	 0aTj1/oTBTdjTwcS84Le+d1hALdaQSsExNv2fKhXpNvzjtb5v9LUvsDEgxTQ0njlpeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140941;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7ude6lmNse0MaIZbQav85CIwQlfTQUxH3V5HMVHJmv4=;
+	b=ROKKQWqQ6H8LdyKO4to8PrZ7RYhEjsBtdHFKIuaFRUN2+kNXvtnz+cm+2qjWNEPvczMY
+	 MOx7LQNedX2B8xtVgq6oqXFVr0sLHNw+7UofpWC9Z6lb769U+/PQNlKOGwKBbu3vjCgpg
+	 e0EV0DDO8BkPQqBxjjA6LHQp6HM+8ZXCaWKavo1B/RmJ2rKZ1e7/VaE705rmTWPvsNkNP
+	 3K/3qUH81vBNTVmKqPN/Ja/Lfw1kKyI/HxGWYHmV3RoL/J9YO4mfveyOpn0k9CZZtCGt8
+	 LED9Uv3lEe3KqQJhoUnReVUV+OIVuLhYYNxXC881NEZ3S+p7FfxoKaufR0+sN1WiMvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9jKBPCC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA17606A320;
-	Tue,  1 Dec 2026 15:21:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="R/xGwC8E";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50CA9606A322
+	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 16:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50CA9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9jKBPCC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7441F00897;
-	Tue,  1 Dec 2026 15:20:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138462;
-	bh=majpTt+IcV65Kn3ekh/MFsNmwr21KjrB/iiqft6T8LE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l9jKBPCCM+xHYz1Sf+bU8GaUXc80a8Ua3fVXn5w/EI3yX+wzMvVcxmaPUqA2Q/jWb
-	 tl4Zm4eV4gVrlxZs5l1my9oZN5lIHSXuzHUGdzM7flHuc1fSF92hieIA088OXwCfqu
-	 6s36szVT2DsZEDbrro0fcPhIUGB+5wvjrvtXrrZPRh7xfNrSu8yX+MWoqxJcRR47wC
-	 4lZljNF25c5pYY+iRy73UenBR9zUYKU8oEDq+vzO0YGtdjtSIksSiYTmzMUhfRIrsI
-	 2ckEjr0leYdILWzY6qI7Xx8Z8OD/Btsvqx6Da6QziQm/49ihtHi/Uo3aQzpBYMxqDf
-	 WH2EQHSLIaW+Q==
-Date: Tue, 1 Dec 2026 15:20:47 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 0/8] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <aw7kfyJGeLQft7Hj@gremlin>
-References: <cover.1793718940.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R/xGwC8E
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB7741516;
+	Tue,  1 Dec 2026 08:02:17 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EE02C3F7D8;
+	Tue,  1 Dec 2026 08:02:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796140940; bh=bbp7sskDUjNg3C9jHp5jh/aQ+dDhf8tOZPdPZRi/8Ak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/xGwC8E8eJM2y7Y8w4+r9nTY7pxGrqRzMNFsEp88VyGat3mCs1DAPMslacXVhm+Z
+	 DqM24cQmP92ObT//LJzdruzWLmDfKuzKoEmNlH7MCjhClBxIOKkQ7svxLAfoKzSZpG
+	 UFlrYqKBd7wbeQ7QEwnr8gS3jcWkd4DJkDv5VPn4=
+Date: Tue, 1 Dec 2026 16:02:10 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+Message-ID: <aw7vglplVBXCCZ6b@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <179612937612.21767.14588433831450071031.b4-ty@b4>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -82,19 +100,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1793718940.git.chris@chrisdown.name>
+In-Reply-To: <179612937612.21767.14588433831450071031.b4-ty@b4>
 
-Hi Chris,
+On Tue, Dec 01, 2026 at 01:52:22PM +0100, David Hildenbrand (Arm) wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> > Using ptep_get() and its counterparts in common code is suboptimal on
+> > kernel configurations with generic compile-time folded page tables.
+> > By default, ptep_get() and its friends expands to READ_ONCE(),
+> > forcing the compiler to emit a load even when the value is not used afterwards.
+> > 
+> > This issue was recently reported by Christophe Leroy [1] for ppc32
+> > preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> > and the same behavior can also be observed on arm64 when built with
+> > 2- or 3-level page tables
+> > 
+> > [...]
+> 
+> I fixed up all things I reported (commit messages, cover letter in merge
+> commit, smaller fixups) and pushed it to a topic branch to give it
+> some exposure in -next.
+> 
+> Levi, it would be good to send an official v4. You can see all the fixed
+> up commits on the branch below.
 
-Thanks for all this. Sorry for not replying sooner.
+I see. I'll respin with your comment and post soon.
 
-I know you have largely done things in reply to my review, but just given my
-workload this cycle + us being in firefighting mode ([0]) I think this will have
-to wait until next cycle unfortunately.
+Thanks!
 
-(My inbox is a disaster zone that I am trying to regain control of...)
+[...]
 
-[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
-
---
-Cheers, Lorenzo
+-- 
+Sincerely,
+Yeoreum Yun
