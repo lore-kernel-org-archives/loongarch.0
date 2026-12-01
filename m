@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120715;
-	b=DtN7yUJlJvHWthBmsGz7nIzZJhCPSIVhFAYIToBTnUd2UdTSSmA3ff+6apmCum64Kh0i
-	 85rEF7KjtsG7qHSN5PXsqy43qwI1WF7Lq6l5FpAERXQ+ZLr3YHdFRq7Nx4/wi4jQ5UAnD
-	 Yd5pyhs0+pyovc4jjAfZ6nlQ1PohcSQ+4Ptgs4kC/t01ET04nePnaOR71UC9c/MjSPv2u
-	 xjLNsvkI8s/hE2qYOA7Mv8HJY+EwbHpkTCgfTWM3NT8Ymys06CLjaCHlZ2BtHjlQMTRA0
-	 Sq2VWSGN7JE3nusCCMjhVuXXuzTr3bojS4Tz9+3rRIjWOVvrHy38iQMg6m6Q+GR3szw==
+	t=1796123308;
+	b=CTn/NAkYALTMSkhrJFlT/yfOsLo7K0PxeWmLtZsqmC8XEDFYKjaKGarZBwpDtLh6wWOM
+	 lOEYPMojaT8mnwlV5Kt2DoF2nJyo+7jETRGPRnToElP4aeiah3ldt7dsVFuqX6BsSpkmJ
+	 UqePXOk8KRiBK0+yufKs8g4XbiKopuUTrWaP+vTB3kGhl3fUEFMkMC7/eC7i5RdWEp3I4
+	 bSkC559xXPXVUg9roe0Z6DmaT5QOA2Z3rd4/dbfhWHiXe74XbE1/oSmzHG63lVXvlY3pL
+	 kvNn1gtNddljoflzEguxjSgAksnM1Ph+4qcVHHCxP29MHjzjvmOVi5WC8qOMhKx+QKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123308;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
-	b=kayizDqn/bfgWrlGPldxr9TsrHgQ2VXkFrlqXwgm2wrUkv/U4ZfJUY4e9SsON2h55acy
-	 WDBEh+imgYZNQKWxJRs0GoR+I7DsttTW1GtIAdEFKMDp4gYakL159/7mMougfuokiwRs7
-	 huNoeALnynteWxNgp2Y4sbmLC+1wc4zDR2gKIflC099dyt/EXvnpWceneD2F7xsZWpsa7
-	 ssfpDLqRK6S60FJ9+lUr1bCd1Tm6PKptWsXn1xfSZsq7i7A5rsLnneCSad9e0kTUsmk2K
-	 C4lIDDLn9wlVZiRc/EKeEAS7R/22f1qS0nw/Y3OXHCqhq1fq+noXkVmyp126G4Mv4dw==
+	bh=4j8hNToJV/UVId7/cy0ifB9EYUwttthd7nWamwB5ZJw=;
+	b=t7INWm7bYNBFoUfD1QOuzeQPJM8wNpJu8IwY/wme6ee+wIlI1szY4XbzoCMGBuCDmH0R
+	 Y10AgGnP0EE40d0kQmCSFCcPOEBe49VVriGHmdM49HR+C9Ev2AGuVVTb6Y6FhUUNrKiZ4
+	 uA1sLlowYOB1+ssJfIHPMESBBzxyvAo+6oPJheFvCiUaiGwba9E1S5jr6Ekgu1D+C6xMo
+	 WnZWnDPCJJ+cDgobKGZdiWZ17Gi7O0Z3hAr1WN/+kQzl61MsDtFXn8Lsd2CBwz5dxLKKU
+	 Tb2BqwpzP3r5fjix7uXe+t0zAj5CMQNt97FjT/rhtXE4Qy3hj5uFJJpEAaX3dgAk0Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nCUi1S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE9B606A32D;
-	Tue,  1 Dec 2026 10:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4736606A31A;
+	Tue,  1 Dec 2026 11:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA01F008A0;
-	Tue,  1 Dec 2026 10:25:00 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nCUi1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918331F00899;
+	Tue,  1 Dec 2026 11:08:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120715;
-	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
+	s=k20260515; t=1796123307;
+	bh=4j8hNToJV/UVId7/cy0ifB9EYUwttthd7nWamwB5ZJw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F33B6I04sPo+V6EGY9DY92wBvUF3ypJh7yS7onYr4QT5sIbHCrhXpAPrd13k7eXm2
-	 N2dwwAjl2PqKljgfXRKzPOTQ8iAZVBSiZfYrhtUevGslgwBDs5jA3zWP4jSAXg+3Z+
-	 PkMN8MaoY5JxX0j0qhpmBNDbgJM36Yxv70phmvHzY1cytLaME7A5WqwLzFaFe9SWpi
-	 7y9kpEOzqE2QjJKRnqVdAvFNiZCw0UbdhRez/PzkMLr29IGwKLYcCBHvp96eOcFYFD
-	 dz8joERcsK5cANQZPdM7XwzhWlu8AuM6XOD8pNNlRRO5YLqgywn1l6VDFhd6OZC36Q
-	 t8XmS9MFVLu6A==
-Message-ID: <c4cfeb12-d96c-4e91-b952-e6074d9163bc@kernel.org>
-Date: Tue, 1 Dec 2026 11:24:57 +0100
+	b=U3nCUi1SZ0F8X9tJMaMphBStgMrRjqQJJ9ZoZCx+wVauQnYkZnEA1pNQEW/rjkGig
+	 0Dt7xJdMMO40KhSFXlwR7swQZtRNb/fZEqEoHWA7fNLcrVO9TAhIp5GX7J2b7qzcjw
+	 PsLJNae/jpFHHlsEjLLgKRBMLM070v6THHs+Hcv3cQffjaHLZB1H/RaasM6liO2y1E
+	 lrX9AaaAuoY/xZJYe3iySd2sAqxutYh0L/zZKoJMVecM4BjyZX8Sxj+Ff14kjTt4wN
+	 W08U4L5TOfdgzEVamCqSIOqi1dyhHVuSc3EccaXQa6vY5CvQAq/2+5UHUvDsoSDRrt
+	 1XBqJoe+HHVTQ==
+Message-ID: <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
+Date: Tue, 1 Dec 2026 12:08:13 +0100
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -52,39 +52,27 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+Subject: Re: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from
+ VM_FAULT_RETRY
+To: Suren Baghdasaryan <surenb@google.com>, akpm@linux-foundation.org
+Cc: willy@infradead.org, ljs@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, jannh@google.com, ziy@nvidia.com,
+ baolin.wang@linux.alibaba.com, nico.pache@linux.dev, ryan.roberts@arm.com,
+ dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev,
+ usama.arif@linux.dev, kas@kernel.org, muchun.song@linux.dev,
+ osalvador@suse.de, dave.hansen@linux.intel.com, luto@kernel.org,
+ peterz@infradead.org, linux@armlinux.org.uk, catalin.marinas@arm.com,
+ will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
+ kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+ sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, agordeev@linux.ibm.com,
+ gerald.schaefer@linux.ibm.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-doc@vger.kernel.org
+References: <20261129202203.1183277-1-surenb@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -131,22 +119,27 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+In-Reply-To: <20261129202203.1183277-1-surenb@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 18:18, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+On 11/29/26 21:22, Suren Baghdasaryan wrote:
+> VM_FAULT_RETRY is returned from the page fault path for two different
+> reasons.  Usually it means that the fault handler had to drop its lock,
+> typically to wait for something, and the fault has to be handled again.
+> With per-VMA locks it is also returned when the fault can not be handled
+> under the per-VMA lock at all and has to be handled under mmap_lock. The
+> architecture fault handlers can not tell these two cases apart, so every
+> VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
+> retry under mmap_lock.
 
-I'll throw this into a topic branch today to get this into -next. I think there
-should currently not be any conflicts with stuff in -next.
+I think having a separate return value makes sense.
 
-Let me see ...
+just wondering, whether something like
 
-I'd appreciate more arch review.
+VM_FAULT_NEED_MM_LOCK
+
+would be clearer while we are at it.
 
 -- 
 Cheers,
