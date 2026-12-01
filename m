@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149439;
-	b=b3doi2HPNP36I8YNOMm/ki4EHNz1gF/2a8wes43w066dh7DlYGfdhAsk2IEvCkOeyUyN
-	 eVPetPQxWFLZEqG0oZuFxKNS75qMIZlp05K2UIfBjHXKcxTFmszXA2vmT243WSeiANC5P
-	 +DqudiPcVfYL/l0cvwoEZsdjE31DETTzLqABEz5//23QtPNbOxIIM71Bgh+v3/LW8gUVI
-	 rIXvEunmNL7PaZZnO9b3WCk6u0YXQFXkrRwZ3mthMFYQfjPeYs8MxrTao5/5Ma0vWMA4I
-	 HtYwoJ/dAATUZ8bWR4KKnSvLqbfuhtE+FiWKqgdK8yGfHUTVXGpNu44DkeVJZB01oWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149439;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vkusZjluEsURSn9+YPgke1H+PLhM154iHouqA3zu7Ck=;
-	b=TluT1clUDeCZJCYHMrLOyocuno/VQyy/AMknAgBT9HQmnqLvCDDeJqFFZRWzdojClFvP
-	 lkUtYHAXTpnfIJLuVXjtKtR99IbQYzNWFxdSdE5MWbkMq0g6XQeHzlNS7AhIsBoy41gYC
-	 O1EPL+F+8F2kGvaron49RTTLuQdIwVKCqFzV5TrT3BixCDnOfCo80brRhOx6Sr1TwCn47
-	 ifoxmDojNXgkjW66s6pX767zgMsTSWYtbQRjh2Vw+ZCqqk/XaSDbfQfGjNcZqTpavVUVV
-	 0Y3bf18yicc66aIayNEtCtDnFMM5QCO1wpNfYQSQlFYDQ9rrJg1K71c1ePpCTwK8zGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQF0+IO8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796153348;
+	b=peGpOnL4Ww/rA18IGK547EebwATZLCSn/KHZJ6OUumJI/ggNAQVTbRysXPt98NrjrQsr
+	 gtPb3KD/34ulbad8C5cxQrl9lQEVsUJcV6tmpqmH8V19nELXRRHTENCoslJG3i6F8V2ZJ
+	 wiUzmu3VEgotpaTzArAYGNpw0TT/MT6mtB3MZ6QWg1/lW3usdOgW08OApG8FJJnoziShl
+	 uGM9a8GdBqYKnajguAPKIO/8eUkvjLqKrzTpV8defDPaXgTwfAoHdKHSu9u02KHH3e2+l
+	 FTnlbXy2Z+3yStUP7qPtywWsaW8DMIQqJRJ4pfsJgyCD1e1rcoqBwdFDXzpmBy8iiIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153348;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
+	b=xtDT2mcl8taz1xgbkVYcOTIfxldSmOaGflnQB92CvakM55gShuT4ia/e29cAUAz4/DNU
+	 0X768gafyzAt89OeCzkYuoS3Ivqx1GyrrDBWxgYzTqbJeemN6cmKhlAmqQragDTXywQNb
+	 ymKzoTPs1QqrwD3VoY1y9GcoLGodaO3wrdDS+106nFV5TjafQZDdCfBsX/MdIxh0yqnJy
+	 QUumEvXTTPhkp6+JgVGGZTzlMzvLC4iwktftvUE7dNcJopGkSi+FYTpFAdt/VOyqxegAs
+	 WZasCC88LPWhrH6cj5WZeclaARb4W36W+kMB9oDtWyI0caLlZp8Z/PRT9KY28ADMrwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bwyEJ3gz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0779606A329;
-	Tue,  1 Dec 2026 18:23:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74371606A32C
+	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 19:29:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74371606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQF0+IO8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABBD1F00893;
-	Tue,  1 Dec 2026 18:23:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149439;
-	bh=vkusZjluEsURSn9+YPgke1H+PLhM154iHouqA3zu7Ck=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aQF0+IO8AJ/zi+KM62qCv75dwSdBnn4dH/faMo/m10c0g/Oh3NyYEHqz6a/4+qX+z
-	 f+wMb0DOgFaCD5UYx5sH22BquG+NzWvPCCU5d8Vw6Gam8dM08WXbMRMGFrO9R2xwim
-	 cgQtDaV0NmVVcANp1/3Nah4yLxfgcF1HK88wkBxUQmOeqEugK/Yl97NsHJfv+jPLaA
-	 ZmctGw0OEqXD8jIMtkxieYURLTLCix1Hkj5g3eqelxI4TwaHpjDp/i7+Z05+fzOkDT
-	 mSGcwkDIr/BjI3sly5SXlrsbD3JoG35jFsKG5RVxx+Romi026Llulle/vci5UTbN75
-	 5MD2nKBgFYc1A==
-Date: Tue, 1 Dec 2026 18:23:54 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>,
-	Huacai Chen <chenhuacai@loongson.cn>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
-	Bingxiong Li <libingxiong@loongson.cn>
-Subject: Re: [PATCH v2 1/5] spi: dt-bindings: loongson,ls2k-spi: Document
- loongson,ls2k0300-spi compatible
-Message-ID: <20261201-undesired-cold-382306db57af@spud>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
- <2e9e45a031c4b65e36756cfdf0e575b46ccb34ea.1796005812.git.zhoubinbin@loongson.cn>
- <20261130-rocket-broken-44afed17c091@spud>
- <CAMpQs4L-MO==Dh0PWx6MOO5xfNqU+KYAKXDYDVhD4dXAccQhLA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bwyEJ3gz
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so1720a12.0
+        for <loongarch@lists.linux.dev>; Tue, 01 Dec 2026 11:29:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796153347; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fuTbGdLYkoZfcASkUb0eUgCxByWetURLJJbeqe/1RehCaPmcK8bK2Y80w6quU/PowB
+         pZR+JYKXcVSvln5QlENrinVYptSaiDkb6pVyh7XIPR85DuxMdESac1slP4J0wZV5s5dp
+         nQckFr8tqT7xJ1RtcBJQB4WI/08tZaxasO0Pwfqw/Gfcb0spIW7zqK/ifyTJZfiYBEg/
+         lWqk8dwbPJk4BT+bjj8uqVvzANZvEuIrHN6Ub9o1Eq5vYyF64weIUgpT9SrSFMZWuhEW
+         ljgdMuR2nsRuJen+D7EIkdUvtUQ5KNHaVOLUO3FtJgFymajdbJagKoGoVxYzXaBul9Eu
+         dGoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
+        fh=UY71LwWu/qnmKDFLSFfONN+meR8PUKb6NAa+6lIVLDM=;
+        b=ouSDk2IF0s8hBMmQBEeMD+GcYxAMQIgB0DuiZEZBVHlOP/3dFKGUpHO1veVe2E9aJg
+         zeaLZ5yRGKitPdfl7GfhftqwokDYd11ARJ8BiSvFVEMQqVgVhjDzlNPqa3BVarGTzLfV
+         +w1HuadbE+Rio7zdY8c42II5y6KBoDq+vIVuRORPuzHCKW1tjYYTbCjCKOyaIFd0/IWb
+         T6BsJQatYjC8ICorKr3TUMzKb0+QaQiZtzZwA2AX2X218ZEuUXhlrxJI+G/jdEqhKL8l
+         tyeJTS0hiNimDZ4Lkxe+by82yoEX09I8rU2v/GXz1Xa/ppux4kiwy93iLBK+iWNmMCsE
+         DwCA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796153347; x=1796758147; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
+        b=bwyEJ3gz5NZDhRBsz67Rb1eBkV0SFgNYWU++OxWJ459pgdjJrsQBLo0ZMrGY3ZBwcm
+         hk0G7Za4rZiobQK+ESYhU36vKpAaH75TIVyGFRfFANv6fCycFdLih//XLAqIK9pTT3L8
+         GhOb1k/bNXYDI0MqJdYXhL7pqWsBN3KexL/tSjYvl3/rMSdQ02JYKeiJf0eWbD6j7H3m
+         g7BIG/SoFGtZ1qhojQuG8VdOJ7U2mBwxTQx8WXiTPXy4VTpXnwTmRFGii9Rw/A0wWGOt
+         w4epHERYFwi5DEDbrVToYqr+7ZMEgd5ZyQX9i9xc1Q17E7RxP0VEI5e1PwFK9v6B3aRB
+         fjUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796153347; x=1796758147;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
+        b=aXrrkYQsopSmZ/3J6syN5HghLPiVuw0AbD9cVXrKVX5FSqLBmKWLCWA0ud27CP+93K
+         H1qY7J3GktgM9hAFTIlObdvu4QttZ37/6DxqlvplWryPWAROk7aRx7w3p8FYv2Mp5ibM
+         FE9lfl3/q32RhIenu7OKOzMyb19cgiZ2E6mirQT1NZjqz06h/SWXgdvwl6vtnrggGZ6/
+         GOJfuxlOlMJQB3VS25ZXxx0aOcN3w4JJoKIOaJFDh3pLWAQG4fharf2wGEfFWqZOy1Sl
+         Aco8724TA7oGtpigmqOKafF9cINjQThcujLt/V2iQIstQNjyTYP4jImtj0aDn9rBlwce
+         bEZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwH9HqGqvBdjnqYcz9uHrLlWvipOa5LdjtyrJA8pSE11ibrzqSODmpM4P2GBRk7z8z5/2dVG5qGVg=@lists.linux.dev
+X-Gm-Message-State: APuU4Z91q/RG9jvN5Z7x51gUsR+XIBwPdFUc26LKdemmixhspGG/5YG0
+	jDhaaAJ+YObz9Ovmvgsb4m4M/7304L82DygbF0j7wOtmjSlZvTbW2yicHRmHr+VFQX4PipFEqbQ
+	PvksAF6VHoQQ/bQW/BNSmRHayuhMiGR48AAkgoCE9
+X-Gm-Gg: AZFdTZfGUsBYqoCOH5jipdBoui5MaoRRMRWwWoKBKFNp0n9bJNEvzaKB5VDWmF9A4PL
+	+ApkjheHPx46ySHMKvMyI18/xWj218XJefM2hk8+Sfb8PtnnFWv7nRK3I24l7bJp+XvSpVxqpoh
+	CDHL2tSw6uksp/LHZ3xvH8fBgx3uQ9fZlUMa0tO1VVX8wNUBQ1wUj8OHRCY/ga80yGADAEcPUn/
+	+tOkaY/it0gEycxeQa9WCYh0nN86i+yAm18Yl7xzlXSVz9X/s1i31JKIUW7HeFRROE1dvB7QWkw
+	Leo/NiXWzwNIcB+2a9TwrWNnUX3f7A6eD45ttbu9cr/rmQNHLZmRCEt8phjtamQFs30KNcOIHm+
+	1rjHqyIhViIYdh/0esMgtNY0CGJLEfD1v0sxvwpa2tTRIbdzuYu+QcCA1rvFRyJ40M2LlFTeAc2
+	IgN1hXiZTNlhgyTjdZL6iHwqur1q8=
+X-Received: by 2002:aa7:d841:0:b0:6b5:65ef:440e with SMTP id
+ 4fb4d7f45d1cf-6ba6edd314dmr633772a12.12.1796153346015; Tue, 01 Dec 2026
+ 11:29:06 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -67,111 +105,66 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Uk4lfmB2T3o6oQs+"
-Content-Disposition: inline
-In-Reply-To: <CAMpQs4L-MO==Dh0PWx6MOO5xfNqU+KYAKXDYDVhD4dXAccQhLA@mail.gmail.com>
-
---Uk4lfmB2T3o6oQs+
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+References: <20261129202203.1183277-1-surenb@google.com> <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
+In-Reply-To: <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Tue, 1 Dec 2026 11:28:50 -0800
+X-Gm-Features: Aa3M54rUQgmXSqlzzdQy3_By1AolAevrwMKQbYZJlwBZEBAnZOKt3EjOImQmDOc
+Message-ID: <CAJuCfpGoBMP_+KyNHmgKWFJnah2_vcE3qAMmoVo3ZGyCcCakwg@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from VM_FAULT_RETRY
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: akpm@linux-foundation.org, willy@infradead.org, ljs@kernel.org, 
+	liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, jannh@google.com, 
+	ziy@nvidia.com, baolin.wang@linux.alibaba.com, nico.pache@linux.dev, 
+	ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
+	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, 
+	muchun.song@linux.dev, osalvador@suse.de, dave.hansen@linux.intel.com, 
+	luto@kernel.org, peterz@infradead.org, linux@armlinux.org.uk, 
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
+	ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	agordeev@linux.ibm.com, gerald.schaefer@linux.ibm.com, corbet@lwn.net, 
+	skhan@linuxfoundation.org, rdunlap@infradead.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 10:57:22AM +0800, Binbin Zhou wrote:
-> Hi Conor:
->=20
-> On Tue, Dec 1, 2026 at 1:53=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
-ote:
-> >
-> > On Mon, Nov 30, 2026 at 10:33:00AM +0800, Binbin Zhou wrote:
-> > > The SPI flash controller on Loongson-2K0300 shares the same register
-> > > layout and functionality as the one on Loongson-2K1000. Add a dedicat=
-ed
-> > > compatible string `loongson,ls2k0300-spi` with
-> > > `loongson,ls2k1000-spi` as fallback to allow proper DT binding.
-> > >
-> >
-> > > Also add an optional interrupts property, now that the driver supports
-> > > interrupt-driven transfers in addition to polling.
-> >
-> > Driver has no relevance to whether or not the hardware can do it, so the
-> > explanation should use that as a basis.
-> >
-> > I assume 2k1000, 2k0500 and 2k0300 all support interrupts?
->=20
-> Yes, the SPI controller hardware on all three SoCs (2K1000, 2K0500, and
-> 2K0300) support interrupts.
->=20
-> Actually, adding `interrupts` is something that was missed in the
-> series (commit bb8651fab896[1]). Would you prefer that I split the `inter=
-rupts`
-> addition into a separate patch in v3, and reword the commit messages based
-> on the hardware capabilities?
+On Tue, Dec 1, 2026 at 3:08=E2=80=AFAM David Hildenbrand (Arm) <david@kerne=
+l.org> wrote:
+>
+> On 11/29/26 21:22, Suren Baghdasaryan wrote:
+> > VM_FAULT_RETRY is returned from the page fault path for two different
+> > reasons.  Usually it means that the fault handler had to drop its lock,
+> > typically to wait for something, and the fault has to be handled again.
+> > With per-VMA locks it is also returned when the fault can not be handle=
+d
+> > under the per-VMA lock at all and has to be handled under mmap_lock. Th=
+e
+> > architecture fault handlers can not tell these two cases apart, so ever=
+y
+> > VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
+> > retry under mmap_lock.
+>
+> I think having a separate return value makes sense.
+>
+> just wondering, whether something like
+>
+> VM_FAULT_NEED_MM_LOCK
+>
+> would be clearer while we are at it.
 
-Eh, doesn't really bother me which way you do it, provided the commit
-message says that all devices have interrupt capabilities.
-Drop the mention of the driver code though please.
+I'm open to suggestions, hence marked it as RFC. To be clear, this is
+not urgent or critical. I just wanted to post it early to get some
+feedback.
+Thanks!
 
-pw-bot: changes-requested
-
-Thanks,
-Conor.
->=20
-> [1]: https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git/comm=
-it/?h=3Dfor-next&id=3D46764ef4de201e0de647bfa35f018d30fd80d3f0
-> >
-> >
-> > Cheers,
-> > Conor.
-> >
-> > >
-> > > Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
-> > > ---
-> > >  Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml | 4 ++++
-> > >  1 file changed, 4 insertions(+)
-> > >
-> > > diff --git a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.=
-yaml b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-> > > index de9d32feadf5..8a36dbece788 100644
-> > > --- a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-> > > +++ b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-> > > @@ -19,6 +19,7 @@ properties:
-> > >            - loongson,ls2k1000-spi
-> > >        - items:
-> > >            - enum:
-> > > +              - loongson,ls2k0300-spi
-> > >                - loongson,ls2k0500-spi
-> > >            - const: loongson,ls2k1000-spi
-> > >
-> > > @@ -28,6 +29,9 @@ properties:
-> > >    clocks:
-> > >      maxItems: 1
-> > >
-> > > +  interrupts:
-> > > +    maxItems: 1
-> > > +
-> > >  required:
-> > >    - compatible
-> > >    - reg
-> > > --
-> > > 2.52.0
-> > >
-> > >
->=20
-> --=20
-> Thanks.
-> Binbin
->=20
-
---Uk4lfmB2T3o6oQs+
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8QugAKCRB4tDGHoIJi
-0j3rAQC/UWxmHtgb0d+G/NGlwUuE7H/yhT/QoxU/k7CopFJ7lgEA/XUeEk71nVQj
-SsfP64JiO7WJi+aXxnMQVEgvTPikJgw=
-=RhUv
------END PGP SIGNATURE-----
-
---Uk4lfmB2T3o6oQs+--
+>
+> --
+> Cheers,
+>
+> David
