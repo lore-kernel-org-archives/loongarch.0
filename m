@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118685;
-	b=2uit7dGb9Ui5VflSgw9d0WYpdraHLPpKs6Q9qT5IHEqumuqGGLsi/GIU/J0Hy4db9s+f
-	 MdVfaMDSBDsj0IVkD1VdiSnvPtHYSFvA4jtM6aWqnbGzxCvFxJK6wHsnMb1+Z5gYIydhN
-	 +rm+n57QVK8+r2IslfT/FaSdk7XU/qjqENU5FnNQw130Nd7PXWIC0GERBv0qjXaz5OslV
-	 lDTDUuVJH2WPc/GXuNJyhu7QlPasG2PgqqNQD/VmM9+GZGhxyVYVZ0r9T1o9GLoG8UmYn
-	 VhtDZlOrcRkCOToA8U9T41QE7CEAQUoIRT4oczSsgN91//MxMSnDWxaACToa/7oaA/Q==
+	t=1796118689;
+	b=1Idz0D76286TmvmzysUQ88ROIwub3XwVWVR1aWCHMNuj7uA7T55eldfnEIhSMIiSIFBK
+	 V0JeieKjC/4+9j+xlRukqS+hJKcCEQgFW084uv+x8vvltQd5zwtH/xhnWVPLZpwkOwBqT
+	 EpKOjPeDySrrS+vYIYlNzYwy5tFSY5caCE7OAAdbWxsfIkyNbBJFBR2e8ly6KU2Xy7iKt
+	 eRbdzAsF1Pf8uMaE6Ooz5xklGZoU9jm/MatYEE3w/GpXssEw/r0W0EDyk6dMHJkVNxDcY
+	 65/Z6ZZ5KTGVpgaM3bfwZR5s/5kdpt8KLWWfJBV63yvk93NYSZsUZxvd71bymyqlSGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118689;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vU9CTCvhqlGJ7GMZlQvEpEUoB6YJMF+mQHYBusW5DgI=;
-	b=GNveb7MjQmTlbF6QtJOQgRSF2tVpHJeWxttJjSGclFLKh8+rCpaUDn8xjjlMlBI/rq36
-	 8yKgXL7wfv/l2CLWUDPdOhtWqANTeCRbNMLZ6/tiOL4SukKyui2YGkTUUz45feeJ1qgSH
-	 ixNSHHS4rkaRI2MK84C26n4KrVY12tfEzu63cR+GL+u+57h3C3h6GiWSBhx3L3I/AHcn4
-	 vHTmvFzOTw/7CLdBGQdReBESteLJhTVPqcVndSnB92hHD1B5MQxjuJbPpTAZlj7nvsErj
-	 S7NiNWo3mY7v59ZR0wuo5rZ2r8elUUJUvQVEMAUivIMbUDwmsgAJ05rIjmQ8fqX33Ng==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2iOrCUIj378mJyxyHnqkmZI6s41NJbMX2yVLmntQcE4=;
+	b=vS59i6dr6S7xaGK8+oR2aThO8j9LLxIbLM9ZRJ7PFujC/jGw2L29DmzABAkrX+vllNbk
+	 D6/EYvsK9rbFJ2jGRPyWiZBce8pEOD6D4CFVbRGztIfDu/jfZLI1ZEon803u1u/hOj6ZZ
+	 4NkPfEDYvJBnxLFBtXKcRxl6mr218l/g1Bl7PpvwFPo+ENEHD9yNN3YMsH1GX1qh+iG+6
+	 Uo6YLoArAxb+HwAHCi4CS3QywYgiCuK7L/En1kQuZJ1jwbtZ1OgpHXdlWm6iX/BYJAbKP
+	 ZWrnFyEKxGXyTVIfxn437mfPRensBQ341fNIwtO6WKvoNFVj+LLiwvBEvj7cWEvNeiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="V/87kurY";
-	arc=none smtp.remote-ip=95.215.58.228
-Received: from mta1.migadu.com (out-228.mta1.migadu.com [95.215.58.228])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="KAsC/QzD";
+	arc=none smtp.remote-ip=91.218.175.86
+Received: from mta0.migadu.com (out-86.mta0.migadu.com [91.218.175.86])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B95D606A33C
-	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 09:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B95D606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4916C606A681
+	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 09:51:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4916C606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V/87kurY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KAsC/QzD
 X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=TeG/ragKnEJvXhxl+BMqy8hy77tOW6AmaxiFKHpUWLU=;
+DKIM-Signature: a=rsa-sha256; bh=uUmdahuLxDNRbhHZJ2aVyJ/ZZn+3XnApmgUizSYaQtw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118678; v=1; x=1796723478;
- b=V/87kurYCVmpE6Ql0dEm6UC+dSsrNnu78aoVc0xoT6BHTObCsRPj94qeWkMZCI+Ju8kJ5VR2
- V8PQf02S35AxiG8n5PpfAxp0hCvNWGI95rRgl/11vNTLpA6xJZxkC1LVZsBoT5wKm8sbSP5BozL
- 49nhR3iB1DoxiAYTpZPQAT7s=
+ t=1796118683; v=1; x=1796723483;
+ b=KAsC/QzDME3wdDecT+1fN7naRWH801CAwA56kIULyLcmX1T/H3mNU55/G8V7lxKUapu/enCc
+ duo4DNQmSNZIRM/EtpWGbOfRzafHcI4pimeEZCBxxo5UIXV7yrfqKSjfWfbyNdubzPLFQqLkwiH
+ q3afVMLmPufnMLTnhxWRAoXk=
 X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id e47258469b381997;
-	Tue, 01 Dec 2026 09:51:18 +0000
-X-Mizu-Trace-ID: e47258469b381997
+Received: by smtp.migadu.com with ESMTPS id 94824efedf0a61e2;
+	Tue, 01 Dec 2026 09:51:22 +0000
+X-Mizu-Trace-ID: 94824efedf0a61e2
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -54,10 +55,12 @@ Cc: hengqi.chen@gmail.com,
 	bpf@vger.kernel.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 0/6] LoongArch: BPF: Add private stack, exceptions, large stack and arena support
-Date: Tue,  1 Dec 2026 01:51:00 -0800
-Message-ID: <20261201095106.468000-1-dongtai.guo@linux.dev>
+Subject: [PATCH v4 1/6] LoongArch: BPF: Add support for private stack
+Date: Tue,  1 Dec 2026 01:51:01 -0800
+Message-ID: <20261201095106.468000-2-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201095106.468000-1-dongtai.guo@linux.dev>
+References: <20261201095106.468000-1-dongtai.guo@linux.dev>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -71,108 +74,245 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-This series adds the following features to the LoongArch BPF JIT:
+Currently, the BPF stack of a program always lives on the kernel stack.
+If the JIT supports private stack, the verifier marks a deep tracing or
+struct_ops program with jits_use_priv_stack, so that its BPF stack can
+be moved into a per-CPU allocation to reduce the kernel stack pressure.
 
-  - private stack
-  - 2 KiB of stack for programs, the same as on x86-64 and arm64
-  - exceptions (bpf_throw)
-  - sign-extending loads from arena (BPF_PROBE_MEM32SX)
-  - atomics on arena pointers (BPF_PROBE_ATOMIC)
+Allocate a per-CPU private stack with guard regions to detect overflow
+and underflow, and check the guards in bpf_jit_free(). In the prologue,
+use $r21 to locate the current CPU's private stack and set the BPF frame
+pointer, instead of allocating the BPF stack on the kernel stack.
 
-The series is based on 7.4-rc5 with the following patches applied:
+This is similar to commit 6c17a882d380 ("bpf, arm64: JIT support for
+private stack").
 
-  1. My 1 fix patch:
-     LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
-     https://lore.kernel.org/loongarch/20261118071444.10258-1-dongtai.guo@linux.dev/
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
+---
+ arch/loongarch/net/bpf_jit.c | 111 ++++++++++++++++++++++++++++++++++-
+ arch/loongarch/net/bpf_jit.h |   1 +
+ 2 files changed, 109 insertions(+), 3 deletions(-)
 
-  2. Tiezhu's 1 optimization patch:
-     LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
-     https://lore.kernel.org/loongarch/20261118081201.10498-1-yangtiezhu@loongson.cn/
-
-  3. Tiezhu's 4 feature patches:
-     LoongArch: BPF: Support instructions array, indirect jumps and calls
-     https://lore.kernel.org/loongarch/20261123043907.20225-1-yangtiezhu@loongson.cn/
-
-"LoongArch: BPF: Allow programs 2 KiB of stack" needs the stptr fix:
-stack stores beyond the signed 12-bit offset range use stptr.{w/d}.
-
-With this series, the following tests passed on a Loongson-3C6000:
-
-  $ sudo ./test_progs -t exceptions
-  Summary: 1/119 PASSED, 0 SKIPPED, 0/0 FAILED
-
-  $ sudo ./test_progs -a verifier_large_stack
-  Summary: 1/17 PASSED, 1 SKIPPED, 0/0 FAILED
-
-  $ sudo ./test_progs -t tailcalls
-  Summary: 1/43 PASSED, 0 SKIPPED, 0/0 FAILED
-
-  $ sudo ./test_progs -t struct_ops_private_stack
-  Summary: 1/4 PASSED, 0 SKIPPED, 0/0 FAILED
-
-  $ sudo ./test_progs -t verifier_ldsx | tail -1
-  Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
-
-  $ sudo ./test_progs -t arena_atomics | tail -1
-  Summary: 1/11 PASSED, 0 SKIPPED, 0/0 FAILED
-
-  $ sudo ./test_progs -t libarena | tail -1
-  Summary: 2/43 PASSED, 0 SKIPPED, 0/0 FAILED
-
-The skipped verifier_large_stack test only runs without large stack
-support.
-
-libarena also needs commit 27f2cf406a35 ("selftests/bpf: libarena: Raise
-arena spinlock CPU limits") from bpf-next, since CONFIG_NR_CPUS is 2048
-by default on LoongArch.
-
-The struct_ops_private_stack, arena_atomics load-acquire/store-release
-and libarena parallel tests, the arena tests in verifier_ldsx and the
-"private stack: two frames of 2048 bytes" test in verifier_large_stack
-are not enabled for LoongArch in mainline yet. They were enabled locally
-for these runs, and the selftests patches will go to bpf-next once this
-series is merged.
-
-Changes since v3:
-  - Move "Allow programs 2 KiB of stack" before "Add support for
-    exceptions", so that the exception frame changes are added only
-    once in jit_save_area_size() (Tiezhu).
-  - Patch 3: save and restore $s7 and $s8 for the exception boundary
-    and callback programs, since bpf_throw() skips the epilogues of the
-    C functions it unwinds (Sashiko).
-  - New patch 5: consolidate the five zero-extensions of src in
-    emit_atomic_rmw() into one, as a no-op preparation for patch 6
-    (Tiezhu).
-  - Patch 6: keep only the arena atomics changes.
-  - Test the arena atomics with LAMCAS and SCQ reported by the CPU under
-    KVM, instead of forcing them on in cpu_probe_common().
-  - Rebase onto 7.4-rc5.
-
-v3: https://lore.kernel.org/loongarch/20261126034048.7370-1-dongtai.guo@linux.dev/
-v2: https://lore.kernel.org/loongarch/20260702022322.51033-1-dongtai.guo@linux.dev/
-
-George Guo (6):
-  LoongArch: BPF: Add support for private stack
-  LoongArch: BPF: Allow programs 2 KiB of stack
-  LoongArch: BPF: Add support for exceptions
-  LoongArch: BPF: Add support for signed arena loads
-  LoongArch: BPF: Consolidate zero-extension in emit_atomic_rmw()
-  LoongArch: BPF: Add support for arena atomics
-
- Documentation/bpf/bpf_design_QA.rst |  13 +-
- arch/loongarch/include/asm/inst.h   |   4 +
- arch/loongarch/net/bpf_jit.c        | 421 ++++++++++++++++++++++++----
- arch/loongarch/net/bpf_jit.h        |   1 +
- 4 files changed, 386 insertions(+), 53 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-prerequisite-patch-id: ee451ad20d651112f42e66d7ba6fa4242b124fb4
-prerequisite-patch-id: 403cb992a7f660379bedce79e3068f1bc6facf05
-prerequisite-patch-id: 221fa3fc56a55b9a7462ae7b21330a660240c8d2
-prerequisite-patch-id: 08e033b51cefbf1d41f2e5325d591ff900ab81ef
-prerequisite-patch-id: ffd6050832069f626c1f55492f0a1898137f6aa4
-prerequisite-patch-id: 25f0b3ea5219dfd0676bdf22466453f2bf5dd5ea
+diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
+index 567729921d6d..3ff15b64925f 100644
+--- a/arch/loongarch/net/bpf_jit.c
++++ b/arch/loongarch/net/bpf_jit.c
+@@ -30,6 +30,10 @@
+ #define REG_ARENA	LOONGARCH_GPR_S6 /* For storing arena_vm_start */
+ #define BPF_TAIL_CALL_CNT_PTR_STACK_OFF(stack) (round_up(stack, 16) - 80)
+ 
++/* Memory size/value to protect private stack overflow/underflow */
++#define PRIV_STACK_GUARD_SZ	16
++#define PRIV_STACK_GUARD_VAL	0xEB9F12345678eb9fULL
++
+ static const int regmap[] = {
+ 	/* return value from in-kernel function, and exit value for eBPF program */
+ 	[BPF_REG_0] = LOONGARCH_GPR_A5,
+@@ -50,6 +54,15 @@ static const int regmap[] = {
+ 	[BPF_REG_AX] = LOONGARCH_GPR_T0,
+ };
+ 
++static void emit_percpu_ptr(struct jit_ctx *ctx, u8 dst, void __percpu *ptr)
++{
++	move_imm(ctx, dst, (__force long)ptr);
++#ifdef CONFIG_SMP
++	/* dst += __my_cpu_offset, held in $r21 */
++	emit_insn(ctx, addd, dst, dst, LOONGARCH_GPR_U0);
++#endif
++}
++
+ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx, int *store_offset)
+ {
+ 	const struct bpf_prog *prog = ctx->prog;
+@@ -133,7 +146,14 @@ static void build_prologue(struct jit_ctx *ctx)
+ 		stack_adjust += sizeof(long);
+ 
+ 	stack_adjust = round_up(stack_adjust, 16);
+-	stack_adjust += bpf_stack_adjust;
++
++	/*
++	 * When a private stack is used the BPF stack lives in a per-CPU
++	 * allocation rather than on the kernel stack, so only the non-BPF
++	 * part is reserved here.
++	 */
++	if (!ctx->priv_sp_used)
++		stack_adjust += bpf_stack_adjust;
+ 
+ 	/*
+ 	 * Save the original return address to a temporary register to prevent
+@@ -188,8 +208,16 @@ static void build_prologue(struct jit_ctx *ctx)
+ 
+ 	emit_insn(ctx, addid, LOONGARCH_GPR_FP, LOONGARCH_GPR_SP, stack_adjust);
+ 
+-	if (bpf_stack_adjust)
++	if (ctx->priv_sp_used) {
++		/* Point the BPF frame pointer at the top of this CPU's private stack */
++		void __percpu *priv_stack_ptr;
++
++		priv_stack_ptr = prog->aux->priv_stack_ptr + PRIV_STACK_GUARD_SZ;
++		emit_percpu_ptr(ctx, regmap[BPF_REG_FP], priv_stack_ptr);
++		emit_insn(ctx, addid, regmap[BPF_REG_FP], regmap[BPF_REG_FP], bpf_stack_adjust);
++	} else if (bpf_stack_adjust) {
+ 		emit_insn(ctx, addid, regmap[BPF_REG_FP], LOONGARCH_GPR_SP, bpf_stack_adjust);
++	}
+ 
+ 	ctx->stack_size = stack_adjust;
+ 
+@@ -2280,6 +2308,39 @@ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 	return ret < 0 ? ret : ret * LOONGARCH_INSN_SIZE;
+ }
+ 
++static void priv_stack_init_guard(void __percpu *priv_stack_ptr, int alloc_size)
++{
++	int cpu, underflow_idx = (alloc_size - PRIV_STACK_GUARD_SZ) >> 3;
++	u64 *stack_ptr;
++
++	for_each_possible_cpu(cpu) {
++		stack_ptr = per_cpu_ptr(priv_stack_ptr, cpu);
++		stack_ptr[0] = PRIV_STACK_GUARD_VAL;
++		stack_ptr[1] = PRIV_STACK_GUARD_VAL;
++		stack_ptr[underflow_idx] = PRIV_STACK_GUARD_VAL;
++		stack_ptr[underflow_idx + 1] = PRIV_STACK_GUARD_VAL;
++	}
++}
++
++static void priv_stack_check_guard(void __percpu *priv_stack_ptr, int alloc_size,
++				   struct bpf_prog *prog)
++{
++	int cpu, underflow_idx = (alloc_size - PRIV_STACK_GUARD_SZ) >> 3;
++	u64 *stack_ptr;
++
++	for_each_possible_cpu(cpu) {
++		stack_ptr = per_cpu_ptr(priv_stack_ptr, cpu);
++		if (stack_ptr[0] != PRIV_STACK_GUARD_VAL ||
++		    stack_ptr[1] != PRIV_STACK_GUARD_VAL ||
++		    stack_ptr[underflow_idx] != PRIV_STACK_GUARD_VAL ||
++		    stack_ptr[underflow_idx + 1] != PRIV_STACK_GUARD_VAL) {
++			pr_err("BPF private stack overflow/underflow detected for prog %s\n",
++			       bpf_jit_get_prog_name(prog));
++			break;
++		}
++	}
++}
++
+ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_prog *prog)
+ {
+ 	bool extra_pass = false;
+@@ -2288,7 +2349,9 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	struct jit_ctx ctx;
+ 	struct jit_data *jit_data;
+ 	struct bpf_binary_header *header;
+-	struct bpf_binary_header *ro_header;
++	struct bpf_binary_header *ro_header = NULL;
++	void __percpu *priv_stack_ptr = NULL;
++	int priv_stack_alloc_sz;
+ 
+ 	/*
+ 	 * If BPF JIT was not enabled then we must fall back to
+@@ -2304,6 +2367,22 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 			return prog;
+ 		prog->aux->jit_data = jit_data;
+ 	}
++	priv_stack_ptr = prog->aux->priv_stack_ptr;
++	if (!priv_stack_ptr && prog->aux->jits_use_priv_stack) {
++		/*
++		 * Allocate the actual private stack: the verifier-calculated
++		 * stack size plus two guard regions to detect overflow and
++		 * underflow.
++		 */
++		priv_stack_alloc_sz = round_up(prog->aux->stack_depth, 16) +
++				      2 * PRIV_STACK_GUARD_SZ;
++		priv_stack_ptr = __alloc_percpu_gfp(priv_stack_alloc_sz, 16, GFP_KERNEL);
++		if (!priv_stack_ptr)
++			goto out_priv_stack;
++
++		priv_stack_init_guard(priv_stack_ptr, priv_stack_alloc_sz);
++		prog->aux->priv_stack_ptr = priv_stack_ptr;
++	}
+ 	if (jit_data->ctx.offset) {
+ 		ctx = jit_data->ctx;
+ 		ro_header = jit_data->ro_header;
+@@ -2321,6 +2400,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 		ctx.arena_vm_start = bpf_arena_get_kern_vm_start(prog->aux->arena);
+ 		ctx.user_vm_start = bpf_arena_get_user_vm_start(prog->aux->arena);
+ 	}
++	ctx.priv_sp_used = priv_stack_ptr ? true : false;
+ 
+ 	ctx.offset = kvzalloc_objs(u32, prog->len + 1);
+ 	if (ctx.offset == NULL)
+@@ -2422,7 +2502,17 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 		bpf_prog_update_insn_ptrs(prog, ctx.offset, ctx.ro_image);
+ 
+ out_offset:
++		/*
++		 * A NULL ro_header here means the JIT failed, so release the
++		 * private stack that was allocated above; on success the
++		 * program keeps it until bpf_jit_free().
++		 */
++		if (!ro_header && priv_stack_ptr) {
++			free_percpu(priv_stack_ptr);
++			prog->aux->priv_stack_ptr = NULL;
++		}
+ 		kvfree(ctx.offset);
++out_priv_stack:
+ 		kfree(jit_data);
+ 		prog->aux->jit_data = NULL;
+ 	}
+@@ -2439,6 +2529,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	if (header) {
+ 		bpf_arch_text_copy(&ro_header->size, &header->size, sizeof(header->size));
+ 		bpf_jit_binary_pack_free(ro_header, header);
++		ro_header = NULL;
+ 	}
+ 	goto out_offset;
+ }
+@@ -2448,6 +2539,8 @@ void bpf_jit_free(struct bpf_prog *prog)
+ 	if (prog->jited) {
+ 		struct jit_data *jit_data = prog->aux->jit_data;
+ 		struct bpf_binary_header *hdr;
++		void __percpu *priv_stack_ptr;
++		int priv_stack_alloc_sz;
+ 
+ 		/*
+ 		 * If we fail the final pass of JIT (from jit_subprogs), the
+@@ -2461,6 +2554,13 @@ void bpf_jit_free(struct bpf_prog *prog)
+ 		}
+ 		hdr = bpf_jit_binary_pack_hdr(prog);
+ 		bpf_jit_binary_pack_free(hdr, NULL);
++		priv_stack_ptr = prog->aux->priv_stack_ptr;
++		if (priv_stack_ptr) {
++			priv_stack_alloc_sz = round_up(prog->aux->stack_depth, 16) +
++					      2 * PRIV_STACK_GUARD_SZ;
++			priv_stack_check_guard(priv_stack_ptr, priv_stack_alloc_sz, prog);
++			free_percpu(prog->aux->priv_stack_ptr);
++		}
+ 		WARN_ON_ONCE(!bpf_prog_kallsyms_verify_off(prog));
+ 	}
+ 
+@@ -2544,6 +2644,11 @@ bool bpf_jit_supports_ptr_xchg(void)
+ 	return true;
+ }
+ 
++bool bpf_jit_supports_private_stack(void)
++{
++	return true;
++}
++
+ /* Indicate the JIT backend supports mixing bpf2bpf and tailcalls. */
+ bool bpf_jit_supports_subprog_tailcalls(void)
+ {
+diff --git a/arch/loongarch/net/bpf_jit.h b/arch/loongarch/net/bpf_jit.h
+index 777c76112d95..bd11ca8fec53 100644
+--- a/arch/loongarch/net/bpf_jit.h
++++ b/arch/loongarch/net/bpf_jit.h
+@@ -22,6 +22,7 @@ struct jit_ctx {
+ 	u32 stack_size;
+ 	u64 arena_vm_start;
+ 	u64 user_vm_start;
++	bool priv_sp_used;
+ };
+ 
+ struct jit_data {
 -- 
 2.53.0
 
