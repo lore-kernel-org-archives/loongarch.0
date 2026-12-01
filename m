@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143749;
-	b=C/7EyxjxRjT1MYRCG0Ex+djVTM8Jn0oN75Bv3TcNIwcZmwptNSyN4VIoRsCQUwtryIPo
-	 MT8BZ5C18AoR4tbRTvqBXuOWohNFYU8pwzDp7JlvFHtJf6tiJCvgBh8vnubdNd6CXHBIH
-	 xyu8lkuSWl3SpC1QxpfM1cotIX67BOebU/lJZLVP4HPZ42w26OvUGvKkjDauoWj3rDE0I
-	 NfLAs0N+U9Y6KL2Ou0cCCawuCw33bu7pS3cjSkbHwqDKTzXkwg1Jdya3OFV++F0xNb74Y
-	 rE9liu+Rh8kiZ0dlltb/tDtKAUMwOJg+pdft5nWi96Wa8gOxjaSh7vQ5QBau2D4vNSw==
+	t=1796143959;
+	b=s8lBCZSJ2W45xwX/Hs52CiSGXEQL793q62dfBZ/hgdOqPW67v4afTEUJqAN6sha5R5tF
+	 6dGimoxCpvRNnDnIzI/f8wrV0iMdHEpinVuh6v6Uf04n34UVGXtqnCtg8VAa2qD2acCel
+	 RntvlWO1NohQ6qvepBidYfrK3HEdG02Ef2iscXFqY/35fbm/7i1g2b+txLIx4XMPlvkq1
+	 Cc578oAEZlQN1hr8UXzNDkep06xfCVmrB8oWdCBj7GkliCXheVZ2YCIRftNGePD7X8FpA
+	 YLN26pNy9IfNgV4BqVXzHvcKzLXNxoI78Ub8Ijwu7GB84NuplXdKc3YTk7xAUpn1ZVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143959;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=ezD7iHPI6egYn2zIK9m+Ltj5YWBoJQg64zchsO6wZ+k=;
-	b=1Kyq7HebG6leZv+NnEDr544ybAM/62U9T+x6l1dQY2IJ5l20FJs4b1dshyAehOBfCSYc
-	 1HaQaIF2V904AJQ3kt+ez3psEkyeOl03ZKxODT/h3Tum7S9dIxdtKROUS0cWytAT9nJow
-	 eYpawoZAIU+vYtf2MR+I0GGRbbK//HlM+TU+tuKAF/uw1tMJ+ZkMg2VASQgyCdKSQFmeS
-	 SAr6iDgttFrNCZs+FiuCteCI383flbXidLLzhkaJILr7wAlWzf/ycAbOentW/XGlOHHOM
-	 XO1UlPoY4p3tyKPBX5k61Ru+J5dTS7IIsLUFyp0A3mM74jNCOvOrmfn90I03nU4iQTg==
+	bh=6zbzMn6tEP9uH5mqIa+UrPeiZ3PPtUBC4Jy76iOANow=;
+	b=MRrLEADvigMCOY5FFj6cLs7+VDMsf70apT8SC4D3iZGmGPqgvpz5lTRFsBeBxkYDWR6P
+	 wRuZ2KzPuU5FEcy1T9+x65NOio0TKuVy6dBfKFqnIIzPofuVwMCL4OoW94xA9bPUV9fa3
+	 PMl+Zo5MFxmoPxgRQtRHmHL/HboWhFUUoG+JAeSctEZitxbfBa3mk+HAq0+W+dRwVzFam
+	 dXLHruU/kZUI2gQElCaxPMS6SmVCGDy6dAJTEuriuaP5QmztfVfC76ONvRslAvRmzces3
+	 l3EHg4QsNVkvyail203qhiJgAiNS67nLYHQzl8hVdFRhfHsxseI9XVzPH2HIk03UmoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q34jO64c;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Op7d6MUB;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5ADCC606A322
-	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 16:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADCC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6853F606A320
+	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 16:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6853F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q34jO64c
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Op7d6MUB
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C9E3719F0;
-	Tue,  1 Dec 2026 08:49:05 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B2EAB497;
+	Tue,  1 Dec 2026 08:52:35 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1319B3F86F;
-	Tue,  1 Dec 2026 08:49:01 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1CCB83F86F;
+	Tue,  1 Dec 2026 08:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796143748; bh=Puzsh3vA1l/TDN1MUa7oGbBgUI+wtcPTwleRFmSyhE8=;
+	t=1796143948; bh=ZQ8CMaf7E2WUVrxmKgyTZSri60VWUJpdhpYZwB6abeE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=q34jO64cyCD1vHQnFzQaOi++EvjLlAHwwHdyJ5h1P/1lGjqq8tVcoEEyTJASx+S6e
-	 EAi8LezbQFW+pbLFXYz3Phhn/gTPxz8P8xPAHFH5w6Q5Czw7oe8Wd6UMpp/fNpEmFu
-	 4po5p+N6cCv3MgOmnDJsEprVsV9s3Ou1Fqkgb9v0=
-Date: Tue, 1 Dec 2026 16:48:59 +0000
+	b=Op7d6MUBQoYn6YDSPy2EXeHtYf07WjCAdraoGuXsu3xI/i4SD7LRe/6+HTjGcb4x5
+	 vr9uH0gKIz+Ysxsptj33d/Uf/m0WUZYY0HwfuWyK/a3HUjO7IYx0zS6CjoSt5epit7
+	 tQ+5eo4+2Xsh2imczA5I2CHmDjLDOr4/sa07KjLU=
+Date: Tue, 1 Dec 2026 16:52:19 +0000
 From: Yeoreum Yun <yeoreum.yun@arm.com>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
@@ -81,13 +81,13 @@ Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
 	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
 	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
 	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw76e57W80dV15AJ@e129823.arm.com>
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH v3 07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for
+ folded page tables
+Message-ID: <aw77Q1xg8YYTs33J@e129823.arm.com>
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
- <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+ <20261130-dummy_ptxp3-v3-7-456081a8ed0e@arm.com>
+ <5466bb7e-d6d0-4a87-8b3e-e5532117a983@kernel.org>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -99,42 +99,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+In-Reply-To: <5466bb7e-d6d0-4a87-8b3e-e5532117a983@kernel.org>
 
-On Tue, Dec 01, 2026 at 12:21:46PM +0100, David Hildenbrand (Arm) wrote:
+On Tue, Dec 01, 2026 at 01:03:49PM +0100, David Hildenbrand (Arm) wrote:
 > On 11/30/26 18:18, Yeoreum Yun wrote:
 > > From: "David Hildenbrand (Arm)" <david@kernel.org>
-> 
-> We should adjust the title to
-> 
-> 
-> mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
-> 
 > > 
-> > The default helpers fallback to pud_offset(), passing a pointer to the
-> > stack value.
+> > Define (pgd|p4d|pud)_leaf(), hard-coding it to "false". Note
+> > that it's missed to define pud_leaf() before, allowing architectures to
+> > unknowingly overwrite it.
 > > 
-> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> > pointer to the stack value like the default handlers would.
+> > Still use static inline functions (type checking), and while at it, just
+> > use "bool" as a return value.
 > > 
-> > With this patch, Drop the arm64 custom variant that did that. As it documents:
-> 
-> s/Drop/drop/
-> 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > ---
+> >  include/asm-generic/pgtable-nop4d.h | 3 +++
+> >  include/asm-generic/pgtable-nopmd.h | 3 ++-
+> >  include/asm-generic/pgtable-nopud.h | 3 +++
+> >  3 files changed, 8 insertions(+), 1 deletion(-)
 > > 
-> > 	Note: reusing the original pointer means that it may be
-> > 	dereferenced the same (live) page-table entry multiple times.
-> > 	This is safe because it is still only loaded once in the
-> > 	context of each level and the CPU guarantees same-address
-> > 	read-after-read ordering.
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index 9a912545a7b92..019c3f074b771 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -22,6 +22,9 @@ static inline int pgd_none(pgd_t pgd)		{ return 0; }
+> >  static inline int pgd_bad(pgd_t pgd)		{ return 0; }
+> >  static inline int pgd_present(pgd_t pgd)	{ return 1; }
+> >  static inline void pgd_clear(pgd_t *pgd)	{ }
+> > +static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+> > +#define pgd_leaf pgd_leaf
+> > +#define p4d_ERROR(p4d)				(pgd_ERROR((p4d).pgd))
 > 
-> That's not the actual comment we had in there ;)
-> 
-> 
-> All things I can fix up.
+> I think p4d_ERROR etc is gone now, so we should drop all of them in this patch.
 
-Thanks!
+Thanks. I'll drop them.
 
 -- 
 Sincerely,
