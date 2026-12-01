@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083516;
-	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
-	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
-	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
-	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
-	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
+	t=1796088596;
+	b=gPeyLW4vzh8TXAVRK2w+SmOkEq/kKCF4DuEFtB8EL6FBGu5sRTPjXrHX2J2NeZRGZSGm
+	 gR82UK6tqdAuJffuembIUw6Jzw43aANhhOkiIHduXU5BZXt/MuB63jbmd3knvK7c9OUQ1
+	 cJ2qsHm2NRA1qFpGGZYVaa4oPKz4duKibRwpDKwZTdHuB/lX/iVjSsClzO0EOlRdVb5+8
+	 SyES6c6TfjZiJ14f8bXkOEr7BNYxlTKVr/morWKQKTlro1HJrv9M9G3LCkmAvMfu6kyqX
+	 H/cdhbV7NaS40fYChhui76fQ8PWtJE2MgHKvU6KpxvRwyklIbKfoYq7QBZwJbuTA/JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
-	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
-	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
-	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
-	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
-	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088596;
+	h=DMARC-Filter:Received:Received:Subject:From:To:Cc:References:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=TbJiX8vrOPSu50O6UFI+/suCFy1l5yUlJU2aMApvNMA=;
+	b=QmZNq24UBWdGz8z3SXIhIgkzxb1c585C9sRRiB58o41ZB7a/UR3NkgQQIC2s2uaeHITi
+	 Rdi/4xed2Vah+5rJj36/d8uVsmLSaO6fHxNJLOMsmwPMv/9w625NVA/BQIchpHjS/PPnX
+	 6KMTAnq9Ta650NlP0pKlXCvjLMExA2g1Ugf7KVpKmWz/lSjJFN/Rf3iLHth6aDTLWul3J
+	 Cp3EF0AfKk+S8AExMSLGePxIJy1sTK52JCJmbDHEmjzZ/zkD4hSIsR1BRZnq4ebifmORa
+	 dADUEtdqp/InxJsr1NaloYmeEuT0Kqp3Fh+D97cdVquyQdsZQxOSxdcNamXO8aM4iUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
-	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
-	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796083515;
-	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
-	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
-	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
-Date: Mon, 30 Nov 2026 16:05:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
- <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
- Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
- <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
- <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
- <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
- <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
- <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
- <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
- <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
- Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
- Bonn <jonas@southpole.se>, Stefan Kristiansson
- <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
- <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
- in compile-time folded pgtable
-Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2767A606A338
+	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 01:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2767A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8BxrtIMIw5rhoAkAA--.37486S3;
+	Tue, 01 Dec 2026 09:29:48 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJCxf88JIw5rS2Q4AA--.47682S2;
+	Tue, 01 Dec 2026 09:29:45 +0800 (CST)
+Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected failures
+ on unsupported hardware
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261116035907.4215-1-yangtiezhu@loongson.cn>
+Message-ID: <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
+Date: Tue, 1 Dec 2026 09:29:45 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -82,42 +56,54 @@ List-Subscribe: <mailto:loongarch+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+In-Reply-To: <20261116035907.4215-1-yangtiezhu@loongson.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJCxf88JIw5rS2Q4AA--.47682S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrZF4UWw15Zw17Wry7WFyDArc_yoWDuFXE9w
+	48t34kXFWkAFyayF1jg3Z5AFWkCw4rZryUtryDW343Jw15ZF15WF4kAryFva48WrZ3tr9I
+	vFs5Aasakr4UWosvyTuYvTs0mTUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbxxYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+	JVW8Jr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4
+	xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v2
+	6r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1cAE67
+	vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
+	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
+	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
+	xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
+	1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU70PfDUUU
+	U
 
-On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
-
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+On 11/16/26 11:59 AM, Tiezhu Yang wrote:
+> v3:
+>    - Introduce SKIP_TESTS() as a generic utility to avoid fragile
+>      hardcoded string arrays in test runners.
+>    - Add missing Fixes tag to the fexit_bpf2bpf alignment fix patch.
+>    - Add a new patch (PATCH 4) to handle another unaligned access
+>      failure encountered in jit_insns/tail_call.
 > 
+> Tiezhu Yang (4):
+>    selftests/bpf: Add SKIP_TESTS() helper for test_loader
+>    selftests/bpf: Skip jit_insns_arena tests if not supported
+>    selftests/bpf: Fix unaligned access failure in fexit_bpf2bpf
+>    selftests/bpf: Allow unaligned access in jit_insns/tail_call
+> 
+>   tools/testing/selftests/bpf/prog_tests/jit_insns.c  | 7 ++++++-
+>   tools/testing/selftests/bpf/progs/fexit_bpf2bpf.c   | 1 +
+>   tools/testing/selftests/bpf/progs/test_pkt_access.c | 1 +
+>   tools/testing/selftests/bpf/test_loader.c           | 5 +++++
+>   tools/testing/selftests/bpf/test_progs.h            | 8 ++++++++
+>   5 files changed, 21 insertions(+), 1 deletion(-)
 
-lazy drive-by comment:
+A gentle ping on this series. Any comments?
 
->  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
->  arch/arm/include/asm/page-nommu.h           |  4 +-
->  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
->  arch/arm/include/asm/pgtable.h              |  2 -
->  arch/arm64/include/asm/pgtable.h            | 23 --------
->  arch/loongarch/include/asm/pgtable.h        |  2 +
->  arch/loongarch/kvm/mmu.c                    | 20 ++++---
->  arch/mips/include/asm/pgtable.h             |  2 +
->  arch/openrisc/include/asm/pgtable.h         |  3 --
->  arch/riscv/kvm/mmu.c                        | 20 ++++---
->  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
->  arch/x86/include/asm/pgtable.h              | 14 +++++
->  arch/x86/kernel/cpu/common.c                |  2 +-
->  arch/x86/kernel/machine_kexec_64.c          |  2 +-
->  arch/x86/mm/dump_pagetables.c               | 18 ++++---
->  arch/x86/mm/init.c                          |  2 +-
->  arch/x86/mm/pat/set_memory.c                |  6 +--
->  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
->  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
->  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
->  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
->  21 files changed, 369 insertions(+), 140 deletions(-)
+Thanks,
+Tiezhu
 
-afaict, this series is an unquantified speed/.text improvement?  That's
-a lot of churn!  What actual benefit are we getting from it?
