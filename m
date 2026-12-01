@@ -1,47 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147469;
-	b=p0t6g75bLm9qOdgt8dL3WYQgZQM3iBejQ6ZCYkLYvpJD9Cu83Ou/mLE/ys+eR5Dwb3w+
-	 /jS394VVUde2IWCjSANwlXsTWwLgPvyuuGXYcPwngTMVNyJdoNelioIGA+HYPQtZ+sbU0
-	 REcDJ9hQSiUdZ7L6yN0YX1XsTLXMDJmP/kEXMP8e+RwrH6T2ZvOWFL4TJqfhVZp3YeNnW
-	 VuvLSa7T5TpbJ4A1ng0tyKdJ2fgdMcKMXTowxcOVahjbtAXnzEhhPrQvnmd65sT5omWfD
-	 vz5TT2q3Csgj1cc9qdN0xO4aLYKq7nHxedKd18+X44wnBb7MPUCkUoQ0DD0GEKmPL/g==
+	t=1796149439;
+	b=b3doi2HPNP36I8YNOMm/ki4EHNz1gF/2a8wes43w066dh7DlYGfdhAsk2IEvCkOeyUyN
+	 eVPetPQxWFLZEqG0oZuFxKNS75qMIZlp05K2UIfBjHXKcxTFmszXA2vmT243WSeiANC5P
+	 +DqudiPcVfYL/l0cvwoEZsdjE31DETTzLqABEz5//23QtPNbOxIIM71Bgh+v3/LW8gUVI
+	 rIXvEunmNL7PaZZnO9b3WCk6u0YXQFXkrRwZ3mthMFYQfjPeYs8MxrTao5/5Ma0vWMA4I
+	 HtYwoJ/dAATUZ8bWR4KKnSvLqbfuhtE+FiWKqgdK8yGfHUTVXGpNu44DkeVJZB01oWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147469;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
-	b=ahFW+JzgSmXzwQ/9m17M4Y2KlvvluO8NSdFs7w2ONj3WqlTZrddtKpQZVHeCuHAEueAq
-	 4SbrBJAyUCcbUhSzR8utNypSeRD9GzsBSVRnFWA/hxTcERZR/Rsqp8UEHR+ajURBVZxKa
-	 JfyRcHkhhW34P0L8s1EXX98NqZN2bA4mwPd0iRL26pM8YanSD7pBPu2K1Gh+cdqsInH3q
-	 y0VNT0gAgDQO31MkyJQLeOQVEUf3NuZArbs0UF2D0ow3MFnVVuWAgE2zkhWZE3N40XFyu
-	 glBa8eLC4jS3EHo3mSqoy0e6dQKlrL6vTiyw0gYSNMUaUE4w/MiWnYVTRMk+lBz+yVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149439;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vkusZjluEsURSn9+YPgke1H+PLhM154iHouqA3zu7Ck=;
+	b=TluT1clUDeCZJCYHMrLOyocuno/VQyy/AMknAgBT9HQmnqLvCDDeJqFFZRWzdojClFvP
+	 lkUtYHAXTpnfIJLuVXjtKtR99IbQYzNWFxdSdE5MWbkMq0g6XQeHzlNS7AhIsBoy41gYC
+	 O1EPL+F+8F2kGvaron49RTTLuQdIwVKCqFzV5TrT3BixCDnOfCo80brRhOx6Sr1TwCn47
+	 ifoxmDojNXgkjW66s6pX767zgMsTSWYtbQRjh2Vw+ZCqqk/XaSDbfQfGjNcZqTpavVUVV
+	 0Y3bf18yicc66aIayNEtCtDnFMM5QCO1wpNfYQSQlFYDQ9rrJg1K71c1ePpCTwK8zGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQF0+IO8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E34606A31A;
-	Tue,  1 Dec 2026 17:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0779606A329;
+	Tue,  1 Dec 2026 18:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412641F000C1;
-	Tue,  1 Dec 2026 17:50:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQF0+IO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABBD1F00893;
+	Tue,  1 Dec 2026 18:23:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147468;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZSidkZAZrw7ugj0flvxo9xTivQTTJI4V8v5HgQ37ZDw54kJXZYcuJlfSKNOLCoBam
-	 XOEzz4FAzI5CwhW5H8bk5vGX3DrDPFkM4COxgLkTabuLvLS73IlcyOB7bGVi271ACw
-	 +4l+RQ7+xMvq4aDbPMsN7JCKuL6vwdiKTrgRk3krJj2dllcMxPMeG1g9bnNZfRolQx
-	 NsowC295UJN66IThyhpJQgsZbhzffUpQG330G5aBMkfD6qJnp6/4g6h1JxrrYjrYjJ
-	 wzMa1dJmh2+uieXoFBGpczbMbuR8Bw8OW0htj8A/G31Rb4DrQaBspqrXwqcuGsN3qQ
-	 Wil15qgn+ulAg==
-Message-ID: <2e59f6bf-d24c-481f-bf06-3065c4cb51d8@kernel.org>
-Date: Tue, 1 Dec 2026 18:50:49 +0100
+	s=k20260515; t=1796149439;
+	bh=vkusZjluEsURSn9+YPgke1H+PLhM154iHouqA3zu7Ck=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aQF0+IO8AJ/zi+KM62qCv75dwSdBnn4dH/faMo/m10c0g/Oh3NyYEHqz6a/4+qX+z
+	 f+wMb0DOgFaCD5UYx5sH22BquG+NzWvPCCU5d8Vw6Gam8dM08WXbMRMGFrO9R2xwim
+	 cgQtDaV0NmVVcANp1/3Nah4yLxfgcF1HK88wkBxUQmOeqEugK/Yl97NsHJfv+jPLaA
+	 ZmctGw0OEqXD8jIMtkxieYURLTLCix1Hkj5g3eqelxI4TwaHpjDp/i7+Z05+fzOkDT
+	 mSGcwkDIr/BjI3sly5SXlrsbD3JoG35jFsKG5RVxx+Romi026Llulle/vci5UTbN75
+	 5MD2nKBgFYc1A==
+Date: Tue, 1 Dec 2026 18:23:54 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Binbin Zhou <zhoubb.aaron@gmail.com>
+Cc: Binbin Zhou <zhoubinbin@loongson.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
+	Bingxiong Li <libingxiong@loongson.cn>
+Subject: Re: [PATCH v2 1/5] spi: dt-bindings: loongson,ls2k-spi: Document
+ loongson,ls2k0300-spi compatible
+Message-ID: <20261201-undesired-cold-382306db57af@spud>
+References: <cover.1796005812.git.zhoubinbin@loongson.cn>
+ <2e9e45a031c4b65e36756cfdf0e575b46ccb34ea.1796005812.git.zhoubinbin@loongson.cn>
+ <20261130-rocket-broken-44afed17c091@spud>
+ <CAMpQs4L-MO==Dh0PWx6MOO5xfNqU+KYAKXDYDVhD4dXAccQhLA@mail.gmail.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -51,106 +67,111 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Muhammad Usama Anjum <usama.anjum@arm.com>,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Uk4lfmB2T3o6oQs+"
+Content-Disposition: inline
+In-Reply-To: <CAMpQs4L-MO==Dh0PWx6MOO5xfNqU+KYAKXDYDVhD4dXAccQhLA@mail.gmail.com>
 
-On 12/1/26 18:07, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
+--Uk4lfmB2T3o6oQs+
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I just sent out Sashiko stuff. You sent out v4 just before the embargo ended,
-should have checked there.
+On Tue, Dec 01, 2026 at 10:57:22AM +0800, Binbin Zhou wrote:
+> Hi Conor:
+>=20
+> On Tue, Dec 1, 2026 at 1:53=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
+ote:
+> >
+> > On Mon, Nov 30, 2026 at 10:33:00AM +0800, Binbin Zhou wrote:
+> > > The SPI flash controller on Loongson-2K0300 shares the same register
+> > > layout and functionality as the one on Loongson-2K1000. Add a dedicat=
+ed
+> > > compatible string `loongson,ls2k0300-spi` with
+> > > `loongson,ls2k1000-spi` as fallback to allow proper DT binding.
+> > >
+> >
+> > > Also add an optional interrupts property, now that the driver supports
+> > > interrupt-driven transfers in addition to polling.
+> >
+> > Driver has no relevance to whether or not the hardware can do it, so the
+> > explanation should use that as a basis.
+> >
+> > I assume 2k1000, 2k0500 and 2k0300 all support interrupts?
+>=20
+> Yes, the SPI controller hardware on all three SoCs (2K1000, 2K0500, and
+> 2K0300) support interrupts.
+>=20
+> Actually, adding `interrupts` is something that was missed in the
+> series (commit bb8651fab896[1]). Would you prefer that I split the `inter=
+rupts`
+> addition into a separate patch in v3, and reword the commit messages based
+> on the hardware capabilities?
 
--- 
-Cheers,
+Eh, doesn't really bother me which way you do it, provided the commit
+message says that all devices have interrupt capabilities.
+Drop the mention of the driver code though please.
 
-David
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+>=20
+> [1]: https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git/comm=
+it/?h=3Dfor-next&id=3D46764ef4de201e0de647bfa35f018d30fd80d3f0
+> >
+> >
+> > Cheers,
+> > Conor.
+> >
+> > >
+> > > Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+> > > ---
+> > >  Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml | 4 ++++
+> > >  1 file changed, 4 insertions(+)
+> > >
+> > > diff --git a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.=
+yaml b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+> > > index de9d32feadf5..8a36dbece788 100644
+> > > --- a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+> > > +++ b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+> > > @@ -19,6 +19,7 @@ properties:
+> > >            - loongson,ls2k1000-spi
+> > >        - items:
+> > >            - enum:
+> > > +              - loongson,ls2k0300-spi
+> > >                - loongson,ls2k0500-spi
+> > >            - const: loongson,ls2k1000-spi
+> > >
+> > > @@ -28,6 +29,9 @@ properties:
+> > >    clocks:
+> > >      maxItems: 1
+> > >
+> > > +  interrupts:
+> > > +    maxItems: 1
+> > > +
+> > >  required:
+> > >    - compatible
+> > >    - reg
+> > > --
+> > > 2.52.0
+> > >
+> > >
+>=20
+> --=20
+> Thanks.
+> Binbin
+>=20
+
+--Uk4lfmB2T3o6oQs+
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8QugAKCRB4tDGHoIJi
+0j3rAQC/UWxmHtgb0d+G/NGlwUuE7H/yhT/QoxU/k7CopFJ7lgEA/XUeEk71nVQj
+SsfP64JiO7WJi+aXxnMQVEgvTPikJgw=
+=RhUv
+-----END PGP SIGNATURE-----
+
+--Uk4lfmB2T3o6oQs+--
