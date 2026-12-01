@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123308;
-	b=CTn/NAkYALTMSkhrJFlT/yfOsLo7K0PxeWmLtZsqmC8XEDFYKjaKGarZBwpDtLh6wWOM
-	 lOEYPMojaT8mnwlV5Kt2DoF2nJyo+7jETRGPRnToElP4aeiah3ldt7dsVFuqX6BsSpkmJ
-	 UqePXOk8KRiBK0+yufKs8g4XbiKopuUTrWaP+vTB3kGhl3fUEFMkMC7/eC7i5RdWEp3I4
-	 bSkC559xXPXVUg9roe0Z6DmaT5QOA2Z3rd4/dbfhWHiXe74XbE1/oSmzHG63lVXvlY3pL
-	 kvNn1gtNddljoflzEguxjSgAksnM1Ph+4qcVHHCxP29MHjzjvmOVi5WC8qOMhKx+QKw==
+	t=1796124121;
+	b=sqDMrhQalGV6zCK8kmUbr+fZviEkur7A87T+B6CPBCyGk6cN7uyLg6ZEVAerI3dTQXn2
+	 ZjGdhPap6JEgjhhPlqnjU0QZfPLFB7Chrl1uKb0XxWXQnK3Ip997LXnMXQ1xmcjkeGL7D
+	 kTubANH+GlKEd+iwW3Hi0dtdhdytSP0XQcWWwFkLpWfeGJHM3mgkMzq7OCxrpUMUo9uOm
+	 JwWh9sLflpTRinkhojrDuXslk2rSNPv1gcntyEPfbXmkzzVk1VQcFWWtFYnAQKdPV46a1
+	 RrVEP+c7fUIZoMgMdiZXyUPKm4cSugF/LS44HcX70HUpDkjnQDOBBEtR3eUuRj+Lawg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124121;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=4j8hNToJV/UVId7/cy0ifB9EYUwttthd7nWamwB5ZJw=;
-	b=t7INWm7bYNBFoUfD1QOuzeQPJM8wNpJu8IwY/wme6ee+wIlI1szY4XbzoCMGBuCDmH0R
-	 Y10AgGnP0EE40d0kQmCSFCcPOEBe49VVriGHmdM49HR+C9Ev2AGuVVTb6Y6FhUUNrKiZ4
-	 uA1sLlowYOB1+ssJfIHPMESBBzxyvAo+6oPJheFvCiUaiGwba9E1S5jr6Ekgu1D+C6xMo
-	 WnZWnDPCJJ+cDgobKGZdiWZ17Gi7O0Z3hAr1WN/+kQzl61MsDtFXn8Lsd2CBwz5dxLKKU
-	 Tb2BqwpzP3r5fjix7uXe+t0zAj5CMQNt97FjT/rhtXE4Qy3hj5uFJJpEAaX3dgAk0Hw==
+	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
+	b=qFVDqJQuKPCG8yVbOy7aGJ33iCDJrRcsQZIQEx8XnY9wnEEdmOmfNyEipkWKIDWtcGNM
+	 9ESge9MOGM/k8FqJDucq80hETjZBHdbpJbZG5D2JnRSbmgBdLeXH7OpAPaekFiji/D3sk
+	 fH1KGmDgerInfuVABxIsELlJgE9J+TPvHc+dnlZUS3E3wwbsCuO+94nS3kkwB5efYdYjV
+	 sNBLsXopm7GOs8FbzsZo7Fz7J8JqLVunSWSXxtWfBWEiKTDm7GdtxYY+MXWxLcRn/gFPi
+	 VtysEXMSa4gUbfaZ5VVj/7XVy1pdQgMW2QVLFO+RQ/ntoi65bYFkanOXXwdM29H4OBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nCUi1S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4736606A31A;
-	Tue,  1 Dec 2026 11:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74E2606A325;
+	Tue,  1 Dec 2026 11:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nCUi1S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918331F00899;
-	Tue,  1 Dec 2026 11:08:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF01F0089F;
+	Tue,  1 Dec 2026 11:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123307;
-	bh=4j8hNToJV/UVId7/cy0ifB9EYUwttthd7nWamwB5ZJw=;
+	s=k20260515; t=1796124121;
+	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=U3nCUi1SZ0F8X9tJMaMphBStgMrRjqQJJ9ZoZCx+wVauQnYkZnEA1pNQEW/rjkGig
-	 0Dt7xJdMMO40KhSFXlwR7swQZtRNb/fZEqEoHWA7fNLcrVO9TAhIp5GX7J2b7qzcjw
-	 PsLJNae/jpFHHlsEjLLgKRBMLM070v6THHs+Hcv3cQffjaHLZB1H/RaasM6liO2y1E
-	 lrX9AaaAuoY/xZJYe3iySd2sAqxutYh0L/zZKoJMVecM4BjyZX8Sxj+Ff14kjTt4wN
-	 W08U4L5TOfdgzEVamCqSIOqi1dyhHVuSc3EccaXQa6vY5CvQAq/2+5UHUvDsoSDRrt
-	 1XBqJoe+HHVTQ==
-Message-ID: <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
-Date: Tue, 1 Dec 2026 12:08:13 +0100
+	b=nzKrlJds18G/x/TKqnTP88fK5DzQNA5bqNvtp5423/6RJAIPUyJBOAGF4kfYasEmF
+	 EKu4h/rJZDnHOqIqvinThkrS+ZnIotjeAcTN2qogOu7DK1kl583fEs+oPURX05Y1rb
+	 n8sXXOqqgBHAO0I14yxe1nBR7clFojvRqLggoN1ksHxmIZqBJwQFjkmViS4+0vyOUQ
+	 Dck2mw88cdmsv31KMD3RRAX32C+1boHfN51+Tj6+4uHoYh0RWdFSIuUs4hHqpINPhK
+	 8PoZ1UC/IZkZfMGqGHyfKQwQa0AZd49wYZd9PYHoCKlfpQrDJ8NeafNDFJz5WvdNJf
+	 b6otzy2M5AWig==
+Message-ID: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+Date: Tue, 1 Dec 2026 12:21:46 +0100
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -52,27 +52,39 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from
- VM_FAULT_RETRY
-To: Suren Baghdasaryan <surenb@google.com>, akpm@linux-foundation.org
-Cc: willy@infradead.org, ljs@kernel.org, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, jannh@google.com, ziy@nvidia.com,
- baolin.wang@linux.alibaba.com, nico.pache@linux.dev, ryan.roberts@arm.com,
- dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev,
- usama.arif@linux.dev, kas@kernel.org, muchun.song@linux.dev,
- osalvador@suse.de, dave.hansen@linux.intel.com, luto@kernel.org,
- peterz@infradead.org, linux@armlinux.org.uk, catalin.marinas@arm.com,
- will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
- kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
- npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
- sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, agordeev@linux.ibm.com,
- gerald.schaefer@linux.ibm.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- linux-s390@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261129202203.1183277-1-surenb@google.com>
+Subject: Re: [PATCH v3 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,27 +131,41 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261129202203.1183277-1-surenb@google.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 21:22, Suren Baghdasaryan wrote:
-> VM_FAULT_RETRY is returned from the page fault path for two different
-> reasons.  Usually it means that the fault handler had to drop its lock,
-> typically to wait for something, and the fault has to be handled again.
-> With per-VMA locks it is also returned when the fault can not be handled
-> under the per-VMA lock at all and has to be handled under mmap_lock. The
-> architecture fault handlers can not tell these two cases apart, so every
-> VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
-> retry under mmap_lock.
+On 11/30/26 18:18, Yeoreum Yun wrote:
+> From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-I think having a separate return value makes sense.
+We should adjust the title to
 
-just wondering, whether something like
 
-VM_FAULT_NEED_MM_LOCK
+mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
 
-would be clearer while we are at it.
+> 
+> The default helpers fallback to pud_offset(), passing a pointer to the
+> stack value.
+> 
+> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> pointer to the stack value like the default handlers would.
+> 
+> With this patch, Drop the arm64 custom variant that did that. As it documents:
+
+s/Drop/drop/
+
+> 
+> 	Note: reusing the original pointer means that it may be
+> 	dereferenced the same (live) page-table entry multiple times.
+> 	This is safe because it is still only loaded once in the
+> 	context of each level and the CPU guarantees same-address
+> 	read-after-read ordering.
+
+That's not the actual comment we had in there ;)
+
+
+All things I can fix up.
 
 -- 
 Cheers,
