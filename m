@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144916;
-	b=b1yPgxPjQ6gab3+H9xPGRx8N1V8QgPKJ7T5UVd08y2j9ZRKbSZUkzEYmX4sKhTZ5AZbV
-	 1Bf7vjh2wcBcWUxMfadX5Tjbxv/tP2u9fcvTqzOwauSx1GBeruKGLwAaZfMKj6k3wgBCS
-	 I0AXUbgmvD7FJiqSEZ7lSlWDsnUkbpVpfTgDQeiYgqTrdxourCukyEJbYHCCi0LJC65lH
-	 x1qCGiq3uVVLhiQivkZV+cdL/xaB5GehYuz4CHsJCpzmI0my0HOE6fOH3e++Bhz2rd0e5
-	 pJYJjDczpOZpEUmaXIZQiuYRouSTAhLHsRBB4YuIG8Uf1DAMTov7URAn2nL+pn1t1OQ==
+	t=1796144917;
+	b=VjyaSMp6ydZFSj6MNPDbwgvQgcQohDU2I0N0KMe9ILD2Q/9+fj8GKiG2CxTR/Z4NLGUn
+	 cdb8esduB7feFGg50ph4byUAeri5WU7M03yz9RX28VNCL3P8BMvzXKbrnb7p3qJlk5vsx
+	 wzSn9LE2WUv+Gg1/1I632Nf7O7i4AMO4G27lNHEr66i0oONvwZnZ2fOsGNY2fVphqKVRq
+	 CTTwnfSuVFjaLLJSh2m05/DnOE4DwLEYBb+kay92tlRx+wgA+wAPiX9VpNGaRk0RgN5Ij
+	 oXu2HcvzQQ/2ZTkyvur/ckTWPiR2BgU5BGeX8Nij3MQ1PGKpl+mSLK9K+BOJ4FNbAVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144917;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=BuVFL8emapuquS/eniv92oFYsPTXwlPGhTFRZzxcPHA=;
-	b=lZhwwUZ7jWt8zRcROPvQ/5VP3QceOc+JRgKtJ1je9aLjmP5k1mq0/uRIlj/HX/omhIVT
-	 LRCm9frvW9T/vu7B2flC2Pt7zlL5nkkOSnAwkOSkSLJQEuEuRAmBA12Q2g46IsJIrQQIe
-	 /LQLs4IRIe4rnQrZ36B2HitLHgeWXF8qUnSnI3RaKaa7xM7xWy1I5E9q7E8ClhOFQ5qB9
-	 62gWMkLwlilaKA7oxvV3g+7QtPcoX+0XDRlfLO+A9cVUncPhYKdoWDQh7jkt3vK9EKhc6
-	 YEICGOP4l/iczIRQC8gnRuYqFnNO+jalhzJYvO44ea0xeTdpVDN2CgFiCxoUpvpTtIA==
+	bh=RriUHNTNili33xDh1zpUckZbW/igmvwMO/XCBnclFlc=;
+	b=R4fEgWnox3K7k8FRq15SiGmbMqzSMcA79feGDwU7yKpzQqOJDKLgBoVCov5KwPqL/O2h
+	 L6HQwMkDPXATfJxojk0KhZPXsKwdRQTrlkKQ6QYNIPIOz6pX+Ssfabjn1pINTv/xRgWRQ
+	 YxIq6Gofgc2Ek1wrNIE/G52kXbSOyCcxTdMywG+27RqCd3M+Xve3OFDGydqkgyClMbXvo
+	 fZEEpZcAUGmlqS9TKhKwh3h148pNGM0kZOd+RnasCFS1oV2v/hVCZi7I0IRQ91pCCiyhg
+	 MX1jMAOuidsLkK6gVbsQYeFiIiUZMUhowIWeCx8KGehpSvVBr4rY8YkOPXdYAYJo79Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DlFAnRPz;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q1utAoGv;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C94A606A32F
-	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 17:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C94A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4295D606A33A
+	for <loongarch@lists.linux.dev>; Tue,  1 Dec 2026 17:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4295D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DlFAnRPz
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q1utAoGv
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 047F81BB2;
-	Tue,  1 Dec 2026 09:08:27 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B81471BCA;
+	Tue,  1 Dec 2026 09:08:33 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5EB843F7D8;
-	Tue,  1 Dec 2026 09:08:23 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1F3E03F7D8;
+	Tue,  1 Dec 2026 09:08:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144909; bh=RmHl4BJrNMzQpK2HJVnbL7FMw6i+U8A85QUt1jDefmA=;
+	t=1796144916; bh=Hq34e5h3Z40xi4KtnU/jbsIC3frVxnJ2jp996dH0+6M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=DlFAnRPzjTpcS+1jt+NjyY3lxKPYXzbdBs0fQMuWf5bHnyRG37RJPfHx2q6jTEuzF
-	 KXNZZFNqv6C1ZqI6akK8/F/KxFNdlFXcY5p9h3Hk6ylFqGKKHGl7uXJU2VZqLVDDuH
-	 yEHTmIQSsrxVn+7pIjMFsfSoCyf7ecIxiEphGCeY=
+	b=q1utAoGvb0zKL1m/DkhwW2OVa7X6qsrORzMIW+Xx54i4DLovYrZXcDMhPsy+J3NxI
+	 Bm/ug7Jj7IJbhcnxAKKTfZUeO3vKQzWNLNIsJX2X432880AgrzjkccFm1D6OX88LFP
+	 nfQrj/919gsJa/CbRz5DXtsL8yhRvuqcMUrTTXr8=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:12 +0000
-Subject: [PATCH v4 10/20] RISC-V: mm: use proper set_pXd() for generic
- compile-time folded patable in vmalloc_fault()
+Date: Tue, 01 Dec 2026 17:07:13 +0000
+Subject: [PATCH v4 11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with
+ ascending order from PGD
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-10-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-11-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -92,143 +92,60 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
  Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3896; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=RmHl4BJrNMzQpK2HJVnbL7FMw6i+U8A85QUt1jDefmA=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv6+zxlw98HoxRNAGuTzUBWD1DCQVX60iCL88
- THFEwcbRxCJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vgAKCRBt1cPRWsUx
- M40ZC/0cDiupg9MzvY/dcXcfVEQh7gcXK2vCn4PIh++SkLQsNPlFz5leD31hB/jXHkggajwRyYF
- hi20+PfKGqFL6GXSNDNhtLEIEBBOLBVduwFWRWfevVQiFJo82WQZPN4+Ld3eMpekF1zP0DjsXkR
- lftXnIh/vpO5M88dZmwQDxQkC1EFe/STcAE8ru/uoMvIubaRoW9fvZtVLOZ2xR6A1vtIMBLI4Js
- Yf+f0X+z/zxNmYzLDnid836OxMfVrj5ZBDvQTXvAXOOvv8lsNKy6CIGgn4ixiU3LlB+eKMowZfE
- Pl7R+n6lQ15YTN9VBNOGi5nFXAackVwH75ibljXoJYUK2UAAur0UH4NBkVykmhv2G5XWMJbSkwb
- 2jVIZ7uN6/0CJ8gO6/UP0XZm92Nd7lw9W6t8R1GjO6+Jm0yKUGgX1pm8XExoE5sE41K2iukuq+5
- 5FrgXy6xPad5h6qaUS5bu7TDqKrzXgLjxH/H6UQfOWi22eqYafvh3oYHw/0JSVphKvkzs=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1412; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=Hq34e5h3Z40xi4KtnU/jbsIC3frVxnJ2jp996dH0+6M=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv6/630xNxMw4UHioXmFRUztLuQDwH2RtLZQo
+ FKdVwssMw2JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vwAKCRBt1cPRWsUx
+ MzI1C/0S6LEwPadstrB1tIQtFHbegqfDQRE1FsmUy+p9/WuzAHjk1fdPuMSraUVQicvm7S5bxN4
+ fmCgBJmgxGr9FnMaVC5WE2nCaaWrWQ/LsIY7LHAWWFn8FY6Ja/q6aPN5PAQvLRqwtW7w1CSSA3D
+ AZd9LV5qeC8WuH3ySo3OvqGfALRkfWE8u3IBiIQUbJNnVwuVJXFWBSqdSQVI5ah/szndm5UZgxr
+ zvbFdCT28dJ0ua2Eaz0X9xmEXjIQanAIEO5uZDdYcHNulYB0wUYCs+XF1YFSy9rGwL3NbBXCcoo
+ WOqU0o7ZxeW94Y+ceymn+W9FjywsfP0xyvNv3AsVx3ADkhofVLPxTZbmSlS6txYNOjhlCRw4mch
+ oDc61ib45nRuLiphCohOPJJtoAsLYfJzSm/aguKCxNgcT1yZ8VckSkp2ZmuCZEjCb/ShLIdokAV
+ qThbuL81R5SS4GmNMSorQzL+CGCNvw9rfiSEmOFiR9DOJ7xTqTBlbudefqnAYj6bdUEUM=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-The behaviour of pXdp_get() will change with generic compile-time folded
-page tables, making it invalid to use set_pXd() with the result of
-pXdp_get(). Instead, the appropriate first-level set_pXd() must be paired
-with the corresponding pXdp_get().
+The PGTABLE_LEVEL enum values appear to be ordered in the opposite direction
+from their intended usage.
 
-Therefore, call the appropriate set_pXd() for generic compile-time folded
-page tables so that vmalloc_fault() continues to handle folded entries
-correctly when checking pXd_present().
+Intuitively, higher page table levels should have smaller enum values,
+but PTE is currently assigned 0.
 
-There should be no functional change.
+For consistency and cleanup, reverse the enum value ordering.
 
-Since most architectures use a similar pattern to handle vmalloc fault
-by syncing the faulted entry, it would be worth cleaning this up by
-introducing a common helper in the near future.
+No current user relies on these numbers to be ascending from
+PTE->PGD, so they can be changed to be ascending from PGD->PTE, in the
+direction of the page table walk.
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
 Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- arch/riscv/mm/fault.c | 52 ++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 33 insertions(+), 19 deletions(-)
+ include/linux/pgtable.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
-index 04ed6f8acae4f..b2bcaf10d13f1 100644
---- a/arch/riscv/mm/fault.c
-+++ b/arch/riscv/mm/fault.c
-@@ -167,14 +167,16 @@ bad_area(struct pt_regs *regs, struct mm_struct *mm, int code,
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index 66d369870a740..abe14728d280f 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -2312,11 +2312,11 @@ static inline bool arch_has_pfn_modify_check(void)
+ typedef unsigned int pgtbl_mod_mask;
  
- static inline void vmalloc_fault(struct pt_regs *regs, int code, unsigned long addr)
- {
--	pgd_t *pgd, *pgd_k;
--	pud_t *pud_k;
--	p4d_t *p4d_k;
--	pmd_t *pmd_k;
--	pte_t *pte_k;
-+	pgd_t *pgdp_k, *pgdp, pgd_k;
-+	p4d_t *p4dp_k, *p4dp;
-+	pud_t *pudp_k, *pudp, pud_k;
-+	pmd_t *pmdp_k, *pmdp, pmd_k;
-+	pte_t *ptep_k;
- 	int index;
- 	unsigned long pfn;
+ enum pgtable_level {
+-	PGTABLE_LEVEL_PTE = 0,
+-	PGTABLE_LEVEL_PMD,
+-	PGTABLE_LEVEL_PUD,
++	PGTABLE_LEVEL_PGD = 0,
+ 	PGTABLE_LEVEL_P4D,
+-	PGTABLE_LEVEL_PGD,
++	PGTABLE_LEVEL_PUD,
++	PGTABLE_LEVEL_PMD,
++	PGTABLE_LEVEL_PTE,
+ };
  
-+	BUILD_BUG_ON(CONFIG_PGTABLE_LEVELS != 5 && CONFIG_PGTABLE_LEVELS != 2);
-+
- 	/* User mode accesses just cause a SIGSEGV */
- 	if (user_mode(regs))
- 		return do_trap(regs, SIGSEGV, code, addr);
-@@ -189,39 +191,51 @@ static inline void vmalloc_fault(struct pt_regs *regs, int code, unsigned long a
- 	 */
- 	index = pgd_index(addr);
- 	pfn = csr_read(CSR_SATP) & SATP_PPN;
--	pgd = (pgd_t *)pfn_to_virt(pfn) + index;
--	pgd_k = init_mm.pgd + index;
- 
--	if (!pgd_present(pgdp_get(pgd_k))) {
-+	pgdp = (pgd_t *)pfn_to_virt(pfn) + index;
-+	pgdp_k = init_mm.pgd + index;
-+
-+	pgd_k = pgdp_get(pgdp_k);
-+	if (!pgd_present(pgd_k)) {
- 		no_context(regs, addr);
- 		return;
- 	}
--	set_pgd(pgd, pgdp_get(pgd_k));
-+	if (CONFIG_PGTABLE_LEVELS == 5)
-+		set_pgd(pgdp, pgd_k);
- 
--	p4d_k = p4d_offset(pgd_k, addr);
--	if (!p4d_present(p4dp_get(p4d_k))) {
-+	p4dp = p4d_offset(pgdp, addr);
-+	p4dp_k = p4d_offset(pgdp_k, addr);
-+	if (!p4d_present(p4dp_get(p4dp_k))) {
- 		no_context(regs, addr);
- 		return;
- 	}
- 
--	pud_k = pud_offset(p4d_k, addr);
--	if (!pud_present(pudp_get(pud_k))) {
-+	pudp = pud_offset(p4dp, addr);
-+	pudp_k = pud_offset(p4dp_k, addr);
-+
-+	pud_k = pudp_get(pudp_k);
-+	if (!pud_present(pud_k)) {
- 		no_context(regs, addr);
- 		return;
- 	}
--	if (pud_leaf(pudp_get(pud_k)))
-+	if (pud_leaf(pud_k))
- 		goto flush_tlb;
- 
- 	/*
- 	 * Since the vmalloc area is global, it is unnecessary
- 	 * to copy individual PTEs
- 	 */
--	pmd_k = pmd_offset(pud_k, addr);
--	if (!pmd_present(pmdp_get(pmd_k))) {
-+	pmdp = pmd_offset(pudp, addr);
-+	pmdp_k = pmd_offset(pudp_k, addr);
-+
-+	pmd_k = pmdp_get(pmdp_k);
-+	if (!pmd_present(pmd_k)) {
- 		no_context(regs, addr);
- 		return;
- 	}
--	if (pmd_leaf(pmdp_get(pmd_k)))
-+	if (CONFIG_PGTABLE_LEVELS == 2)
-+		set_pmd(pmdp, pmd_k);
-+	if (pmd_leaf(pmd_k))
- 		goto flush_tlb;
- 
- 	/*
-@@ -230,8 +244,8 @@ static inline void vmalloc_fault(struct pt_regs *regs, int code, unsigned long a
- 	 * addresses. If we don't do this, this will just
- 	 * silently loop forever.
- 	 */
--	pte_k = pte_offset_kernel(pmd_k, addr);
--	if (!pte_present(ptep_get(pte_k))) {
-+	ptep_k = pte_offset_kernel(pmdp_k, addr);
-+	if (!pte_present(ptep_get(ptep_k))) {
- 		no_context(regs, addr);
- 		return;
- 	}
+ static inline const char *pgtable_level_to_str(enum pgtable_level level)
 
 -- 
 2.43.0
