@@ -1,47 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199079;
-	b=RW9207Z9h6aeStuasOGD5y+kVmgPd9L9/UPvykfGfnwsUAOFHXwfFETydDJ9E4ZFMrGn
-	 TaHeUoKMLfd1+6FKimSmIjfxKLkQ5jIG6oDqwJSTqNffq3vOLKW2Fru7POUuerWHhdArs
-	 QGe2Qm2suWCw4khntAmXlKxRx4wKdmqDu+E8QzzloR949LwEj6LprBCkYcF9mh2tscha2
-	 UD/tziVCmWFVqYD0R0m9ve1xuRq3fFuaOB4Ye75A0o712/1Cnx/Pezu5gu2brmB3lJ6+y
-	 flu5rcpku0gUhhwEEl513aG9rZ3sZoXFIBofQbyueSu5EjQ1czEx8CDteK1F/8Uvwww==
+	t=1796215765;
+	b=aH2RIB05ys3LLRbGXN+lfN/c56GnENXFAKyTuMAoyYmvQDiP8sXRZmZaoLeuG3qlNMas
+	 8JOKMYN5HpuoJaMlgHkIJRvArlyog0Kx3G9Uz438+2QQ0EETcJV7oz+QwZuLCbgMSbRxj
+	 9TZy+4PBCEvuV5KVfL+xx7YfFysA1ohehsP8z5c4DSY4HVVPSg89EMJGcpYlpkLTzkD0r
+	 0/UtUO8x1Fd9QC49uuXL/2wrcfbQGGWYQ3ome70CZE4O4xhBvJvUYyia8cORHSGVdgGNH
+	 6UnnRkrICoe7V0/ERM5VAphSMHh2JiFd3v/JzAQ4AmYoLkNdTKjzgdsQ2ChV3Unaqdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199079;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=3WO2lJFoOSFTDxmUFw/GeWCppwIzmJIoesSP2+wTNto=;
-	b=uLUS2wPHEUQT4DbccMaviQeZyS7mCdP/gZ3mmhq+rARGmD65MzAkozW27BC4e8mQxr+a
-	 CkMZh+4B6OG0NzKpyXK2JyzuOCjQAnIUXPbJh/IZy1SRRLEOm3b+9co6DFseh/uT9NkKQ
-	 m7Cb5RCqh3VUILQYySJaVZeO1U1I2BauQFu2l2xeH2gsttVll5l94vDKb4/Ioa9WIa8vM
-	 TNDlRNiTBVCGlQxL1YdQS1vIawt1dgSMkp+OYoS77jGlgwOSp/3rm6YS7rjU2wfpKqc81
-	 YCcaMMFeY4gYFFx4O+M8Rdt8PQAJfsLkK/il/0UIoMQrYakuxqmuuJDl73tD/+2U2qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215765;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CVhVKfhNc3ItyKcdcNH0fvbVfk+xfsK/4tmWcOFKqrg=;
+	b=zFeAjFIwECLsdgURAPUQ79S0FPBoUWw0XtFLFRXvN5/aNXLOZjrEhQuKPK8tjC+uQvmR
+	 76NUNq69DJ6wuoqcGg6oAia+64o4VLyyKX0N28rLFlyMpVZJfkk4uEmPFmUP/9FtTZK+X
+	 rnKVN/1dCeSz28nXPoIW0ZO/XRo1zDwu8dcsR3GJcELAyR2VsEJds3UrIH6ta7PGuvVec
+	 v8s/JQsQ0J4Mlh7jAi5txeMKQKYbAc2KpO9f91ye7ownX9MbCs2GHcQjjQU8C58uwsNjK
+	 JgHA+3osBso/oEKQD3mFzd/1diizmAl/utaTrLVhxmw5Zo9wjJ8HkdS2EmyMweM6rzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CEBE606A327
-	for <loongarch@lists.linux.dev>; Wed,  2 Dec 2026 08:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CEBE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8BxuLWi0g9r_PkkAA--.10393S3;
-	Wed, 02 Dec 2026 16:11:14 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx3c6c0g9ruLM4AA--.46014S2;
-	Wed, 02 Dec 2026 16:11:09 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: George Guo <guodongtai@kylinos.cn>,
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RRlf2JiG;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF53606A31A
+	for <loongarch@lists.linux.dev>; Wed,  2 Dec 2026 12:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF53606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RRlf2JiG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796215754; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=CVhVKfhNc3ItyKcdcNH0fvbVfk+xfsK/4tmWcOFKqrg=;
+	b=RRlf2JiG6pr13S9YMKiZImTB1VBIe280wrnN+coQXB9VTTHXw1iHM9dFs+fqL8W3G+ffcaa7EUn6DTfO4gCTZ46LhtFj8M7mIVYiczwboBOzA/nUzodZXmdgxxaY03GmiuThFh+tr8nY5TzKQwdEzwmkDj+UHX6J8aHhK/1J6Ec=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.05745894|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.230421-0.00306398-0.766515;FP=13822528812231646992|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kF..r0t_1796215751;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kF..r0t_1796215751 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 20:49:12 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	x86@kernel.org,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-arch@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1] LoongArch: Call fixup_exception() for unaligned accesses
-Date: Wed,  2 Dec 2026 16:11:08 +0800
-Message-ID: <20261202081108.20060-1-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
+Subject: Re: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
+Date: Wed,  2 Dec 2026 20:49:10 +0800
+Message-ID: <20261202124910.63701-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
+References: <20261201102410.44071-1-fangxy@xiaopeng.com> <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -51,88 +77,35 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAx3c6c0g9ruLM4AA--.46014S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Cry7Aw1ruFW3Zw47Ary7Jwc_yoW5JFW5pF
-	W2kFnrGFWrGFn7Xa4Dt34fuFy5Ga1kKr17uanFkryrKF1Y9ry3Xr1xXasrXFy5t34xWr48
-	uF9Yyw1Sv3ZrG3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1CPfJUUUUU==
 
-On LoongArch, atomic memory instructions (AM*) require natural
-alignment and always raise EXCCODE_ALE when given an unaligned
-address, whereas unaligned regular loads and stores are either
-handled in hardware or emulated in software.
+On 2026-12-01 12:28:27+0100, Thomas Weißschuh wrote:
+> I am really not a fan of all the duplication.
 
-Consult fixup_exception() on the failure paths of do_ale() and
-emulate_load_store_insn() so that registered exception handlers
-can catch and recover from unaligned access faults.
+Fair enough, consider the series withdrawn.
 
-Reported-by: sashiko-bot <sashiko@sashiko.dev>
-Closes: https://lore.kernel.org/bpf/sashiko-outbox-243049@kernel.org/
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
- arch/loongarch/kernel/traps.c     | 12 ++++++++----
- arch/loongarch/kernel/unaligned.c |  4 ++++
- 2 files changed, 12 insertions(+), 4 deletions(-)
+> It would be much nicer if we can avoid pulling in the non-UAPI headers
+> when building the vDSO. (And have a compile-time check enforcing this)
 
-diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
-index 20ce2c8d77a1..906ef7a57343 100644
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -564,8 +564,10 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
- 	irqentry_state_t state = irqentry_enter(regs);
- 
- #ifndef CONFIG_ARCH_STRICT_ALIGN
--	die_if_kernel("Kernel ale access", regs);
--	force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	if (!fixup_exception(regs)) {
-+		die_if_kernel("Kernel ale access", regs);
-+		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	}
- #else
- 	bool pie = regs_irqs_disabled(regs);
- 	unsigned int *pc;
-@@ -594,8 +596,10 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
- 	goto out;
- 
- sigbus:
--	die_if_kernel("Kernel ale access", regs);
--	force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	if (!fixup_exception(regs)) {
-+		die_if_kernel("Kernel ale access", regs);
-+		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	}
- out:
- 	if (!pie)
- 		local_irq_disable();
-diff --git a/arch/loongarch/kernel/unaligned.c b/arch/loongarch/kernel/unaligned.c
-index cc929c9fe7e9..82f53b199f45 100644
---- a/arch/loongarch/kernel/unaligned.c
-+++ b/arch/loongarch/kernel/unaligned.c
-@@ -491,6 +491,10 @@ void emulate_load_store_insn(struct pt_regs *regs, void __user *addr, unsigned i
- 	return;
- 
- sigbus:
-+	/* Did we have an exception handler installed? */
-+	if (fixup_exception(regs))
-+		return;
-+
- 	die_if_kernel("Unhandled kernel unaligned access", regs);
- 	force_sig(SIGBUS);
- 
--- 
-2.42.0
+Agreed, that is where I want to take this too.
 
+> Maybe you could start by chipping away on the header dependency chains
+> pulling in kernel headers from the vDSO builds. These will need to go
+> away in any case. And when they are gone the problem will have become
+> simpler and easier to discuss.
+
+That is where I am starting. A first pass over the x86 build suggests
+that the vDSO sources include only a handful of kernel headers
+directly; most of the rest arrives before the first source line is
+parsed, from the three -include files and -D__KERNEL__ in the vDSO
+cflags. The uapi/ prefix avoids include/linux/ but not the asm
+headers. I will report back once the x86 side is clearer.
+
+> So this type is broken on x32 now? I am aware that we don't really build the
+> x32 anyways and x32 is on its way out. But this is a very brittle pattern.
+
+Nothing is broken today: the x32 vDSO objects are objcopy'd from the
+-m64 ones, so __kernel_long_t resolves to a 64-bit long on both sides.
+You are right about the pattern, though. If the type is ever taken from
+the UAPI header instead of a local copy, the guard should go with it.
