@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215765;
-	b=aH2RIB05ys3LLRbGXN+lfN/c56GnENXFAKyTuMAoyYmvQDiP8sXRZmZaoLeuG3qlNMas
-	 8JOKMYN5HpuoJaMlgHkIJRvArlyog0Kx3G9Uz438+2QQ0EETcJV7oz+QwZuLCbgMSbRxj
-	 9TZy+4PBCEvuV5KVfL+xx7YfFysA1ohehsP8z5c4DSY4HVVPSg89EMJGcpYlpkLTzkD0r
-	 0/UtUO8x1Fd9QC49uuXL/2wrcfbQGGWYQ3ome70CZE4O4xhBvJvUYyia8cORHSGVdgGNH
-	 6UnnRkrICoe7V0/ERM5VAphSMHh2JiFd3v/JzAQ4AmYoLkNdTKjzgdsQ2ChV3Unaqdg==
+	t=1796217728;
+	b=ePHIESDwaez0CPkCDhIg30hOVT67vMz1auusbdbnH8KsLUIph7NqjFU7txSHv/GsLJk1
+	 FpsQOWLqvn2Kuqcc/whGwvHLja2vo+q5oTXS/5i7zyNZ9A757E0T5xdRmzvpmMTGNj8Ev
+	 zjugGFAWkHDQnyZ847Ah9Zxn+9Jp7YcsgMMB5TzelFTar9yhE3RNVmVek4fCNbs+Hr1+A
+	 KkMA8S3cbbqAbLqh/PUy8ZPFL5h/2JGVJtXzh/iqdZB3O3M/uy+s9E2z2fKoyrdr6wiX6
+	 aV9sBqwJLXqdSPrNGBfijaYuwq9g/lW0d3xbdT6QYeI16gBdHAwJljuXUZMFqcyBzTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215765;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CVhVKfhNc3ItyKcdcNH0fvbVfk+xfsK/4tmWcOFKqrg=;
-	b=zFeAjFIwECLsdgURAPUQ79S0FPBoUWw0XtFLFRXvN5/aNXLOZjrEhQuKPK8tjC+uQvmR
-	 76NUNq69DJ6wuoqcGg6oAia+64o4VLyyKX0N28rLFlyMpVZJfkk4uEmPFmUP/9FtTZK+X
-	 rnKVN/1dCeSz28nXPoIW0ZO/XRo1zDwu8dcsR3GJcELAyR2VsEJds3UrIH6ta7PGuvVec
-	 v8s/JQsQ0J4Mlh7jAi5txeMKQKYbAc2KpO9f91ye7ownX9MbCs2GHcQjjQU8C58uwsNjK
-	 JgHA+3osBso/oEKQD3mFzd/1diizmAl/utaTrLVhxmw5Zo9wjJ8HkdS2EmyMweM6rzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217728;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uRTfZM6tq2jXlWvFDfRKFCPc7gYcczLL/gHZpLHH30U=;
+	b=N6HTZiSXC/+bIV5z8tFaexehmCzB+fzJHPXJKgvD+CI3v5LwnSx3XqMrRWso4IeONdJs
+	 ypk4mAi9FsFuLjQ8Oa0TpGCYt8Uw1UmZo+L3rSG/QgZeyOjyU3uYGLnIbRttAMEpr4bqp
+	 u4/dELkmzzzbWK+fxa4wPQ2mHOvVr9uhBZHlzAvYtc0uorFQmd6Nq0b/j0rpEPw/WN+IJ
+	 qejNjVhnW3QIfIEKOjM8Jdq9m69mSV2dT8FEga36acXplguoqDrxkdEFdKfD+1whYmvZm
+	 dHqxx0EC3nqKd9xAbcCRtUMjwVgMQAZJuNHi3eM/tIaIPbWS9csMkmPZhJvJb8Fj7RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RRlf2JiG;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KpcPscNd;
+	arc=none smtp.remote-ip=95.215.58.39
+Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF53606A31A
-	for <loongarch@lists.linux.dev>; Wed,  2 Dec 2026 12:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF53606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACA2606A322
+	for <loongarch@lists.linux.dev>; Wed,  2 Dec 2026 13:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACA2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RRlf2JiG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796215754; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=CVhVKfhNc3ItyKcdcNH0fvbVfk+xfsK/4tmWcOFKqrg=;
-	b=RRlf2JiG6pr13S9YMKiZImTB1VBIe280wrnN+coQXB9VTTHXw1iHM9dFs+fqL8W3G+ffcaa7EUn6DTfO4gCTZ46LhtFj8M7mIVYiczwboBOzA/nUzodZXmdgxxaY03GmiuThFh+tr8nY5TzKQwdEzwmkDj+UHX6J8aHhK/1J6Ec=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.05745894|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.230421-0.00306398-0.766515;FP=13822528812231646992|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kF..r0t_1796215751;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kF..r0t_1796215751 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 20:49:12 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Cc: Andy Lutomirski <luto@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	x86@kernel.org,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-arch@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KpcPscNd
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=fRvSnOWh8iUztVEVztuw7/1x6HN146x2QcnyhrlfFVg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796217725; v=1; x=1796822525;
+ b=KpcPscNdaom+bH8aMdyc81XLzcuV7RBasYzb7k5SQ2gmj7kdC0Rt6d9w3zxBzUYpLEMzc3ze
+ 1Q4/dJFtHUyNWaBEWLaqUIRZrdQ24I18pMvZpgyHOLUe7Q87Avx/OWEy2YZ+ULAjQv1rabZ0LFq
+ fF17VOlwIptQH55vF9KP1vt0=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 2160c5742e974311;
+	Wed, 02 Dec 2026 13:22:05 +0000
+X-Mizu-Trace-ID: 2160c5742e974311
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: yangtiezhu@loongson.cn
+Cc: chenhuacai@kernel.org,
+	guodongtai@kylinos.cn,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
-Date: Wed,  2 Dec 2026 20:49:10 +0800
-Message-ID: <20261202124910.63701-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
-References: <20261201102410.44071-1-fangxy@xiaopeng.com> <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
+Subject: Re: [PATCH v1] LoongArch: Call fixup_exception() for unaligned accesses
+Date: Wed,  2 Dec 2026 05:21:58 -0800
+Message-ID: <20261202132158.39948-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202081108.20060-1-yangtiezhu@loongson.cn>
+References: <20261202081108.20060-1-yangtiezhu@loongson.cn>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -77,35 +68,45 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-01 12:28:27+0100, Thomas Weißschuh wrote:
-> I am really not a fan of all the duplication.
-
-Fair enough, consider the series withdrawn.
-
-> It would be much nicer if we can avoid pulling in the non-UAPI headers
-> when building the vDSO. (And have a compile-time check enforcing this)
-
-Agreed, that is where I want to take this too.
-
-> Maybe you could start by chipping away on the header dependency chains
-> pulling in kernel headers from the vDSO builds. These will need to go
-> away in any case. And when they are gone the problem will have become
-> simpler and easier to discuss.
-
-That is where I am starting. A first pass over the x86 build suggests
-that the vDSO sources include only a handful of kernel headers
-directly; most of the rest arrives before the first source line is
-parsed, from the three -include files and -D__KERNEL__ in the vDSO
-cflags. The uapi/ prefix avoids include/linux/ but not the asm
-headers. I will report back once the x86 side is clearer.
-
-> So this type is broken on x32 now? I am aware that we don't really build the
-> x32 anyways and x32 is on its way out. But this is a very brittle pattern.
-
-Nothing is broken today: the x32 vDSO objects are objcopy'd from the
--m64 ones, so __kernel_long_t resolves to a 64-bit long on both sides.
-You are right about the pattern, though. If the type is ever taken from
-the UAPI header instead of a local copy, the guard should go with it.
+On 2026/12/2 16:11, Tiezhu Yang wrote:=0D
+> On LoongArch, atomic memory instructions (AM*) require natural=0D
+> alignment and always raise EXCCODE_ALE when given an unaligned=0D
+> address, whereas unaligned regular loads and stores are either=0D
+> handled in hardware or emulated in software.=0D
+>=0D
+> Consult fixup_exception() on the failure paths of do_ale() and=0D
+> emulate_load_store_insn() so that registered exception handlers=0D
+> can catch and recover from unaligned access faults.=0D
+=0D
+I tested this on Loongson-3C6000, with the LoongArch BPF arena atomics=0D
+series applied, using a new arena_atomics/unaligned subtest that does=0D
+32-bit fetch add and fetch or, 64-bit xchg and cmpxchg one byte off an=0D
+aligned arena address.=0D
+=0D
+Without this patch, the kernel panics at the first atomic:=0D
+=0D
+  Kernel ale access[#1]:=0D
+  ...=0D
+    ERA: ffff8000020136f4 bpf_prog_53d40cccca5faaf3_unaligned+0x10c/0x284=0D
+  ESTAT: 00090000 [ALE] (IS=3D ECode=3D9 EsubCode=3D0)=0D
+   BADV: ffff80008d600001=0D
+  ...=0D
+  Kernel panic - not syncing: Fatal exception=0D
+=0D
+With this patch, the test passed with both CONFIG_ARCH_STRICT_ALIGN=3Dy=0D
+and CONFIG_ARCH_STRICT_ALIGN=3Dn:=0D
+=0D
+  $ sudo ./test_progs -a arena_atomics/unaligned=0D
+  #3/10    arena_atomics/unaligned:OK=0D
+  #3       arena_atomics:OK=0D
+  Summary: 1/1 PASSED, 0 SKIPPED, 0/0 FAILED=0D
+=0D
+Reviewed-by: George Guo <guodongtai@kylinos.cn>=0D
+Tested-by: George Guo <guodongtai@kylinos.cn>=0D
+=0D
+I will send the test as a follow-up to this patch.=0D
+=0D
+Thanks,=0D
+George=0D
