@@ -1,69 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170217;
-	b=z2m/q97RiNGkuWy4f6fYY2EcHUtp/OknA35lJmaESyHoBm4QWr0ElmqPkD7QZIvqkS6P
-	 KV3z8vdnPHm/dEApSj4Np7PsNPb0koyYlVBgDtzOk9xZMbVtnwavJyNhZrQbk8X2jYmMf
-	 m/r9k6C3sj5VQ6U1GCNjyd0H1BiPfGfEi0nU+kGTEabkVqiJmRbzhESN1D1dO1vJWwP+O
-	 JuTudY06/EGXXiK65drvguI7rIL3YUIcIDG0ZqEypMqYUkbbWznJDebUoR7pmHG97TAUK
-	 n316W7pkc4IshedgxxBbyR9YVtZbNCZqdqTBEh7oLE8KaQvud0dmeyScRaS/5hv8Y3w==
+	t=1796175217;
+	b=wHZUufv32Se5fL9o64jXS62EoBvA7ThzAbXlstdqY2e6oizSAWtsrklqfco19ACdcTs4
+	 lPYjWf5nFXpwmeM+RjssoPm5Q29bjuuS1/im0vch4XoqftGwpkFs666kyOlxQtLQUdX/U
+	 zCmfWjzlk7pttloiTYYjfrPGdE42S56sRD4mjJ+jalUmebfWIczJEZILY5phgtDsDmgol
+	 juxIWivfVIT9FBsa5NGD50pwQA8B/B6NwdrCzkyCj+HnXnZlzUt2CiVsO98jb2B0XkHKi
+	 mo9Js0gBU/F99+SBgt5LIkLauwHoH8Efl85/tERPAdpKpQiEUPILRFq0ncZj3sOrXGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170217;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qDeX6A96/xPMKd23sxI6z2c95SqQ580LfIiOLpXStl0=;
-	b=ffV1B9YQ6pcK+yOPZ/l1mqPD7fHu1zjCui/4NP4dIgxYVNqEAwhjbJu9PN4sc8S6Hb3k
-	 8rO06eNQohspOgybdX6E+xUd/3WWgWv5oTZzbOuWZNmkftleKDFjGdRr71ZCaWRQbfWQn
-	 dUkdAgvGJvbjYfoFG1Wbyh2LS4ybyNnHDLLxZ7qdWW0TmS9iwuc69jaFNpF2/NDojomne
-	 XzWCkGKR7OaOvrkbs+kkKA+0sLDU3w5ONFlwcVff30yj3/V5KLi7PlfNScVgWRHugbVQ7
-	 dU54D9JK9eDsjb0CxU7ZLq1mCLrK87hsBFG3IQJT5cTPsH3PmGKWZpGWUhTGmTdLmkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175217;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=PPU7QsUjS0wb/JQ4BWKxTS4q82yodV439hYTyS2z1UI=;
+	b=DDm0fIxQnf+X2GVO+vEAL8AfI5qg8qXfJWAgMlvb9nwayvNB/lcmQpnWHQAYDggTB9Yl
+	 1OBYCfcXbaOcacA6nELZ+2IywctGbYFcuO2nFprNOsqSHzezkjju1eZyiJA+BAuPWjaEY
+	 Mud3XVbzR5k95rBDf1yktER+7uK2VRXLL1dQzNzq6oYR7PW+XGFZ9nX3CJEhhFBGhJfsp
+	 WXjZmFUtmnfyMP9L0n1NA1s7MiLCxW2SN1eLuxNpG5Kp1vdqD86uOOGof2+Z4GYVUmc5D
+	 C8aGGTh/kpEZ1BWCIpQvsZ10Z++l5LXfmA1PlOvaRsDuU8CEMsIGsBEZaG/qaVSHhGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="BiR4v31/";
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0AFE606A323
-	for <loongarch@lists.linux.dev>; Wed,  2 Dec 2026 00:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0AFE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BiR4v31/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796170216; x=1827706216;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qDeX6A96/xPMKd23sxI6z2c95SqQ580LfIiOLpXStl0=;
-  b=BiR4v31//A//BK3Ez4hM4gEUqvmVpvpg5FMl9i+BcY7x6ccC4U27GICr
-   BomGopoxDbh5FeQjDIv/3Ib0Vr9mcoBF5jkd3tgls+C5p275wsJBCRKbm
-   J2gopBk9qPAqLWzZ0hcYTcRX4FxUYH7TKaff+UuqUAHc+gNJNYs59nBOq
-   Nr6FNXBZIgACIqG5twQo42Xv0fLTspx2TYs9KhVsOWfkSVsBeALCjCvm0
-   /4v5sqV7i+bYt7qLqoGM/980qBqqyrhueEUeiIqGhoLB71GOMUgU3j1EU
-   Rg6LV4R7Jh+W5GX31XkekX1hQ/+u9PAtkIbJjz++Cf2EntzK3Yvh4HcVT
-   g==;
-X-CSE-ConnectionGUID: gtxokq45QIqaa6+R0EukNw==
-X-CSE-MsgGUID: ObX4IyuPTr6mXLM+SUxJ1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4967867"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4967867"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:10:15 -0800
-X-CSE-ConnectionGUID: G+x98cReTQ2wmn6AN5r7zw==
-X-CSE-MsgGUID: rHsjCZVATiG1DrJo6lzSyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13247506"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.12]) ([10.125.108.12])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:09:58 -0800
-Message-ID: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
-Date: Tue, 1 Dec 2026 16:09:55 -0800
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44DB4606A31A
+	for <loongarch@lists.linux.dev>; Wed,  2 Dec 2026 01:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44DB4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxXdBudQ9rU+UkAA--.10225S3;
+	Wed, 02 Dec 2026 09:33:34 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJBxpMxpdQ9rQ6U4AA--.19148S2;
+	Wed, 02 Dec 2026 09:33:30 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] LoongArch: Show AVEC interrupts in /proc/interrupts
+Date: Wed,  2 Dec 2026 09:33:28 +0800
+Message-ID: <20261202013328.23122-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -73,92 +50,111 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
- <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- David Hildenbrand <david@kernel.org>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>,
- Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJBxpMxpdQ9rQ6U4AA--.19148S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxGr4xur18trWUur1UKr13Jrc_yoW5tw17pF
+	9rAF1DJr48WFn7X34Dtan3Wr47AF9xGw12g3ZI9a4fCF17Xw1UZwn5JF9rXFy8Ka95WFy0
+	qFyfG34qqFWUXwcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jUsqXUUUUU=
 
-On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
-> x86's implementation is the most versatile and most battle tested and as
-> such it is the best base for the generic implementation: it preserves large
-> mappings when it can, it splits when it must, it handles the direct map
-> alias, it serializes against itself and it sanity checks the result. The
-> others are catching up one bug at a time 😉
+Currently, AVEC (Advanced Vector Interrupt) shares the "PCH-" MSI
+parent domain prefix with legacy PCH-MSI controllers, making it
+difficult for userspace to tell whether AVEC is actually enabled
+by firmware and active on the system, or to observe per-CPU AVEC
+interrupt distribution.
 
-This is so sad. It's such a mess. :)
+Add CSR_ESTAT_MSGINT, track per-CPU avec_irqs in do_vint(), and
+display the AVEC line in /proc/interrupts if cpu_has_avecint is
+enabled.
 
-To be honest, I wonder if we should just start fresh. Use the x86
-implementation to build a nice set of comprehensive tests and then try
-to build a new, generic set_memory from scratch.
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+---
+Using ECFGF(INT_AVEC) to check regs->csr_estat is a bit confusing,
+since ECFGF_* macros are defined for CSR_ECFG (where bits 15:13
+are reserved), whereas bit 14 in CSR_ESTAT is the MsgInt status
+bit according to the LoongArch architecture manual. Thus, define
+and use CSR_ESTAT_MSGINT instead of ECFGF(INT_AVEC).
 
+ arch/loongarch/include/asm/hardirq.h   | 1 +
+ arch/loongarch/include/asm/loongarch.h | 2 ++
+ arch/loongarch/kernel/irq.c            | 8 ++++++++
+ arch/loongarch/kernel/traps.c          | 3 +++
+ 4 files changed, 14 insertions(+)
+
+diff --git a/arch/loongarch/include/asm/hardirq.h b/arch/loongarch/include/asm/hardirq.h
+index 10da8d6961cb..e6152d2044e7 100644
+--- a/arch/loongarch/include/asm/hardirq.h
++++ b/arch/loongarch/include/asm/hardirq.h
+@@ -24,6 +24,7 @@ enum ipi_msg_type {
+ typedef struct {
+ 	unsigned int ipi_irqs[NR_IPI];
+ 	unsigned int __softirq_pending;
++	unsigned int avec_irqs;
+ 	atomic_t message ____cacheline_aligned_in_smp;
+ } ____cacheline_aligned irq_cpustat_t;
+ 
+diff --git a/arch/loongarch/include/asm/loongarch.h b/arch/loongarch/include/asm/loongarch.h
+index b26d0e1b2634..8e227fbbf0f8 100644
+--- a/arch/loongarch/include/asm/loongarch.h
++++ b/arch/loongarch/include/asm/loongarch.h
+@@ -273,6 +273,8 @@
+ #define  CSR_ESTAT_EXC_SHIFT		16
+ #define  CSR_ESTAT_EXC_WIDTH		6
+ #define  CSR_ESTAT_EXC			(_ULCAST_(0x3f) << CSR_ESTAT_EXC_SHIFT)
++#define  CSR_ESTAT_MSGINT_SHIFT		14
++#define  CSR_ESTAT_MSGINT		(_ULCAST_(1) << CSR_ESTAT_MSGINT_SHIFT)
+ #define  CSR_ESTAT_IS_SHIFT		0
+ #define  CSR_ESTAT_IS_WIDTH		15
+ #define  CSR_ESTAT_IS			(_ULCAST_(0x7fff) << CSR_ESTAT_IS_SHIFT)
+diff --git a/arch/loongarch/kernel/irq.c b/arch/loongarch/kernel/irq.c
+index 29e0f2baaa8c..c250d1601e75 100644
+--- a/arch/loongarch/kernel/irq.c
++++ b/arch/loongarch/kernel/irq.c
+@@ -47,9 +47,17 @@ asmlinkage void spurious_interrupt(void)
+ 
+ int arch_show_interrupts(struct seq_file *p, int prec)
+ {
++	unsigned int cpu;
++
+ #ifdef CONFIG_SMP
+ 	show_ipi_list(p, prec);
+ #endif
++	if (cpu_has_avecint) {
++		seq_printf(p, "%*s:", prec, "AVEC");
++		for_each_online_cpu(cpu)
++			seq_put_decimal_ull_width(p, " ", per_cpu(irq_stat, cpu).avec_irqs, 10);
++		seq_puts(p, " LoongArch  Advanced Vector Interrupts\n");
++	}
+ 	seq_printf(p, "%*s: %10u\n", prec, "ERR", atomic_read(&irq_err_count));
+ 	return 0;
+ }
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 20ce2c8d77a1..6cdf7ae5cc5e 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -1113,6 +1113,9 @@ asmlinkage void noinstr do_vint(struct pt_regs *regs, unsigned long sp)
+ 	register unsigned long stack;
+ 	irqentry_state_t state = irqentry_enter(regs);
+ 
++	if (regs->csr_estat & CSR_ESTAT_MSGINT)
++		__this_cpu_inc(irq_stat.avec_irqs);
++
+ 	cpu = smp_processor_id();
+ 
+ 	if (on_irq_stack(cpu, sp))
+-- 
+2.42.0
 
