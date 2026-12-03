@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317485;
-	b=rKGf2iYe8Tpl9izoktwK8t3KyOCvx79ZEh/775KdcQZW5FVLFzA9qUvCpWkcmeSooVY0
-	 73bRUUusVeoxY0/uJpYYh2ZpiVIiTTVbEQ/GWWF66atm//oymN+w+bDqR8A4r5zoZa6QI
-	 PDUc/z0J8OIKGeabiGETx6/H2IAS3s+3FhvxLMESRVyZ20ivAR/Linrc4y7AFFM/T5O7o
-	 Gh2yRMoLZR7jBGSL4EqNdamc0P0ZyVuKuF0gLgHyrBM06HTh8vMDv6d62OQQ1gQVqiemj
-	 KXaet/bDwUQP+lQbKlTjUh9LfNKc9RW/ia3WiVjCmmRUO/qIwh9mkI+kttSZk+o4OjQ==
+	t=1796325777;
+	b=MNohS6vRsB83smpllypD6Q5KVh5+wi1jMc4Tswnvmr4w681nKSdVe+G09rRIMDRFOMk8
+	 LaagTEbxwSZIFvhcQ9VOBMnCeVTvd0lXltYHaU0xcIPzyKDfjZJ+5qcCI46Zc7BPekRZs
+	 8h/kdwSab8L2D8Gy9mP9RaLUJcK4CxG1Yf6LybVL0ccWvKN3Gfu0IaDXYC2PRQdfomQd0
+	 j0TpGSjTwLJ1xQv9srTSQhBJrQL6gB1nFPoEz2/XYwgtGgRM6WdaBL8gVsZiILb1EyT0r
+	 172bh2QG7ayFUIolIeDEypXdv5mcXFAkhkwZpfcxiARkoq8yZECqhBbXlZOOnYXRq1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325777;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=SuMtmgbDBiEWEILj0PRyIaU1kW6epcdaPDwwG7muHv8=;
-	b=WMeehGV3lcIV1Gp/k651KK8FThxrtn9420yitDYb3su0XAueo5lgT/7a1wwZPwF+hw/t
-	 yMBahal0+WU49HeckJLTR5fd9QTbfrV9kzad2pSh66FlKEF96ueYMDxPdAH6iCFwdfGf/
-	 Aoiu+OHI0h2WaZ1JXNIsnE8muI2RTmB+z+Ctbz3iM5rBOgAoDG2/7QQFTSY/MsT2dYNWW
-	 sEQiimu+NUb4ADPIkeB74/ywWhfg5e9RrIO352TyRHQZXEbLWPD+sQHNGzOEyp2WKtv14
-	 zEik4YngNErr/4AkiY6dz+ktlllLvvQIjWfPO3JxmC1iD/AVE53tVnbyK8mHYDTm8WA==
+	bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=;
+	b=I03f/NY6/RsHOno4a8WWBjbsyH1OhrxVWXx6LIe6CNtot2shrW0ovVYesZ2HMBhWyGQ2
+	 mXWY0CPWD+0JI6fd1T0g3fqssMudpeWZIGRFfpfI6feiL3lYiHg4raG68HxOSfJbWGPKH
+	 5NBvDkTQzFWMm7VlnOwlwCOdOVQhr/cbK/JxMhh/KuCF4mWYRfKCKU7Oe7CuofJr6Fxqu
+	 mNCWDVTgKDZhJ9KjlyjaFCOLucoFV9GNn/J+iGAxsTLiJGqT83KmIqCU/f2AO5rLbWZu2
+	 cApepO+gbw3y0B1D69Pt9//jNcmGtIuVutuEvB9jeCARcUiFVPKhWT+sDTbqrKGMkag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=oEePbrHd;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8321F606A322;
-	Thu,  3 Dec 2026 17:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8321F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBAE606A697;
+	Thu,  3 Dec 2026 19:22:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BBAE606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=oEePbrHd
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=SuMtmgbDBiEWEILj0PRyIaU1kW6epcdaPDwwG7muHv8=; b=oEePbr
-	HdesqTMZiCPUeTTN1VAFQ58rLZ2ucB9zQuZh5/eJgnspi1+9l0XHPpdmIxMp4hY7IX1ri5BRswFL/
-	iAgw3R3ofOtmvmbejLzfPJQHuBvWiYWPJpgPVczp0IbMnu0XWI91RAdANpzTdWazWWSjMN1lLA7dl
-	0+VndIBWPlslsVOkszcphck7nOB2jFPX1qEEjwlxLUHbrGN9J/plyr4L5kl+nGVpXFKzMFBHDfJJD
-	W4M0ZJzJeo1xIUSgz0pQ4FFaXYfxQYiSTR+b7YVZ6zJBROR0YlD19MNFHAl4alN5LWHc0aHDjlepc
-	PJCkJ5LZxZpgq5XfYARJbl80BwfQ==;
+	:Resent-Message-ID; bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=MZRCUi
+	dfowAEwmYu7Y3pbfDLTS3oWxbQzthVcgIOrMra2IyRFlXjYgczzebWwt4ipyqY7fZzOo7Dipg+3NK
+	5rtnO7JjA/dA5oh/x/DjhuNqWA7dnlCcOerXp5xGV78tS6qe2S1azdEycyHw4rLuFo8jdAzMlnfKY
+	U9PWgj1vm+FV1aePXE9iBrfKHWghG08tmaXcgwbSynfagic9G3XkYglSRRgDPfUbNtx5xvj8n3BSy
+	bJ+l55rK+pcYm3nLpE9+z+LvmMogCaVgMs6Aigw2+k46MfY/ToP/d94mDZ+TfvnCB05blP60BK7Qk
+	o/6yWjz85jAXsW4V+C4pe/dfpQVA==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZADg-00000002G5m-1hSZ;
-	Thu, 03 Dec 2026 17:03:44 +0000
-Message-ID: <6e556f9cf8227ecc7b3243fee6e2975299ba991d.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 08/54] x86/mm/pat: fail a split at an unexpected
- level with -EINVAL
+	id 1xZCNO-00000002Ii3-0YJ0;
+	Thu, 03 Dec 2026 19:21:54 +0000
+Message-ID: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags
+ from internal state
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -73,10 +73,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 12:03:44 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-8-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 14:21:53 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-8-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -115,25 +115,35 @@ Precedence: list
 MIME-Version: 1.0
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> __split_large_page() returns 1 when it encounters an unexpected
-> level, or
-> when another CPU split the large page first.
+> struct cpa_data has a mixture of flags stored in the flags field and
+> in
+> several bitfields, such as .force_split and .force_flush_all.
 >=20
-> split_large_page() frees the page table and returns 0 in both cases,
+> The use of plain flags and bitfields for caller-requested behaviour
 > and
-> __change_page_attr() looks the address up and tries again. For an
-> unexpected level it tries forever.
+> internal state management is inconsistent: .force_split is a caller
+> request, while the other bitfields are managed internally by CPA
+> functions.
 >=20
-> Getting there would be a bug, because no mappings ever use P4D
-> leaves.
-> Still, a level CPA cannot split should fail the request rather than
-> loop.
+> The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
+> a TLB
+> flush is required, while the other flags express the desired
+> behaviour.
 >=20
-> Return -EINVAL for an unexpected level and pass it up to the caller.
+> Keep caller requests in cpa_data.flags and move internal bookkeeping
+> to
+> cpa_data.state. Replace the bitfields with CPA_ flags.
+>=20
+They could probably be a smaller data type and get
+packed into the same unsigned long, but for cpa_data
+it really doesn't matter, so ...
+
+> No functional change intended.
 >=20
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 >=20
 Reviewed-by: Rik van Riel <riel@surriel.com>
+
 
 --=20
 All Rights Reversed.
