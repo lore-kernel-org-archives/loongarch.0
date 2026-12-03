@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270447;
-	b=rD5JaWp8YwQJOfkuXwHcOpwbK7rmmb3EyYupJhD7jtQkAgUCY85fkC7k1m5cqbbSIkq8
-	 rH24UCNlDMgqjFRvwGTTcv89nPaGKrxSh6P4bEr4g+jA+lYm3uLz5BFaJ1aiw7Ioqafwj
-	 CzeVB2hT1gmxDeTL7lslpgKkJTtjfb27GU1GA75E2HcKHJcon/3Ue2YF4LyKJZoWP+cCR
-	 E5syLgTQvK4ssbtkAO+kvlrjUsK635AZHFVPVpzISLYsIys7W7pCGJ+6eTdpjEM22cMKK
-	 rsU7WqfeeUX9Zx3rqmCjH38JuRBEGq6h37o12CvqgACo38apS0+KyQbNQUYyJ9dGYfg==
+	t=1796274156;
+	b=fY2j/QPJFslQy62nm8+N5/xzfSE4J1oFHH/IloK0zM5WEMBXaihUhAGG1PFB5g4/b3+4
+	 gL1BKhOFOD1A7OO3+KSvOBr+2CmeYO8XC7Y9FNABTMyL2tg6Z++naa0jQ4CKiFTsZjzUl
+	 RJn8/C12WWzmBnrkOqpVRv9cJIotZ5fQcTIao9JVThvk6VDYES7ymfZOV5ZVKwKhrYn7u
+	 hpTnCy6yeHGQ0xOJRKhn03m9GGhP1OqurJiN8N4SvFTWOYRX1y1piooXjBMcnTXYTw9j8
+	 A2E0GHCjxLZciL+Lz46A0uo9qkP+xOUJwEgP6YjjIAbSt+9vyHXbfAFWK/w806EgGbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=DEDuujyyiaMvQq7nUBwm+SWNAMu21XWhwFQ5BUPB4YM=;
-	b=zDofdreIwI0NB7iOhv5KHHf9ab6FY+zKaqankZMPgjmL6eumNK3bPZm36zcv66FGJiPl
-	 3HIa+a5UmhJ/7ptB7wQqc/4idyLLEWejLrGytbT+Re7go59cOzLoPBpZUYqaL8xXoFCi3
-	 kzTfzB8P8J3K+C16vybocdP5thZc/Y09jDzPIJEnwIlvsEp+gseVQtN1SdZjZJRBiawaz
-	 0qebAIJGud3aUBEnRmTgpsUUMaOSOOLalj33uPesT52Cg+a2jkFoOdGw5mqGqkMezKlQL
-	 d4i4+Qyi/qWtunHvRoynVJ5H8G5a+6/6G92dkiZM3V9VbWxpizLWOwJKhiA53LPbdnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274156;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=0GX2Ks9iNHxhMFY/ff51qo5Yoqvxj9/GfOOK9tze5WU=;
+	b=g5AQzefKjK5J2jnU+AYQ1akasNA70/iqWqM9CbyOgX3orXON+AskWoDw4RxOAlswb5zb
+	 KuG1njDOUV4Yf/LPKhivBJrco4fbMkgDshtumIt8FPLXe1Z+OkvJJunUfVI6uriN+S2ue
+	 lAZs4cC2uJtwCkFfQRcOwLcjnnmEIt7wUViLFkcikJx1RQEaKmHRJPxViVHQMJe4MK6KB
+	 pYTxv/Item2x3aaPip8S/GladZYJ5zInkN8Cj5Z8MxfLI2XGDnNLyuhqSOlwBNvt3KzAD
+	 x0EXJg57dVlxXnZ+sH6SbbuXSq5hLltk6HpZHIZhUqoU1Oo+B+bv1fPEQ4BZxf2c2jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CztjgEKd;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=I9vV7Lta;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5D8606A685
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 04:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F5D8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D29606A322;
+	Thu,  3 Dec 2026 05:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D29606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CztjgEKd
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b66d1a08ccso9605459b3a.1
-        for <loongarch@lists.linux.dev>; Wed, 02 Dec 2026 20:00:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796270446; x=1796875246; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DEDuujyyiaMvQq7nUBwm+SWNAMu21XWhwFQ5BUPB4YM=;
-        b=CztjgEKd0YvqDR//6DNBuNc3fogK+8DVKHc9Hfb3SPL0VghLCNtMHu6TFjxIeflS1r
-         aSjs7xEHuDZYPHeRr32PPZlDLndG8XNl/PaPBjX3EP6+pNSY27g3UICsdHT4RJV9bsjg
-         790yPY8L4ouRLK/N0eZeRfN+KkKN+CQAYM9QOMLfpZvecbQr+Cm3fwPU/pgHiB5BEKrF
-         RYG+zvj07CPqibBBa6RGRN1vukXVPdvz+HylQQcQtOx+LBRFzbVpsQrEf5980TCTiH5z
-         00RithqqIgp6OXXElAeRWRNPkwCqE9uTSwaI5+ApKpzS+RPGwcoA0U5pFJezVfXjRRLQ
-         SxOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796270446; x=1796875246;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DEDuujyyiaMvQq7nUBwm+SWNAMu21XWhwFQ5BUPB4YM=;
-        b=LAdUU9ZhL/Qd0T4ubs26jhsmoA1QpZum6ALSUXuCMXciqlcA7rEUrTUfRr62Xjez7e
-         xjLOYSlszyPzakR5bu6p+hRGcTwPl3D3mhYbdwUakfnvGRC5cGlp7wf8+oPJCr14OFrL
-         IfbQ4Raa2DN4raylG8I2SjZ07Bp/Ejl3iZcAj6O4ulVFkhcDgrcxZhSdpoxq0ZxmJsVX
-         ONQc4FiN6Bl9NvQGnKGMXdNq2tOpu/dcAkYRSaZOUwr6VGwF1ZYC4Qia6yPr7P2FqMV6
-         h096HS90mZwtPA2tNgFgSplpL7Ht7gOaOzOqKFp32fWs5cPNRmrfFWSOK2z/D7XdNw3f
-         iRAA==
-X-Forwarded-Encrypted: i=1; AL+hErH7RUzgaJFdwBx/lqH9UyXnjKc8Xk2wvv1dpgdnCnCJCBD4gF4bbt9/XIoe3PDwB1iSSXvh9cBGgy8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8NNpm6TR/ngN2dzbDpn4hrYxuJvtduLNHI8ovfsbx2X8Nl85x0
-	8tdzhcVIQXuG5OUAIjr6pTfXCOw81dXM1OGL0YCI1r5rS5NBi92hrgD+
-X-Gm-Gg: AZFdTZdzz87B6wFqPwUvTUNFVzwansqpaAdOiJMg9IHQkRd8iqgWvz95SK0Q6QNrk27
-	d/+25UfmX4HL5CdonrSNlEt1iczth5JB33tRMIKjrRzMuu1HZpA8bhrTDCAb1f5ukz1RCBW0lQH
-	o4J4nK7JMI8L/MozOhKW9MnWc1i92xyVlm2qWiv+tdvQE+oD6eaNi4Xn6RziPJJLL1wf7FFUSsN
-	GJJDccC21fAxdu/J6KRsJh5V/WfSqQSyeXddDVRKbXrmU5/+nC72aDm3lQ1OAz5v0ib2TZCCvnc
-	LFo9FSgLgDFTjY0Up0IHNwuXwcHPVm0NqT97z5E3gBBS2KtpcYWr+8Dj+tFdx6Uy+kSAGxajzTc
-	0acUXKnlOKdP9DHRt44H6meuIGu/frT7/n2Mk4Hhrw/IrcFowAQLG+okZIsprxuww/uiYD3iHR2
-	fX6sedoEPPLG7NXtu4DKP4trgwEeuSnzElHBZ259S4JlEjppsYya5OdWdf4WSVjX92Tzeuw5LVU
-	RpENfAKhcdAuZoW6OQsTw/dp9AUGu2Rq8ZYFFxvNXLMDADYzByIe7QavFER6Ip8MhcbyHsBmsJ3
-	IOZ2WY3bxWAbBDbaMUwTjtp/gdNKWtUACo0Nj+9QwFi0/v5pGosiwx5OscRMZL4ZlgRMPw58KjB
-	N5xwvtLhMszF9dpRWri6PsbotEHPloyXhYS7JNCBzMdX4gyrIto1lmV0R
-X-Received: by 2002:a05:6a00:4391:b0:899:5183:acdb with SMTP id d2e1a72fcca58-8c8796a7efemr38207948b3a.1.1796270446029;
-        Wed, 02 Dec 2026 20:00:46 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077a058sm23022108b3a.8.2026.12.02.20.00.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 20:00:45 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 04:00:45 +0000
-Message-Id: <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-Cc: <bpf@vger.kernel.org>, <loongarch@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected
- failures on unsupported hardware
-In-Reply-To: <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
-References: <20261116035907.4215-1-yangtiezhu@loongson.cn> <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=I9vV7Lta
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=0GX2Ks9iNHxhMFY/ff51qo5Yoqvxj9/GfOOK9tze5WU=; b=I9vV7L
+	ta419xF//Stw5UT8webamZnnp5eTjIY2j/qmUS8kG5Nf7wgs6RjgTesTr3o6xDBSjOYkPU/jV6cx1
+	WQ+ofBG8Xzq4fb6IeU6MZuyKKFFxOJzPli5dBtaotezQJ+A6qMCARn7q93tmDov0csHVfihx/YYN9
+	ZhbM0JmmTE30N0ckqlqqeC9srL4dX2HXKKkYq9pJukIAW/OxDJk9PXKjlchOb/c+8XzXoelqt1W3V
+	aKCqs/PunmQ5UYxjRKF94ji6QiNpNfxXBXfm/R5qCc5GFD2Hg/PzjDRy0BbSmV/AQ5KJyQfu2Ablo
+	dpgETd5Ou4L8f7358/j0iuCf32yA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYywU-00000001zIP-0IIf;
+	Thu, 03 Dec 2026 05:01:14 +0000
+Message-ID: <b5ed3337040777b96f5e218368445e685909001d.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 01/54] riscv: do not use P4D entries for the
+ linear mapping
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 00:01:13 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-1-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-1-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -105,24 +114,29 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 05:29 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
-> On 11/16/26 11:59 AM, Tiezhu Yang wrote:
->> v3:
->>    - Introduce SKIP_TESTS() as a generic utility to avoid fragile
->>      hardcoded string arrays in test runners.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> The linear map uses P4D sized leaves with Sv57 since commit
+> 3335068f8721
+> ("riscv: Use PUD/P4D/PGD pages for the linear mapping"), but riscv
+> has no
+> p4d_leaf() and the generic stub returns false.
+>=20
+> As a result, kernel page table walks treat P4D leaves as tables and
+> wrongly
+> descend to lower levels. This affects the split in set_memory_*(),
+> kernel_page_present(), ptdump and the hibernation page table copy.
+>=20
+> Stop creating P4D leaves rather than teaching every walker about
+> them, as
+> commit 629db01c64ff ("riscv: Don't use PGD entries for the linear
+> mapping")
+> did for PGD leaves.
+>=20
+> Fixes: 3335068f8721 ("riscv: Use PUD/P4D/PGD pages for the linear
+> mapping")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Every runner still has to call it. The series changes one runner.
-More than 20 objects with an arena map go through test_loader.
-verifier_arena, verifier_ldsx, verifier_zext, compute_live_registers
-and stream fail the same way on 3A5000:
+Acked-by: Rik van Riel <riel@surriel.com>
 
-  run_subtest()
-    bpf_object__load()              creates all maps of the object
-      arena_map_alloc()
-        bpf_jit_supports_arena()    false without SCQ, -EOPNOTSUPP
-
-I'm not going to accept any selftest tweaks because loongarch
-doesn't support some feature.
-
-pw-bot: cr
-
+--=20
+All Rights Reversed.
