@@ -1,111 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291375;
-	b=Ee/t5b8zq5m8rUabQzCFyi1s9rYl0rb/DfhdxeBJ4GEd6mQPOa+ahKSYXKAHb5Bgocxk
-	 XTLvNP5msNOy6IxoOoPGx5cfwNbZBUazYj7OKoXm9LLdFlYvtoxRYVTQD0tQsE6z4tXeg
-	 l7ghXOe5oXRwOdvzMhrZuSeaNh+EhYhDyW4ANlbtqq+RolL72ujIm3aeS5M5UVqa3DOIC
-	 dJwM/migkkTfQyB4l1jw0FWDuI24NH7x1WnMiEqGEEc83+EWyIBVvO17DMJjf+u/PO2DJ
-	 yC4t0oPBS3vR0Hyl3teuq9jf7RBSJbiEQqqxJLJ9MpObBf9MnDuP+LFDXXWRn7vC6eQ==
+	t=1796295015;
+	b=VSyGn4czmXHZXf7oDmodFpV/fXIY0LGvnaBCnpzh2xhy8c5SpU7Ha+4BhwoSlgVVnUdA
+	 eVFFX3k/ktr7KVmYGVimkYwrGqQjaRxbDjAlsNINEX1tZoNU2FeUubbeS83RRd+XIM16L
+	 GhyWQymqrpDQoJRCimCdy9BhgRECvPCviAP3OpZt2KbK0Je7k17a0tjg+fhsqbpO9pKXo
+	 KDRaIzaqaPBvx5VDtT1K+gnBpMf4WnfSTpIcMKkDUae1BRqkr5/p0pzCvCwUQLB2/P2a7
+	 J/23r/FsfvyvnEmoGrQH1SGT+2CgO9K/ksZpLhLF6i8riZ/yySRazep3SfVFnXv0X4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291375;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yQthc2JFTgxojfnVSiPP5eVYZb0zkbh5M1chqpMV82E=;
-	b=AgSQNfUospihJzjoF5EVrz9dMqpTf4ilOTzzTaXS5WSLQuAe9cJE4xQ9q2v81P4G5twG
-	 RHQDxLWeY6cf32VLQ1QLYJAiHlzbEmNCh+Df2Y92R6+PkXGcarfJLAqzv+bLaDadcOKs6
-	 8ojR+KWOOa5JUIMv4QayYNIjG2Mv40omy2jZgZoWXo8tvAUkoOOHDvRK0mW99cnDDIFGa
-	 MGz3qko8tLKmhRUxEccqfIJw2FGtukgypfDU700+vWGSKjfSqc7MZqRVBWC4y1k1Cvczj
-	 KfdKQvihxZuicAQFfVuzF+DcTQr0luv4rMKX9eLuCCjnA2ZWiJ3TUriPpMqwckVwbOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295015;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp9ikj7djOihGEk=;
+	b=Z6RiiJazU5iP+HV23AslxvYaPvVEsmmS+2VqyvS5oUvmUCibK0bkwnsUFJHNJ3jmkX+O
+	 /fJF1Va5hjHpZvu1JkdV73/cn9k1bYGdudRZ2xb93GfXFwDie/hVf2Ywm5uHVoB6jP4BV
+	 5/xV2wHU/wmyMhX7I2/59hOmwH0PhZrNg6wP6gJxVfG7S2VbaS+tqTfotWEnJeZCSuBzc
+	 r37QmFqZFQnb6QswTqJpOKwCU9/smfoa4zd+BHiqNZ4I4wAWX4TMdbsK4X97bOKk1fcWD
+	 o6r5BSeA9xTlbNzlXujwHbVM0svKD5+DJQ+ArjXQ6f7X9Jf8UzXrl01EhxaUAg7B0ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0W5PhR7;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBE9606A32D
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 09:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBE9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5A0606A32C
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 10:50:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5A0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0W5PhR7
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2effa00323fso56318565ad.1
-        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 01:49:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291374; x=1796896174; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yQthc2JFTgxojfnVSiPP5eVYZb0zkbh5M1chqpMV82E=;
-        b=M0W5PhR7gAxUNd6IjgVu26qcZG3jIbV++kRkXcAWH3cZO8tOrbvyYQNwSaKIKUIuyy
-         WFTqKlGvMxRwyboNPnNwVNBU3WU7NB6ehEkVZ9i7SwJEycb4EnY1uBSogZqkC/LjS9yf
-         opa+Mo7OWXWWU9Nw3x0lrMt8IFZpBYfmruvyjKUeTnky+L/SBdfSlbrCT8t4pLPHhsj6
-         wMljTjlW2yDexYsM4eJ0YArRHry+cX61Fc3Kj43MOlFvMfirMKqpd9woQ0H226Nvzd9Q
-         CAlQZn0JFL4qM8Y/a/iZBxNPy/qz+JGFa7zlRLCyqV3bqJbNXKGCQHaxNcBIKJnLyNdo
-         fy1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291374; x=1796896174;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yQthc2JFTgxojfnVSiPP5eVYZb0zkbh5M1chqpMV82E=;
-        b=VAQid2h1x924XEcJuiAOfbonKYjVinqzQuUmyfdP6X7jibINgacSkaDOWOmUjX8WLT
-         pW01m+c2m5gXXQQfIoznW8TFIPbJdQ0mEIIzOGGJqWLKeBJeA/5i/q2FZ4ubxAjpCD+C
-         WzhRn5MDFoGdX5VHz4Dmpy3apLvZJmmR3TXOY8cwH/mFYZ+6Z4n8om4J56X2kEEGhTtp
-         /CIdKF8w3m11/dvvV/a462UBmnr8j2e5BdXIgqbOE/WNrcJY/bA11C76Z+3g8xX9/jDO
-         mewZ17MaqCpZKAVTUUriSTmx//QLDBPG0YOYKPjGRwY/6qoPiaMtWgHJ238IfV4msdWs
-         QcdA==
-X-Forwarded-Encrypted: i=1; AL+hErGqt2PM/d33HgQxXvBFGEeaqIq9qDQYJx4K3pv2LsenMgkxe4DQObA6Uf9COF9OqYEA5Ap8fAWue0o=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+m3Q8n+5T43TwMWHatoQIwzdZlRYj77jcFpsh/oW23RBMuLtjl
-	TFS3gQpl/W/tSFIREmP3UgpxxFWLeUDDCdunKERJ6qnf2X6VX2QEsc5p
-X-Gm-Gg: AZFdTZeYkuNAZJFHormy+mrm4rH4xqPRL23DgRzC4k3ZWLJmFJ7GnJxpNiUFk/gmKuA
-	XqPQw/M45gnJo292FhPhVFQ8a/y5dVnuCzkK2UbVhN+6khYVTDZr0Bz1i7fBXKoFMvrGVzrrfD9
-	eO2g2vz7zD76YTi/V6iO22xG70z/9OcSUFE7W+RfK3tOw1qLZzqOSJhlqvpjMk0rULb7AgJYhkf
-	N+rGDd7EMv5siCC2HzrmZePe+RSCEsffpamCQgjzDbrgJxfXt7Hv8YEOArWWEiheU4F+M3k2fhu
-	eoHePXPBz4PnaYC5nla6F2FXIwzIjlrOLVCRJHiNVjoHtHv9sW+DIzDl5in6h76MT8M2suVHPN8
-	TCCJpbXijoxVlYUYCjQoVgZRoklJj2xuGABT1KIV8DPP+0++2aLo9FIdlYCy201I6hiLA54L5OQ
-	O3km40rXJ+o0012PJdE0hqAdRfSd0ZSaSZhjbD9fJ/tz5w5uLoN57K3Y36HH6fPtH3LF4rGd9pH
-	gQ5JM7Jbny6GuA8Foi5SDh5Vfuj89o/A2BQ1eHd7nqdgs97rj3yyWl2I9q6mGgmQUiV79d0UReh
-	FR5zTQNdt4i60Npl6t6RJ2n1aUjy+D4wYGT2q4cIWwWm4syW
-X-Received: by 2002:a17:903:987:b0:2f1:7311:e4bc with SMTP id d9443c01a7336-2f17311e633mr58757725ad.18.1796291374219;
-        Thu, 03 Dec 2026 01:49:34 -0800 (PST)
-Received: from PC-Lenovo ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15f6c27cfsm47337065ad.35.2026.12.03.01.49.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:49:33 -0800 (PST)
-Date: Thu, 3 Dec 2026 17:48:52 +0800
-From: Wandun Chen <chenwandun1@gmail.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, 
-	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
-	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
-	ben@cressey.dev, leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
-	sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com, 
-	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
-	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, 
-	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
-	thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com, 
-	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	kexec@lists.infradead.org
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-Message-ID: <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYTPe3167680;
+	Thu, 3 Dec 2026 10:49:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp
+	9ikj7djOihGEk=; b=IEQ+GkPmWQjFjEgTpJzfVaa6TCN6D9tDUMJzIGiUni9/cx
+	uwjyPBBW5TDTjJ3ENcQ7bKN679uGkGyd5/6a9JgpoA814tiUtreinJArUa5ZrWTq
+	UdxJDDaCsOPyPjjOtAXzvaoAtxpZlU7FCuRJ7oFb0QNOrWHdjW1bQ1fqKuuD5Ifo
+	AuJTZE8QyY53ULwIjvNIQycpzgQq4nOefwcnOkq4gxNNtq2fql0bnzdZeH5VzUrs
+	QzmHwMcToNU7gliuQ+9vov+sfl93dw59GG6nKbob6vxn/9J3yDGOZBJqaqmAz3zz
+	k91zHEwYLfqkHSQIKrTQNBti7fB8CHkixHD8wqHg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp66fnk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:49:33 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJMTS1784747;
+	Thu, 3 Dec 2026 10:49:32 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0wba-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:49:32 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AnS2f49480068
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 10:49:28 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 758D72004D;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C2D620043;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from osiris (unknown [9.68.31.201])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 10:49:27 +0000 (GMT)
+Date: Thu, 3 Dec 2026 11:49:25 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Borislav Petkov <bp@alien8.de>,
+        Brendan Jackman <brendan.jackman@linux.dev>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        David Hildenbrand <david@kernel.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261203104925.77590A0b-hca@linux.ibm.com>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -117,199 +116,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-3-ruanjinjie@huawei.com>
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: vt1KbqcP_-wWRcRbmHSaQPwmSCeOhlht
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX10QVg05Jce2n
+ v8Q89xdeslW8LRxw8BcREEijpiL11QbNUq/B9gMOcigVdOSOSCkLmodRuMjS8yvduA3C3TJ3vCw
+ I89tAQhrx17qUHozmyqS/cYepkOm448=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX38rlyWE5i+/d
+ vQuNWgnvAvLFsmMZfvE8MleT3cyVFLC4sQfvK9SVmdJbb9bWXxxVxhEaqvzq78ufPN2FXBsjwKU
+ bFnviAMwZ5c/W18iBn5A8YiQq5xxP0dP2GIjNAXLnYxE3LbmwzG8JsOwXrikHwapBjydZc1GHqA
+ 1pvckxorxLu3RSPqkOKl7E6q2mnqZGukz+yfG/908YV7E5voJmXUz6XsWCNnSB3anmLq4ESaos1
+ rs7HFhEtvPbaSwBLGT4LNhALI+VVxnCGNT4JKZoFfSbDUbHJWgjCjP0WUSqOfjD9qfTwiGDvEmq
+ evqtUD0DSe5eZoiaFwmhhAbX49EHgW9YRa7Pl+9sJPZHpFyiQaIeTeBuyEb6RKQrL9z3jQ3C2Y+
+ 7OEtoijUKV7qw3inCQGQZfPj6yLJfmfvUuGStH1I8ElnRGwm0X84v3MEVFkxDXorAYhU6ARdAxK
+ 9QLGTUvG5BPnq2BmZog==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11493e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=J2XX09t26SrUNmF2IVYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: DjOG5fNf1JHKpWnyPRBCUhqIJ_T83M0P
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030042
 
-On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
-> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
-> initrd by hand, and arm64 and RISC-V also build the device tree for the
-> kexec kernel and place it as a segment.  Add helpers for them so that
-> every architecture keeps its own placement policy, which the caller
-> puts into the kexec_buf:
+On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> inittext section writable").
 > 
-> - kexec_prepare_elf_core_header() builds the header once per image and
->   returns the number of memory ranges, which x86 needs to size its
->   crash hotplug reservation.
+> Remove it.
 > 
-> - kexec_add_elf_core_header() places the prepared header as a segment.
->   The caller provides the kexec_buf with its placement policy and the
->   size to reserve: x86 and powerpc put their crash hotplug reservation
->   there, the other architectures the header size.
-> 
-> - kexec_add_initrd() places the initrd from the image.
-> 
-> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->   it and places it.
-> 
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 > ---
->  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->  include/linux/kexec.h |  6 +++++
->  include/linux/of.h    |  4 +++
->  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 105 insertions(+)
-> 
-> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-> index bb4e0d9bfd38..a6f07c33fc40 100644
-> --- a/drivers/of/kexec.c
-> +++ b/drivers/of/kexec.c
-> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->  
->  	return fdt;
->  }
-> +
-> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
-> +		     unsigned long initrd_load_addr, const char *cmdline,
-> +		     void **fdt)
-> +{
-> +	void *new_fdt;
-> +	int ret;
-> +
-> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
-> +					       image->initrd_buf_len,
-> +					       cmdline, 0);
-> +	if (!new_fdt) {
-> +		pr_err("Preparing for new dtb failed\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	fdt_pack(new_fdt);
-> +
-> +	kbuf->buffer = new_fdt;
-> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
-> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> +
-> +	ret = kexec_add_buffer(kbuf);
-> +	if (ret) {
-> +		kvfree(new_fdt);
-> +		return ret;
-> +	}
-> +
-> +	*fdt = new_fdt;
-> +
-> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
-> +
-> +	return 0;
-> +}
-> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
-> index bac11e940e74..491046a90ffa 100644
-> --- a/include/linux/kexec.h
-> +++ b/include/linux/kexec.h
-> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
->  
->  extern int kexec_add_buffer(struct kexec_buf *kbuf);
->  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
-> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
-> +#ifdef CONFIG_CRASH_DUMP
-> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
-> +				  unsigned long *nr_ranges);
-> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
-> +#endif
->  
->  #ifndef arch_kexec_apply_relocations_add
->  /*
-> diff --git a/include/linux/of.h b/include/linux/of.h
-> index 44d83133a65a..5934097e7a21 100644
-> --- a/include/linux/of.h
-> +++ b/include/linux/of.h
-> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
->  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
->  
->  struct kimage;
-> +struct kexec_buf;
->  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->  				   unsigned long initrd_load_addr,
->  				   unsigned long initrd_len,
->  				   const char *cmdline, size_t extra_fdt_size);
-> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
-> +		     unsigned long initrd_load_addr, const char *cmdline,
-> +		     void **fdt);
->  #else /* CONFIG_OF */
->  
->  static inline void of_core_init(void)
-> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
-> index 1f128c6e6fa3..66f389346c2b 100644
-> --- a/kernel/kexec_file.c
-> +++ b/kernel/kexec_file.c
-> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
->  	image->elf_headers_sz = 0;
->  }
->  
-> +#ifdef CONFIG_CRASH_DUMP
-> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
-> +				  unsigned long *nr_ranges)
-> +{
-> +	int ret;
-> +
-> +	/*
-> +	 * The header does not depend on where the segments are placed, so
-> +	 * the loaders' placement retries can reuse the same build.
-> +	 */
-> +	if (image->elf_headers)
-> +		return 0;
+>  arch/s390/include/asm/set_memory.h | 1 -
+>  1 file changed, 1 deletion(-)
 
-The header is now built only at the first attempt and reused afterwards,
-if new memory is hotplugged after that build, the reused header would miss
-the newly added memory and the resulting vmcore would not cover it, is that
-right?
+I'd rather keep it, since it would be useful for execmem_force_rw(), which
+is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+set_memory_rwnx().
 
-Thanks,
-Wandun
-> +
-> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
-> +				    &image->elf_headers_sz, nr_ranges);
-> +	if (ret)
-> +		pr_err("Preparing elf core header failed\n");
-> +
-> +	return ret;
-> +}
-> +
-> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
-> +{
-> +	int ret;
-> +
-> +	kbuf->buffer = image->elf_headers;
-> +	kbuf->bufsz = image->elf_headers_sz;
-> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> +
-> +	ret = kexec_add_buffer(kbuf);
-> +	if (ret)
-> +		return ret;
-> +
-> +	image->elf_load_addr = kbuf->mem;
-> +
-> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
-> +
-> +	return 0;
-> +}
-> +#endif /* CONFIG_CRASH_DUMP */
-> +
-> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
-> +{
-> +	int ret;
-> +
-> +	kbuf->buffer = image->initrd_buf;
-> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
-> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> +
-> +	ret = kexec_add_buffer(kbuf);
-> +	if (ret)
-> +		return ret;
-> +
-> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
-> +
-> +	return 0;
-> +}
-> +
->  /*
->   * Free up memory used by kernel, initrd, and command line. This is temporary
->   * memory allocation which is not needed any more after these buffers have
-> -- 
-> 2.34.1
-> 
+set_memory*() calls are quite expensive on s390 (I guess that's true for all
+architectures). Collapsing calls doesn't seem to be the worst idea.
+
+Something like the below maybe?
+
+diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+index b453dd2d6a8e..580d81324e82 100644
+--- a/arch/s390/include/asm/set_memory.h
++++ b/arch/s390/include/asm/set_memory.h
+@@ -23,6 +23,7 @@ enum {
+ int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
+ 
+ #define set_memory_rox set_memory_rox
++#define set_memory_rwnx set_memory_rwnx
+ 
+ /*
+  * Generate two variants of each set_memory() function:
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..0bbdb63a406d 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+ }
+ #endif
+ 
++#ifndef set_memory_rwnx
++/**
++ * set_memory_rwnx - make a kernel mapping writable and non-executable
++ * @addr: page aligned start of the kernel virtual address range
++ * @numpages: number of pages in the range
++ *
++ * The mapping is made non-executable before it is made writable so that it is
++ * never writable and executable at the same time. A failure may leave the range
++ * non-executable but not writable.
++ *
++ * Flushes the TLB for the range.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static inline int set_memory_rwnx(unsigned long addr, int numpages)
++{
++	int ret = set_memory_nx(addr, numpages);
++
++	if (ret)
++		return ret;
++	return set_memory_rw(addr, numpages);
++}
++#endif
++
+ #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+ /**
+  * set_direct_map_invalid_noflush - remove pages from the direct map
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 349cadd87486..16d795097878 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+ {
+ 	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+ 	unsigned long addr = (unsigned long)ptr;
+-	int ret;
+ 
+-	ret = set_memory_nx(addr, nr);
+-	if (ret)
+-		return ret;
+-
+-	return set_memory_rw(addr, nr);
++	return set_memory_rwnx(addr, nr);
+ }
+ 
+ int execmem_restore_rox(void *ptr, size_t size)
