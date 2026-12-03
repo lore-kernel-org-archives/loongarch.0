@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262117;
-	b=uR6nPYthPilI84OErLXrKCbNEOcfOBwjILV0IFzqq3WbyhmIQfNpfgMcBiS9NRCPOodZ
-	 gF7a57N6z/iJRMzaJkPEoBaB50G4HLxpRIvCiNCBO9gvs18Vy5tJ7XVv5FbS8zzO6xy3i
-	 mWZDEgMVYMuAD3qHtEPADGDv0gWuD1YajE9FtSbBX0DzAD6q5qcu6NGQls6WwLJNqOOw0
-	 xprygwMle+njJlh4uHDeBWA2HNoO1xdXN+TJ9MZVS/PZHB66BJUyyIKzThkw6dqf2Pw25
-	 ccKS3F6HIWMeiD2O6gnzaz0xFRcQJujc28x3Ff6I+PQZuU+cFwvM80nD9NpEuil5VlQ==
+	t=1796264412;
+	b=fnvnC9uRgm3Z89Bsf3Nensa8NAn2pyG8xtkgk1Rv9S1vPL8VISYRfvk3O43VAWlTJXdh
+	 m+qD8OJ7JES1d3Wip8kUde9tVLL+yR9mui//Lb9BGZXAIFr9HgQUq+BoihOR86+87hspp
+	 mF+aU8aEIABtFZ839wV2/cAwYVEwEd3MA19JMS1kqYpgChtnHfJNqvz64b75jD4uian2u
+	 XAA4AIPfAhqssAX51hYMjbASAdr5L3mZiIXICMjXXoOIR6lmGvsRe0VuOJtTSaepRmiUG
+	 yUfQvQFmYeozXTCk7N9PVlhQKVg4BpIzROuyzbYFEZOKeHmRWNDENL9/4OMrf8s7o1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264412;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MRpw0TlJdr6fubQmJVDereROd9uF/mjbjZayf406qLE=;
-	b=yXer5FyvrziiRGKuJWgiSGrLYK2vtPOaYrmaZMHUsuqvOOKsfAPg0PK3ITdcpXL0+mH6
-	 x6HzyA8tlVPHZIt/DY269nQxpSm/ucgXvgIQ8j70X2245QXZNh0b9VcFxIfxrI7UM9TgL
-	 X4xzAoZ3zdBmm6JPOPVAifRPdcRxvZBkuakvELtcPEqcSS9bReQ9CJ62G/cQbULbsBbS0
-	 Yj61Ofy9FGesjkpp9R+OOMpOtAjy1tS2GeWIYLOFx5zFdUFMpAp4xYlrRaKmqi31HDDf+
-	 j7mXe+7MOvZ6lIQ6ZsHBnZaD7B+l+b4AaEBa9haM/jJ49jiT15nnFWGaRTTUXp0TP0w==
+	bh=8pXI14Gc0eWGJNaRar5F3hdPGpQBvkm58CTIBMwDUQQ=;
+	b=DhAn1o4Ku3kGGcKODjpLQ6mda5B68WJamziKmh2/9HVG2aOUw7I+oGSDgzpNOxrjBMgo
+	 tsy954LkD8uDVxjEVtrFPgHUPQPjDOlpPsnCrXPGvFxQYyVU7YkGZdxM9Ch62M4qAPiPT
+	 Fpsp28SNiNfLyf/u1pbDBXUQ2J7LoaZLi1yGT1iFgjp2OXgIyrqXa6FD/4/SQsJfvez8n
+	 uFotgwebnfszCgGKERpzu6vkcPnLuaUbd6N7qTdGV/4AdyAj5XA6iD8Llc4/lD2qwUBB0
+	 BQLN4CZ/I0ChHvOsfAnaeZpWwpcKwilymI3BvirUWm8Rhn2ZBLhP5D9wr9smJgtZ3ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U7A0QFm0;
-	arc=none smtp.remote-ip=91.218.175.173
-Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="lB8Lz/oJ";
+	arc=none smtp.remote-ip=91.218.175.154
+Received: from mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3831E606A333
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 01:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3831E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2D3606A685
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 02:20:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2D3606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U7A0QFm0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lB8Lz/oJ
 X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=cVWuZQNVIBnD+LRak2dljK+D7PSJonynZ3N86Tmb+gc=;
+DKIM-Signature: a=rsa-sha256; bh=8pXI14Gc0eWGJNaRar5F3hdPGpQBvkm58CTIBMwDUQQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796262114; v=1; x=1796866914;
- b=U7A0QFm0SSr6Z17otSKUbIFGIGWrVYF7nyWGuDMtpOnmYZQrk0XMzTtPMKJywdtOVUSbRfxA
- JUmyO40Cuw1e5SyKKqmqCXxthdH0N6swRLCSNZf0n2nhIxrkbiUvRNnskGlRL1qTrGBVZOueQCp
- SqJ/32d+TNjtXSCXEq5GtXxU=
+ t=1796264407; v=1; x=1796869207;
+ b=lB8Lz/oJecUdeQUwFf9wuRdjpkQVCQLZ69WSQoTRMRNYUI0NHSV1ALHeTUYyh0IXVoY7hDZp
+ rDye1N9Z6iDgxF6guqZT2SiSc+FPz0cBIcr/WDQY0XcN4I62ndZnG+g87i9maiMJNEF2u3na044
+ P/YPbAFY1z3Xjx8rnKOXLYHY=
 X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 3245349a441b6b35;
-	Thu, 03 Dec 2026 01:41:54 +0000
-X-Mizu-Trace-ID: 3245349a441b6b35
+Received: by smtp.migadu.com with ESMTPS id d28ef897923103f2;
+	Thu, 03 Dec 2026 02:20:04 +0000
+X-Mizu-Trace-ID: d28ef897923103f2
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: sashiko-reviews@lists.linux.dev,
-	hengqi.chen@gmail.com,
+To: rppt@kernel.org
+Cc: pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	chenhuacai@kernel.org,
+	ardb@kernel.org,
+	shuah@kernel.org,
+	ilias.apalodimas@linaro.org,
+	akpm@linux-foundation.org,
+	baoquan.he@linux.dev,
+	ruirui.yang@linux.dev,
+	guodongtai@kylinos.cn,
+	kernel@xen0n.name,
+	graf@amazon.com,
+	liukexin@kylinos.cn,
 	loongarch@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 6/6] LoongArch: BPF: Add support for arena atomics
-Date: Wed,  2 Dec 2026 17:41:39 -0800
-Message-ID: <20261203014139.7077-1-dongtai.guo@linux.dev>
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-efi@vger.kernel.org
+Subject: Re: [PATCH v6 4/8] kho: Add kho_disable()
+Date: Wed,  2 Dec 2026 18:19:43 -0800
+Message-ID: <20261203021944.11381-1-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-243049@kernel.org>
-References: <sashiko-outbox-243049@kernel.org>
+In-Reply-To: <aux8MKSzObmqUBta@kernel.org>
+References: <aux8MKSzObmqUBta@kernel.org>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -72,52 +85,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 2026/12/1 10:11, sashiko-bot@kernel.org wrote:
-> Can an unaligned BPF_PROBE_ATOMIC read-modify-write access trigger a kernel
-> Oops in do_ale() instead of recovering through ex_handler_bpf()?
+Hi Mike,
+
+Sorry for the late reply.
+
+On Thu, Nov 05, 2026 at 02:53:04PM +0200, Mike Rapoport wrote:
+> The idea behind KHO and liveupdate is that the system uses kexec + KHO for
+> reboots after the cold boot unless a new cold reboot is a must.
 >
-> check_ptr_alignment() returns 0 unconditionally for PTR_TO_ARENA, so the
-> verifier allows unaligned arena addresses to reach the atomic instructions
-> emitted by emit_atomic_rmw().  On LoongArch, AM* atomic instructions require
-> natural alignment and raise EXCCODE_ALE when unaligned.
+> Doing one yes, one no, breaks that assumption.
 >
-> However, neither do_ale() nor emulate_load_store_insn() consults
-> fixup_exception(regs) on kernel alignment faults:
+> I don't like a global kho_disable() API. It's ambiguous and fragile.
 
-Yes, this is a real issue. I reproduced it with an atomic one byte off
-an aligned arena address, the kernel panics at the first amadd_db.w:
+I see, thanks for explaining. I'd like to keep the design simple too,
+so I will drop kho_disable() in v7.
 
-  Kernel ale access[#1]:
-  ...
-    ERA: ffff8000020136f4 bpf_prog_53d40cccca5faaf3_unaligned+0x10c/0x284
-  ESTAT: 00090000 [ALE] (IS= ECode=9 EsubCode=0)
-   BADV: ffff80008d600001
-  ...
-  Kernel panic - not syncing: Fatal exception
-
-The exception table entry added by this patch is fine, the problem is
-that the trap code never looks it up for ALE. This is fixed by Tiezhu's
-patch "LoongArch: Call fixup_exception() for unaligned accesses", which
-calls fixup_exception() on the failure paths of do_ale() and
-emulate_load_store_insn():
-
-https://lore.kernel.org/loongarch/20261203012908.27076-1-yangtiezhu@loongson.cn/
-
-With that patch, a new arena_atomics/unaligned subtest (32-bit fetch
-add and fetch or, 64-bit xchg and cmpxchg, all one byte off) passed on
-Loongson-3C6000, with both CONFIG_ARCH_STRICT_ALIGN=y and
-CONFIG_ARCH_STRICT_ALIGN=n:
-
-  $ sudo ./test_progs -a arena_atomics/unaligned
-  #3/10    arena_atomics/unaligned:OK
-  #3       arena_atomics:OK
-  Summary: 1/1 PASSED, 0 SKIPPED, 0/0 FAILED
-
-The test is archived in the v1 thread of that patch:
-
-https://lore.kernel.org/loongarch/20261202134056.40836-1-dongtai.guo@linux.dev/
-
-I will send it formally after the LoongArch BPF JIT support is merged.
+The table is only missing if the cold-boot kernel did not install it.
+For that case, kho_fill_kimage() on LoongArch would return -EOPNOTSUPP,
+so kexec_file_load() fails at load time instead of KHO being turned off
+at boot.
 
 Thanks,
 George
