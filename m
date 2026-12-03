@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267401;
-	b=AKExz/Nv2UOd1tfrX8OtvF4IhD6x8054vKyAsnce+T1wUFh81niwz9QTr/h8cGQgzK63
-	 WWw0xe1GGZo3Eb6zqE4IVvY+VHNxUVdWl0Arb7mC7uLspE+0nz3d4OnjRmoIsXgZ+8zQB
-	 UgajuPmrqYM1Lz85xBIQcs0yDGhqE69Ye7Ti5QwMnPi02rpPhUZXL/kPEAvPblA2ArE5v
-	 hzfrEQ8B7iXPqBj0YUav4G6DPjMBIdfcLn/tNHnaBiL2AlPcHM9MilHBKurbEdmpHiD2X
-	 Gj2d+BpS7WGR1cr7QOGXjfz0BVvXtv/dG5id+K8UbLX2w/si+WJsmlL+mi4Z28L36sQ==
+	t=1796270447;
+	b=rD5JaWp8YwQJOfkuXwHcOpwbK7rmmb3EyYupJhD7jtQkAgUCY85fkC7k1m5cqbbSIkq8
+	 rH24UCNlDMgqjFRvwGTTcv89nPaGKrxSh6P4bEr4g+jA+lYm3uLz5BFaJ1aiw7Ioqafwj
+	 CzeVB2hT1gmxDeTL7lslpgKkJTtjfb27GU1GA75E2HcKHJcon/3Ue2YF4LyKJZoWP+cCR
+	 E5syLgTQvK4ssbtkAO+kvlrjUsK635AZHFVPVpzISLYsIys7W7pCGJ+6eTdpjEM22cMKK
+	 rsU7WqfeeUX9Zx3rqmCjH38JuRBEGq6h37o12CvqgACo38apS0+KyQbNQUYyJ9dGYfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267401;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rBjKJ7ex+iRFSbzrOPfvPE3PmYmB9WoLhbxIUF0nzd8=;
-	b=d0TCWSnfMSlkSe49IO8gmIheEHErYOBKtU2ClMgAK8xwLb4rUQJUarqSl5TfT140hGZC
-	 TKcwrbyK2/w/jZdbSjL8Ebhbjh7zgnvPX/0fiJuUI1uyjFTa3yuQxq6Ye20w9XHcCrieW
-	 4qT1RrmxGhGPQ6GR30yIlWvQtogrs1Cc/gntQkAZe6U1xljSVn9PwSLtAnoN8liQmU08w
-	 dMt9q0oHP2KZS9+j8lWtB+YAmQj9tGjNNrPHtgXcW8xY9enGGOCS2aLBwX2GLpt9s/joR
-	 GMYgTwo4v2waVvAxpwN8NU+dfMezrzefmfNiGGFaG+CMq7g3k0li4Huye/FM918D6Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270447;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=DEDuujyyiaMvQq7nUBwm+SWNAMu21XWhwFQ5BUPB4YM=;
+	b=zDofdreIwI0NB7iOhv5KHHf9ab6FY+zKaqankZMPgjmL6eumNK3bPZm36zcv66FGJiPl
+	 3HIa+a5UmhJ/7ptB7wQqc/4idyLLEWejLrGytbT+Re7go59cOzLoPBpZUYqaL8xXoFCi3
+	 kzTfzB8P8J3K+C16vybocdP5thZc/Y09jDzPIJEnwIlvsEp+gseVQtN1SdZjZJRBiawaz
+	 0qebAIJGud3aUBEnRmTgpsUUMaOSOOLalj33uPesT52Cg+a2jkFoOdGw5mqGqkMezKlQL
+	 d4i4+Qyi/qWtunHvRoynVJ5H8G5a+6/6G92dkiZM3V9VbWxpizLWOwJKhiA53LPbdnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fU0oxoq0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CztjgEKd;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CB9606A32D
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 03:10:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5D8606A685
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 04:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F5D8606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fU0oxoq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72E7A1F00919
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 03:10:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267401;
-	bh=rBjKJ7ex+iRFSbzrOPfvPE3PmYmB9WoLhbxIUF0nzd8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fU0oxoq07+FhYKcKOqea7i7SgPj3PeHxDKFD8CmipDPNTfELzzmxv3vor5+Kegbfo
-	 a7gcmJ7qGqeKRu9iQiBNtI3ucMrn0+l5wAdf9BzU8kFpLi1R3z4blsh8MMshp3CdC+
-	 2LjvxAc7rzZRDB7snSHI/SZjgvDsmKcLk7ItTlaupgYAUpxtnNDXE7bOf/us2qQVBt
-	 Gq4rQspjLytO0vvddqX4NJhiEKXoyezQElgBVVuDa2mvXg0kLKWs3whf0ly8z4xN2p
-	 QheZPIVMwtWwiq3al5Fl/rvQjCwuoyWcs1UFxaGunA1cbox4TZOsMpcQAfgSvTjkeo
-	 pLZr57topPBMw==
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so20680992a12.2
-        for <loongarch@lists.linux.dev>; Wed, 02 Dec 2026 19:10:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFByBDrsIiPdBG59CVFSRgjt8dZdYUzcDQqRRXlxi9Suj4m4/Sn838JRpfTzJINkJhcdgnL+3R9iZg=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9VCKc96JXR2Ydtng2GjaGCFrlq5T713GBYDI/ui/p641FqBj1A
-	6kOZb3xJlHLeqnzSJiXeyyS6sUYU4DOPNjwDpwQQNLxwpLNm0B/4n1t/4GPKpyK/3sWOgHnWqip
-	nSG2nwbnWBeg2J440Ivi02U10dYWDUHE=
-X-Received: by 2002:a05:6402:4593:b0:6bc:786e:7cfb with SMTP id
- 4fb4d7f45d1cf-6bc786e8af5mr2293052a12.33.1796267400064; Wed, 02 Dec 2026
- 19:10:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CztjgEKd
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b66d1a08ccso9605459b3a.1
+        for <loongarch@lists.linux.dev>; Wed, 02 Dec 2026 20:00:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796270446; x=1796875246; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DEDuujyyiaMvQq7nUBwm+SWNAMu21XWhwFQ5BUPB4YM=;
+        b=CztjgEKd0YvqDR//6DNBuNc3fogK+8DVKHc9Hfb3SPL0VghLCNtMHu6TFjxIeflS1r
+         aSjs7xEHuDZYPHeRr32PPZlDLndG8XNl/PaPBjX3EP6+pNSY27g3UICsdHT4RJV9bsjg
+         790yPY8L4ouRLK/N0eZeRfN+KkKN+CQAYM9QOMLfpZvecbQr+Cm3fwPU/pgHiB5BEKrF
+         RYG+zvj07CPqibBBa6RGRN1vukXVPdvz+HylQQcQtOx+LBRFzbVpsQrEf5980TCTiH5z
+         00RithqqIgp6OXXElAeRWRNPkwCqE9uTSwaI5+ApKpzS+RPGwcoA0U5pFJezVfXjRRLQ
+         SxOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796270446; x=1796875246;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DEDuujyyiaMvQq7nUBwm+SWNAMu21XWhwFQ5BUPB4YM=;
+        b=LAdUU9ZhL/Qd0T4ubs26jhsmoA1QpZum6ALSUXuCMXciqlcA7rEUrTUfRr62Xjez7e
+         xjLOYSlszyPzakR5bu6p+hRGcTwPl3D3mhYbdwUakfnvGRC5cGlp7wf8+oPJCr14OFrL
+         IfbQ4Raa2DN4raylG8I2SjZ07Bp/Ejl3iZcAj6O4ulVFkhcDgrcxZhSdpoxq0ZxmJsVX
+         ONQc4FiN6Bl9NvQGnKGMXdNq2tOpu/dcAkYRSaZOUwr6VGwF1ZYC4Qia6yPr7P2FqMV6
+         h096HS90mZwtPA2tNgFgSplpL7Ht7gOaOzOqKFp32fWs5cPNRmrfFWSOK2z/D7XdNw3f
+         iRAA==
+X-Forwarded-Encrypted: i=1; AL+hErH7RUzgaJFdwBx/lqH9UyXnjKc8Xk2wvv1dpgdnCnCJCBD4gF4bbt9/XIoe3PDwB1iSSXvh9cBGgy8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8NNpm6TR/ngN2dzbDpn4hrYxuJvtduLNHI8ovfsbx2X8Nl85x0
+	8tdzhcVIQXuG5OUAIjr6pTfXCOw81dXM1OGL0YCI1r5rS5NBi92hrgD+
+X-Gm-Gg: AZFdTZdzz87B6wFqPwUvTUNFVzwansqpaAdOiJMg9IHQkRd8iqgWvz95SK0Q6QNrk27
+	d/+25UfmX4HL5CdonrSNlEt1iczth5JB33tRMIKjrRzMuu1HZpA8bhrTDCAb1f5ukz1RCBW0lQH
+	o4J4nK7JMI8L/MozOhKW9MnWc1i92xyVlm2qWiv+tdvQE+oD6eaNi4Xn6RziPJJLL1wf7FFUSsN
+	GJJDccC21fAxdu/J6KRsJh5V/WfSqQSyeXddDVRKbXrmU5/+nC72aDm3lQ1OAz5v0ib2TZCCvnc
+	LFo9FSgLgDFTjY0Up0IHNwuXwcHPVm0NqT97z5E3gBBS2KtpcYWr+8Dj+tFdx6Uy+kSAGxajzTc
+	0acUXKnlOKdP9DHRt44H6meuIGu/frT7/n2Mk4Hhrw/IrcFowAQLG+okZIsprxuww/uiYD3iHR2
+	fX6sedoEPPLG7NXtu4DKP4trgwEeuSnzElHBZ259S4JlEjppsYya5OdWdf4WSVjX92Tzeuw5LVU
+	RpENfAKhcdAuZoW6OQsTw/dp9AUGu2Rq8ZYFFxvNXLMDADYzByIe7QavFER6Ip8MhcbyHsBmsJ3
+	IOZ2WY3bxWAbBDbaMUwTjtp/gdNKWtUACo0Nj+9QwFi0/v5pGosiwx5OscRMZL4ZlgRMPw58KjB
+	N5xwvtLhMszF9dpRWri6PsbotEHPloyXhYS7JNCBzMdX4gyrIto1lmV0R
+X-Received: by 2002:a05:6a00:4391:b0:899:5183:acdb with SMTP id d2e1a72fcca58-8c8796a7efemr38207948b3a.1.1796270446029;
+        Wed, 02 Dec 2026 20:00:46 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077a058sm23022108b3a.8.2026.12.02.20.00.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 20:00:45 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 04:00:45 +0000
+Message-Id: <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+Cc: <bpf@vger.kernel.org>, <loongarch@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected
+ failures on unsupported hardware
+In-Reply-To: <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
+References: <20261116035907.4215-1-yangtiezhu@loongson.cn> <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,38 +104,25 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn> <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
-In-Reply-To: <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 3 Dec 2026 11:09:49 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
-X-Gm-Features: Aa3M54pnRdilJkpy1xFQNx38zyQR4kXYJj0672Qbr2UWb48Fhk0QWwaY55DQADw
-Message-ID: <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-To: Xi Ruoyao <xry111@xry111.site>
-Cc: Huacai Chen <chenhuacai@loongson.cn>, loongarch@lists.linux.dev, 
-	Xuefeng Li <lixuefeng@loongson.cn>, Guo Ren <guoren@kernel.org>, 
-	Xuerui Wang <kernel@xen0n.name>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Tianyang Zhang <zhangtianyang@loongson.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site> wrot=
-e:
->
-> On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> > PCIe host controller from Loongson-3B6000/3C6000 and newer revisions
-> > of LS7A2000 supports WriteCombine (WUC) now.
->
-> We've accidentally enabled WriteCombine in AOSC OS kernel configuration
-> and we still observed display artifacts with AMD GPUs and crashes with
-> Intel GPUs on 3B6000/3C6000.  I don't think this is real.
-Cc + Tianyang.
+On Mon, Nov 30, 2026 at 05:29 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
+> On 11/16/26 11:59 AM, Tiezhu Yang wrote:
+>> v3:
+>>    - Introduce SKIP_TESTS() as a generic utility to avoid fragile
+>>      hardcoded string arrays in test runners.
 
-Huacai
+Every runner still has to call it. The series changes one runner.
+More than 20 objects with an arena map go through test_loader.
+verifier_arena, verifier_ldsx, verifier_zext, compute_live_registers
+and stream fail the same way on 3A5000:
 
->
-> --
-> Xi Ruoyao <xry111@xry111.site>
->
+  run_subtest()
+    bpf_object__load()              creates all maps of the object
+      arena_map_alloc()
+        bpf_jit_supports_arena()    false without SCQ, -EOPNOTSUPP
+
+I'm not going to accept any selftest tweaks because loongarch
+doesn't support some feature.
+
+pw-bot: cr
+
