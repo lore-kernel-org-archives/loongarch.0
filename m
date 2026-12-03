@@ -1,55 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274545;
-	b=oHYqaBDOIb+35caF86FmmGU1lQh9V7XHVzZAN3fZn+4tK0xBtNAP863krrZuGUMgVSBm
-	 Fe0JBBIxqkrs7gboyE9d+IBXBasuWkiwgrHFbbefO2wXUlKjTFGCFfqx+xrKBFBprz6lQ
-	 gDaUCYeONtGlsc5/t1Avyj4DvCXtmNQ7HtXFr8cvzMWAFixHgN3OB+3I6QMqL+4tucn4M
-	 jSDienZVudWiLnE069O7EnZpbTJWoWPwGziMcelXkBguGBFaYfNs5nW10/x+H0VdSPHvQ
-	 pfz25NllqxnTDj3bTMDtN7mzsk3OWOs8U667T6cm6BfRbSIsHJuZ+tO6SD/q/QgglSA==
+	t=1796275823;
+	b=tc7PuIeWxRqlvqGhTzGkbbkxxwM9R+obvLRXtO8FLYSn1aHEmPMZFg+oOR4a0J7YZPsB
+	 o/6r1bLD1D91tiCv4k1UcIwKKSqr7QjaS3bzBecxGIPSUIKfkP1pyZq0aB6PZvVYVIHI8
+	 OJ9Lwemvy2N9fHdzDNEm2nol+K6+p43PPQ5NLUzFmQqahHsOdMHuNImM2KneGOcqL+TIB
+	 6MJrOZPyy+En23oir9AA2Y8sa5mx1p0szHX92QTFgFGVFWfuPPxlLWbXOVtcatG1N7ItG
+	 JY4fFj0Ns1w7IKWqes9thObLeX8UP4v2Zh8XxF5hxLi9+Gw6XENqJ+hAeVa8L+0Y5hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274545;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=3IgyC3cRWqHoVSzQf7KkyqnQNPTBy4aioQKudvMHvE4=;
-	b=WwuLA2AarLG7P2NY5BlWS3VTY40sV+F0i7A0hEUg4uYNm+Ss/Fz0ql0WUJqrdlEnHjGW
-	 Y6YY40rZ3HPje1cm3qbuwx6AxLJvKAuPTV9M+j9Q5csvP8srkzuN7dS4pHbXldr4BoWb2
-	 32YJvAbh78lRJc3wCSwDjeituxF56+Hb1pbjV3cy0f9sfNWwO8LqKjqU1GzoQ5EZN/APt
-	 DhpF9WGMJkfSmSfIvNpO+HGFSQ85akjAd/QCRurk4yXNU9u3WRyvRLLIWid+WzIc2nvxr
-	 OAVkiU5QlzMxrm2kOITbVXWuZSWsavzOwezXNo03mDcl2ilOjK6FfJVVTuPXfZkblNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275823;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=;
+	b=JcfGI67OZsKf3UTABtPrIUaVI32WVhyfozf9S7yFn89Kir8gpnn43AnY4eyFIZ5ZD/R4
+	 u8eVg++1hG8lYBHYKEM1Av99EhGMv6fnCh7mZyCINJ1HyHA7didETDq5iZoanCS9UO34D
+	 uXYN8zZ5DIZ5rvBpPAYbg7NChxQAY53rXd8fSbK3Oa6SjDLh7fW2Iw1+ISmYk6dDacz6/
+	 WBB+p5f6kvf8QjDtD7hDy+wJoizEQTy0e4zhkxQQpoDNd2Lyzpznzuxa3jCwgyUQpl37U
+	 TfdrE7qO1tPFrwfYu0Jlt6eLNTGk9PyDYaOrqd5DkkJ5lEeLtDDoiJCbqtzpRjbtebw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 635F2606A322
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 05:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635F2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8Cx_9Jn+RBrSkolAA--.39057S3;
-	Thu, 03 Dec 2026 13:08:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx3c5k+RBrKvc4AA--.46405S2;
-	Thu, 03 Dec 2026 13:08:53 +0800 (CST)
-Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected failures
- on unsupported hardware
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261116035907.4215-1-yangtiezhu@loongson.cn>
- <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
- <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
-Date: Thu, 3 Dec 2026 13:08:52 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b="nFEdqKq/";
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC7D606A33A;
+	Thu,  3 Dec 2026 05:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC7D606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
+	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
+	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
+	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
+	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
+	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYzO7-000000022Cg-0ckN;
+	Thu, 03 Dec 2026 05:29:47 +0000
+Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 00:29:46 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,93 +112,34 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJAx3c5k+RBrKvc4AA--.46405S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxZrWDZw45WF4rWrWxtFyfKrX_yoW5WFy8pw
-	4Fka9rCr47tr1rArZrJw18WFW0q39YgrWfZa18Kay5CFy5Z34UCr1jgF17Ja4DKrs7Z3yI
-	gryfKanF93W3XwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUPIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
-	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r12
-	6r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr4
-	1lc7I2V7IY0VAS07AlzVAYIcxG8wCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxG
-	rwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14
-	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkG
-	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4U
-	MIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j8SdgUUU
-	UU=
 
-On 12/3/26 12:00 PM, Alexei Starovoitov wrote:
-> On Mon, Nov 30, 2026 at 05:29 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
->> On 11/16/26 11:59 AM, Tiezhu Yang wrote:
->>> v3:
->>>     - Introduce SKIP_TESTS() as a generic utility to avoid fragile
->>>       hardcoded string arrays in test runners.
-> 
-> Every runner still has to call it. The series changes one runner.
-> More than 20 objects with an arena map go through test_loader.
-> verifier_arena, verifier_ldsx, verifier_zext, compute_live_registers
-> and stream fail the same way on 3A5000:
-> 
->    run_subtest()
->      bpf_object__load()              creates all maps of the object
->        arena_map_alloc()
->          bpf_jit_supports_arena()    false without SCQ, -EOPNOTSUPP
-> 
-> I'm not going to accept any selftest tweaks because loongarch
-> doesn't support some feature.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> pte_napot() tests only bit 63 and relies on its callers to check that
+> the
+> CPU supports Svnapot.
+>=20
+> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
+> cached I/O
+> mappings (_PAGE_IO_THEAD).
+>=20
+> pte_pfn() checks has_svnapot() before pte_napot(), but
+> pte_leaf_size() does
+> not. With CONFIG_RISCV_ISA_SVNAPOT=3Dy on T-Head, a page of an I/O
+> mapping
+> looks like a NAPOT block and pte_leaf_size() derives its size from
+> the
+> alignment of its PFN. perf then reports a bogus page size for
+> addresses in
+> I/O mappings.
+>=20
+> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> and
+> drop the check that became redundant in pte_pfn().
+>=20
+> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Understood, thanks for the clear explanation. I will drop the
-SKIP_TESTS() and arena skipping patches (patches 1 and 2).
+Acked-by: Rik van Riel <riel@surriel.com>
 
-CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not always set on arm,
-loongarch, m68k and riscv:
-
-$ grep "select HAVE_EFFICIENT_UNALIGNED_ACCESS" arch/*/Kconfig
-arch/arc/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/arm64/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/arm/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if (CPU_V6 || 
-CPU_V6K || CPU_V7) && MMU
-arch/loongarch/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if 
-!ARCH_STRICT_ALIGN
-arch/m68k/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS if 
-!CPU_HAS_NO_UNALIGNED
-arch/powerpc/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/riscv/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/s390/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-arch/x86/Kconfig:	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-
-$ grep -B 4 "select HAVE_EFFICIENT_UNALIGNED_ACCESS" arch/riscv/Kconfig
-config RISCV_EFFICIENT_UNALIGNED_ACCESS
-	bool "Assume the system supports fast unaligned memory accesses"
-	depends on NONPORTABLE
-	select DCACHE_WORD_ACCESS if MMU
-	select HAVE_EFFICIENT_UNALIGNED_ACCESS
-
-What about the following three patches that fix verifier alignment
-rejections when CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not set:
-
-selftests/bpf: Fix unaligned access failure in fexit_bpf2bpf
-https://lore.kernel.org/bpf/20261116035907.4215-4-yangtiezhu@loongson.cn/
-
-selftests/bpf: Allow unaligned access in jit_insns/tail_call
-https://lore.kernel.org/bpf/20261116035907.4215-5-yangtiezhu@loongson.cn/
-
-selftests/bpf: Allow unaligned access in callx_rodata_misaligned_read
-https://lore.kernel.org/bpf/20261123045008.23691-3-yangtiezhu@loongson.cn/
-
-Would you be open to taking these three patches as a separate series?
-If yes, I will send v4 for them; if not, I will drop them too.
-
-Thanks,
-Tiezhu
-
+--=20
+All Rights Reversed.
