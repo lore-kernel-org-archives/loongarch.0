@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299656;
-	b=qvGEjYn1UEsSd57wUnM47508qAJB/4r15LU0N1cJ2lrVTHDViZqgntcsM0/J4VCR1HGE
-	 UUMssccU8OQ9mBipXaWcZmQPHklmWtzRtY2MxD91VSogN/BLG/25jTfPuGYrOGpMCNe3c
-	 STO/aVRfGZ4yb16jxS4ptlo9pPM/q2tYvPYw9pd7rLNLuIuF2JdkfeHjzuCQG5pdWHJ1o
-	 u4usYdXrTwkLJkEH6X3Uc44QD1gfK9rz5wIOignxQh9oc0wZ96gbAxKeB79Pm7ZL5Iy6S
-	 Aqviue9cdQNg9loOhHgDH8Nq4OmyVZFcGCsdoBQE/Sh/4fKqkymiUSKFGxm6pY6qWzg==
+	t=1796300188;
+	b=CUwWZk6aJdlDZ6ehKXx84IL3N3XErILvleGZ9UAqBh9mLEwDQjNyiTz1SoxzqiveXWIu
+	 7Uba50N5Ru1mLMrXCJLHezUsxz9RfF9nalN3zV8dUSVPNyM0AdoJuw9cA+lOzAT+b6YVe
+	 03+tfxCwHcg7lUd0XiXUAxsXYOMOgdaEweDXq/3E9Byk7F8iYtbaAmRuvMhUW8vV3DMYQ
+	 mEjrb0PVG6BjZCsRQgkoyqfqT8DbumeWQpymDcVqPlCbQriVxA6t6jzHdVCqfc523/aF3
+	 gqQ61jGwUesKdCt2LT4St94GYotjBVKKVHuy7nhzhPVa1WJ4xyzemHWiXXocwMpJZqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299656;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Lg4NiCX96LuJcuWlm+E/MTfgjkITSFPl/CFP+c+M4UI=;
-	b=khVCHb0Dr7w0a2ncLohFSrzXwYuqb4z6mT1grWknk5llQmvHC8QanfwI/edNkqle5Lpr
-	 QbZrhFwV09vaI7Ts8fA2N6Wk31q/4ogM1mV0BF9L6HvUk7rMTwP7Tg/Z+eNM0oQy8aUnt
-	 DXJZDsC7fXBqEE9hoUJFDCP9Zqg1RXscTNiBg7l3pnx5QKXenm2L8buDhmJIoxDPHF4ks
-	 bGsr3+2sqWrfbKSyNvvpo12Bj5u8E0OCw/xYiqcTPfPSFCN5PjXhVjbfs/6hmOZ3TNb4N
-	 w6/qWOHeLdLqV8vmezeDptEhbzuhDamGX2ChKniCIclzRTd/Ec1IQ6lGwg/il9GcmqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300188;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lUxIzp5+I9jgMNcCJjV4IlzR/72xrPCtPyYqH3ICuAM=;
+	b=Em2eYMnG9/hNOZl/t/OMgITKxWHoNWOiBSMopKV4M0KpWt7FDidalkdpZ5IuSXFstfb1
+	 cMV0gccBkQHhGM7LIRLpjNzEbr6MPk5PLdyVO3T93rxyQ0ZIRiE92WwPqdTXx4WT4DMiF
+	 fEkWYoekJ/gnD6yikE6C7Xe2QvipJFq3ysJgotH+kBZUM6Yypdz4hZSsvzKP3MFKoygsn
+	 OK832QLF6CrhE9cw6IBgXVyCVKkOHrtDsvLSNUUFt+uZe2a0o0uvbg3OKjKTlZOodjeL0
+	 2dmR+1bq0DNg89F1CHvBbgZVAw3FW2raxPsOI2sSIM3vb2qiLRkdazIVsNCPjPdzxYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQ0oq1J6;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mphg3nr7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B6B606AA4D
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B6B606AA4D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31304606A33C
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:16:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQ0oq1J6
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2efc8c9ba9fso47932505ad.0
-        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 04:07:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299655; x=1796904455; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lg4NiCX96LuJcuWlm+E/MTfgjkITSFPl/CFP+c+M4UI=;
-        b=mQ0oq1J6kXGvYPhR/hucN4uIL6nSAQhiLkkXERR4Xx6Q8DuML8mNqepOHT0LoQ6mTP
-         YQXvpzGwnqDFn1Fp3h85qbeE/RqbgBiUiXjpdS98r18cmQ2pckvjG7Hc9Z9gaNPDY3cf
-         FYGBDISFCuyu5gYC5qnkCxi9vXcCWrjCAkhoDS34/pWeET/6+S6LEUMz3oZy9zuVOz0D
-         EEg+gdjFho4xHdg5zSq/8pgw1xzKypiPW41jOHC+Kwjkw95/fAJAeamypMHf5VZK7ukq
-         kNq0edJVwSDcHNWDsET9iAlgIiqoq9HGklF1m7FdaR+gaDZNhiQhQ6KB2UhJDm1YLL/i
-         bC2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299655; x=1796904455;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lg4NiCX96LuJcuWlm+E/MTfgjkITSFPl/CFP+c+M4UI=;
-        b=kD8T69FvT6KZiRmvDacp2hdr29EPwq7wdXrmPzQRXgoFPgMHNwBq1sKmRqNDDVC9Vw
-         r5uTnlUI01/IDK6rvo7Qi5xpVNc1IynaKXCvL/G0xmvO1R03t0wM9OhzYFRuW3VllUHX
-         jcOFYh/hoUa+K+W7W5tCO39s+zorE/T13UmcvBzDqvcxVtH0V0sN5tD9YOdAXVysbi/J
-         pJkWHsrd6x74dsCQobvQ8PSQmJM5dSCeF41dUSAo3YhhRvkNu9oze1DI07XP39doRcen
-         DfFA7awKTNZ8Z27colATOw1B+/55yNJ7lQlZ4Lt6tnXfIskTcYVHWzDtOIIGrp6E07k1
-         tx+g==
-X-Forwarded-Encrypted: i=1; AL+hErHdp+8oqjZW9PV+Ee2CT5gT5l0aVfnyxQVZyRLUW8C4UuO8RSgvHTjUSGow8h5XP9Es1nG+E9rjrBA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z82CMmRNJG0ZnusCpqPK/uk1n4gPIcI2F/CFTM/qb5Fq60q2Vw1
-	rUiiu6k+pYoc4KigOo7V8IM6enm2WQmjWCaPWs7bmwfvX+OWpUq/pGhb
-X-Gm-Gg: AZFdTZfdkPUE+/HiaCYUcYTK2KYm3HIodaGAXgY1i3l/YRVmg8i5HVzDaqwybdHMKVB
-	qMJLLOUzq4mQ9NbpN9EPTyYjb1fnr0FLn0i9PHriwrd7r9iTkHEeQ7rMe2jae3vzy22GMvfw45w
-	oV/8enq191Wy+9bjVn1dm/JgqKN5ADIvqy9tNrGkXN9P+u3QXS19ihjdPuVGRJm0ixGBCr63OEV
-	Kqny4CMzS5H3QfM2KGttI0i3c+mbRLh39irjB1W/85nB15TpC7jRxTba4vj7SqP3rVlGXGatHgh
-	AljxH7L8hy64VDYNp8Xmrt6+g9kk01mHdJYPR5bcA10MYQXV5gm0YkIuxxsfA9boEBTdIA9InJP
-	ip3/M+lEDay9ajHevLemqG1NnrFzlk9fOdqdss05imqHcQEZX9Vy4Ye1wz2QVDlkxC4ozgIBbqI
-	kSQ5ZndfuteF2ds49JbUTuf6xgYvztzPAmpTcmyK0WXVQULWdkpb8yunb6s47Nrmp0ohJkIPgB5
-	sppYeqGiLPjG3HEOJsVGV3ionPXoMyhPs6AJq6Yuy1NxGI7gFghzePlFFSMaulCGjffv9wFz8r4
-	W/mCBK9oMClarA0qQNCCEYODkuBBb/6znUE=
-X-Received: by 2002:a17:902:f70f:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f03f118282mr386212085ad.23.1796299655195;
-        Thu, 03 Dec 2026 04:07:35 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f14c8a7281sm70278855ad.61.2026.12.03.04.07.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:07:34 -0800 (PST)
-Message-ID: <daf856ba-9a50-4979-b4a4-449b767dde14@gmail.com>
-Date: Thu, 3 Dec 2026 20:07:10 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mphg3nr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9681F00896
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:16:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796300188;
+	bh=lUxIzp5+I9jgMNcCJjV4IlzR/72xrPCtPyYqH3ICuAM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Mphg3nr7ucbz2s2rM0N8sxbmfEjyNOpDV6vWDKL6QpYiEBoQMqxujMm8tV814/kMq
+	 8W+Id6KYG40x3y9Ksp6Sqlu9FZ3TPJ+uo8MMCSf3lDMn55SuPgnKSXAViSEhsCbLzx
+	 6gHrQsCsHz2umo4SFOvlTopX+mlYP90wWwoUHrca+V4xMG0Z0U0y7puKsqca57zw+p
+	 4dMx2SXE7891jjdsbDNnHYkOpx6SpnNOVDZwVApGu839m/Iq/g8ZXDOqO2mbumfUGK
+	 ufhJxZeml5WZcMCoVdaTSBW/SuQ23Bx1siaekVK396YYj1VzCYEY2K+V+Mc4oFKRXk
+	 6BzaJDtByX9GA==
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b88bc47e23so18213300a12.2
+        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 04:16:27 -0800 (PST)
+X-Gm-Message-State: APuU4Z9HNRMvYjDcpOoyqyVdFsvj17wNcvtVHZJoA5s51QS26ayFx8ux
+	rPqUc3yEZBzV2AvownxFtTjbc8MP5IoczF/fRuGlkIYWcOmnSDUdgO+rrMpHumCdy8wnWCqfQt2
+	BN0MLJpZRBqV5zM8N8/KtCmCmgwBGntk=
+X-Received: by 2002:a05:6402:c6d0:20b0:6bc:3171:989f with SMTP id
+ 4fb4d7f45d1cf-6bc31719b9amr5092038a12.36.1796300186696; Thu, 03 Dec 2026
+ 04:16:26 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -92,274 +58,86 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
- ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
- robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org,
- baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ben@cressey.dev, leitao@debian.org,
- mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com,
- Yeking@red54.com, prudo@redhat.com, bradley.morgan@linux.dev,
- sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com,
- qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com,
- guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
- vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de,
- tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com,
- mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com,
- thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty,
- mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn,
- x86@kernel.org, linux-arm-kernel@lists.infradead.org,
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, kexec@lists.infradead.org
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
- <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
- <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
-Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261125041514.2431377-1-hanbings@hanbings.io>
+In-Reply-To: <20261125041514.2431377-1-hanbings@hanbings.io>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 3 Dec 2026 20:16:16 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6PH8nww+kOL0G3MJqPEhXJiCmnmXh69ZpKE5Oi+dVRmA@mail.gmail.com>
+X-Gm-Features: Aa3M54oMCLt_1OZISJdKrLYEymuAaEdcfy38G-5W9KPVX2gsLXW5s7XbE5V9OTk
+Message-ID: <CAAhV-H6PH8nww+kOL0G3MJqPEhXJiCmnmXh69ZpKE5Oi+dVRmA@mail.gmail.com>
+Subject: Re: [PATCH v2] LoongArch: Fix off-by-one in bt_address() exception
+ vector check
+To: Xuanlin Chen <hanbings@hanbings.io>
+Cc: loongarch@lists.linux.dev, WANG Xuerui <kernel@xen0n.name>, 
+	Tiezhu Yang <yangtiezhu@loongson.cn>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Applied, thanks.
 
 
+Huacai
 
-On 12/3/26 19:12, Jinjie Ruan wrote:
-> 
-> Hi Wandun,
-> 
-> 在 2026/12/3 17:48, Wandun Chen 写道:
->> On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
->>> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
->>> initrd by hand, and arm64 and RISC-V also build the device tree for the
->>> kexec kernel and place it as a segment.  Add helpers for them so that
->>> every architecture keeps its own placement policy, which the caller
->>> puts into the kexec_buf:
->>>
->>> - kexec_prepare_elf_core_header() builds the header once per image and
->>>   returns the number of memory ranges, which x86 needs to size its
->>>   crash hotplug reservation.
->>>
->>> - kexec_add_elf_core_header() places the prepared header as a segment.
->>>   The caller provides the kexec_buf with its placement policy and the
->>>   size to reserve: x86 and powerpc put their crash hotplug reservation
->>>   there, the other architectures the header size.
->>>
->>> - kexec_add_initrd() places the initrd from the image.
->>>
->>> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->>>   it and places it.
->>>
->>> Cc: Andrew Morton <akpm@linux-foundation.org>
->>> Cc: Baoquan He <baoquan.he@linux.dev>
->>> Cc: Mike Rapoport <rppt@kernel.org>
->>> Suggested-by: Mike Rapoport <rppt@kernel.org>
->>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->>> ---
->>>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->>>  include/linux/kexec.h |  6 +++++
->>>  include/linux/of.h    |  4 +++
->>>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->>>  4 files changed, 105 insertions(+)
->>>
->>> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
->>> index bb4e0d9bfd38..a6f07c33fc40 100644
->>> --- a/drivers/of/kexec.c
->>> +++ b/drivers/of/kexec.c
->>> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->>>  
->>>  	return fdt;
->>>  }
->>> +
->>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
->>> +		     unsigned long initrd_load_addr, const char *cmdline,
->>> +		     void **fdt)
->>> +{
->>> +	void *new_fdt;
->>> +	int ret;
->>> +
->>> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
->>> +					       image->initrd_buf_len,
->>> +					       cmdline, 0);
->>> +	if (!new_fdt) {
->>> +		pr_err("Preparing for new dtb failed\n");
->>> +		return -EINVAL;
->>> +	}
->>> +
->>> +	fdt_pack(new_fdt);
->>> +
->>> +	kbuf->buffer = new_fdt;
->>> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
->>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->>> +
->>> +	ret = kexec_add_buffer(kbuf);
->>> +	if (ret) {
->>> +		kvfree(new_fdt);
->>> +		return ret;
->>> +	}
->>> +
->>> +	*fdt = new_fdt;
->>> +
->>> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
->>> +
->>> +	return 0;
->>> +}
->>> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
->>> index bac11e940e74..491046a90ffa 100644
->>> --- a/include/linux/kexec.h
->>> +++ b/include/linux/kexec.h
->>> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
->>>  
->>>  extern int kexec_add_buffer(struct kexec_buf *kbuf);
->>>  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
->>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
->>> +#ifdef CONFIG_CRASH_DUMP
->>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
->>> +				  unsigned long *nr_ranges);
->>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
->>> +#endif
->>>  
->>>  #ifndef arch_kexec_apply_relocations_add
->>>  /*
->>> diff --git a/include/linux/of.h b/include/linux/of.h
->>> index 44d83133a65a..5934097e7a21 100644
->>> --- a/include/linux/of.h
->>> +++ b/include/linux/of.h
->>> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
->>>  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
->>>  
->>>  struct kimage;
->>> +struct kexec_buf;
->>>  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->>>  				   unsigned long initrd_load_addr,
->>>  				   unsigned long initrd_len,
->>>  				   const char *cmdline, size_t extra_fdt_size);
->>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
->>> +		     unsigned long initrd_load_addr, const char *cmdline,
->>> +		     void **fdt);
->>>  #else /* CONFIG_OF */
->>>  
->>>  static inline void of_core_init(void)
->>> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
->>> index 1f128c6e6fa3..66f389346c2b 100644
->>> --- a/kernel/kexec_file.c
->>> +++ b/kernel/kexec_file.c
->>> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
->>>  	image->elf_headers_sz = 0;
->>>  }
->>>  
->>> +#ifdef CONFIG_CRASH_DUMP
->>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
->>> +				  unsigned long *nr_ranges)
->>> +{
->>> +	int ret;
->>> +
->>> +	/*
->>> +	 * The header does not depend on where the segments are placed, so
->>> +	 * the loaders' placement retries can reuse the same build.
->>> +	 */
->>> +	if (image->elf_headers)
->>> +		return 0;
->>
->> The header is now built only at the first attempt and reused afterwards,
->> if new memory is hotplugged after that build, the reused header would miss
->> the newly added memory and the resulting vmcore would not cover it, is that
->> right?
-> 
-> The header is built once per image when calling kexec_file_load(). The
-> arm64/LoongArch retries only try another segment placement,
-> they never change the memory map, so rebuilding the header on every
-> retry repeats the same work.
-> 
-> A hotplug that happens after the image is loaded is a separate path.
-> On x86, RISC-V and Powerpc, crash_handle_hotplug_event() will update
-> the elfcorehdr in place using crash_prepare_headers() directly, so the
-> vmcore still covers the new memory.
-> 
-> On arm64 and LoongArch that support does not exist yet and the header
-> has always been a load-time snapshot; this change does not alter that.
-
-Consider the case where load_other_segments() runs more than once: if
-the first attempt fails, the elf header has already been built and
-stored in image->elf_headers. If a memory hotplug happens at that point,
-the next retry still reuses the old header. Before this patch, each retry
-freed the previously built header and rebuilt it from scratch, so a later
-retry would have picked up the new memory map. So there is a small behavior
-change here, is that right?
-
-
-Thanks,
-Wandun
-
-> 
-> Best regards,
-> Jinjie
-> 
->>
->> Thanks,
->> Wandun
->>> +
->>> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
->>> +				    &image->elf_headers_sz, nr_ranges);
->>> +	if (ret)
->>> +		pr_err("Preparing elf core header failed\n");
->>> +
->>> +	return ret;
->>> +}
->>> +
->>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
->>> +{
->>> +	int ret;
->>> +
->>> +	kbuf->buffer = image->elf_headers;
->>> +	kbuf->bufsz = image->elf_headers_sz;
->>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->>> +
->>> +	ret = kexec_add_buffer(kbuf);
->>> +	if (ret)
->>> +		return ret;
->>> +
->>> +	image->elf_load_addr = kbuf->mem;
->>> +
->>> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->>> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
->>> +
->>> +	return 0;
->>> +}
->>> +#endif /* CONFIG_CRASH_DUMP */
->>> +
->>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
->>> +{
->>> +	int ret;
->>> +
->>> +	kbuf->buffer = image->initrd_buf;
->>> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
->>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->>> +
->>> +	ret = kexec_add_buffer(kbuf);
->>> +	if (ret)
->>> +		return ret;
->>> +
->>> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
->>> +
->>> +	return 0;
->>> +}
->>> +
->>>  /*
->>>   * Free up memory used by kernel, initrd, and command line. This is temporary
->>>   * memory allocation which is not needed any more after these buffers have
->>> -- 
->>> 2.34.1
->>>
->>
-> 
-
+On Wed, Nov 25, 2026 at 12:15=E2=80=AFPM Xuanlin Chen <hanbings@hanbings.io=
+> wrote:
+>
+> EXCCODE_INT_END names the last valid interrupt exception code, not an
+> exclusive upper bound.  Since INT_AVEC is 14:
+>
+>     EXCCODE_INT_NUM =3D INT_AVEC + 1 =3D 15
+>     EXCCODE_INT_END =3D EXCCODE_INT_START + EXCCODE_INT_NUM - 1 =3D 78
+>
+> trap_init() installs handle_vint for vectors 64 through 78 inclusive,
+> and the switch in bt_address() also maps types up to EXCCODE_INT_END
+> inclusive.  But the range check uses:
+>
+>     ra < eentry + EXCCODE_INT_END * VECSIZE
+>
+> which stops at the start of vector 78, so an address in the last
+> interrupt vector is never translated.  For example, eentry + 78 *
+> VECSIZE + 0x154 is rejected instead of being mapped to handle_vint +
+> 0x154.
+>
+> The off-by-one has existed since the ORC unwinder was added; at that
+> time EXCCODE_INT_END was 77, so vector 77 was excluded.  After AVEC
+> support made vector 78 the last interrupt vector, vector 78 is the one
+> that is excluded.  Before commit 4cd641a79e69 ("LoongArch: Remove
+> unnecessary checks for ORC unwinder"), this silently ended the unwind.
+> Since that commit, bt_address() returns 0 and unwind_next_frame()
+> logs:
+>
+>     cannot find unwind pc at ...
+>
+> Fixes: cb8a2ef0848c ("LoongArch: Add ORC stack unwinder support")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+> Tested-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+> Signed-off-by: Xuanlin Chen <hanbings@hanbings.io>
+>
+> ---
+> Changes in v2:
+> - Update the author and Signed-off-by.
+> - Add Tiezhu's Reviewed-by and Tested-by.
+>
+>  arch/loongarch/kernel/unwind_orc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/arch/loongarch/kernel/unwind_orc.c b/arch/loongarch/kernel/u=
+nwind_orc.c
+> index 9cfb5bb19..784edf6a7 100644
+> --- a/arch/loongarch/kernel/unwind_orc.c
+> +++ b/arch/loongarch/kernel/unwind_orc.c
+> @@ -366,7 +366,7 @@ static inline unsigned long bt_address(unsigned long =
+ra)
+>         }
+>  #endif
+>
+> -       if (ra >=3D eentry && ra < eentry +  EXCCODE_INT_END * VECSIZE) {
+> +       if (ra >=3D eentry && ra < eentry + (EXCCODE_INT_END + 1) * VECSI=
+ZE) {
+>                 unsigned long func;
+>                 unsigned long type =3D (ra - eentry) / VECSIZE;
+>                 unsigned long offset =3D (ra - eentry) % VECSIZE;
+> --
+> 2.54.0
+>
