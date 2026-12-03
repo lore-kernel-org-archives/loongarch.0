@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.208.246.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267289;
-	b=c549LftzBN7jxSZFpqcO9ATL32XfFSdwVbfpJjZzlgXkOo957B33I7gNd9O43nLQm/Qx
-	 KbQF6tHCSJRDQioLE/fklvbtwTzgqLiEpXhLCSFRCc+WREB/GpnOJfgjln+PWP7ReYnVG
-	 BZZKj1LW6ElcCQrdfdpvb48t+r+OxL3SomgDUexa7vjbn7vGz1GWKWKRMPRFDFup9b90T
-	 Bt393jsln3/FiupSv5Ycr55jep5BIuX2kLwka+OIfCFhio1N3qhARXOEorPqNGQ4J4U06
-	 GgXGcfmKjDfNtEtcBO812UINOorinVwzcpvzxEk4NLyZkbUeJzSSZsHXRLyP2bHNXEQ==
+	t=1796267299;
+	b=IwHf/95U1JmoIjfEYKDJVna8srF3IKUufDuan/0yCrTZ847tcplDonlfJ6ceox0px1Th
+	 RbFLnXW0XpzWU1TTAa2fpvF4UnhJDBpoENujdYdFFk2S93phdo4QYH460f/jKP7Ye/Z1h
+	 XaMAXBCf7skyYHYWGC4u7PB28mAxCvHW4YPw1xyhsMBeWeDkNeiyb7PfA4i+iCkf9KxwN
+	 Lv0ig91z9DTP+dWXOIPtOeQHaZmjPZFyMMUHrDyWsW75KDJK4f3fZo1fWXjhd+Z5hKGxr
+	 DnnjWwUI0wz8YUkZ4RKEzQIatRsX8uj2iAcIwdAPjhh3+G3yG8d/5tUidb3OP/6XwrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267289;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=1jh+0fYuv5u/zLNCljG8Rk3audI0Im2V1iJ0xMY0Ias=;
-	b=i8UgIZ4Kt/DIU66HfhaJk5/Rjs/X7X2TfJzdEA8uXns0FDBEu4/4PjVL0q2W0IEqbTir
-	 S7/FWzl+FiIdOs/H48neNVuarpxmX2NiSvp4GQ3+oxZKWFFTfrk+txnelMN3AH1WnOnw6
-	 KHeEZyFvP3aGKJTRMItoQpM/8olWeycQu/m8tW9fOZXDLq8WGdPk6OS+0rCiPkcNOywWg
-	 DdbJxOjaTvtGQalKpE1lYwQ0xq8JiEsupXQDvJ+eYhFOLiXpwJRi/XK2X4S5OWbKHkZ9r
-	 nqdrM+02iNA2HtWpoYrRZ3HVkLjmqsQ7NhEsWrp3TlL9FIH1XN+Ue0Q6i3uv4rSax3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267299;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LaEDHbErgQyO5xt/ghM6rod0t4aSz0wtjLnweXf9Nfs=;
+	b=fh95X5Irn2O0vL1giwDZ87MPmlzh1PLnDMv4DqXOxbxf5hBwij79B0yoW80Qodo2MNyq
+	 EMzT/OvBZ5h6e04VTZlYv0pDoul3Ak+KugmaXP8fp1pGfWZN39yitVwazrr5d1R9UhUBQ
+	 xBCYlKzYDgaREvQ0iI+P2PNOxmcTnIEQZ91ux13Y1U0A3h6RhRbqMH1UKwDbrYanqBqIs
+	 REOr4o5sJyDbUqyCL5cgKHBvwjf8fYPnUuy1TUwe5+eeE4m8hzMJbIho7rX4p90VGo2RS
+	 Kgnf7+I3VThogrQM+qblZOFOkw+Ila7iSE/SyWeY0kQev7PeWXgHw6h+l9jIgDiuzVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xry111.site;
-	spf=pass smtp.mailfrom=xry111.site;
-	dkim=pass header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=ZqAccJBj;
-	arc=none smtp.remote-ip=89.208.246.23
-Received: from xry111.site (xry111.site [89.208.246.23])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onS1O7XP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CD1606A32C
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 03:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CD1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xry111.site
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xry111.site
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B0F606A322
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 03:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=ZqAccJBj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xry111.site;
-	s=default; t=1796267282;
-	bh=1jh+0fYuv5u/zLNCljG8Rk3audI0Im2V1iJ0xMY0Ias=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=ZqAccJBjDVsOqSUaLswQryVty0EABmfsC+36f1iG9TsXn22G5s5wEVKuWadRTLsqS
-	 Rp9wl2zxe/u+CpYI7D+bioH5ITGayh9adbaCtfg/3TCteUBFn0ytwCD+01ImhXGBdH
-	 5uQvWMdlYY4Se1VFIJXMlr5Ib4cM1/ReDyK3dZWo=
-Received: from [127.0.0.1] (2607-8700-5500-e873-0000-0000-0000-1001.16clouds.com [IPv6:2607:8700:5500:e873::1001])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (secp384r1) server-digest SHA384)
-	(Client did not present a certificate)
-	(Authenticated sender: xry111@xry111.site)
-	by xry111.site (Postfix) with ESMTPSA id 5261C65EC3;
-	Wed,  2 Dec 2026 22:07:59 -0500 (EST)
-Message-ID: <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-From: Xi Ruoyao <xry111@xry111.site>
-To: Huacai Chen <chenhuacai@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
-Cc: loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, Guo Ren	
- <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, Jiaxun Yang	
- <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 11:07:57 +0800
-In-Reply-To: <20261203025641.2002830-1-chenhuacai@loongson.cn>
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onS1O7XP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87061F00898
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 03:08:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796267298;
+	bh=LaEDHbErgQyO5xt/ghM6rod0t4aSz0wtjLnweXf9Nfs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=onS1O7XPpFDBAJiH3Q11/COCWQ0fmi9SCMl2cgPtOT8kxO7lbh8x5pDUgAuJSmGWt
+	 9+FQTAZb4bQHRgmnLpLYKzCJ2gHJR3YCnD/+yFRpqEcYHmehSDF89w5G7qskeSwqPV
+	 0HPoTjWUgew7e41wXQk1TYbrwf01YYsY9je6MPL36sjTBHRLOe2DY7pzqz03nm70by
+	 gOJjFGw4i/BnTk8mAQEOYmcQ8AV/5xICHK5tZcyPW7CwXeskjBaI/w4FYdzEmnLTva
+	 KDKjvEE43dX3h0DRLDV5/nPulMEdylbimzOSPfoIP9DhyMbfhW6s5okANG3XQRsMLr
+	 sbD9CHDQ4WZ1w==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51a14bd405so1122457266b.2
+        for <loongarch@lists.linux.dev>; Wed, 02 Dec 2026 19:08:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2to1GZZI0GjTZwKRnbKvKqekQF9BkWHM4cJ1nAxoRuwVUEgzslrYVZhWFtjakJyXlwHpX7TtZUBw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/l8BHtskFP+nHq6LH2nC+gmRVwC1GRlv0pl1e6l/Vk61VbcUAL
+	yom9IL65R91x0YFcNmn5g0oam+k0LnRcR5ImI3qLHlWtfJXN/CDkwy7EDgddn/qR9DbX+B+ZJoA
+	xf8qh+JxwthShIOHA6OGDunp2B7HMtG0=
+X-Received: by 2002:a17:906:4194:20b0:c4d:31ad:f641 with SMTP id
+ a640c23a62f3a-c513a47d3e3mr2664422566b.3.1796267297599; Wed, 02 Dec 2026
+ 19:08:17 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -70,14 +59,71 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261115151204.82817-1-zenghui.yu@linux.dev> <d08f20ee-f34a-3b7d-7ad3-0b3879de4278@loongson.cn>
+In-Reply-To: <d08f20ee-f34a-3b7d-7ad3-0b3879de4278@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 3 Dec 2026 11:08:06 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H492HO=bAyhTuMhKuXwObZ9uRTyEU7QLf1orOQYZw1mqA@mail.gmail.com>
+X-Gm-Features: Aa3M54rBJPSQzlHQay1Yeu65QV8H5T7CMcC6Bo_77Rln9rndeCvPEMOHKcVSkLU
+Message-ID: <CAAhV-H492HO=bAyhTuMhKuXwObZ9uRTyEU7QLf1orOQYZw1mqA@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: KVM: Remove unused macros and declaration
+To: Bibo Mao <maobibo@loongson.cn>
+Cc: Zenghui Yu <zenghui.yu@linux.dev>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
+	zhaotianrui@loongson.cn
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> PCIe host controller from Loongson-3B6000/3C6000 and newer revisions
-> of LS7A2000 supports WriteCombine (WUC) now.
+Applied, thanks.
 
-We've accidentally enabled WriteCombine in AOSC OS kernel configuration
-and we still observed display artifacts with AMD GPUs and crashes with
-Intel GPUs on 3B6000/3C6000.  I don't think this is real.
+Huacai
 
---=20
-Xi Ruoyao <xry111@xry111.site>
+On Mon, Nov 23, 2026 at 9:25=E2=80=AFAM Bibo Mao <maobibo@loongson.cn> wrot=
+e:
+>
+> Hi Zenghui,
+>
+> Thanks for the fix.
+>
+> Reviewed-by: Bibo Mao <maobibo@loongson.cn>
+>
+> On 2026/11/15 =E4=B8=8B=E5=8D=8811:12, Zenghui Yu wrote:
+> > The KVM_LOONGSON_IRQ_* macros and kvm_restore_fcsr() declaration are ne=
+ver
+> > used anywhere, drop them.
+> >
+> > Signed-off-by: Zenghui Yu <zenghui.yu@linux.dev>
+> > ---
+> >   arch/loongarch/include/asm/kvm_vcpu.h | 9 ---------
+> >   1 file changed, 9 deletions(-)
+> >
+> > diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/inc=
+lude/asm/kvm_vcpu.h
+> > index a70a32103523..439731f715aa 100644
+> > --- a/arch/loongarch/include/asm/kvm_vcpu.h
+> > +++ b/arch/loongarch/include/asm/kvm_vcpu.h
+> > @@ -44,14 +44,6 @@
+> >
+> >   #define MNSEC_PER_SEC                       (NSEC_PER_SEC >> 20)
+> >
+> > -/* KVM_IRQ_LINE irq field index values */
+> > -#define KVM_LOONGSON_IRQ_TYPE_SHIFT  24
+> > -#define KVM_LOONGSON_IRQ_TYPE_MASK   0xff
+> > -#define KVM_LOONGSON_IRQ_VCPU_SHIFT  16
+> > -#define KVM_LOONGSON_IRQ_VCPU_MASK   0xff
+> > -#define KVM_LOONGSON_IRQ_NUM_SHIFT   0
+> > -#define KVM_LOONGSON_IRQ_NUM_MASK    0xffff
+> > -
+> >   typedef union loongarch_instruction  larch_inst;
+> >   typedef int (*exit_handle_fn)(struct kvm_vcpu *, int);
+> >
+> > @@ -70,7 +62,6 @@ void kvm_own_fpu(struct kvm_vcpu *vcpu);
+> >   void kvm_lose_fpu(struct kvm_vcpu *vcpu);
+> >   void kvm_save_fpu(struct loongarch_fpu *fpu);
+> >   void kvm_restore_fpu(struct loongarch_fpu *fpu);
+> > -void kvm_restore_fcsr(struct loongarch_fpu *fpu);
+> >
+> >   #ifdef CONFIG_CPU_HAS_LSX
+> >   int kvm_own_lsx(struct kvm_vcpu *vcpu);
+> >
+>
+>
