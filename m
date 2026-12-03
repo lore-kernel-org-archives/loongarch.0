@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300445;
-	b=I0WEqIXkRmqaMnsgpXs32fqewjInLRNSCA5L3MRn36nWxxTF3hPeeW78+/m4K9jVT9uZ
-	 wDUUuKN08wuzpq98Ulszzj1rj+JzHhL8N61WhEr5/wv71Y5ZanieDfn7L5m8xjCkX48sj
-	 BBYtLt3mGUnG1zUuxcwCMI5NApWPTsLONskyolctMA4x8R4McCsLvSlQgEnqQtSyWerCh
-	 u5WDaQqOM7Le0sFejJNRWnb3eZ0tayA07ymw7imVtpYongpkvS6e/GhltfMfdIpu/+eX0
-	 2LAVkl0CMPEqPskDF2VpLfKtlHpDhvzbPF0d7J8o+MDrBEckg6CUoWsjjiVxX5HuXVA==
+	t=1796300535;
+	b=XtR/kJCyhAAXTAbrjwg2xIM+4WriOYwpNMTO7ZAKnaTepRvkdnsmNp8XVsOdiLUVQFOz
+	 A73Oh6CQCtQTrqIxZOsB81OsIxlj6zThApOHZYl3vvIS7GkaaAlSoZeAS44JoECapbgmJ
+	 O6YTvwswK+kVhMBNyFbflbQ78RWNTNscBTRu/LeC8UN6nvPr/+Y33RQxM1VUTM1SAwJGk
+	 /d5aJD04lTAD2VuLhXjMd53u+15kgt3YHnAcKDOGlMhBVhUv0ptXX8InpMA9O9doZ6k3V
+	 g3dRo3zbCziFvWLYyuwGf5CWc5r7WtcevcEayEEg36rE63eGLbYMrpOcsv/sjDkv1eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300535;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D1KliTchzeXM0DxL+4mCKTecYlOzJvuc/mgXwQPGRh0=;
-	b=FOx7T2sGZ1jASXDNnO17zucpwPAKICCHj6cjItkT9vxtCoY4lna8SeoTyrY9JeU8hrpj
-	 nJgkXTEuXbIjNuJukoHQEhSZ29GdjWJ5AmeWeqvORfWMqbTY91CZNB/669J2r4S1Mq1HO
-	 emL69a2+h9UdWxkVybVkAndmfMNuXwSx9OzOTH1X4hNT8OjjMWNB7Nu5UWGzqWlaJhlRO
-	 dCnLHiSPFwLHx0B1/EAhp7F6ye61ZHAghqFqOxNUAmZW/Qjne3ckJS1kcjGNGYmdHGiFw
-	 Aq/SuCN5z2RkGUsDyuOkfvE/E9T0V2SQssj2bj1dDIkma04Ixj2YRScKQZyCq2PlyEw==
+	bh=kapEMv/N60t7N+XFRrwOp7TQeZ30YBtEbU2NXEElW+Q=;
+	b=s0ol83bkQPsj9SdaIU0eidY3ee5Ku5rOPQO471DM+NNLpXtbZcH9PZ5g36qmMt+nkzkE
+	 8cZ5B7iCnWcWlE9apQhp20UCudU8M3/G/iMmg64QqWmLN/npSeERU4gNGkSJSoiuSsTQM
+	 5ktPhGnMFot0+1NB0aAPNu2pmf82V8zWVk03F3IEjcE6XTxtgONZ/FuhhYzIMP42nmwoz
+	 9/t9vy6Sprqovyvlj9QClGnD9PskqdJPdhLhoj8qrk1bm2hX8qKVTLI36E00zYTgoRSMV
+	 gJU6vBvJHwq7Cy0zfKmJxJQ41q7kP0btCgkt8rPoGhToIpGr8SqL+r8FGnT5nHIm6Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MesbGAB2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4PxOi31;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32802606A33E
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA45606A69D
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MesbGAB2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C255D1F00926
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4PxOi31
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9DD71F00899
+	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 12:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300444;
-	bh=D1KliTchzeXM0DxL+4mCKTecYlOzJvuc/mgXwQPGRh0=;
+	s=k20260515; t=1796300534;
+	bh=kapEMv/N60t7N+XFRrwOp7TQeZ30YBtEbU2NXEElW+Q=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MesbGAB2rcCmmbXqNb3uHtiF/QLCufKGC2xMX9D/WBWLdTpvsWEBLjTeDB0cLuFRG
-	 FQvVw78YEF8uLWYP6O2btXPy+Eid125guiWZRxCR/okZg62QxIuB4X4UAYctCMpWy4
-	 1l8T18r//A6UJldYgJ8lQFkc8wVXIyeLz/xG23EY9Ihq+/Nvf6qfPeDM5C73qqn7DJ
-	 mz/kMvjITaBg+tJNwfgEwAAnra5U1jgrqbRDfBbmZSpJSZtWGikwUHU1M9VaV8RINV
-	 xQB5PnhUDLhdG0e3fIMDAA19dWJCJusekv507S5gLSMaEvl5LJqhiONTI2pD9t+NmN
-	 iSVIpcVv9HBZQ==
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so19150691a12.0
-        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 04:20:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHLEI0z8SiDCQB0NxtCEx5rAvPPaRx8/1xYxiJHFueuFEZ1M0u3A5HbIoETrEbQNOpITHgdM7ICfQs=@lists.linux.dev
-X-Gm-Message-State: APuU4Z85MOGOqhmVCQ27sY2oRhnihvjrf2TYaDPgMBX5TZh6c5r8gEYj
-	LkcQHA6T9GKgEu60xlxsitMeu/S3x1NA5qYmXlQGg1yhKsVSyVZcKk+g+bgkM0vN7Hc5ZNCIvum
-	XoEzev09IalfVcvrvLJ5d8cemBR8DBlo=
-X-Received: by 2002:a05:6402:400d:b0:6b5:9849:e328 with SMTP id
- 4fb4d7f45d1cf-6ba37ebdda1mr30161094a12.39.1796300443377; Thu, 03 Dec 2026
- 04:20:43 -0800 (PST)
+	b=Z4PxOi31KXoVYecOlUZ0K8wBkMps5wvneCiU7Z1fft+QwRZ9/v+rR2I2D24U9FIVa
+	 e7TxmztzH5HgeEImbNknDK36+m0bGOlYZTnq41JPfZdoeD0xTbDI4glQagvytxR4kP
+	 Sdp6uoNTVHZo5vmBgG+CmEpvnl9dN4OMMR6RsmMV3x9RpCmhLFR7Ma0ZQdUgURDvER
+	 OQIdjY09VamBLrIhlLpKRVHwz1BulmbLp8H4Aq17ChLqzGO9UmrlKJvZgaJ4DwwuFl
+	 7sev58u0M70KS/2eN+Gr3gKMKjLSV9wZSRVD+x+PXAF87c/VMJmDftPVvm3pk/6lE3
+	 /S65Z53j1vODQ==
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so16344544a12.0
+        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 04:22:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGwC+jBKuRssaz38iHWQLEPqY0Qssgek6TQvrKXQrdrqWxTdKuVJgswQADcDt69e7QJDvjn3QKKggo=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8v5lp2EQG3AQTdw9h6I8vMSt+ibf/qhkZIKAY6vgTJQV8Im3ft
+	UkSdBGStPUl2JSggGqma6lSva+a5NWuqg76OILkZj4y1pOLiewkl41ebIblpTXSBZ3vGSt3MGWM
+	8wJIG92krlV0thN2tOeRdTs1mjkTGUNg=
+X-Received: by 2002:aa7:d407:0:b0:6b7:1d67:eeec with SMTP id
+ 4fb4d7f45d1cf-6ba37d5bf15mr23503144a12.14.1796300533526; Thu, 03 Dec 2026
+ 04:22:13 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,19 +59,16 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <C95EAA0918240E5D+20261123131944.77149-1-luoqiu@kylinsec.com.cn>
-In-Reply-To: <C95EAA0918240E5D+20261123131944.77149-1-luoqiu@kylinsec.com.cn>
+References: <20261203012908.27076-1-yangtiezhu@loongson.cn>
+In-Reply-To: <20261203012908.27076-1-yangtiezhu@loongson.cn>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 3 Dec 2026 20:20:29 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H73=c1++n_XxzAFhdFk0A2XZuQJxFcZoXw8=JtMMfrszQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qo3302gUAJyWXPgJJDqX56zPo_fwkKnyTeZy_D54MY5_JSc69raArOaOE
-Message-ID: <CAAhV-H73=c1++n_XxzAFhdFk0A2XZuQJxFcZoXw8=JtMMfrszQ@mail.gmail.com>
-Subject: Re: [PATCH v3] platform/loongarch: laptop: Fix backlight device
- lifetime on unload
-To: Luo Qiu <luoqiu@kylinsec.com.cn>
-Cc: Jianmin Lv <lvjianmin@loongson.cn>, Yao Zi <ziyao@disroot.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	"Rafael J . Wysocki" <rafael.j.wysocki@intel.com>, Zixing Liu <liushuyu@aosc.io>, loongarch@lists.linux.dev, 
+Date: Thu, 3 Dec 2026 20:22:00 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6DrO2pESDGLrkjwMGHFst1Wixme=QYp6pPvN5aJZkNyA@mail.gmail.com>
+X-Gm-Features: Aa3M54pSCW0UB5xuPdBQxbLHbN-mUrGsyeCT1hqkiZ_zJAjODQygVi3WCkr_eSw
+Message-ID: <CAAhV-H6DrO2pESDGLrkjwMGHFst1Wixme=QYp6pPvN5aJZkNyA@mail.gmail.com>
+Subject: Re: [PATCH v2] LoongArch: Call fixup_exception() for unaligned accesses
+To: Tiezhu Yang <yangtiezhu@loongson.cn>
+Cc: George Guo <guodongtai@kylinos.cn>, loongarch@lists.linux.dev, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
@@ -81,104 +78,84 @@ Applied, thanks.
 
 Huacai
 
-On Mon, Nov 23, 2026 at 9:20=E2=80=AFPM Luo Qiu <luoqiu@kylinsec.com.cn> wr=
-ote:
+On Thu, Dec 3, 2026 at 9:29=E2=80=AFAM Tiezhu Yang <yangtiezhu@loongson.cn>=
+ wrote:
 >
-> The driver registers a platform backlight device during module init but
-> discards the returned pointer. Consequently, the device is never
-> unregistered when the module is removed, leaving its ops callbacks
-> pointing into freed module text. After module removal, reading the
-> backlight's actual_brightness attribute can call the stale callback and
-> crash the kernel. Registration failures are also silently ignored.
+> On LoongArch, atomic memory instructions (AM*) require natural
+> alignment and always raise EXCCODE_ALE when given an unaligned
+> address, whereas unaligned regular loads and stores are either
+> handled in hardware or emulated in software.
 >
-> Store the returned pointer, use it for resume, and unregister it on
-> module exit. Check and report backlight registration failures.
+> Consult fixup_exception() on the failure paths of do_ale() and
+> emulate_load_store_insn() so that registered exception handlers
+> can catch and recover from unaligned access faults.
 >
-> Fixes: 6246ed09111f ("LoongArch: Add ACPI-based generic laptop driver")
-> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/bpf/sashiko-outbox-243049@kernel.org/
+> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+> Reviewed-by: George Guo <guodongtai@kylinos.cn>
+> Tested-by: George Guo <guodongtai@kylinos.cn>
 > ---
-> Changes in v3:
-> - Fix continuation line indentation and argument alignment.
+> v2: Fix the email address in Reported-by tag, also add
+>     Reviewed-by and Tested-by tags, no code changes.
 >
-> No functional changes.
+>  arch/loongarch/kernel/traps.c     | 12 ++++++++----
+>  arch/loongarch/kernel/unaligned.c |  4 ++++
+>  2 files changed, 12 insertions(+), 4 deletions(-)
 >
->  drivers/platform/loongarch/loongson-laptop.c | 25 +++++++++++++-------
->  1 file changed, 17 insertions(+), 8 deletions(-)
+> diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.=
+c
+> index 20ce2c8d77a1..906ef7a57343 100644
+> --- a/arch/loongarch/kernel/traps.c
+> +++ b/arch/loongarch/kernel/traps.c
+> @@ -564,8 +564,10 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
+>         irqentry_state_t state =3D irqentry_enter(regs);
 >
-> diff --git a/drivers/platform/loongarch/loongson-laptop.c b/drivers/platf=
-orm/loongarch/loongson-laptop.c
-> index 4ec56621db24..c9170330e630 100644
-> --- a/drivers/platform/loongarch/loongson-laptop.c
-> +++ b/drivers/platform/loongarch/loongson-laptop.c
-> @@ -56,6 +56,7 @@ static acpi_handle hotkey_handle;
->  static struct key_entry hotkey_keycode_map[GENERIC_HOTKEY_MAP_MAX];
->
->  static bool bl_powered;
-> +static struct backlight_device *backlight_dev;
->  static int loongson_laptop_backlight_update(struct backlight_device *bd)=
-;
->
->  /* 2. ACPI Helpers and device model */
-> @@ -194,13 +195,12 @@ static int loongson_hotkey_resume(struct device *de=
-v)
->  {
->         int status =3D 0;
->         struct key_entry ke;
-> -       struct backlight_device *bd;
->
-> -       bd =3D backlight_device_get_by_type(BACKLIGHT_PLATFORM);
-> -       if (bd) {
-> -               loongson_laptop_backlight_update(bd) ?
-> -               pr_warn("Loongson_backlight: resume brightness failed") :
-> -               pr_info("Loongson_backlight: resume brightness %d\n", bd-=
->props.brightness);
-> +       if (backlight_dev) {
-> +               loongson_laptop_backlight_update(backlight_dev) ?
-> +                       pr_warn("Loongson_backlight: resume brightness fa=
-iled") :
-> +                       pr_info("Loongson_backlight: resume brightness %d=
-\n",
-> +                               backlight_dev->props.brightness);
->         }
->
->         /*
-> @@ -409,6 +409,7 @@ static int laptop_backlight_register(void)
->  {
->         int status =3D 0, ret;
->         struct backlight_properties props;
-> +       struct backlight_device *bd;
->
->         memset(&props, 0, sizeof(props));
->
-> @@ -426,9 +427,12 @@ static int laptop_backlight_register(void)
->         props.power =3D BACKLIGHT_POWER_ON;
->         props.type =3D BACKLIGHT_PLATFORM;
->
-> -       backlight_device_register("loongson_laptop",
-> -                               NULL, NULL, &backlight_laptop_ops, &props=
-);
-> +       bd =3D backlight_device_register("loongson_laptop", NULL, NULL,
-> +                                      &backlight_laptop_ops, &props);
-> +       if (IS_ERR(bd))
-> +               return PTR_ERR(bd);
->
-> +       backlight_dev =3D bd;
->
->         return 0;
->  }
-> @@ -622,6 +626,11 @@ static void __exit generic_acpi_laptop_exit(void)
->                                 generic_subdriver_exit(&generic_sub_drive=
-rs[i]);
->                 }
->         }
-> +
-> +       if (backlight_dev) {
-> +               backlight_device_unregister(backlight_dev);
-> +               backlight_dev =3D NULL;
+>  #ifndef CONFIG_ARCH_STRICT_ALIGN
+> -       die_if_kernel("Kernel ale access", regs);
+> -       force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badv=
+addr);
+> +       if (!fixup_exception(regs)) {
+> +               die_if_kernel("Kernel ale access", regs);
+> +               force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->=
+csr_badvaddr);
 > +       }
->  }
+>  #else
+>         bool pie =3D regs_irqs_disabled(regs);
+>         unsigned int *pc;
+> @@ -594,8 +596,10 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
+>         goto out;
 >
->  module_init(generic_acpi_laptop_init);
+>  sigbus:
+> -       die_if_kernel("Kernel ale access", regs);
+> -       force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badv=
+addr);
+> +       if (!fixup_exception(regs)) {
+> +               die_if_kernel("Kernel ale access", regs);
+> +               force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->=
+csr_badvaddr);
+> +       }
+>  out:
+>         if (!pie)
+>                 local_irq_disable();
+> diff --git a/arch/loongarch/kernel/unaligned.c b/arch/loongarch/kernel/un=
+aligned.c
+> index cc929c9fe7e9..82f53b199f45 100644
+> --- a/arch/loongarch/kernel/unaligned.c
+> +++ b/arch/loongarch/kernel/unaligned.c
+> @@ -491,6 +491,10 @@ void emulate_load_store_insn(struct pt_regs *regs, v=
+oid __user *addr, unsigned i
+>         return;
+>
+>  sigbus:
+> +       /* Did we have an exception handler installed? */
+> +       if (fixup_exception(regs))
+> +               return;
+> +
+>         die_if_kernel("Unhandled kernel unaligned access", regs);
+>         force_sig(SIGBUS);
+>
 > --
-> 2.56.1
+> 2.42.0
+>
 >
