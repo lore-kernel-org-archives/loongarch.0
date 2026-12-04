@@ -1,50 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366787;
-	b=W+fl0VS342MTg8zQ87nq10QocHcycZjuzxFo6pAr2KIu80Y78PygRU28Rc5Tm3nANBa4
-	 ohvp4CLFyxUw1AvUHTxUoepZh5Y6SKfOw/0SlLn4MTUEEL6UG+kwiTK2Yml4Sug/QTvHy
-	 CYA2wIg03swKfHwODEygWxpy1yGeiogdl3DC+7AtWZ1otZA/RzNrsACo9FfA29r2Eyz2Y
-	 /tsqa3ZoeetpjhqnWZh1PbeobydLQQ29i05u3qn0mZ547Dgd2tXeH82p+xa4NUFqA60w7
-	 BRlID39giVbfL3LGjYqbxYTADOCYAVa63u17Bl2Jt7UgQYIbFi+4JR82isxwcLOJinQ==
+	t=1796367427;
+	b=HRs/mzKs2mrD/sno1OSarVQy1hmCUbzBE8fsQCQduGcdDy4G48ymClLQbCrvHIkWyXsF
+	 3Uc2FG3Iv+k9BqFLGzd6NwX+Q03bUR0u+sSZhlKSGdyDtDxhITBZlLM72lb85WHqv4kmJ
+	 8HFfQQDGxidt2p4jpDo5OWkPKcZ0EDxsndpiIOWjazYwWckJ+puojIvIQTJIJf2gRhGRs
+	 w2CGWZ6oaI2eV4Le115/wnCbwKKK8cHLgiUsDiJ3NsyFsyQPc8FH0bGOSGbe+bKvEt0Gz
+	 QAueuc8EV8ncmsv4RwEaKNhSncWOxnK0EDfVuXwuzrYSSKyJqd1M9G8XYD3NRmNpA2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366787;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=cUgkWhtAE2ETOaStG181UFJ1+AzTPEJi7iFug491RYA=;
-	b=BZPgDFYtfrQzAqOlP5xWGwWHfpGTJz62ohlUdwptBFt73Js28ErJ11sGDCmMfnfvnLQM
-	 wxjODJC8nmlSsIrF7PMPIH5wlqZe/Y5GBFb+N6nGvIzFEivb31s15K2sjdX0+3CrNo5d9
-	 edy5aYh4rfO9CASvO2j50U/V9rxeliRztzSI8nCX2Fub+rWxDRiv4vmM/0I4Je04c1LK2
-	 MHrPjNzgtzEtQh6J6ZlO+E/CoXa2jbto3A/dN/iybwwLznX4rdLK6BHS7eknzvkLp41mX
-	 d6b+2Sto5zwGreHyiwMdd1zN+mTsqi1Tip7UyhIf2B0rsojRbasBzdw4ZfbC+4GSC9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367427;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YCw2zcrSdpkQFQUEYPPilJy14G6RYDQLIadoRaEZUe4=;
+	b=F4GGJhzAORtL4virsonTeXuj2JMVuitiaAhnJvbo9o46Hrko1kT79aOklsiuNYV5P8F4
+	 M85zpH4PTXKtvX1WFN+R6cDTT0DRKWgcTsPENUbf4yV3sV7RorocN573+i7idKeGTQclg
+	 m0AMq+AdqEj7NfQfp1nd7A+aJmX5ZPKe5KO2DWD8TJRQqTO4YOd+agrj1XlojE3d1fGk+
+	 dvp71Eh21yOn9kcgRFiZ/uVox7FGCaxqbU/7C94ak6eh088sAegsUBW7ucEBcMKvlLrt5
+	 EeVGMbvfgEZEG4HS+bn1DnkGr0oZ+dQgE4BGRI+aqIDTqoaDpwIFslrQ7pC/Pqq9YDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9534606A32C
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9534606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxS_C4YRJrBqglAA--.39969S3;
-	Fri, 04 Dec 2026 14:46:16 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxBc23YRJr+WQ5AA--.19078S2;
-	Fri, 04 Dec 2026 14:46:16 +0800 (CST)
-Subject: Re: [PATCH v1] LoongArch: Only send SIGTRAP for ptrace in do_watch()
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: George Guo <guodongtai@kylinos.cn>, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261204035531.10133-1-yangtiezhu@loongson.cn>
- <CAAhV-H5LV-e7sGQ=efuHpBsRYE+DU2YM8KYN_buEboymw7Z=3Q@mail.gmail.com>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <dcb21c27-a7c1-faa6-ab6c-16d4c5604a08@loongson.cn>
-Date: Fri, 4 Dec 2026 14:46:15 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rmJ0iBy3;
+	arc=none smtp.remote-ip=95.215.58.192
+Received: from mta1.migadu.com (out-192.mta1.migadu.com [95.215.58.192])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D881606A322
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D881606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rmJ0iBy3
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=H4g61ryDlFM2nx3QEmxhZwa5lyGH9U1RJUJ/svrwgEs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796367424; v=1; x=1796972224;
+ b=rmJ0iBy3WMzkTAaNtU06+NHzYiDPCf1e4NBOYMbOIhdH9SAqIs2CDM0xBZIvDY4ek9RIaa/p
+ dZpELHdUdlU+HZfddSUDSH/kBYUeAAhRa/uXO0jNvLFndUOCuSB6j6+XFzN5ObXP2PgGooZTuUb
+ 69abGphlDgtfWbvV5iYlWqRQ=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id dafa76d8770a6c11;
+	Fri, 04 Dec 2026 06:57:04 +0000
+X-Mizu-Trace-ID: dafa76d8770a6c11
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: yangtiezhu@loongson.cn
+Cc: chenhuacai@kernel.org,
+	hengqi.chen@gmail.com,
+	loongarch@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Guo <guodongtai@kylinos.cn>
+Subject: Re: [PATCH v1 0/4] LoongArch: BPF: Support instructions array, indirect jumps and calls
+Date: Thu,  3 Dec 2026 22:56:54 -0800
+Message-ID: <20261204065654.13835-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261123043907.20225-1-yangtiezhu@loongson.cn>
+References: <20261123043907.20225-1-yangtiezhu@loongson.cn>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -54,69 +70,58 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAAhV-H5LV-e7sGQ=efuHpBsRYE+DU2YM8KYN_buEboymw7Z=3Q@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxBc23YRJr+WQ5AA--.19078S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Kr1rJF4ktF13Zr15uF1xWFX_yoW8Xw43pr
-	Wxur1vkryDGryqqFsxKw47Zay3Cw1vqFWUJwn5t3yDZrZ8Xa9IgFZ3Kw4aqr43Jrn8A3Wj
-	qF4vq3WfCF45CFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUv2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
-	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
-	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
-	1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8j-
-	e5UUUUU==
 
-On 12/4/26 1:01 PM, Huacai Chen wrote:
-> Hi, Tiezhu,
-> 
-> On Fri, Dec 4, 2026 at 11:55 AM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
->>
->> A previous fix introduced attr.sigtrap checks in breakpoint_handler()
->> and watchpoint_handler(). At that time, the aim was to avoid forcing
->> SIGTRAP when attr.sigtrap is 0, but this caused do_watch() to force
->> SIGTRAP when attr.sigtrap is 1.
+On 2026/11/23 12:39, Tiezhu Yang wrote:
+> Tested with the series of BPF selftests, here are the test results:
+>
+> $ sudo ./test_progs -t bpf_insn_array | tail -1
+> Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+> Summary: 2/14 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> $ sudo ./test_progs -t callx | tail -1
+> Summary: 6/89 PASSED, 6 SKIPPED, 0/0 FAILED
 
-...
+Tested the whole series on Loongson-3C6000. These tests are skipped on
+LoongArch upstream, so I added LoongArch to the arch checks in
+bpf_insn_array.c, callx_func_ptr_map.c, callx_rodata_lskel.c,
+verifier_callx.c, verifier_callx_rodata.c and verifier_gotox.c locally:
 
-> This exactly reverts f087903018e3 ("LoongArch: Only send SIGTRAP
-> signal if necessary in do_watch()"), if f087903018e3 is unnecessary,
-> why does it exist?
+  $ sudo ./test_progs -t bpf_insn_array | tail -1
+  Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
 
-This partially reverts commit f087903018e3 ("LoongArch: Only send
-SIGTRAP signal if necessary in do_watch()"), simplifying the logic
-to:
+  $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+  Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
 
-         if (current->ptrace)
-                 force_sig(SIGTRAP);
+  $ sudo ./test_progs -t jit_insns,jit_insns_blinded | tail -1
+  Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
 
-In commit f087903018e3, the aim was to avoid forcing SIGTRAP signal
-when attr.sigtrap is 0 so that standard perf test cases could run
-properly. However, it mistakenly assumed that perf_bp_event() would
-not send a signal when attr.sigtrap is 1, which led to adding the
-redundant checks in breakpoint_handler() and watchpoint_handler().
+With CONFIG_ARCH_STRICT_ALIGN=n:
 
-Given that the generic perf subsystem already handles attr.sigtrap
-via perf_bp_event() and send_sig_perf(), the extra SIGTRAP signal
-in do_watch() breaks perf_event semantics by delivering SI_KERNEL
-instead of TRAP_PERF, causing the BPF selftest "perf_skip" to fail.
+  $ sudo ./test_progs -t callx | tail -1
+  Summary: 4/77 PASSED, 0 SKIPPED, 0/0 FAILED
 
-Just preserve the necessary current->ptrace check, and remove the
-redundant attr.sigtrap handling.
+With CONFIG_ARCH_STRICT_ALIGN=y:
 
-I will update the commit message in v2 to make this clearer.
+  $ sudo ./test_progs -t callx | tail -1
+  Summary: 3/76 PASSED, 0 SKIPPED, 1/1 FAILED
+
+The only failure with CONFIG_ARCH_STRICT_ALIGN=y is
+verifier_callx_rodata/callx_rodata_misaligned_read, and it is not
+related to this series. HAVE_EFFICIENT_UNALIGNED_ACCESS is not set
+then, so the verifier checks alignment strictly. The program is still
+rejected as expected, but by the alignment check first:
+
+  misaligned value access off 352+4 size 8
+
+instead of the message the test looks for:
+
+  read of 8 bytes at offset
+
+Reviewed-by: George Guo <guodongtai@kylinos.cn>
+Tested-by: George Guo <guodongtai@kylinos.cn>
 
 Thanks,
-Tiezhu
-
+George
