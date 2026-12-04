@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360641;
-	b=bj8LbGCVj0QLnU3oKTyh+Dwq3uQj9mjZ4n2ZoVr+sNoI0L8WiNl32J0xLMz2gRbe2MY1
-	 HeLzWue9FrQ0+WkW/hWVgK0YCVAZc9NSygo32pCuskBXt0zXDdOWoS+3pl3vEDgzqy3uE
-	 s4zUAgBmDPzPzotoEHnGNqT3fZrbwU0Q+O8OQS+ccqKo5ivsNXbo91B2+kclh0IcVEtD5
-	 SWnyQpHj44YWMw9sDeYSMf5HEl45u19egbTX84MSMCUVywbQjoL0j8QLXBXPvEYd9/siF
-	 ImjaghqnfVmGFVNjU7ofE/3YT6E95kYEZbIXVo2ooqUT4c4iWlDwlgl5VkQQatMCfDA==
+	t=1796366670;
+	b=4jFzaXz9FqqgcAY8ejzszcQgbIFcf1kBAw2E5X9nODGGViajeRnPZfo7v4uBZGgRWdTx
+	 n0m+N1KELXi1F2MtrywkY5755sIQYUoKVFWUAUURbCjdFFin7FF9XXCNjsX5duKs/L9Mn
+	 zHrG2k7mzb2sm3N664ytySfftPmeo8ELRUPU0z6QoKLbMs04L9djzS+5NKEZl/NQS6T35
+	 oyTy+25QflXcJ7ztdW77CIr0zL8UhcjoQmEip0oFtsBMOjE3JsbO/3Babr2QfYVROmkti
+	 BeP/+vavt7hwPjKBbs3+XH3lYTSkGv4vyLBvfFosjeTlxv5VfMyN/9qjpaVrdkgo05Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366670;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nWv1D7Bik3J9rLpFkgOTM7KvDGCDE/husJQTm6wqbVg=;
-	b=QXTkxJOnbIYpIuDNuisYOjUQrNDLfVJwmNTByrHzMwZ3fhAGdvKlX1DdGBT3OOcuIgTB
-	 ACKXWlEkrhnENYhRAeJmiXNI11CegVYUG60VEiJV4cPB+oTn1Tbtg1DmZrfA0/RC8X03S
-	 gqTgrmsCUTpg7OSVruR+bVWyaGL1UcsPg8A10pDpOEy31Rd8mmwd7kgRfELwD4sQwKcpD
-	 rtrJmLLasOVq9Xa8FayIxdrW01HtIMu67kr4uwa51DEaH2OPXikXT6JGiqfO7xJDXyWha
-	 dKQAZO0VLWHMLAERdJwdtQJarG2nnnKJ4XHpgCa5O8cQsIia8DEtEr81555VeX5mt/g==
+	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
+	b=5JdTYg9WfhwryZ8awzrjDdPRgVwPq9yyYBfuqav0cktD4hTbk2feqXOZghZQvg6AOCb2
+	 FDQ2JCIz1U7OByYnNLTWWeg0R8GrxlAzAscr+7WBFMfXnhl4BfxWyOCaN9+n/KjxVwqMu
+	 ZIVWKyEIlACwWsVxYomrkh8yhwSgh2J49ODHmGy1/g0FCSSHvKNJ63MN5DkWkWJ6J76vy
+	 YpzenXuYPt+/h37ReJHi5xuK5V/Arvc1XL0u6swGNyuOmtoaFbGfu/x1fON7YwuBHfz0b
+	 H4PPAIHme0f6BjHGijLrkR00kWg2UF+M3mt2/PCoiofITlqSfgBpE9BuqcDPeBi0roQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XW1rJkp+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwVey3ZQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58641606A32D
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 05:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3D9606A330
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XW1rJkp+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 367551F0092C
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 05:04:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwVey3ZQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0807D1F000C2
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:44:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360641;
-	bh=nWv1D7Bik3J9rLpFkgOTM7KvDGCDE/husJQTm6wqbVg=;
+	s=k20260515; t=1796366670;
+	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XW1rJkp+O8ddgxGZiwPzW0lCZHDZ1vxUA7HBKIE7fsc/0rgVwXK1K8HSgosVEJWfT
-	 c5Cp6uy39Bxce+ebrPlz6OExX7Bbr/Hk+RaJOuFZ3D/P9NzcBll13qvC5orEBtTjd2
-	 kKcVag1GS/fIRJRgCOjSWJxsr8T0N+KIuB06bpnfLSz1VP+W9gEKHjsAyJAezrUbrT
-	 ecl5ZJ3fzDqUREoyQv8KUH8ALipfclCv+yXMOgtJl2p/3lsTD/VLLLexgvnxtuvwNy
-	 HLRjoaoAPzbLsn0nyqomFt208YUOsNk9vSYJ/ClChkZjCstyJ/Dv0YC79UfF89ohG3
-	 GCvxnIkZDDA2g==
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so672503a12.0
-        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 21:04:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGejF+17pmMfh4J6P0JCow4ijrL4sX7SpyM2dGq1jTR5jeaTRj7cjUTjS4hZou1CaqXM0cmeU9df1Q=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8JBWZAiEWYuHwdQlv7V6xmAWdW8BfTEyWzT4bDpr70EJbtfqLa
-	d0HsziK6xEMNOMhbbdZcDkk4JrRg6DkIGXbgID2VeIaEYCGh/DZZXK/HHS60lpgeTHL8em09C6v
-	OcCBkn+XVkdwHFfnAO41yrQ4vWBW7S5E=
-X-Received: by 2002:a05:6402:13cc:b0:6b6:ef7f:600d with SMTP id
- 4fb4d7f45d1cf-6bcc1641cb5mr463661a12.21.1796360639927; Thu, 03 Dec 2026
- 21:03:59 -0800 (PST)
+	b=IwVey3ZQyI5yZrMUXb66liB3ibVjaCLfcAcY9/jnd4VnaDByIYYLPMOI7mFQPtClb
+	 5Hz4ivnwgDAEJPz4//O1iL87JcAua0EAOoWoZJyoMiZBAZHu3w5UHiszKhhpzZxMFX
+	 GIHeN/UviHR5jwHkJ+Rs6AqYmkjqhn/AKLGdfdbYChJlB+0JgegMddbeF+oEyjkkoY
+	 UbDTCeKPoDE3N6ehI8iP5npdz58pVr9ZrRsz4T3rwrDKU5B26eI1nXkU20LwOF/rZI
+	 32vT7TtLjCnBLcmuB7Ah8EarE84rHg7O4Y751vW9gkd9UjLbiLaiI6q+VbCGSuUkE8
+	 6CDtkYyuJ8Ztg==
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so869197a12.1
+        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 22:44:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErElUJ8l4nPXJ90SoSJEjUDPycSP39ecumMhXFxMT6wZSNPyWUNGXtW4mBcTOyti7iIKOR4T4WRc+E8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9I9W3pD4+DNrb07mxFOlUR8fLfww6yur2WhF3IiQE2zLp+U+ZI
+	wM7e2Entvgu71d3vSrkukYiZq0ccGE3Mc6N/iq0r2HqeBNNigrARQxxL1hT13Ysn5zvn+lqxLQT
+	aoCHzjxdFk1eacsm4LlElk5mk/+WnVEc=
+X-Received: by 2002:a05:6402:ea9:b0:6ba:b1fd:6e6e with SMTP id
+ 4fb4d7f45d1cf-6bcc125d7e5mr678132a12.31.1796366668130; Thu, 03 Dec 2026
+ 22:44:28 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,124 +59,195 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
- <20261127185822.158216-9-mathieu.desnoyers@efficios.com> <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
- <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
-In-Reply-To: <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 4 Dec 2026 13:03:46 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
-X-Gm-Features: Aa3M54olcjQRFgguTYtLGucZzXsEjNDi9zajhBooSeUgN6AF5lRgotVOFyyvZvs
-Message-ID: <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
-Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
- in switch_mm()
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 4 Dec 2026 14:44:16 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+X-Gm-Features: Aa3M54pf2O-3uzoF9Wjy-wDBfdA0cNtFZtyGUb1z5Q0z6-5Ym2GHGbaQyAe5d1Q
+Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
+ supports set_direct_map APIs
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 12:41=E2=80=AFAM Mathieu Desnoyers
-<mathieu.desnoyers@efficios.com> wrote:
->
-> Hi Huacai,
->
-> On 2026-11-28 23:00, Huacai Chen wrote:
-> > First of all, thank you for your patch. But after consulting with the
-> > chip designer, I found this patch is unnecessary.
-> >
-> > LoongArch doesn't ensure every CSR write imply a full memory barrier,
-> > but it protects all hazards by hardware. This means part of CSR write
-> > imply a "dbar 0", and CRMD, EUEN, EBASE, ASID, PGDH, PGDL are all
-> > included.
->
-> Thank you for asking the chip designer.
->
-> If the write to PGDL or ASID implies a "dbar 0", this patch is not
-> needed. switch_mm_irqs_off() writes both with atomic_update_pgd_asid()
-> on every switch to a user task. This happens after the store to
-> rq->curr and before the return to user-space.
->
-> I could not find this barrier in the manual. Section 7.3 of Volume 1
-> says that the hardware handles CSR conflicts. I read this as: later
-> instructions see the new CSR value. It says nothing about memory
-> ordering.
->
-> membarrier needs the store to rq->curr to be visible to other CPUs
-> before the next user-space load on this CPU. A few questions:
->
-> 1. Is it written down anywhere that a write to PGDL or ASID implies
->    "dbar 0"? If not, could it be added to the manual?
->
-> 2. Is it part of the architecture, so that it holds for all future
->    LoongArch processors, not only for the current Loongson cores?
->    A future core without it would break membarrier with no warning.
->
-> 3. Is it a full "dbar 0"? Protection against hazards may only stall
->    the pipeline. Does the write also order an earlier store before a
->    later load, as seen by other CPUs?
->
-> 4. Does it also hold in a KVM guest, when the guest writes PGDL and
->    ASID?
->
-> If all four answers are yes, the planned next version drops this patch.
-> It adds a comment in atomic_update_pgd_asid() instead. The comment says
-> that membarrier relies on these CSR writes as a full barrier. Then a
-> later change will not remove or skip them by accident. Patch 10
-> ("Documentation/membarrier: Update the per-architecture barrier list")
-> would name these CSR writes as the LoongArch barrier. Would you ack
-> such a comment?
-I should say sorry because my previous reply has some mistakes.
+Hi, Mike,
 
-Writing to PGDL/PGDH/ASID doesn't imply a "dbar 0", instead, it
-implies a "ibar 0".
+On Thu, Nov 26, 2026 at 7:19=E2=80=AFPM Mike Rapoport (Microsoft)
+<rppt@kernel.org> wrote:
+>
+> LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*(=
+)
+> APIs to allow coexistence of hibernation with KFENCE, see
+> commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
+>
+> However, LoongArch does not have page tables for its direct map to begin
+> with. It maps the physical memory with a hardware window, so there is no
+> way to change the permissions of an individual page there.
+>
+> Protection of KFENCE pages is handled outside the direct map: they are
+> mapped in the dedicated address space area and their virtual address is
+> explicitly set with set_page_address() to keep page_address() working for
+> those pages.
+>
+> Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, althoug=
+h
+> without the actual ability to modify the direct map, secretmem becomes a
+> limited memfd and does not provide the security it promises.
+>
+> After the rework of the temporary mappings in the hibernation code [1],
+> there is no need for LoongArch to pretend it supports direct map
+> operations.
+>
+> Remove the set_direct_map*() implementation and stop enabling
+> ARCH_HAS_SET_DIRECT_MAP.
+I want to keep it.
 
-But "ibar 0" is also enough for the current purpose. It doesn't block
-previous read, but blocks previous write, and for hazard protection it
-flush (not just stall) the pipeline, so blocks succeeding read and
-write.
+Yes, for now LoongArch does not have page tables for its direct map.
+The major reason is PALEN and VALEN are both 48, which means the
+virtual address space cannot cover all physical memory in its direct
+map and have a vmalloc space at the same time (unless enable HIGHMEM
+for 64bit, but that is a disaster).
 
-So the effect is similar to "dbar 0b11000", and it will still be true
-in future (yes, I think our manuals should be updated).
+Things will change, new generations of our processor will support VA52
+or VA56, then we can move the direct map to the page table mapped
+area.
+
+Current set_direct_map_* API needn't change, in future the direct map
+will be above vm_map_base.
 
 
 Huacai
 
 >
-> Otherwise, I would rather keep the smp_mb(). It runs only when the
-> next mm is registered for an expedited membarrier command, so other
-> processes do not pay for it.
+> Removing support for ARCH_HAS_SET_DIRECT_MAP effectively disables
+> secretmem, and memfd_secret() returns -ENOSYS on LoongArch.
 >
-> > Another question:
-> > You said smp_store_release() is not enough, but smp_store_release() is
-> > the same as smp_mb(), and this patch uses smp_mb(). Why?
+> [1] https://lore.kernel.org/all/20260917-hibernation-v1-4-7f7dfae3dbe0@ke=
+rnel.org
 >
-> On older cores they are the same. Those cores run every dbar hint as
-> "dbar 0". Loongson-3A6000 and newer cores implement the hints (commit
-> e031a5f3f1ed). arch/loongarch/include/asm/barrier.h gives the two
-> different hints:
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+>  arch/loongarch/Kconfig                  |  1 -
+>  arch/loongarch/include/asm/set_memory.h |  4 ---
+>  arch/loongarch/mm/pageattr.c            | 60 ---------------------------=
+------
+>  3 files changed, 65 deletions(-)
 >
->   smp_mb()             -> o_sync()   -> dbar 0b10000
->   smp_store_release()  -> strel_mb() -> dbar 0b10010
+> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+> index b5ed4881d3c0..bad699e2847f 100644
+> --- a/arch/loongarch/Kconfig
+> +++ b/arch/loongarch/Kconfig
+> @@ -27,7 +27,6 @@ config LOONGARCH
+>         select ARCH_HAS_PREEMPT_LAZY
+>         select ARCH_HAS_PTE_SPECIAL if 64BIT
+>         select ARCH_HAS_SET_MEMORY
+> -       select ARCH_HAS_SET_DIRECT_MAP
+>         select ARCH_HAS_TICK_BROADCAST if GENERIC_CLOCKEVENTS_BROADCAST
+>         select ARCH_HAS_UBSAN
+>         select ARCH_HAS_VDSO_ARCH_DATA
+> diff --git a/arch/loongarch/include/asm/set_memory.h b/arch/loongarch/inc=
+lude/asm/set_memory.h
+> index 4bb01172fbc2..64c7f942e8ec 100644
+> --- a/arch/loongarch/include/asm/set_memory.h
+> +++ b/arch/loongarch/include/asm/set_memory.h
+> @@ -14,8 +14,4 @@ int set_memory_nx(unsigned long addr, int numpages);
+>  int set_memory_ro(unsigned long addr, int numpages);
+>  int set_memory_rw(unsigned long addr, int numpages);
 >
-> The comment at the top of that file says: "Bit1: barrier for
-> succeeding read (0: true, 1: false)". Bit 1 is set for
-> smp_store_release(). So smp_store_release() does not order a store
-> before a later load. membarrier needs that order. Does Loongson-3A6000
-> run 0b10010 as a full barrier anyway?
+> -bool kernel_page_present(struct page *page);
+> -int set_direct_map_default_noflush(struct page *page, unsigned int nr);
+> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr);
+> -
+>  #endif /* _ASM_LOONGARCH_SET_MEMORY_H */
+> diff --git a/arch/loongarch/mm/pageattr.c b/arch/loongarch/mm/pageattr.c
+> index a728db40f9e0..7283059d6e1f 100644
+> --- a/arch/loongarch/mm/pageattr.c
+> +++ b/arch/loongarch/mm/pageattr.c
+> @@ -156,63 +156,3 @@ int set_memory_rw(unsigned long addr, int numpages)
 >
-> My commit message and the comment in asm/membarrier.h called
-> smp_store_release() an "ordering barrier". This was confusing:
-> smp_mb() is an ordering barrier too (bit 4 is set in both). The
-> difference is bit 1. If the patch stays, the planned next version says
-> that smp_store_release() does not order a store before a later load.
->
-> Thanks,
->
-> Mathieu
+>         return __set_memory(addr, numpages, __pgprot(_PAGE_WRITE | _PAGE_=
+DIRTY), __pgprot(0));
+>  }
+> -
+> -bool kernel_page_present(struct page *page)
+> -{
+> -       pgd_t *pgd;
+> -       p4d_t *p4d;
+> -       pud_t *pud;
+> -       pmd_t *pmd;
+> -       pte_t *pte;
+> -       unsigned long addr =3D (unsigned long)page_address(page);
+> -
+> -       if (addr < vm_map_base)
+> -               return true;
+> -
+> -       pgd =3D pgd_offset_k(addr);
+> -       if (pgd_none(pgdp_get(pgd)))
+> -               return false;
+> -       if (pgd_leaf(pgdp_get(pgd)))
+> -               return true;
+> -
+> -       p4d =3D p4d_offset(pgd, addr);
+> -       if (p4d_none(p4dp_get(p4d)))
+> -               return false;
+> -       if (p4d_leaf(p4dp_get(p4d)))
+> -               return true;
+> -
+> -       pud =3D pud_offset(p4d, addr);
+> -       if (pud_none(pudp_get(pud)))
+> -               return false;
+> -       if (pud_leaf(pudp_get(pud)))
+> -               return true;
+> -
+> -       pmd =3D pmd_offset(pud, addr);
+> -       if (pmd_none(pmdp_get(pmd)))
+> -               return false;
+> -       if (pmd_leaf(pmdp_get(pmd)))
+> -               return true;
+> -
+> -       pte =3D pte_offset_kernel(pmd, addr);
+> -       return pte_present(ptep_get(pte));
+> -}
+> -
+> -int set_direct_map_default_noflush(struct page *page, unsigned int nr)
+> -{
+> -       unsigned long addr =3D (unsigned long)page_address(page);
+> -
+> -       if (addr < vm_map_base)
+> -               return 0;
+> -
+> -       return __set_memory(addr, nr, PAGE_KERNEL, __pgprot(0));
+> -}
+> -
+> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr)
+> -{
+> -       unsigned long addr =3D (unsigned long)page_address(page);
+> -
+> -       if (addr < vm_map_base)
+> -               return 0;
+> -
+> -       return __set_memory(addr, nr, __pgprot(0), __pgprot(_PAGE_PRESENT=
+ | _PAGE_VALID));
+> -}
 >
 > --
-> Mathieu Desnoyers
-> EfficiOS Inc.
-> https://www.efficios.com
+> 2.53.0
+>
