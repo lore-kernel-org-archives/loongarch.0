@@ -1,52 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368276;
-	b=pi7qzbH8PhkfwcneStO+vMx2qZ307+SnvnDuToLuuI+F/OSTZng9jL/dc9vzs+pMeorj
-	 dztCIDLkeRf+ozc0K30kv1FXqha/UBrGYmxh0C8txqikDL2Hz4tDHU29mY9xl6zkt++pa
-	 CI5HGEt2O9Td0bTXAO1Auv19Ml5/Cph3QguaKml64ojX5QryIitXiDv8OzJUJIg8s0w4c
-	 LMHZeObPDvjsKF9c+273nmmYt4d1RTlwi249n3wujJR+aFOk5ZFd6V5nUVa6mTDqEMsvq
-	 tOgFFAoN3/JhfXL5MxJ3H2AuI69p381WClYTTTFGdnUxYsfSjt2uscjhT1LbeGppD0g==
+	t=1796369187;
+	b=B0BZ0dPj0pdorn5oRJ5TpuXcfom2YHnDdK6Dch3tTHGgg00u/hepb3xJh36+tq9ArErt
+	 m9WbD4CKKoopiRJmSztwVvXGtE7/xCVM7iktdU1lOAaB5S7mmlrzXdJGjKK4RDdUu8Lqa
+	 UpXEBNOA9TP6aEPeswWKgmBNiRYEro/b9WLKrbMp289HpjWMDC/R2rRTmSAk0dhwNp6jk
+	 RPahRYA28d05SuO6wwI83s+90kAS5bSRcmvx985YAmDHr7CNzezBbMAnywhTyzbqjPb+/
+	 qDMTADkQaXTz0uIDPVe8VruGEgzn59xMEohYLwqLtqOLM9qyqXbhovJ2UDoFjEZBOew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368276;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=RRlKUGc1LfOVr6+HlCnuq2nrEEXDATU3x74dCIQd8fY=;
-	b=IU4BGG7M+w8ZbLedcF2QIignE6fETp6L5CZoVGM0Oaw4x7Izpo7+KpwZMGdVEwsHCrkB
-	 T/VaBvdOYOn839Tct0Bl7RFRTRfHDweF9EwglmEW+JD7dVQN0Z7mRryEI3g76HguoZawS
-	 RgEVhcLxh3VE+4DLNJvIOpKsbRco1++xetFT2k0PeK3YKVQW8QFpIsyONJ08PBR9Jx6xp
-	 nVTN8vj8cOq9DOjZwVP1E9irv5QElZp4+SuY0YNJg7j3ZV5CbXCUmnIGrV76R080WeJWX
-	 PgE7pwbrw5un6HPLYS6oRtDjiDWBZYqryxgpWoyvEd4AOEj3eXlWN6TFFvksKhz5XTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369187;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=WJ6HfB3PA2cKnG8gYHzf6VuHym9xnlLfMYptA/7HeeY=;
+	b=vOe9IxbqEVURquS64oaT+kjStGL3YgkZ9XbxLBkfDdOb4DVWqmbI/jxsvbCy+XAfopYW
+	 r8DFyJX88xY2BzLYMqD2DXLhT+lzK6mpJj4gWVP0hzY6Q6i/xfZ8kwXuc+c933d73Yyi6
+	 O7TGGRTpjVrfCLBqRKP3cxwDBcPxqJigtIB5nfOoovkFi6Lu7/+rTZl9WinBxwMOC8Q4o
+	 TBV1lXdbpwoC9H+d7jYWiS9W4Zf57bDmw27+shgbwTw8LgN+PEKfEn6pUWI/mSelzrgAI
+	 KXIUqM4ka3AvFIQHwDZ+9phlvnR/3CnGY6l8N4Q9LC6K37zaWLRaPzmTgyQesv69vfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB456606A32F
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 07:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB456606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxFbWQZxJrYaklAA--.11988S3;
-	Fri, 04 Dec 2026 15:11:12 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJCxPs+NZxJreWc5AA--.46370S2;
-	Fri, 04 Dec 2026 15:11:10 +0800 (CST)
-Subject: Re: [PATCH v1 0/4] LoongArch: BPF: Support instructions array,
- indirect jumps and calls
-To: George Guo <dongtai.guo@linux.dev>
-Cc: chenhuacai@kernel.org, hengqi.chen@gmail.com, loongarch@lists.linux.dev,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- George Guo <guodongtai@kylinos.cn>
-References: <20261123043907.20225-1-yangtiezhu@loongson.cn>
- <20261204065654.13835-1-dongtai.guo@linux.dev>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <676ea3e3-ae42-bcd9-b201-2bb575255e9d@loongson.cn>
-Date: Fri, 4 Dec 2026 15:11:09 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OwqEsquH;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uvBIECab;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B952606A687
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 07:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B952606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OwqEsquH;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uvBIECab
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796369185;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WJ6HfB3PA2cKnG8gYHzf6VuHym9xnlLfMYptA/7HeeY=;
+	b=OwqEsquHVwMv+IG5YE818EeaOqGhl3j/wJJOZ7duWNRtEEMzCyyAU5o1u7p44kgE3M/KV0
+	BFg25ahJcmX1T/plhIHWPu6mP79LPYGgt2aWDJkkoX+KzD1OHBPisFf1AxPgl7MF1M3iqN
+	NMfEIu6thI9SteZDExYKnApxToNlneMKx2JxYbQfENxOUmiyKmAnKVcuQeG8RyQRF+Jtqc
+	yXCqdMuaP11CqRsBIbHapJJHHmYx84IlDmLiTzFw2z5D0WuqQ0STEQzr+TepPt7aKRmGt2
+	FBIKvrfryzlm/zZIV4Du1KtYQxR1wLP8aBscS8OQoBLrM2gMzelTbTFCWugdIA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796369185;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WJ6HfB3PA2cKnG8gYHzf6VuHym9xnlLfMYptA/7HeeY=;
+	b=uvBIECabIP6w1B0tbKFRAFscgFSWJf8wsqrEcWoRLy7rTxLs2G52DYx+4FPfxRAnCsLF9W
+	7LK7e9gyaCR5R+DA==
+Date: Fri, 04 Dec 2026 08:26:07 +0100
+Subject: [PATCH 1/3] MIPS: vdso: Drop the include of asm/clocksource.h
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -56,87 +68,47 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261204065654.13835-1-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJCxPs+NZxJreWc5AA--.46370S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7CrW7XFyfGF47Gry3tF47GFX_yoW8tF48pa
-	93Za9FyrWqk3WfuayDua48Cr1rX3Z5trsrG3WrKry5Jr1DA3W5CryxWw1qgF90gr4DAw1f
-	t39aqayjqasxZabCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUU9Sb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
-	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C2
-	67AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI
-	8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWU
-	CwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBI
-	daVFxhVjvjDU0xZFpf9x07jYSoJUUUUU=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-vdso-asm-clocksource-v1-1-6fae836f286b@linutronix.de>
+References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+ sparclinux@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=638;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=MHPPDGGVJpLEsrznQRM/BEAZGXldL5lY1EXw5Lwd44U=;
+ b=gT3MA6tmqvmZLJXs935CEOvdIfqCrWsW1iVFeMC3DmOBmjo6AS0DKj9uzWd7j12CDNTHXaWIo
+ 4tnYbAyyBViDK1+LFw+Le6zfYKu5wr49U/GPo11fY1ikZLdu3QDdClD
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-On 12/4/26 2:56 PM, George Guo wrote:
-> On 2026/11/23 12:39, Tiezhu Yang wrote:
->> Tested with the series of BPF selftests, here are the test results:
->>
->> $ sudo ./test_progs -t bpf_insn_array | tail -1
->> Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
->>
->> $ sudo ./test_progs-cpuv4 -t gotox | tail -1
->> Summary: 2/14 PASSED, 0 SKIPPED, 0/0 FAILED
->>
->> $ sudo ./test_progs -t callx | tail -1
->> Summary: 6/89 PASSED, 6 SKIPPED, 0/0 FAILED
-> 
-> Tested the whole series on Loongson-3C6000. These tests are skipped on
-> LoongArch upstream, so I added LoongArch to the arch checks in
-> bpf_insn_array.c, callx_func_ptr_map.c, callx_rodata_lskel.c,
-> verifier_callx.c, verifier_callx_rodata.c and verifier_gotox.c locally:
+The inclusion is not necessary and the header will go away soon.
 
-Thanks for your testing.
-Here is the related BPF selftests patch series, which needs to send v2
-once jit patches are in bpf-next tree, maybe after the next rc1, but
-can be used to test:
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+ arch/mips/include/asm/vdso/gettimeofday.h | 1 -
+ 1 file changed, 1 deletion(-)
 
-[PATCH bpf-next v1 0/3] selftests/bpf: Enable instructions array, 
-indirect calls tests for LoongArch
-https://lore.kernel.org/loongarch/20261123045008.23691-1-yangtiezhu@loongson.cn/T/#u
+diff --git a/arch/mips/include/asm/vdso/gettimeofday.h b/arch/mips/include/asm/vdso/gettimeofday.h
+index 32d2d173fdc0..807cddd090ce 100644
+--- a/arch/mips/include/asm/vdso/gettimeofday.h
++++ b/arch/mips/include/asm/vdso/gettimeofday.h
+@@ -14,7 +14,6 @@
+ #ifndef __ASSEMBLER__
+ 
+ #include <asm/vdso/vdso.h>
+-#include <asm/clocksource.h>
+ #include <asm/unistd.h>
+ #include <asm/vdso.h>
+ 
 
->    $ sudo ./test_progs -t bpf_insn_array | tail -1
->    Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
-> 
->    $ sudo ./test_progs-cpuv4 -t gotox | tail -1
->    Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
-> 
->    $ sudo ./test_progs -t jit_insns,jit_insns_blinded | tail -1
->    Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
-> 
-> With CONFIG_ARCH_STRICT_ALIGN=n:
-> 
->    $ sudo ./test_progs -t callx | tail -1
->    Summary: 4/77 PASSED, 0 SKIPPED, 0/0 FAILED
-> 
-> With CONFIG_ARCH_STRICT_ALIGN=y:
-> 
->    $ sudo ./test_progs -t callx | tail -1
->    Summary: 3/76 PASSED, 0 SKIPPED, 1/1 FAILED
-> 
-> The only failure with CONFIG_ARCH_STRICT_ALIGN=y is
-> verifier_callx_rodata/callx_rodata_misaligned_read, and it is not
-> related to this series. HAVE_EFFICIENT_UNALIGNED_ACCESS is not set
-> then, so the verifier checks alignment strictly. The program is still
-> rejected as expected, but by the alignment check first:
-
-Here is a related fix patch:
-
-selftests/bpf: Allow unaligned access in callx_rodata_misaligned_read
-https://lore.kernel.org/loongarch/20261123045008.23691-3-yangtiezhu@loongson.cn/
-
-Thanks,
-Tiezhu
+-- 
+2.56.1
 
