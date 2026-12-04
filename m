@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.114
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796394942;
-	b=RXoCQvdR6wqPnTIYM/FSwb0ltZ1K+WWdyLo20bifEe5v2rkjdR/Q+nAbmszfPlqYRajh
-	 epKXqlaoJ0DNIbrt/ktno0zKR9RcD4ZrvQZErkYXylvtFCYX20ZFqeEltF1B/4dNix3Ey
-	 3nOcHk701TJJhxPe0YEZUOoFqtVmM+mlBBP9qa/H0A7zSj9bQco2yuFzmAuCpKHMipjJ+
-	 VoxAKXWhs+G6o24KGxBRhw0sJ3yXVSKV+LxOmnIbOJ3VebUFCzutr7zdJYDtw6Y49zuOV
-	 YnhCYD+xZND+Dgt08HJ4t2LwsNTiVlOT7fsl0gp1G2oFjKh0MSdXXxipI6ludMDAOFA==
+	t=1796398171;
+	b=z3sQ3lNvxAG1NnGH+5HHYCJH9sMwDUbA0L9iGPsSH3aOX60MUi8X10ZkZg89sdF1BAeP
+	 h/PCBxErD3+b/BEKGUV2hZzSx14SZeOhTops4lSEBN7FISOdzxg26tm5xBBm8E6/Ivbss
+	 wd/oOEHGU239wrEbjw0hAxIu9Hwg8L+1edMaJROk5iS82SqMnAKf5xgIcMEC8oaEsisDg
+	 A/TlapzX4rJ4cn/1ND4on7ushriiB6TrP9bw87GMkGtbJudBaiB6ul7aOlNd3LUlh6y+h
+	 pYwi2YTLfgjdR5rm1IMvWOEyrVUSKARUXNsJ5fw8lLsBhz6m23i7xCcjPHsExQol1Gw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394942;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MXDSsLHZzhAI4i3UhdGsvgAWhpcojWFYTfER64PLc+o=;
-	b=uC+EXuwT8WCE4k3LSww6eC34XbO9lvBpPEb6M1NOlfZgiyexehqk2yf1TWpDsui5XUra
-	 HND1hAiWF0oBj/UBww3lyov2Com0//Nb9F+J3adIYUkFfNFkOaFqVfb1diVnv3nbpYSvZ
-	 s2is505I9pec848+29cvXGH0T3++vRWjK/heI2urkJZcp9Pzw+z4HyiWGxkoNq1YuZz/H
-	 NEUgnLXjJpUXRbkpw3nl+iLYyiDxN4IJGJup/L7m7UqFLwR/3qTyXTY/0BX9cIqotJPk8
-	 0vVSXc8jbnzRqv2TSxPyoj15ElNazek0TRm/MddktSRv8esAOPu+T8GrTm99TUPjXVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398171;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qimlImGU/BTWZEGcamKFlXB5b2+nJ/vkxn6kvHLiIG8=;
+	b=MsZVE3M+GcYX781jtJYQcHLSLUEtqYUoxAFzWAl+0auAi79h9TcWcAvwL3QeH6BgkUSn
+	 dMsBboVyoIkmYPEiBr/EOVsYnh2LFyfjm8d5sM+RXFw/gdEvct6h/QK5r7b/Aov9jLHDZ
+	 WKCxj5DuWbvZW0lJdQV7eQzKf4ydxD7zrfRhuVh+6ywcUG3KYM9Wolgz2tfoB4EYJx1U0
+	 Kp+uQjZ3U1dJeTnxpzRE8bNEtzlCbTpYjUvYDypbn7qkbMY0LZePkPH2426N/GTFawJXL
+	 M3rkcIazZUude9/1R+/0IaYlr+LFFLIIs6cruwlDwnXqvs01RNKLDiHZyxSBk0h5ELw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=WShjShp1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.114
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020114.outbound.protection.outlook.com [52.101.191.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZreWCF8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADB1606A330
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 14:35:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ADB1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016E8606A32D;
+	Fri,  4 Dec 2026 15:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=WShjShp1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FEJf+fKcPky5XhaNenN0k54CH4DMS2d6x3eB4Ts7LFeQWydrzUdlnMXhvGwdbtSSiBXSxzZCf/4hZOB0Mbkhbe6/6wHVYVSxg40VOfaTtcm1o6pVGRuF2DitGQ3bIjkSg78AF07xVn4MMjqfwY1nD67yqvPQYPuGSoi7t/dkMFAbsZz23EC2hywPDpCZ9gG4N/e/t/SSIyOQ4FkuLqdUnZCo4rBEL6XXKB9RW6mN5fjh6Wy+bmRw9PASt7wQFMV2O++uWcBTUUcLgnFLZcH7O1COzkyhl/wojtgyHWdugfFxN4tmE9UJQMiEafNnzq0Ao946ZIOglmW+EPr7CUUtXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MXDSsLHZzhAI4i3UhdGsvgAWhpcojWFYTfER64PLc+o=;
- b=UxBjzhepRa2L5l3Yr51N/zq8LYZqfucteOMHrIiAzB0Dm+98rklDNan4IIVF7li8XxJpCIhVHOSXklYOhyVY6b583/uTcSKVRg2/WRAI731buPSPAIi7KwkAGD9hGIGBsPq59lqWVxrjuegbrAriujrbjzuPytG+3PxEm75OK+NhFYm9QqTUqn1IyOzgPyIqafgbWGWXl5Zj57w3RFc1WnHTbQpRxmGtBbNaF8vob0qviirOM0Xu/BKmHKeYJ+C/BTvnlZmoEUQXWrbB7Moqxd1zXO3SwQTO336vx9DBh4Fvd28e6/F6kj+LNkB9fPyWqDXMLa/EP3rEGTu4+AQBJQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MXDSsLHZzhAI4i3UhdGsvgAWhpcojWFYTfER64PLc+o=;
- b=WShjShp1To7S9qaNzliBPnfx5AoxY4gK4z17BO038+UiE+Nqz+2aADafxqFxs3LS8sGy3mPWWYO4II24F4wp8KRBSx7Aqf2XVjO29hGxh1tPJQ8w+PwXrVYdVDcgjoLlSGahYmF/5fB7Kv5evN8f+PzM6PfXkYwSHTHqr7aSJA4KW2thpQ5r25V51ToiVlKSnmys4ZU1+v8qt82DMPITojWImBA7OqhkyxBnd+aZiCeUHEMtgEQOc5O8UiV2ItN2waQLyu1BUsmuA4T3hoHRS+9pMorpZFWAPdGaJXQs7Or/reQw8L0hjonxKJR8R1Ckac3eTTfLwx630vUxZgq18A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YQBPR0101MB5624.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:44::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 14:35:38 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 14:35:38 +0000
-Message-ID: <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
-Date: Fri, 4 Dec 2026 09:35:36 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
- in switch_mm()
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
- <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
- <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
- <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
- <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQZPR01CA0172.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:8b::10) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZreWCF8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796398170;
+	b=i+5LXAqsIoVuBd6yHX6TBwguCX30m/RxtbCrYpbiqL+R2WWuH9d0bpgPLnQBE4XG4jc/
+	 cNQcPGjshbVoXQBH+z3rLLDg/29YbjC3EBcGPu+NKrKgFU7KKMSlGry7RWyp1vck9SQlp
+	 wuWojeniyL6ilDLRHsdNIBEkSiA4yZ9fA2p02pjgc+DcaaMODN1AAF0SUEjsPOh/8WFOg
+	 8GdhEcXGn7uRisByXTkr/gFpSPSDjGqz4FWBh/QWpQxv90sbA1jVCOhvWKkmyGjt8fsm4
+	 3Y5SuWhoMa/sEXi64TBQp6H6AeRt5QWkv++GhKqulvVhe035xZIxe7jiVS1mODwAKTQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796398170;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qimlImGU/BTWZEGcamKFlXB5b2+nJ/vkxn6kvHLiIG8=;
+	b=BIK5mG2/02PUtHRG9C6VLtc2zBZWVnUnHFJJoeq/eCxtdPTu80KiCd2uUb39R0GPZjd+
+	 Rduglin5QeU4moJCGkR6wR4qaxpSR6DErNydM72UO0fePEzlqoAN78XQgzkWdz5E/WY6P
+	 1fvC5dt6HxcpM7+KW31cezI6oESr92EP6mB0TxsYhQ25lt2bwIahIckIoMjW81fetYQUz
+	 dKS3cnsaiFQdqEVR93pXIzzY+mvRlcZrTTLVN0W2RAbKvyHQP6Gq9lOMQMlgTPPeqW2qd
+	 SEAmlqWvA42GYJ/RHKNARBVLiP50AxJxCCiKX7caMgLsQTe1leh6AD2aNpa+D8/V3BA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CC1991F00933;
+	Fri,  4 Dec 2026 15:29:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796398170;
+	bh=qimlImGU/BTWZEGcamKFlXB5b2+nJ/vkxn6kvHLiIG8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kZreWCF8FmAmjdZsRAZCxVr2xf14MWcbZlXtHN8Am4AJtCKkLDqZByFr0hikhbH0A
+	 Vj/o6AFB1VCJ7D+laHFyxr8Ia/tyN+h0JhWs74YY/PK9/5SdQrPomgxSxevTCplbok
+	 EeN+XR6vmwQu2w9t41KhQDt0FfkeQV2TvZgw9QDy39rI1yg4OH1pm/G5Yrd/RheNDZ
+	 ejO6GxvMtadZaAZGuhdnZMIxX28AAhDIK3ZBjX3UL8ROSQ9oGW34H+hMWvn5eP2aYs
+	 jh+H3r0b9wJZ9xwcSudg+6GaA4DZok2FKOh7Vmspmv55UJsp1FNaTFEAuFEH6gVNwn
+	 znvSmUhRX/IMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2FC164DB9A;
+	Fri,  4 Dec 2026 15:29:29 +0000 (UTC)
+From: Ayubjon Qosimov via B4 Relay <devnull+ayubjon.amazon.de@kernel.org>
+Subject: [PATCH 0/5] Mirror reserved memblock regions in linear time
+Date: Fri, 04 Dec 2026 15:29:28 +0000
+Message-Id: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -105,127 +83,109 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQBPR0101MB5624:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2c020317-8aed-4ae0-6073-08df5213dd4c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|23010399003|5023799004|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021123027099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	dxsm9ltJEvSgzNj+L5EJ45loj0zoqpCgLPV8Sp6KnrucpEGrmKKtmOYUiTx1kvs19TITdhdygGlt0zeVXP6c17UD0h5FmkYFmXQB/QXA/bPp1vhyyxdFFJHgPif0vaR/u5cf/mSKOJoN2J+sznRkOmkANG0vzSScjtn8qhgGXpbPMthVQs2Px2I0iknUIfprszpmuBmcNHHlsz8Imdt3u124W2idgkSp0QeXjXj5DtKsLSbDeNMkoi68gMsIeNv+3kdizc9Mju7quNWQi8WRI4lE7dZKkLM0dGI7nDkb9QR508DpxTk+7OIGTlxil+BGbfSZsE0L0Yr1I1n3II8JXrSIWbNrdl51C/BfLSWNplySSL81V/309D+2M+Eg4Sdulg1vrqKMBsrhLI2YNQ61VhaDOQPkTFQl/hh/OLmdw9snj3XHKEAX+/PS8WFYvhp65I6bJoBstlEh9ElZaqFRYCopJGXFZgRUWu02R1Kh1a8fA6Q9hyOIwWMJ91ZyMlOWo4NiK9oDvFmo9upfw3tE0hua1vjyRzkKAnWKrKQxPDSoKst5jLY9N5n1LnbrIKkbSJFm2fRR4ucV5F82zxVd7S0HzUXbby3KNCiCL5ADtkY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(23010399003)(5023799004)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dkdwYmV6UVdFRW5iU0JlMVAwZ3ViMFZHNzFDbWxQcmErclJsU3BiRndwd2VD?=
- =?utf-8?B?UXo2VWZEWTUzTGpXa0xZOFVYM3hvbEUwV1BWZGxTbFNQc0NjTWJacHVsaVJ2?=
- =?utf-8?B?NkNYVmpCdEFsRm42Q1pmNkZub205K1BPU2FFTUNuZlhyb3Q3UlhoSlZ2bEpY?=
- =?utf-8?B?eGE5Y0Q5WE42N0wvODNHS0x4WDdkKys0Kzl5aVBHZEM2MmF3VmV0a0ZCblVi?=
- =?utf-8?B?Y3pJaDhnaGdzMFludXZwd0xKUnUvYnBLcTMyb0dFWThTYkY0TWk1dmRSRWVq?=
- =?utf-8?B?ZVppZVRKYngwclVwbGs2cFpVRmhoZUwzWDl6UDdndlFmZmlleFdoUlB0eVNB?=
- =?utf-8?B?UlNrSC9HNWhvVmZwWGt5YUVQODlrbmo1M0V2Ykw1QnBlTEM2WU5BWXhrR2Ja?=
- =?utf-8?B?ZmdLSmE1MzhiaWI5NHgwQlFpa1lJRXd0OU5kMnlCOFZOMkYrbjlZUjlmUmcz?=
- =?utf-8?B?NEpteHcvOHNVK1UvREcyUHRIWjRocVU2eTVLMEQ3ZXhkOGdEeTBmOFFuTUZW?=
- =?utf-8?B?SzVPWFo4b1cxKzR4U3EzdEVySCtPdUVKUzZ5RHR3NVkwWGNvVllNUjRKa3Rx?=
- =?utf-8?B?TzA5d0RWOURhK3BFcERBRG9mM1VVUlhPbDFWeUNZWFZzUjUvNllGUWh4V1RK?=
- =?utf-8?B?N1VhMUFpOHZ3L05oOEMzVVRtYWhSVkhlckt3M3RQd0RBMEg2RkVBR2UrVUsr?=
- =?utf-8?B?enUvMnNrd1NNVzhVWDl3SG5za21UQkxmZ0xVRm94bXJUMkx2amVqRCtQQzYy?=
- =?utf-8?B?cm5kOEc4RjIvZW01aGlHZzVPL0hzMFNtRGM4OHQ5TjR2b1ltcnQwZTVQb2lX?=
- =?utf-8?B?N2Y4eG9jay9XMmNUUXhxZ3NSemJpbUlDWXI3SHdwWmNueEttcFF0dUNQNERx?=
- =?utf-8?B?VzRXSlJ6S0tyUitCWFZWMmJneEZyV0Q2aTVWaHVHVi9CcE9FL2gveXBtMjFU?=
- =?utf-8?B?ZEkyVkNBbStibmV3OTloZTIyVGk2Ykc5RWFFY3dmdDRxYlQzSTMxd3J4TFJa?=
- =?utf-8?B?dVRLN3JITzNjejA3ZjdFNHNYOUhGRmpoRzJKK2N5LytyeGxXS1BJR1RlTThL?=
- =?utf-8?B?OTliY0thZnBXZTBhcEU5c1IxVWFGTS9scldOdUZBK2RyNFI1SmNuSW94eWtF?=
- =?utf-8?B?Mk54N1N3WEF4RWtkUUVXdlZKak1QMWVHb1pWTkx6MVVMd3p5ajJEeFNDN3Ns?=
- =?utf-8?B?OW9ya3dZcTJmZ3huQmw2dE1Sa3MvdEFicFZldS9TbStkRTI4Mi9uUlZVR3Iw?=
- =?utf-8?B?RGNpRXVWWjlPbG10UmlBbUVFR3ljMG9haWVhUUk5bHYrbnRFSS9hcVIyUmZL?=
- =?utf-8?B?RVRoQzNWVUFoMEZuTmg4dWpISytmTTNnaUJVd3BGRXFXYk4yeFcxNkdCdlJC?=
- =?utf-8?B?VnlHblRJU1hoMTY4aVI1WUhZN3Qwc3VMc0FlQXBzUE5oTi8yTXFPZUZyVFRM?=
- =?utf-8?B?YkZFVEZDQ3loT0dmK2pjc0hrY2hrR0RaTFhwYW1XVWZMRDA1MzVBT0c0MXdM?=
- =?utf-8?B?NGhkZnlUV25IZ2xrV045NmZYeWpYc1cxbDhQSTVzNGYrSHF2ZFpyKy9qbHhW?=
- =?utf-8?B?K3B0cUpxNmFsSCtiTnJGOE4ycjhrbzVsWXBEbk1RQ0M4WW01YkhxRzlQc0tr?=
- =?utf-8?B?eXh3VEZUQmljRW1SZ2l0RGNleTdOS1RacHhjVmtydGkyNGFaVy9JWmsyYVpT?=
- =?utf-8?B?VVBTVTBhZi9RZGIzTWt0TzI4YlJ2TWJNQUVteEttYUR2QzFRNHJ3eWxKaEl3?=
- =?utf-8?B?bVBiQjkvR3dKVVZlSjZBMmhNYTB5MXhhMm13K1VCUDdXNkRGa1ZFRE9KR1BE?=
- =?utf-8?B?aEV4K2dVWm8wbzlPaGpCMi9GODVaV005RktlU3AyNzQvRWRXZllwTG5WSzFv?=
- =?utf-8?B?V1QzSjZpdEtMMWNkSno3dFlSZDFLUG5kYmVnOG9BWFhoRXBocXphQWw1cnFy?=
- =?utf-8?B?WXUwNkJ1U1JCVHBwRmY0U1h1Sy9tMGtqUHJIYjF0aS9HR084QnhYT01OVzh3?=
- =?utf-8?B?dmliQ08xREpFdkRHamVmbzR5YkZuckYrQ0R6WHU2YlVaUjdUTm5DMDdrTWRM?=
- =?utf-8?B?dkF1RkNJMmYySmJacG5ibU5xSm9qNzBIR0dkd09oL0prTFJ4ZDY0MGdiWjAw?=
- =?utf-8?B?aVF2RWhtTWxVbitBTU1sWG5yYnQ5a0FXdXdQakMrQzE3WDJxYXVmbVVISGQy?=
- =?utf-8?B?SFl1YkhLdzV4bVNqQ05PZHE2T0FVaXVhM0hobFVDbVZKZzBsQkhpUXRxazVp?=
- =?utf-8?B?MlpZbG5EVnYwWlhXVExqNjRTRVlZWjBjWG1Nck5RMU1uZ1dHN3JSZkFlS1Nn?=
- =?utf-8?B?RFZKNTQ5cXA3SU5GRTBoQU1EZXJ1MGpLTUduc21TSTY5b3BQb0x0dGV0UDZq?=
- =?utf-8?Q?D3LHUgq142aE40B7RxAtpvuQYxUZmTKPj21G0x4IaN3vH?=
-X-MS-Exchange-AntiSpam-MessageData-1: NXvN8fajjfyXhJbtmcG3sGOd8elC6CBTaCM=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c020317-8aed-4ae0-6073-08df5213dd4c
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:35:38.1212
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EM3PsdYNmOfpLuOiQ85496m6sbS2h8JMqDerenU6KPVyqBqNvIgP98javcxAq7+vexHU1FtEFO9qWxkerSEjITO2hnd+BtIRXsqzgWcB7SE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQBPR0101MB5624
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFjcEmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwMT3SQT3cz83NRc3dQyU12jVBMTC+NEkxQjSwMloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loArggzW3AAAAA=
+X-Change-ID: 20261204-b4-iomem-ev5-2e4483a4d290
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org, 
+ Paul Walmsley <pjw@kernel.org>, linux-riscv@lists.infradead.org, 
+ Huacai Chen <chenhuacai@kernel.org>, loongarch@lists.linux.dev, 
+ nh-open-source@amazon.com, linux-kernel@vger.kernel.org, 
+ Ayubjon Qosimov <ayubjon@amazon.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796398168; l=3875;
+ i=ayubjon@amazon.de; s=20261204; h=from:subject:message-id;
+ bh=svH8/wD22SrHCW0AVXzMogzpwaxGKIdvvIKPGnmX2pM=;
+ b=5XNt4lqnoQ9sKf2u8cx5S/GcTj1utWmr6GrzWoTZxnqXebXjOtNNdUNjx2HmdTtkemxehUNZI
+ /Ktskth/dbtDrnu3HTxTjZpCdpZKDPewOiOiQry4PUFo9X1TKv7836+
+X-Developer-Key: i=ayubjon@amazon.de; a=ed25519;
+ pk=KnzbUPrer2U+2wk5baVXtcZeIH2YKoyiwWDGMJt0X8Q=
+X-Endpoint-Received: by B4 Relay for ayubjon@amazon.de/20261204 with
+ auth_id=1744
+X-Original-From: Ayubjon Qosimov <ayubjon@amazon.de>
+Reply-To: ayubjon@amazon.de
 
-Hi Huacai,
+arm64, riscv and LoongArch each mirror memblock.reserved into
+/proc/iomem at arch_initcall time with reserve_region_with_split(), once
+per reserved range. Every insertion walks the parent's child list from
+its head, so n ranges cost O(n^2). x86 is not affected: it reports the
+e820 map in /proc/iomem, not memblock.reserved.
 
-On 2026-12-04, Huacai Chen wrote:
-> I should say sorry because my previous reply has some mistakes.
-> Writing to PGDL/PGDH/ASID doesn't imply a "dbar 0", instead, it
-> implies a "ibar 0".
-> But "ibar 0" is also enough for the current purpose. It doesn't block
-> previous read, but blocks previous write, and for hazard protection it
-> flush (not just stall) the pipeline, so blocks succeeding read and
-> write.
-> So the effect is similar to "dbar 0b11000", and it will still be true
-> in future (yes, I think our manuals should be updated).
+This matters once there are many reserved ranges, as in the kernel
+booted by a kexec with Kexec HandOver (KHO). KHO reserves every
+preserved folio separately, and memory preserved through the Live Update
+Orchestrator, such as memfd/shmem folios or vmalloc pages, is scattered,
+so the ranges do not merge. A host that preserves guest memory through
+LUO ends up with about 3200 reserved ranges after each kexec, and this
+initcall then takes 12 ms, which adds directly to the time the guests
+are paused during a live update.
 
-Thank you for the correction.
+Patch 1 adds reserve_memblock_reserved_resources(), one helper for the
+three architectures. It holds resource_lock once for the whole array of
+memory resources and walks memblock.reserved for each of them with a
+hint, so each insertion resumes at the child inserted or hit last: n
+ranges cost O(n) insertions instead of O(n^2). The children it skips all
+end below the new range, so the tree is identical. Patch 2 adds KUnit
+cases that build the same tree with and without the hint, and compare
+the helper with the old loop on a memblock table of their own. Patches
+3-5 switch the architectures over. /proc/iomem is unchanged; dropping or
+merging the KHO ranges there would be a visible change and can be
+discussed separately.
 
-I agree that "dbar 0b11000" is enough here. membarrier needs the
-store to rq->curr to be ordered before the user-space accesses which
-follow. That store is a write, so the reads which stay unordered do
-not matter. I checked it with the Linux kernel memory model. I added
-a fence which orders previous writes before all later accesses, and
-nothing else. The membarrier scenario of patch 8 cannot fail with it.
-It fails with "dbar 0b10010", the barrier of smp_store_release().
-I can send these litmus tests if you want them.
+The series is based on mm-new as of 2026-12-01. Patches 3-5 depend on
+patch 1, so I'd suggest it goes through Andrew's tree (mm-nonmm), with
+acks from the arch maintainers.
 
-The model assumes one more property. Before a later access runs, the
-previous stores must be visible to the other CPUs. Ordering them on
-the local CPU only is not enough. Is that what "blocks previous write"
-means?
+Measured in a 96-vCPU KVM guest on a Graviton4 host, standing in for a
+large host, in the kernel booted by a KHO kexec. To get disjoint
+reserved ranges, lib/test_kho.c was changed locally to preserve order-0
+pages at fixed addresses with a free page between each (the stock test
+preserves large folios that merge into a few ranges); that change is not
+part of the series. The time is the gap between the initcall_debug
+"calling" and "returned" lines for reserve_memblock_reserved_regions(),
+min-max over the boots:
 
-Two more questions:
+    ranges   before           after           boots
+    3223     11.9-12.3 ms     0.17-0.18 ms    5
 
-1. Can this guarantee be written down, in the manual or in a document
-   from Loongson which the kernel can cite? Without it, a later
-   change to switch_mm_irqs_off() can drop these CSR writes, and
-   nobody will know that membarrier needs them.
+/proc/iomem with and without the series is unchanged except for ranges
+that also move between two boots of the same kernel.
 
-2. Does it also hold in a KVM guest, when the guest writes PGDL and
-   ASID?
+Testing: the KUnit cases pass under UML and under arm64 QEMU with 4K,
+16K and 64K pages. arm64 and x86_64 defconfig kernels build with no W=1
+warnings in the touched files. riscv and LoongArch defconfig kernels
+boot in QEMU with an unchanged /proc/iomem apart from the kernel image
+size; those boots have few reserved ranges, so they only show that
+nothing regressed.
 
-If the answers are yes, the planned next version drops this patch. It
-adds a comment in atomic_update_pgd_asid() instead. The comment says
-that membarrier relies on these CSR writes as a barrier, and cites
-the document. Patch 10 ("Documentation/membarrier: Update the
-per-architecture barrier list") then names these CSR writes as the
-LoongArch barrier. Would you ack such a comment?
+Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
+---
+Ayubjon Qosimov (5):
+      resource: add reserve_memblock_reserved_resources()
+      resource, kunit: add test cases for reserve_memblock_reserved_resources()
+      arm64: Use reserve_memblock_reserved_resources()
+      riscv: use reserve_memblock_reserved_resources()
+      LoongArch: Use reserve_memblock_reserved_resources()
 
-Until the guarantee is written down, I would rather keep the smp_mb().
-It runs only when the next mm is registered for an expedited
-membarrier command, so other processes do not pay for it.
+ arch/arm64/kernel/setup.c     |  24 +---
+ arch/loongarch/kernel/setup.c |  24 +---
+ arch/riscv/kernel/setup.c     |  24 +---
+ include/linux/ioport.h        |   2 +
+ kernel/resource.c             |  96 +++++++++++++++-
+ kernel/resource_internal.h    |  18 +++
+ kernel/resource_kunit.c       | 254 ++++++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 370 insertions(+), 72 deletions(-)
+---
+base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
+change-id: 20261204-b4-iomem-ev5-2e4483a4d290
 
-Thanks,
+Best regards,
+--  
+Ayubjon Qosimov <ayubjon@amazon.de>
 
-Mathieu
 
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
