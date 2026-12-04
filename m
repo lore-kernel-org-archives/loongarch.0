@@ -1,101 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326830;
-	b=TxgVwUBVkxXi2gm3qqOvb8s1JE2T2zjD1IAG2vjeHJ9fDwaS2SW3Wk/yzrujZW+w8Mcg
-	 DBWTlrWl4PAUrlL7ypkd6cDTCH8DcKrnoTHngmS9Pmc9cwcdSVr+PGixrEjb7mxgfMNub
-	 9HLUYFR0r8hXrz+TnXAZEUEUpF+U4m4b43c8FD50ldWe2WJ4GjpjgEQTPzhnaoMZpDsTK
-	 49aDj9A3p8+cEtxhgHNgu9jrL7v70gpi5iflaArg0XzJWn0SKURUWOafivAap9FLgUxtA
-	 YQ/qyaG+qflnBmp11EXGWcr1Vab4Oox4ieArkkNK1i0giLURQrgEP36/F4hCzSA5nxA==
+	t=1796348685;
+	b=q6cT2oTIcy2dxAB5FDAiDCRi/8D8v15rSmBK7gpHIGL9RuBmOxjkrhLbEb3wgE7jp7jv
+	 gVgTTOHs3RM+VJfUCAUKMNRJtD9NW1Pm0hap2mY1KbGlwRXKB6JLxPMBmlmdESIbEutHn
+	 qg1V0RPNb84AEdFoh3Et6x0OX6cQQ5xFDu+g1w3k46G6VMSgslnFzC2l0TCXRg5w8Sp5l
+	 6RE2MBLhfKw6TihVOmvhYpWhUHuqEp36pSK/+NK4ntlPQqgiz5c9x5x6CM8kz7ArMlXvU
+	 xxUHSgqlPhwuAYxNgXjZ7neHGlNKNcdJiRFoMqZhVp0RGMsdN5L5ZpennSSAgx02w3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ofANmqTDY7fN3FTwDSfz43ETIJnCHAoUSu0H+DcCmMo=;
-	b=Pyq1XkfbNlaFKrsB/zmQstydMl2/nAQtIANMFLXqjY53O+ZnjmSJ2Mna65NWgEUOoVSw
-	 RHQPQvtaebuH2mtudvmQEdo3+XQqeNkcEAh2KNoxAMlcVm3ZqLiJla+7vwlXubHWc7hdE
-	 aSVOf9R8X+AmE35ebm9By3p1eBKGXskQNrz5lkGI2xLTJn/hrgjVktQot26fOu+/tyKnF
-	 iUWH2LgFpEU7wOhOpfk5AV6ORqj9ktZFqzQ/t1DVyQog72UITftbm1iOqH41kIZc3jY10
-	 YEZaaFq1T9mt8LifmFLth3kUzTNu61dNR13UVF8nTfWPvNV6puYYMFMbvJn3YLJykuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348685;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Content-Language:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=ATrwpzaSFVxk7aRFryY3zpOCf+KWR7TTt0s0TZIT4xc=;
+	b=Wc0b7osGpw1kldErNt0KXhWC9ce8q9egaFjE9k+sgje+UQk9qCmTW3JNvMQuMXaclLt5
+	 9uXwMpagblkFQVgDsOIXM3NdslQWk9Th0W3BK2VcMViXoTWX7yG83PeGgUZCqea/X6QRN
+	 AV5v/t4dDkOhS+zvUc2tfmzAe0s6dt6GdLaFd+JPtCn7yEd24iKws13DSemGd0S6sJbiP
+	 Vt6L7zHbeI5YXdoVJQxr1DCUpjdPirbQmPVlJkyStBKgh3mnAJjzU1du/o+27/nY0lVeR
+	 9o/HpMxfyYytV8rBCy6wdW7AW2cZlvRvi8gdo+HyJiwPwWJj9ePHq6m7UHIDVfhFFAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PO/T5p2U";
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC0A60A382F
-	for <loongarch@lists.linux.dev>; Thu,  3 Dec 2026 19:40:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC0A60A382F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PO/T5p2U
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5255770bf8so81142066b.0
-        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 11:40:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796326828; x=1796931628; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ofANmqTDY7fN3FTwDSfz43ETIJnCHAoUSu0H+DcCmMo=;
-        b=PO/T5p2UMSWOEK8cCfXoRf9F+q+v5XcVWmbflyVp5twdNSOop/rOmTWYc6HTxs84YE
-         Nc7JNVZf0zFpsiMHH9bjmo0zJvABSl5+UQyABRzECKI3ffl5VyRFKM8o9V3CMeNS39I7
-         +ah19iLKlXY0Exoeqhen5287DoTn70HzOh/vs3yVYqFF1EM3SiQ7+/erjlHVuJ6io8l9
-         Enspo4/B30qXD8R7P6eY0+MmKvFHrTxpPnJA4rNBCwoXEfxnzWk4pLLiP1rvgb05J5GY
-         Ioq9Rog9Qr3wIPRTIE/xWuD+sSSjKcn+ubY+bcjWiJfsJlB1yx986Jq8V+pp4rZoSHfk
-         8Mwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326828; x=1796931628;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ofANmqTDY7fN3FTwDSfz43ETIJnCHAoUSu0H+DcCmMo=;
-        b=LYlloDaeh7/DnJdqXdny4dUztrNaU+wxOTd/h+rD6siG/mR3Gr5Liu+slLCJSAoMZB
-         NuljR4UK42lhBIvCY6Mza3Ea3e+59yns1IInlyjgZSaUbvoXLK0vdAq68xBgCU/n9Wux
-         R5VUibaE1u403FhjqNw4z2ZBJvjD+38GeD/IlpszKqKQBdpIXIbF/FxUN8L7KdarwIO4
-         yW6ayUCkOXALJXs45Hbaf1GLjacccpRKyj04iYDL52SgMqgjtivsSPPh9OJ+c6tlJaOt
-         k0jOR+KpjCYZjkREeRJziIoDjtMRwnjqTxph9arx4wIjhN1go8FHMyB7UQzreRYPZ/UN
-         s1Vw==
-X-Forwarded-Encrypted: i=1; AL+hErGaltta1WAYon7TFcXEoec2Pg/dYLg7qKuBK7CbPZ2L27GeTodxWDarveD/z9FbS8fmYG9L2LL8lpI=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/lDenOR1nnddrc+OZH+mGeL4QuWAdZl61rIXP7MYlWMBYqix3E
-	wBtiomDPhfMv8RBeYfF2qm6YZX/jMroNKuQCBzMG8O0TFi8wtzZseDYm237yN2MOe8Q=
-X-Gm-Gg: AZFdTZe1YzrlTW9kNLqj+wgHnLgKa+C/jqxvcmjUzZS8/GTXc1R/pFxJC9jPvLHQd0V
-	YcfiomSqNZVeaNm4TIfHthKusE+nxO5y+pJ9u9hSRP+mk8rp7nU4hk2S9l6Sla0YOli6pkaMcSb
-	JRoK1EsZL/TkaFITJwYKBfX6oHk27V/gr2aflWJ8bsEr/8jJnaMDtPcRb6guHIx2vooCcouX46Q
-	scmOsJUSBw4zSU7f6JmxdboVQl7BUDIkCwvta5sZSb3atFwukqV5pC8u6KOsfSPvrOMUQyjVNaQ
-	fw01V6BWCr+QHlRcZX0NfKNcGfqg/KtXrIoXpEnfo3+zf7xZ2JgNXueMAERJYqTkB4SPdDz8OVj
-	9oXEbPlSpgfAszLig1xICEgdhhuBWTl+Xe1vwdyzp6IwQLxdnG39O877X+AcyO+RJKn7qZ+yy14
-	P0tFXRI/L73mudkPZ4OZAUEvQ0/XiOOAQXPhdja/egFezcMJ/TPAnye+ZFYFORvTkHldV+C+EaJ
-	LQ+ttfcheW+ftqAGOEY63QXS63ETFNHOz89u1vZIVeEc2ReZqwccUN09nDJ9F+bbFfnK/oJw+Em
-	ApwlJvxgrq6mRCblqQMCeHOgqHTcfWg2zl8hXedgF6SiFQq3NVJGiCWgAZ5sU1I3xuQezf0BwQf
-	5y8H0lmL886VuMZq1EGk=
-X-Received: by 2002:a05:600c:3b0e:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bbe1990930mr62134635e9.13.1796326384609;
-        Thu, 03 Dec 2026 11:33:04 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe9ff9774sm1329085e9.0.2026.12.03.11.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:33:04 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: chenhuacai@kernel.org
-Cc: kernel@xen0n.name,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	guodongtai@kylinos.cn,
-	lianyangyang@kylinos.cn,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] LoongArch: cleanup dead static ftrace files
-Date: Thu,  3 Dec 2026 19:33:02 +0000
-Message-ID: <20261203193302.2572186-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0756E606A32F
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 01:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0756E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.36])
+	by gateway (Coremail) with SMTP id _____8DxC9IJGxJruZclAA--.39693S3;
+	Fri, 04 Dec 2026 09:44:41 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAx2c0EGxJr40U5AA--.47058S2;
+	Fri, 04 Dec 2026 09:44:36 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
+To: Huacai Chen <chenhuacai@kernel.org>, Xi Ruoyao <xry111@xry111.site>
+Cc: Huacai Chen <chenhuacai@loongson.cn>, loongarch@lists.linux.dev,
+ Xuefeng Li <lixuefeng@loongson.cn>, Guo Ren <guoren@kernel.org>,
+ Xuerui Wang <kernel@xen0n.name>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+ <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
+ <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+From: zhangtianyang <zhangtianyang@loongson.cn>
+Message-ID: <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn>
+Date: Fri, 4 Dec 2026 09:42:32 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -105,231 +57,104 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Language: en-US
+X-CM-TRANSID:qMiowJAx2c0EGxJr40U5AA--.47058S2
+X-CM-SenderInfo: x2kd0wxwld05hdqjqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWrWDZryrWr1rCr1kXF43urX_yoWrGrykpF
+	ZxKrsxAF4kuF4093Z7uw1S9F1Svrsag3yUGwn5Gry7uFs8Kr1F93y2vrWUuFsrXws5Gr1F
+	qF1fu3s2kF1DtacCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8j-e5UU
+	UUU==
 
-Linux v6.17 removed static ftrace for architectures that support dynamic
-ftrace in commit 9b4d5d330fcd ("ftrace: Make DYNAMIC_FTRACE always enabled
-for architectures that support it"). Now, the DYNAMIC_FTRACE config option
-can not be disabled when FUNCTION_TRACER=y, which makes ftrace.c and
-mcount.S dead code.
+HI, Ruoyao
 
-Let's remove these dead files, and their impossible Makefile branch.
+在 2026/12/3 上午11:09, Huacai Chen 写道:
+> On Thu, Dec 3, 2026 at 11:08 AM Xi Ruoyao <xry111@xry111.site> wrote:
+>> On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
+>>> PCIe host controller from Loongson-3B6000/3C6000 and newer revisions
+>>> of LS7A2000 supports WriteCombine (WUC) now.
+>> We've accidentally enabled WriteCombine in AOSC OS kernel configuration
+>> and we still observed display artifacts with AMD GPUs and crashes with
+>> Intel GPUs on 3B6000/3C6000.  I don't think this is real.
+Thanks for the report. The symptoms you observed with WriteCombine enabled
+are real — but they are not evidence that WC is broken on LoongArch. We have
+root-caused this class of issues on 3C/D6000.
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
- arch/loongarch/kernel/Makefile |   9 +--
- arch/loongarch/kernel/ftrace.c |  73 ------------------------
- arch/loongarch/kernel/mcount.S | 101 ---------------------------------
- 3 files changed, 2 insertions(+), 181 deletions(-)
- delete mode 100644 arch/loongarch/kernel/ftrace.c
- delete mode 100644 arch/loongarch/kernel/mcount.S
+x86 write-combining (PAT WC type) comes with architecturally documented
+drain events (Intel SDM vol.3A §11.3.1): LOCK-prefixed instructions, reads/
+writes to uncached memory, interrupts, SFENCE/MFENCE — all flush the core's
+WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xadd/
+cmpxchg, or implicitly-locked xchg) — there is no un-locked atomic RMW on
+x86 at all. So every mutex/atomic handoff in userspace incidentally drains
+WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
+submitting core before ringing. Mesa therefore never needed explicit fences
+except in tight same-function windows (e.g. the mfence in the amdgpu
+user-queue submit path).
 
-diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
-index 6260c15adaba..afc2c3dc0f1e 100644
---- a/arch/loongarch/kernel/Makefile
-+++ b/arch/loongarch/kernel/Makefile
-@@ -27,13 +27,8 @@ CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
- CFLAGS_perf_event.o	+= $(call cc-disable-warning, override-init)
- 
- ifdef CONFIG_FUNCTION_TRACER
--  ifndef CONFIG_DYNAMIC_FTRACE
--    obj-y += mcount.o ftrace.o
--    CFLAGS_REMOVE_ftrace.o = $(CC_FLAGS_FTRACE)
--  else
--    obj-y += mcount_dyn.o ftrace_dyn.o
--    CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
--  endif
-+  obj-y += mcount_dyn.o ftrace_dyn.o
-+  CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_inst.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_time.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_perf_event.o = $(CC_FLAGS_FTRACE)
-diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
-deleted file mode 100644
-index 8c3ec1bc7aad..000000000000
---- a/arch/loongarch/kernel/ftrace.c
-+++ /dev/null
-@@ -1,73 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * Copyright (C) 2022 Loongson Technology Corporation Limited
-- */
--
--#include <linux/init.h>
--#include <linux/ftrace.h>
--#include <linux/syscalls.h>
--#include <linux/uaccess.h>
--
--#include <asm/asm.h>
--#include <asm/asm-offsets.h>
--#include <asm/cacheflush.h>
--#include <asm/inst.h>
--#include <asm/loongarch.h>
--#include <asm/syscall.h>
--
--#include <asm-generic/sections.h>
--
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--
--/*
-- * As `call _mcount` follows LoongArch psABI, ra-saved operation and
-- * stack operation can be found before this insn.
-- */
--
--static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
--{
--	int limit = 32;
--	union loongarch_instruction *insn;
--
--	insn = (union loongarch_instruction *)insn_addr;
--
--	do {
--		insn--;
--		limit--;
--
--		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
--
--	} while (!is_stack_alloc_ins(insn) && limit);
--
--	if (!limit)
--		return -EINVAL;
--
--	return 0;
--}
--
--void prepare_ftrace_return(unsigned long self_addr,
--		unsigned long callsite_sp, unsigned long old)
--{
--	int ra_off;
--	unsigned long return_hooker = (unsigned long)&return_to_handler;
--
--	if (unlikely(ftrace_graph_is_dead()))
--		return;
--
--	if (unlikely(atomic_read(&current->tracing_graph_pause)))
--		return;
--
--	if (ftrace_get_parent_ra_addr(self_addr, &ra_off))
--		goto out;
--
--	if (!function_graph_enter(old, self_addr, 0, NULL))
--		*(unsigned long *)(callsite_sp + ra_off) = return_hooker;
--
--	return;
--
--out:
--	ftrace_graph_stop();
--	WARN_ON(1);
--}
--#endif	/* CONFIG_FUNCTION_GRAPH_TRACER */
-diff --git a/arch/loongarch/kernel/mcount.S b/arch/loongarch/kernel/mcount.S
-deleted file mode 100644
-index b6850503e061..000000000000
---- a/arch/loongarch/kernel/mcount.S
-+++ /dev/null
-@@ -1,101 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * LoongArch specific _mcount support
-- *
-- * Copyright (C) 2022 Loongson Technology Corporation Limited
-- */
--
--#include <linux/export.h>
--#include <asm/ftrace.h>
--#include <asm/regdef.h>
--#include <asm/stackframe.h>
--
--	.text
--
--#define MCOUNT_S0_OFFSET	(0)
--#define MCOUNT_RA_OFFSET	(SZREG)
--#define MCOUNT_STACK_SIZE	(2 * SZREG)
--
--	.macro MCOUNT_SAVE_REGS
--	PTR_ADDI	sp, sp, -MCOUNT_STACK_SIZE
--	PTR_S		s0, sp, MCOUNT_S0_OFFSET
--	PTR_S		ra, sp, MCOUNT_RA_OFFSET
--	move		s0, a0
--	.endm
--
--	.macro MCOUNT_RESTORE_REGS
--	move		a0, s0
--	PTR_L		ra, sp, MCOUNT_RA_OFFSET
--	PTR_L		s0, sp, MCOUNT_S0_OFFSET
--	PTR_ADDI	sp, sp, MCOUNT_STACK_SIZE
--	.endm
--
--SYM_FUNC_START(_mcount)
--	la.pcrel	t1, ftrace_stub
--	la.pcrel	t2, ftrace_trace_function	/* Prepare t2 for (1) */
--	PTR_L		t2, t2, 0
--	beq		t1, t2, fgraph_trace
--
--	MCOUNT_SAVE_REGS
--
--	move		a0, ra				/* arg0: self return address */
--	move		a1, s0				/* arg1: parent's return address */
--	jirl		ra, t2, 0			/* (1) call *ftrace_trace_function */
--
--	MCOUNT_RESTORE_REGS
--
--fgraph_trace:
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--	la.pcrel	t1, ftrace_stub
--	la.pcrel	t3, ftrace_graph_return
--	PTR_L		t3, t3, 0
--	bne		t1, t3, ftrace_graph_caller
--	la.pcrel	t1, ftrace_graph_entry_stub
--	la.pcrel	t3, ftrace_graph_entry
--	PTR_L		t3, t3, 0
--	bne		t1, t3, ftrace_graph_caller
--#endif
--
--SYM_INNER_LABEL(ftrace_stub, SYM_L_GLOBAL)
--	jr		ra
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--SYM_INNER_LABEL(ftrace_graph_func, SYM_L_GLOBAL)
--	bl		ftrace_stub
--#endif
--SYM_FUNC_END(_mcount)
--EXPORT_SYMBOL(_mcount)
--
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--SYM_FUNC_START(ftrace_graph_caller)
--	MCOUNT_SAVE_REGS
--
--	PTR_ADDI	a0, ra, -4			/* arg0: Callsite self return addr */
--	PTR_ADDI	a1, sp, MCOUNT_STACK_SIZE	/* arg1: Callsite sp */
--	move		a2, s0				/* arg2: Callsite parent ra */
--	bl		prepare_ftrace_return
--
--	MCOUNT_RESTORE_REGS
--	jr		ra
--SYM_FUNC_END(ftrace_graph_caller)
--
--SYM_FUNC_START(return_to_handler)
--	/* Save return value regs */
--	PTR_ADDI	sp, sp, -PT_SIZE
--	PTR_S		a0, sp, PT_R4
--	PTR_S		a1, sp, PT_R5
--	PTR_S		zero, sp, PT_R22
--
--	move		a0, sp
--	bl		ftrace_return_to_handler
--
--	/* Restore the real parent address: a0 -> ra */
--	move		ra, a0
--
--	/* Restore return value regs */
--	PTR_L		a0, sp, PT_R4
--	PTR_L		a1, sp, PT_R5
--	PTR_ADDI	sp, sp, PT_SIZE
--
--	jr		ra
--SYM_FUNC_END(return_to_handler)
--#endif /* CONFIG_FUNCTION_GRAPH_TRACER */
--- 
-2.56.1
+LoongArch expresses WC via the page-table MAT field as WUC (weakly-ordered
+uncached). Now, the hardware implements the fine-grained dbar
+hints, so ordering-class barriers do what they say — and nothing more:
+
+   - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
+   - atomic RMW lowers to amadd_db / LL·SC with "dbar 0x700" (LL/SC
+     same-address barrier);
+   - none of these drain the WUC write-merge buffers;
+   - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb() =
+     dbar 0x0a) guarantee the buffered writes are pushed out.
+
+For the issue you observed, the cause is that CPU writes to WC-mapped
+VRAM/GTT (command buffers, shader code, batch buffers) may still be sitting
+in the core's WUC merge buffer when the GPU is signalled — either by a
+doorbell/userq ring, or by another CPU whose release/acquire handoff does
+not drain the writer's buffer. The GPU then reads stale data: exactly the
+display corruption you saw on AMD, and the same structural failure applies
+to the Intel driver stack. (Kernel-side LoongArch is mostly fine because
+device-facing wmb()/mb() are completion-class on LoongArch; the risk
+concentrates in userspace UMDs.)
+
+We prepared Mesa patches that add a completion barrier ("dbar 0", guarded
+by DETECT_ARCH_LOONGARCH64) at every CPU→GPU-visibility boundary.
+
+This kernel change is a forerunner and does not force WC on. The platform
+will carry one firmware bit indicating whether WC is supported/validated on
+that machine; actual enablement is deferred until the ecosystem 
+(userspace fixes
+like the above, validation on 3B6000/3C6000) is mature; and it remains 
+user-tunable
+— LoongArch already supports the "writecombine=" kernel command-line option
+and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
+
+So there is no forced behaviour change: default stays conservative, the
+firmware bit only opens the door when the platform is ready, and anyone can
+override it locally.
+
+We believe WC is worth having on LoongArch — the GPU performance gap
+between cached-UC and WC mappings is significant — and the right path is
+to fix userspace, not to keep WC off forever. Other feedback and testing
+is very welcome.
+
+Thanks
+
+> Cc + Tianyang.
+>
+> Huacai
+>
+>> --
+>> Xi Ruoyao <xry111@xry111.site>
+>>
 
