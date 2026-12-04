@@ -1,109 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386840;
-	b=uSeY2xK0qZMy4qdGwAL0uc0JkSt4uBTYdqlEkJHzG05RW6nzwh/QbsbFouNroUPq1BzT
-	 TkXBX45neK4wkWjncrTyWV4YP3a51dkYlVPiTRN68PNBNVgukYT+BlPkDbGYOsbSIGEAL
-	 l9migBpoSAT520IXnQPhMGwmIwyd+PcjBoFBu/P2sUe/bAqavz/vI5VNtzJjXKvzRTSvS
-	 Ib21MQujyN5U8xzyZjDTjYafErYJFG9htYPlYLVKsVxbFXDUs/muHMCW+dJpn9hUipkX/
-	 TF+mcPkbKMmBPQQbbXmAHzc7o9J8XIbshYrn/3YWjedQiycH0gSpVaGgv22j+goRJhg==
+	t=1796391853;
+	b=M0QoVP9wUDmguB6kNHwFf5VhJybLmiwFluWyDdTyQxpJU/DEgsGtnVb/zQAcfg+C9327
+	 1MlIUUpmb0ai3I6sDhKhnybAQC+0ygh0RRtX2oaT8r3x70Jw7e7Gims428W/eePsclLVK
+	 HhfQ6tzsgwbasGujj84Fs5WsUWx1KSxm68nm+aBAAbAJ8S1A7r8jLjABxcHHqkxlTBylW
+	 wyLRAJ2hcX0zfEeUVc3fo7lYSpRz2a5cF38AjpHTH+x0hx9vDyTyHXdmOMzeqR7lp4Dno
+	 DLMxYBOwlqJhzvkpcP3T/d1Zp4aNYbLum+TvAPRUyncUygsIBcToYOXYOvyEkry7EmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386840;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	b=G/Wa352tye/v1KiclYX42PtiM9OBHk5qraseTPwaTZMIei+vIgMywv6+XcjLO+0FtzSV
-	 VNt6EomV6JQ9ZDH2WEdF87pXxekRCm9YA7BFym+B3rHVDoLNDxzo1TBVXLR+vuJoJRaSI
-	 eLqOjqjdqIftm9D9X3FCQHD3jIajySS+nZW4qSF2cCNs6wE1WqIt/CbskhedGoYIW6AXu
-	 M4V6vHd+Ex/3UvoRqAkFyZB+4giwFAj8vZ6HLqj3sOcamXESPXSFrWcplv4l2CU9Rqidy
-	 Xj3gVHnl/7rLIrkQrDKd/uTMJfW4QkwkRCpxNlQwhgZrlnQ6FX1F7D0hwwQznT2Vx7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391853;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=LFePl4iNrBXo4VFo8840tNXvvpx4HF7imZsmaSD8MP44TGEtgSyqfhLZUzdcabO2b2xX
+	 hHdlY/NZzjkuLWsIHLPvRmHGKCqjVk6/pSJfa09MY8O3/dJVxKOPGOjT8taZ5j9oD2kQX
+	 p8fhTWHc1IpLDLTlOwVpf5m6rnlXsBc4ZboaEqnM4hpHm4RW4K+zlyIrpw1LXYv9OgolG
+	 ++gdTdHYBJUYxg3P01WLJgNCkzAkt86QGKQuRMFYIN34WcSzL+fWioqpewHw8/T/+CVSy
+	 +Mu78K9w4OOHOTHDBmH3C/mYYNyFQh5xz2Ex31Of2FFNVj/qfiNGodvZ4jHFe62g8RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8886606A33A;
-	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6989F606A330
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 13:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6989F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386840;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
-	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
-	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
-	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
-	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
-	 /tgAEtzq7gJew==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Fri,  4 Dec 2026 13:20:24 +0100
-Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl
+Date: Fri, 4 Dec 2026 14:44:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796391848;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=HTi9oZ1HsGvWtMd+8OgezOGOaUdGfaCTQBb2oYIwQx4TR2jkxKdO7f7GUrTTxtwKdbmCz4
+	fn1CeovbT6v1nm5mjPXcUmOh6A9qRTw597QJsPMeMpVfZEOs3AjMVRw2LPwdSCOpmICYNX
+	g/1KDG57mgkZydb7qGLWyVEW+Dv73e0/056YQ2RYERWwe3kONeWSGkRlvHc4dXMnDnnWLD
+	qhsX9n22885eynD4a8KApkgzHdZ14HqM9/izXJ2GaMyZa/xEaGRw2o2Gj1hsuDZTWQW/aR
+	QRE+XZCOJ7B6nwS/faLPTd3aCf3MqDMTcfIqyaoByPScyfZ+LslcWJeT+6puAw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796391848;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=hVCYbynlY0kPX/oaWYt8RKgfXuLShOe6S4LylUHt9aMdTEJ5ln/4tbhtmnSqz68US2lBfb
+	wXTTr5XNU5ZEa9CQ==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-mips@vger.kernel.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH 5/9] powerpc/vdso: Directly include the generic vDSO
+ implementations
+Message-ID: <20261204143910-6ee50294-fa7c-48aa-9255-efd93d548322@linutronix.de>
+References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
+ <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+ <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -113,97 +78,51 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
 
-On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+On Fri, Dec 04, 2026 at 11:28:19AM +0100, Christophe Leroy (CS GROUP) wrote:
+> Le 04/12/2026 ‡ 08:30, Thomas Weiﬂschuh a Ècrit†:
+> > The inclusion of the generic vDSO implementation through compiler
+> > arguments is complicated and non-obvious.
+> > 
+> > Directly include the .c files instead.
+> > 
+> > Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> > ---
+> >   arch/powerpc/kernel/vdso/Makefile        | 10 +---------
+> >   arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
+> >   arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
+> >   3 files changed, 5 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Makefile
+> > index 0d1a49529885..386eb3778934 100644
+> > --- a/arch/powerpc/kernel/vdso/Makefile
+> > +++ b/arch/powerpc/kernel/vdso/Makefile
+> > @@ -11,19 +11,11 @@ obj-vdso64 = sigtramp64-64.o gettimeofday-64.o datapage-64.o cacheflush-64.o not
+> >   obj-vdso32 += getrandom-32.o vgetrandom-chacha-32.o
+> >   obj-vdso64 += getrandom-64.o vgetrandom-chacha-64.o
+> > -ifneq ($(c-gettimeofday-y),)
+> > -  CFLAGS_vgettimeofday-32.o += -include $(c-gettimeofday-y)
+> >   # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That used to be true
+> >   # by accident when the VDSO was hand-written asm code, but may not be now that the VDSO is
+> >   # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact on code
+> >   # generation is minimal, it will just use r29 instead.
+> > -  CFLAGS_vgettimeofday-64.o += -include $(c-gettimeofday-y) $(call cc-option, -ffixed-r30)
+> > -endif
+> > -
+> > -ifneq ($(c-getrandom-y),)
+> > -  CFLAGS_vgetrandom-32.o += -include $(c-getrandom-y)
+> > -  CFLAGS_vgetrandom-64.o += -include $(c-getrandom-y)
+> > -endif
+> > +CFLAGS_vgettimeofday-64.o += $(call cc-option, -ffixed-r30)
 > 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+> Maybe it is time to get rid of this fixed r30 workaround ?
 
-Applied, thanks!
+Sounds like something for you PowerPC folks to decide.
+To me it looks reasonable.
+LLVM does not support -ffixed-r30 anyways.
 
-I fixed up some more patch descriptions:
-
-- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
-- * #10: fixed a typo in the subject
-- * #12: fixed two typos
-- * #16: minor wording tweaks
-- * #17: fixed the example (pmd_offset()) and a typo
-- * Only kept the link to Christophe's report in #16
-
-@Levi, your SoB was missing on the patches from Dave and me that you sent
-(#1-#7, #12, #15-#17, #20), so I added it.
-
-Please shout if you disagree.
-
-
-tree: mm/core.git
-branch: core-7.5.folded
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/76a63570
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/de21e5a2
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/88243a1d
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/871f447e
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/28d67fd4
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/c6d9c3be
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/e051d1ab
-[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/fcb4277a
-[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/9e6637be
-[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/f78ab32f
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
-        https://git.kernel.org/mm/core/c/d12f330b
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/30c870af
-[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/88b129b3
-[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/eabd8260
-[15/20] openrisc: mm: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/356d139f
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/5a5dc605
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/60d391ea
-[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
-        https://git.kernel.org/mm/core/c/88b2b135
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/7f1e5a45
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/7bd327d2
-
--- 
-Cheers,
-
-David
+(...)
