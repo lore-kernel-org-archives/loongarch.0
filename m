@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366670;
-	b=4jFzaXz9FqqgcAY8ejzszcQgbIFcf1kBAw2E5X9nODGGViajeRnPZfo7v4uBZGgRWdTx
-	 n0m+N1KELXi1F2MtrywkY5755sIQYUoKVFWUAUURbCjdFFin7FF9XXCNjsX5duKs/L9Mn
-	 zHrG2k7mzb2sm3N664ytySfftPmeo8ELRUPU0z6QoKLbMs04L9djzS+5NKEZl/NQS6T35
-	 oyTy+25QflXcJ7ztdW77CIr0zL8UhcjoQmEip0oFtsBMOjE3JsbO/3Babr2QfYVROmkti
-	 BeP/+vavt7hwPjKBbs3+XH3lYTSkGv4vyLBvfFosjeTlxv5VfMyN/9qjpaVrdkgo05Q==
+	t=1796366787;
+	b=W+fl0VS342MTg8zQ87nq10QocHcycZjuzxFo6pAr2KIu80Y78PygRU28Rc5Tm3nANBa4
+	 ohvp4CLFyxUw1AvUHTxUoepZh5Y6SKfOw/0SlLn4MTUEEL6UG+kwiTK2Yml4Sug/QTvHy
+	 CYA2wIg03swKfHwODEygWxpy1yGeiogdl3DC+7AtWZ1otZA/RzNrsACo9FfA29r2Eyz2Y
+	 /tsqa3ZoeetpjhqnWZh1PbeobydLQQ29i05u3qn0mZ547Dgd2tXeH82p+xa4NUFqA60w7
+	 BRlID39giVbfL3LGjYqbxYTADOCYAVa63u17Bl2Jt7UgQYIbFi+4JR82isxwcLOJinQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366670;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
-	b=5JdTYg9WfhwryZ8awzrjDdPRgVwPq9yyYBfuqav0cktD4hTbk2feqXOZghZQvg6AOCb2
-	 FDQ2JCIz1U7OByYnNLTWWeg0R8GrxlAzAscr+7WBFMfXnhl4BfxWyOCaN9+n/KjxVwqMu
-	 ZIVWKyEIlACwWsVxYomrkh8yhwSgh2J49ODHmGy1/g0FCSSHvKNJ63MN5DkWkWJ6J76vy
-	 YpzenXuYPt+/h37ReJHi5xuK5V/Arvc1XL0u6swGNyuOmtoaFbGfu/x1fON7YwuBHfz0b
-	 H4PPAIHme0f6BjHGijLrkR00kWg2UF+M3mt2/PCoiofITlqSfgBpE9BuqcDPeBi0roQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366787;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=cUgkWhtAE2ETOaStG181UFJ1+AzTPEJi7iFug491RYA=;
+	b=BZPgDFYtfrQzAqOlP5xWGwWHfpGTJz62ohlUdwptBFt73Js28ErJ11sGDCmMfnfvnLQM
+	 wxjODJC8nmlSsIrF7PMPIH5wlqZe/Y5GBFb+N6nGvIzFEivb31s15K2sjdX0+3CrNo5d9
+	 edy5aYh4rfO9CASvO2j50U/V9rxeliRztzSI8nCX2Fub+rWxDRiv4vmM/0I4Je04c1LK2
+	 MHrPjNzgtzEtQh6J6ZlO+E/CoXa2jbto3A/dN/iybwwLznX4rdLK6BHS7eknzvkLp41mX
+	 d6b+2Sto5zwGreHyiwMdd1zN+mTsqi1Tip7UyhIf2B0rsojRbasBzdw4ZfbC+4GSC9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwVey3ZQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3D9606A330
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:44:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwVey3ZQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0807D1F000C2
-	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:44:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366670;
-	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IwVey3ZQyI5yZrMUXb66liB3ibVjaCLfcAcY9/jnd4VnaDByIYYLPMOI7mFQPtClb
-	 5Hz4ivnwgDAEJPz4//O1iL87JcAua0EAOoWoZJyoMiZBAZHu3w5UHiszKhhpzZxMFX
-	 GIHeN/UviHR5jwHkJ+Rs6AqYmkjqhn/AKLGdfdbYChJlB+0JgegMddbeF+oEyjkkoY
-	 UbDTCeKPoDE3N6ehI8iP5npdz58pVr9ZrRsz4T3rwrDKU5B26eI1nXkU20LwOF/rZI
-	 32vT7TtLjCnBLcmuB7Ah8EarE84rHg7O4Y751vW9gkd9UjLbiLaiI6q+VbCGSuUkE8
-	 6CDtkYyuJ8Ztg==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so869197a12.1
-        for <loongarch@lists.linux.dev>; Thu, 03 Dec 2026 22:44:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErElUJ8l4nPXJ90SoSJEjUDPycSP39ecumMhXFxMT6wZSNPyWUNGXtW4mBcTOyti7iIKOR4T4WRc+E8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9I9W3pD4+DNrb07mxFOlUR8fLfww6yur2WhF3IiQE2zLp+U+ZI
-	wM7e2Entvgu71d3vSrkukYiZq0ccGE3Mc6N/iq0r2HqeBNNigrARQxxL1hT13Ysn5zvn+lqxLQT
-	aoCHzjxdFk1eacsm4LlElk5mk/+WnVEc=
-X-Received: by 2002:a05:6402:ea9:b0:6ba:b1fd:6e6e with SMTP id
- 4fb4d7f45d1cf-6bcc125d7e5mr678132a12.31.1796366668130; Thu, 03 Dec 2026
- 22:44:28 -0800 (PST)
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9534606A32C
+	for <loongarch@lists.linux.dev>; Fri,  4 Dec 2026 06:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9534606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxS_C4YRJrBqglAA--.39969S3;
+	Fri, 04 Dec 2026 14:46:16 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxBc23YRJr+WQ5AA--.19078S2;
+	Fri, 04 Dec 2026 14:46:16 +0800 (CST)
+Subject: Re: [PATCH v1] LoongArch: Only send SIGTRAP for ptrace in do_watch()
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261204035531.10133-1-yangtiezhu@loongson.cn>
+ <CAAhV-H5LV-e7sGQ=efuHpBsRYE+DU2YM8KYN_buEboymw7Z=3Q@mail.gmail.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <dcb21c27-a7c1-faa6-ab6c-16d4c5604a08@loongson.cn>
+Date: Fri, 4 Dec 2026 14:46:15 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,195 +54,69 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 4 Dec 2026 14:44:16 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
-X-Gm-Features: Aa3M54pf2O-3uzoF9Wjy-wDBfdA0cNtFZtyGUb1z5Q0z6-5Ym2GHGbaQyAe5d1Q
-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
- supports set_direct_map APIs
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CAAhV-H5LV-e7sGQ=efuHpBsRYE+DU2YM8KYN_buEboymw7Z=3Q@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxBc23YRJr+WQ5AA--.19078S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7Kr1rJF4ktF13Zr15uF1xWFX_yoW8Xw43pr
+	Wxur1vkryDGryqqFsxKw47Zay3Cw1vqFWUJwn5t3yDZrZ8Xa9IgFZ3Kw4aqr43Jrn8A3Wj
+	qF4vq3WfCF45CFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv
+	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
+	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
+	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw
+	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
+	1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8j-
+	e5UUUUU==
 
-Hi, Mike,
+On 12/4/26 1:01 PM, Huacai Chen wrote:
+> Hi, Tiezhu,
+> 
+> On Fri, Dec 4, 2026 at 11:55 AM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
+>>
+>> A previous fix introduced attr.sigtrap checks in breakpoint_handler()
+>> and watchpoint_handler(). At that time, the aim was to avoid forcing
+>> SIGTRAP when attr.sigtrap is 0, but this caused do_watch() to force
+>> SIGTRAP when attr.sigtrap is 1.
 
-On Thu, Nov 26, 2026 at 7:19=E2=80=AFPM Mike Rapoport (Microsoft)
-<rppt@kernel.org> wrote:
->
-> LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*(=
-)
-> APIs to allow coexistence of hibernation with KFENCE, see
-> commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
->
-> However, LoongArch does not have page tables for its direct map to begin
-> with. It maps the physical memory with a hardware window, so there is no
-> way to change the permissions of an individual page there.
->
-> Protection of KFENCE pages is handled outside the direct map: they are
-> mapped in the dedicated address space area and their virtual address is
-> explicitly set with set_page_address() to keep page_address() working for
-> those pages.
->
-> Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, althoug=
-h
-> without the actual ability to modify the direct map, secretmem becomes a
-> limited memfd and does not provide the security it promises.
->
-> After the rework of the temporary mappings in the hibernation code [1],
-> there is no need for LoongArch to pretend it supports direct map
-> operations.
->
-> Remove the set_direct_map*() implementation and stop enabling
-> ARCH_HAS_SET_DIRECT_MAP.
-I want to keep it.
+...
 
-Yes, for now LoongArch does not have page tables for its direct map.
-The major reason is PALEN and VALEN are both 48, which means the
-virtual address space cannot cover all physical memory in its direct
-map and have a vmalloc space at the same time (unless enable HIGHMEM
-for 64bit, but that is a disaster).
+> This exactly reverts f087903018e3 ("LoongArch: Only send SIGTRAP
+> signal if necessary in do_watch()"), if f087903018e3 is unnecessary,
+> why does it exist?
 
-Things will change, new generations of our processor will support VA52
-or VA56, then we can move the direct map to the page table mapped
-area.
+This partially reverts commit f087903018e3 ("LoongArch: Only send
+SIGTRAP signal if necessary in do_watch()"), simplifying the logic
+to:
 
-Current set_direct_map_* API needn't change, in future the direct map
-will be above vm_map_base.
+         if (current->ptrace)
+                 force_sig(SIGTRAP);
 
+In commit f087903018e3, the aim was to avoid forcing SIGTRAP signal
+when attr.sigtrap is 0 so that standard perf test cases could run
+properly. However, it mistakenly assumed that perf_bp_event() would
+not send a signal when attr.sigtrap is 1, which led to adding the
+redundant checks in breakpoint_handler() and watchpoint_handler().
 
-Huacai
+Given that the generic perf subsystem already handles attr.sigtrap
+via perf_bp_event() and send_sig_perf(), the extra SIGTRAP signal
+in do_watch() breaks perf_event semantics by delivering SI_KERNEL
+instead of TRAP_PERF, causing the BPF selftest "perf_skip" to fail.
 
->
-> Removing support for ARCH_HAS_SET_DIRECT_MAP effectively disables
-> secretmem, and memfd_secret() returns -ENOSYS on LoongArch.
->
-> [1] https://lore.kernel.org/all/20260917-hibernation-v1-4-7f7dfae3dbe0@ke=
-rnel.org
->
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  arch/loongarch/Kconfig                  |  1 -
->  arch/loongarch/include/asm/set_memory.h |  4 ---
->  arch/loongarch/mm/pageattr.c            | 60 ---------------------------=
-------
->  3 files changed, 65 deletions(-)
->
-> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-> index b5ed4881d3c0..bad699e2847f 100644
-> --- a/arch/loongarch/Kconfig
-> +++ b/arch/loongarch/Kconfig
-> @@ -27,7 +27,6 @@ config LOONGARCH
->         select ARCH_HAS_PREEMPT_LAZY
->         select ARCH_HAS_PTE_SPECIAL if 64BIT
->         select ARCH_HAS_SET_MEMORY
-> -       select ARCH_HAS_SET_DIRECT_MAP
->         select ARCH_HAS_TICK_BROADCAST if GENERIC_CLOCKEVENTS_BROADCAST
->         select ARCH_HAS_UBSAN
->         select ARCH_HAS_VDSO_ARCH_DATA
-> diff --git a/arch/loongarch/include/asm/set_memory.h b/arch/loongarch/inc=
-lude/asm/set_memory.h
-> index 4bb01172fbc2..64c7f942e8ec 100644
-> --- a/arch/loongarch/include/asm/set_memory.h
-> +++ b/arch/loongarch/include/asm/set_memory.h
-> @@ -14,8 +14,4 @@ int set_memory_nx(unsigned long addr, int numpages);
->  int set_memory_ro(unsigned long addr, int numpages);
->  int set_memory_rw(unsigned long addr, int numpages);
->
-> -bool kernel_page_present(struct page *page);
-> -int set_direct_map_default_noflush(struct page *page, unsigned int nr);
-> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr);
-> -
->  #endif /* _ASM_LOONGARCH_SET_MEMORY_H */
-> diff --git a/arch/loongarch/mm/pageattr.c b/arch/loongarch/mm/pageattr.c
-> index a728db40f9e0..7283059d6e1f 100644
-> --- a/arch/loongarch/mm/pageattr.c
-> +++ b/arch/loongarch/mm/pageattr.c
-> @@ -156,63 +156,3 @@ int set_memory_rw(unsigned long addr, int numpages)
->
->         return __set_memory(addr, numpages, __pgprot(_PAGE_WRITE | _PAGE_=
-DIRTY), __pgprot(0));
->  }
-> -
-> -bool kernel_page_present(struct page *page)
-> -{
-> -       pgd_t *pgd;
-> -       p4d_t *p4d;
-> -       pud_t *pud;
-> -       pmd_t *pmd;
-> -       pte_t *pte;
-> -       unsigned long addr =3D (unsigned long)page_address(page);
-> -
-> -       if (addr < vm_map_base)
-> -               return true;
-> -
-> -       pgd =3D pgd_offset_k(addr);
-> -       if (pgd_none(pgdp_get(pgd)))
-> -               return false;
-> -       if (pgd_leaf(pgdp_get(pgd)))
-> -               return true;
-> -
-> -       p4d =3D p4d_offset(pgd, addr);
-> -       if (p4d_none(p4dp_get(p4d)))
-> -               return false;
-> -       if (p4d_leaf(p4dp_get(p4d)))
-> -               return true;
-> -
-> -       pud =3D pud_offset(p4d, addr);
-> -       if (pud_none(pudp_get(pud)))
-> -               return false;
-> -       if (pud_leaf(pudp_get(pud)))
-> -               return true;
-> -
-> -       pmd =3D pmd_offset(pud, addr);
-> -       if (pmd_none(pmdp_get(pmd)))
-> -               return false;
-> -       if (pmd_leaf(pmdp_get(pmd)))
-> -               return true;
-> -
-> -       pte =3D pte_offset_kernel(pmd, addr);
-> -       return pte_present(ptep_get(pte));
-> -}
-> -
-> -int set_direct_map_default_noflush(struct page *page, unsigned int nr)
-> -{
-> -       unsigned long addr =3D (unsigned long)page_address(page);
-> -
-> -       if (addr < vm_map_base)
-> -               return 0;
-> -
-> -       return __set_memory(addr, nr, PAGE_KERNEL, __pgprot(0));
-> -}
-> -
-> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr)
-> -{
-> -       unsigned long addr =3D (unsigned long)page_address(page);
-> -
-> -       if (addr < vm_map_base)
-> -               return 0;
-> -
-> -       return __set_memory(addr, nr, __pgprot(0), __pgprot(_PAGE_PRESENT=
- | _PAGE_VALID));
-> -}
->
-> --
-> 2.53.0
->
+Just preserve the necessary current->ptrace check, and remove the
+redundant attr.sigtrap handling.
+
+I will update the commit message in v2 to make this clearer.
+
+Thanks,
+Tiezhu
+
