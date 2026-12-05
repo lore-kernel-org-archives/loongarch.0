@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446311;
-	b=tMTPcVYeCl3fKV01he4XcpPZsuDu89DWORKCjzc43pj8CqyAnQ6kxs4GU0lFaeBC1Mge
-	 9Kgju3eqiBw/krMdAiym3JUaaOiS4311kDMcHcnODe8vU5q9fv9DLt67m/DREU5vV4ibv
-	 HlKc4j+vGBx0ftjtVfrJFrWQReESNRedUYh5w0sks7L6vrMUZl1u2uTI0zxUE1R8W6thc
-	 1anYNpadGzeSS7CXSWmALWyEDHg8lTZaTlSee1jsdeoCMEqzBU1WKMunrwZWce01Hp7gk
-	 Mgc7Lqvpcn1IVu9msWL55Ystz1X37HdQS9p3g1gl7M8ugUY50n5y6qW2S6puhRqxStg==
+	t=1796464898;
+	b=htRD0xJCERjKlQ4cxLU7xUS1wOqYjm72Lgjk2IJPObtmCm5ZfRdhaJvB/c6/nm9ZSAHv
+	 g9frUh6KaiSijWVGwV+4YvTGJ5WkBO2Kca9WRBV5b14pj/RO6gEFCtP4IvXZGzIJ0JZew
+	 9tiqgztAW7J6I6xQZ3Fz6+K0cVqceqR1IVbvoXi+7pvJOfx5KnolaILRZMGib6MH3gP8J
+	 7RAqOyW17ypPZr7d2ODYf/CN/uZ66qRsM0pWlD0rhQ7KCp/cJsRhKK4g66xRHguaGGHO0
+	 v/g33riwI9q4KddrNiNdoQ6qF437dY1hIqzqFXKcPOHCypjOEMwVp6rgnbEHORhE0dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=9kvZtwMNpAPLolTOKNLSwkrTUVP6pPS+miRKKmIwH44=;
-	b=IC5cjWc2wsVYp+vVEzxdq+K3vDrsewreD07rk/Gf9TT88kNcWX+SOUmc+Uf4CJLDS3o2
-	 U8AwxRQe4oeDqNwAVeIXszQRGfqHv8IpiU/8DeYJs39vZkVv/botBMXoQhRDxWeDjXvMN
-	 //3ao7ntQ+ZeOruhX59vPSTD/MM6XvPs3D02d/FJDCi7t4q/D4QElEs21Pga017Ev9jau
-	 vBrLZt/ZSnHM/8WK9qIhVCZwjz0o0ZfAWk0/+buGEIGRD5sJsfO5ZJWnAU5CoAicV54Sx
-	 yTA50iWcng3Qgb8MxwfijilxpUOIczX/qpzX7FyD/J669FW27hvbbw8LAwQXqAWoybA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464898;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=PQt2zn0UVBT1y5RbrZKvaT8sT4reJAohOOGmSdiFOqo=;
+	b=v5GMOnNFjkc0iTJhHLIoZorngPeJZWoJnnNDOyMa0WhQg+JiWzF5IUhThUuTpvYYlBZX
+	 M4xhNbRLYIthNOcgHdYfLRBvxzoq9tUd3kP+W/0etJtRdg5SGcTMSxcNMo8QA3juJCUfx
+	 OOT0oz7Q8Ocp9kYDxIVumVUqx4K9rB9IW56Xmx5mlB9OZYGz50T9r87wChADULZtOMAS8
+	 7w/5AREySZ5Gxv3RHQ5LKU4kzthNmPm1wzPLBxznRS8PszM89wTrsXVzsmfarHcMZ7bDp
+	 GLS1bPnA26SDtjDFBARCixMm6pZQ4bKybO/Ye8Pff7XJoCWKD6uBuRT75kWHwcAmkAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0foN8Za;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F41606A32F
-	for <loongarch@lists.linux.dev>; Sat,  5 Dec 2026 04:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F41606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0foN8Za
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dfd7870927so68553b3a.1
-        for <loongarch@lists.linux.dev>; Fri, 04 Dec 2026 20:51:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796446310; x=1797051110; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9kvZtwMNpAPLolTOKNLSwkrTUVP6pPS+miRKKmIwH44=;
-        b=b0foN8Za5QMYvZu/xrKpJWGrmzPRrDMsLyzJvxxePH+0RjYqJ7b8gP8qYDpBOFILVI
-         dDlGumqTkwCyK9KQlXI13lX/Q+9/TxtDdH9dBSstyw1PbKIjo+R6r0kJ978k8Al71rEZ
-         RhadN/s9YYJ1Ahkx6OR0c3OXY68ZQik1v910l96/KflRTKFxhM54laEYKapSnzPrhBdo
-         1nr60L0L1cHdo4McLiEcD/hx+5ZpGeZIZdF/j33wuuRlcZGOcyMn1VSqbztxkTM/9Hio
-         +LaMYZJd1opVtfX9D0v4CipzhYhjZb8NHUuwy3vHj8W8AZ+VgRsjh3QEsi8viBaYHdBx
-         8vdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796446310; x=1797051110;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9kvZtwMNpAPLolTOKNLSwkrTUVP6pPS+miRKKmIwH44=;
-        b=X3OVJpqTZJol30+zTUiaUMeoXd1qt05RDUdB50y438EmN8NClAobPhHzX/oc1gKQWf
-         ER0HSk5W1aIJ43jSN6GTu1cDPYBLtz4G31KkgElgrfX2t8tdZITocndlbv63CLxIx+fj
-         vbTF/rvcc43bUBXDa3DuILFZ2TdP3JwDP8Tw2ftSBCRhJhOJWMVyllO+nYhtWclB6Mya
-         9naNDB94ofGkwnpa3kNe5Y1UXRvZrfLNNl1+QKNQxriUJH4arhDwhm1+AJmOiiEMhvHn
-         0vFxKGxZvjfj1xhbF2Jsc2Bs0lY7YTm8G4jHq8iojnbZ4x+d71xa0KFytdWEMrWw+mhL
-         EzFg==
-X-Forwarded-Encrypted: i=1; AL+hErFZ1DyYv8sv9S/40lZ0on5r2984O07sP3Yo1Zex7fJzEOnLW+I8ojr5mMLS3biYEhGjwEEdc0YP88U=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9heywFWpszdEjEbcLbQIUayuBzGvIeXdypE58+uWPjsByVjHqK
-	wp1vLM/CrvUd0+ObgK5Kg5WBDWoq2sGCVT/EYcOeDLZTRB2rNioy1adT
-X-Gm-Gg: AZFdTZfRqsGtueD516YiiXBADXSUBqO7KnU2mOZp5pe+E+m1tZM1EgvckpFIuGTMV+l
-	UXZpJ4Fpw9uTjWxC1at/XDYjqc0al6untjkKq4ylN6MAJ1V15EMOXtlqunzoCi1tstxSSOrMT3U
-	hnqJazD/GGn1ZyCLq5ougsIRTsFXsdUoBtCtfcLKuJztyuMXLhiTfp7o2SQl3ecv6OPupISmjbj
-	W2HjEaFF/9nh5WdB6bY7cUwL6kbKXhcz7PFjDd8f/D/4YOfVijG7u+03cDPYqqbOSGo09tJWkI6
-	RkFSvLJ1ozxDuF0lrovK6B45adVjOJT+p6sjTMNUtJY5S5sSgzauhwUDjZeH0+zzzhmKO/lqWCp
-	fh3Xu5RrFhRafIDW3ZT0PCziOGWE10m9qRXRPNVtOqlWBT16kbMmJqVl2MKIzYWWcxY7IS1rnrN
-	bIB+5At/VptP8tRKBnGrFvocUn17mPw8vkaLg7Y2Hf0ZvCc1wFHFOMj+UXAIAmMfLx86hlB044k
-	pe+c66NNFPCVI0FUw0HvJ9CoaOIuFRGKifAp5qvNlPIAhqA3I0TSKfIzUUX8yTJuRXMCMzmquDH
-	OqKoPTBsMSjia0/hz1fnFoDYQp03vqxY4A9A95pT2O+7Q9awjYsmXZGdK5pggxJzWRwMLXviuPR
-	NWssKLt7kEqwjpEZZscqgQ/RDKTx9aUORSg==
-X-Received: by 2002:a05:6a00:39a3:b0:8b1:3137:d78b with SMTP id d2e1a72fcca58-8de2e3dca71mr3600308b3a.48.1796446310261;
-        Fri, 04 Dec 2026 20:51:50 -0800 (PST)
-Received: from localhost ([153.61.198.245])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de135933f6sm2674080b3a.50.2026.12.04.20.51.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:51:49 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 04:51:49 +0000
-Message-Id: <DNCJ2HIRGUSU.19RJQE3WO4QTZ@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-Cc: <bpf@vger.kernel.org>, <loongarch@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected
- failures on unsupported hardware
-In-Reply-To: <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
-References: <20261116035907.4215-1-yangtiezhu@loongson.cn> <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn> <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com> <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
-Content-Transfer-Encoding: 8bit
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F955606A32F
+	for <loongarch@lists.linux.dev>; Sat,  5 Dec 2026 10:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F955606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8Cx+9H24BNrrPslAA--.631S3;
+	Sat, 05 Dec 2026 18:01:26 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxxMzy4BNr2cI5AA--.20829S2;
+	Sat, 05 Dec 2026 18:01:23 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RFC] LoongArch: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS by default
+Date: Sat,  5 Dec 2026 18:01:21 +0800
+Message-ID: <20261205100121.3605-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -104,17 +51,163 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxxMzy4BNr2cI5AA--.20829S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW3GF4rGry8tF13Aw45Jw47Awc_yoW7KFyfpa
+	1jkrWDKFWFgr18ZayDt3yxWFW5X393K343WF4UtryUurn8Z347ZrZ2qFnrXFyDWws3W340
+	qr93tw1293Z5JacCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUk0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
+	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAF
+	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7V
+	AKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
+	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6x
+	IIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAI
+	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x
+	0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU70PfDUUUU
 
-On Wed, Dec 02, 2026 at 09:08 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
-> CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not always set on arm,
-> loongarch, m68k and riscv:
+Currently, CONFIG_ARCH_STRICT_ALIGN is enabled by default in Kconfig
+to prevent unaligned memory accesses on certain LoongArch processors
+without hardware support (such as Loongson-2K0300/2K0500/2K1000).
 
-selftests/bpf/config.riscv64 has
-CONFIG_RISCV_EFFICIENT_UNALIGNED_ACCESS=y
-x86_64, aarch64, s390x and ppc64el select it always.
-So every config.<arch> of the selftests has it.
+However, all Loongson-3 series processors and some newer Loongson-2K
+processors (Loongson-2K2000/2K3000) natively support unaligned access
+in hardware. Thus, keeping -mstrict-align enabled by default degrades
+performance and increases code size on mainstream hardware.
 
-> Would you be open to taking these three patches as a separate series?
-> If yes, I will send v4 for them; if not, I will drop them too.
+Moreover, when ARCH_STRICT_ALIGN is disabled, unaligned.o is not built
+and software emulation is compiled out. As a result, a single generic
+kernel image built without ARCH_STRICT_ALIGN cannot run on processors
+without hardware unaligned access support.
 
-No. Pls drop them too.
+Enable HAVE_EFFICIENT_UNALIGNED_ACCESS by default through disabling
+CONFIG_ARCH_STRICT_ALIGN by default so that modern LoongArch systems
+can fully benefit from hardware unaligned access, allowing subsystems
+such as networking, bpf, and cryptography to perform direct word-size
+unaligned loads/stores instead of falling back to slow byte-by-byte
+accesses or extra alignment padding.
+
+To preserve compatibility so that a single generic kernel image can
+still run on certain processors without hardware UAL support, keep
+software unaligned access emulation always available as a fallback
+(while hot paths like memcpy/memset/copy_user already dynamically
+switch via ALTERNATIVE based on CPU_FEATURE_UAL).
+
+For more info, please refer to:
+
+  commit 61a6fccc0bd2 ("LoongArch: Add unaligned access support")
+  commit 41596803302d ("LoongArch: Make -mstrict-align configurable")
+  commit f5003098e2f3 ("LoongArch: Update help info of ARCH_STRICT_ALIGN")
+
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+---
+Based on the following fix patch:
+LoongArch: Call fixup_exception() for unaligned accesses
+https://lore.kernel.org/loongarch/20261203012908.27076-1-yangtiezhu@loongson.cn/
+
+Only tested on Loongson-3A5000/3A6000/3C6000 with hardware UAL support.
+Not tested on the processors without hardware UAL support, any feedback
+from testers with such hardware is welcome.
+
+With loongson64_defconfig, disabling CONFIG_ARCH_STRICT_ALIGN reduces
+the text size by 596,688 bytes (~583 KB, -2.35%) and total size by
+613,683 bytes (~599 KB, -1.16%):
+
+$ size -G vmlinux.before vmlinux.after
+      text       data        bss      total filename
+  25387840   25547957    1789236   52725033 vmlinux.before
+  24791152   25540178    1780020   52111350 vmlinux.after
+
+ arch/loongarch/Kconfig         | 14 +++++++++-----
+ arch/loongarch/kernel/Makefile |  4 +---
+ arch/loongarch/kernel/traps.c  |  8 --------
+ 3 files changed, 10 insertions(+), 16 deletions(-)
+
+diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+index b5ed4881d3c0..d2b1ef33ae71 100644
+--- a/arch/loongarch/Kconfig
++++ b/arch/loongarch/Kconfig
+@@ -604,7 +604,7 @@ config ARCH_WRITECOMBINE
+ 
+ config ARCH_STRICT_ALIGN
+ 	bool "Enable -mstrict-align to prevent unaligned accesses" if EXPERT
+-	default y
++	default n
+ 	help
+ 	  Not all LoongArch cores support h/w unaligned access, we can use
+ 	  -mstrict-align build parameter to prevent unaligned accesses.
+@@ -619,10 +619,14 @@ config ARCH_STRICT_ALIGN
+ 	  If you want to make sure whether to support unaligned memory access
+ 	  on your hardware, please read the bit 20 (UAL) of CPUCFG1 register.
+ 
+-	  This option is enabled by default to make the kernel be able to run
+-	  on all LoongArch systems. But you can disable it manually if you want
+-	  to run kernel only on systems with h/w unaligned access support in
+-	  order to optimise for performance.
++	  This option is disabled by default to optimise for performance on
++	  systems with h/w unaligned access support, while software unaligned
++	  access emulation is always built in so the kernel can still run on
++	  systems without h/w unaligned access support.
++
++	  You can enable it manually if you want to optimise for performance
++	  on systems without h/w unaligned access support to avoid the extra
++	  overhead of unaligned exception emulation.
+ 
+ config CPU_HAS_AMO
+ 	bool
+diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
+index 6260c15adaba..fb5a9d023893 100644
+--- a/arch/loongarch/kernel/Makefile
++++ b/arch/loongarch/kernel/Makefile
+@@ -10,7 +10,7 @@ always-$(KBUILD_BUILTIN)	:= vmlinux.lds
+ obj-y		+= head.o cpu-probe.o cacheinfo.o env.o setup.o entry.o genex.o \
+ 		   traps.o irq.o idle.o process.o dma.o mem.o reset.o switch.o \
+ 		   elf.o syscall.o signal.o time.o topology.o inst.o ptrace.o vdso.o \
+-		   alternative.o kdebugfs.o unwind.o
++		   alternative.o kdebugfs.o unaligned.o unwind.o
+ 
+ obj-$(CONFIG_ACPI)		+= acpi.o
+ obj-$(CONFIG_EFI) 		+= efi.o
+@@ -19,8 +19,6 @@ obj-$(CONFIG_CPU_HAS_FPU)	+= fpu.o kfpu.o
+ 
+ obj-$(CONFIG_CPU_HAS_LBT)	+= lbt.o
+ 
+-obj-$(CONFIG_ARCH_STRICT_ALIGN)	+= unaligned.o
+-
+ CFLAGS_module.o		+= $(call cc-disable-warning, override-init)
+ CFLAGS_syscall.o	+= $(call cc-disable-warning, override-init)
+ CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 906ef7a57343..8c91318272b8 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -562,13 +562,6 @@ int no_unaligned_warning __read_mostly = 1;	/* Only 1 warning by default */
+ asmlinkage void noinstr do_ale(struct pt_regs *regs)
+ {
+ 	irqentry_state_t state = irqentry_enter(regs);
+-
+-#ifndef CONFIG_ARCH_STRICT_ALIGN
+-	if (!fixup_exception(regs)) {
+-		die_if_kernel("Kernel ale access", regs);
+-		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
+-	}
+-#else
+ 	bool pie = regs_irqs_disabled(regs);
+ 	unsigned int *pc;
+ 
+@@ -603,7 +596,6 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
+ out:
+ 	if (!pie)
+ 		local_irq_disable();
+-#endif
+ 	irqentry_exit(regs, state);
+ }
+ 
+-- 
+2.42.0
+
