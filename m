@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.182.66.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555103;
-	b=wkeF749pUFEsbXZ3XUGq3WobuOlODhh+ZXStw7uZ3obNOw3FyTxpFA+p9/hPbFPI5j4A
-	 adl34CqRRpYp2zfI0ghPNDbr5ec6hRARUfwOE8yPfu1JOcTXvyd94fDFcxoQU3OVURaE8
-	 Yst0TKElvwD8urr9/736mlGC77ckm+VqLTtdq+IkMlMkkCWrK8J3ziRq90EHCQXCiozdU
-	 Eboy/oJFOWY6fbRABOHhzfauWCJDrZYIE5Ml4nLgFg8gWb6ALpW8ll2aNaTd1CU4U0lRh
-	 oKDIOE1RZzASqrayswF3FMDHzbFDKfEgGpZZHRVxVZshpKf3doJAd7+e3wWX3RbGAzg==
+	t=1796585771;
+	b=Cr5wLNWPZ4Hw1fmNRhrqK4an4JIMtlnnRmxtT7hFdv3EPHc9LuiF91sGvyZqySsLPCyx
+	 rXlvDrRPSSLHtDPvQJijqi3chfgsqoRAFBisRt3vxFwnUVY76j0Luu7kFXMRee7YrQdUv
+	 8471qzL0omKLnIpB0k5GhuX0dgtcJxDx5Hk8vYJoqwwU3xD6j/KHp5YF5bKfDji8urjqv
+	 odFsL0wp5IMJQ6xqR5yL3oq9KD0XwytPtAC0sdQOq/32hR3UCKIEMsYoj9OpilwiTZhE7
+	 T9g1VEI0sgLhrsUm02jwv7gZhPi8JUiH+LxShC7SuLZ/k3fgckSTldw54TXhsZf0e2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555103;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spamd-Result;
-	bh=Q9tpT+nmaJEKx0INfz0HcxWopbXiMGo3i4QqHrHpIDg=;
-	b=zW+HPkL8e+Z2AFsaRyggzw5JP9bhOXPIiwv8ztjMe1bian1qYMitvuJorZeF7qlA5RkN
-	 kPNZDqr40PlNjOd/gLhTMDgVVnAiR8CBGizmVxkrLM1/NVfBPpjQo/IhpYHJ/XUk+DtVU
-	 NsuHjluqNB1MclkH10px2r3qfst2kMHkG77Hxb9W+s0n+XS4QjFl8vw8KlD60M5t8385s
-	 a+mVLsvCfJGSmXKk0Rejwgyn2/8DFp7LCny8HyEnMHfv2M03vyY2XmPFb5xmgGzBox/i1
-	 TJKB64iiiaMGJtpKVYCf+sAXhX3w1+f/aqQFFhDmisJ41SlIT5Tl156GQHu0Q/VRM9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
+	b=nLQbYWv/ZmW6L+434ieW15PEyI3gPsqnbLGXJuLdX7TyhlpYhN8Wwgafm+tJOR5DZUOr
+	 vFqiaFXibMrjbAt3zOwyVjsRhWjjG+PkPi9Iwln+2tDrAqlenSidepeOSHqrMDZLwPkMn
+	 2bxwqhAUPtgGKcIHcIxpoR0BfcQrwaB6wJ6/4lCbbw6CZKjy87HLmO9NG/bd+I1qUGhT7
+	 4xmh9T8ZMlja7TX5ysA09RO+/T625oXs+r8tsGLiDtYFx/fBleywoHgRL3lMXfHlrR6uQ
+	 QVNqdJVPPtE7Dn9pWECpDxC0fxvsW7Xn97LgBVp53ZpBvJo8uiOchq3W0DhkZScxdqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aosc.io;
-	spf=pass smtp.mailfrom=aosc.io;
-	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hMYEPxgp;
-	arc=none smtp.remote-ip=217.182.66.161
-Received: from relay3.mymailcheap.com (relay3.mymailcheap.com [217.182.66.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQChl8dk;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87601606A31F
-	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 11:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87601606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BFB606A324
+	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 19:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BFB606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hMYEPxgp
-Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
-	by relay3.mymailcheap.com (Postfix) with ESMTPS id 8B6103E9A2;
-	Sun,  6 Dec 2026 11:04:55 +0000 (UTC)
-Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
-	by nf2.mymailcheap.com (Postfix) with ESMTPSA id 722C840073;
-	Sun,  6 Dec 2026 11:04:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
-	t=1796555093; bh=Q9tpT+nmaJEKx0INfz0HcxWopbXiMGo3i4QqHrHpIDg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=hMYEPxgprXWvTov2i/33yoJPQjSndWxbgYAzhOtRpYhTiKVHn7LzQzZQiuTHB5JF8
-	 cJl3l3VbbFEFhhyaGoaqtLckVfeDmS5HogCyYpJagZoDsKjzrYxB8j5jSQ9pmJwa/m
-	 LDrvkooIZiaynw1ocE3TsElbldeHpZqKSsy9jgJE=
-Received: from aosc-loongarch (unknown [113.200.174.85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by mail20.mymailcheap.com (Postfix) with ESMTPSA id F3B2FE1E54;
-	Sun, 06 Dec 2026 11:04:49 +0000 (UTC)
-From: Haoyu Sun <shyliuli@aosc.io>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQChl8dk
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso2470620f8f.2
+        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 11:36:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796585769; x=1797190569; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
+        b=sQChl8dkrfPl+Jow4iN4/GwSDh+zqhDazlnFp/Zh7aL7scoQcSpbtzvFxP3ZKWnn+i
+         eYxZEqBNwju2JIv4zk7+nMh29IisTuDkoOG+L3enCUNghpOnmY/TBX55+rkHB4nXPjmQ
+         gaRyV9ek57XJsA1FnwNs4zaHb4jqTIH9+u+fhhoSxfUAi2pmx/QCWA8rrB8togaDqbp6
+         8feCkCSaGruCbF9MLcAEsPgnpnxAgP/+Zu+6xAftuo8QBhCMzO4dOGbgrgM53L+6y1Yb
+         ZDSt9NExAPAut9fUwWrhWKZ6QaZeF2Mi+KYa56N3IAt4j+cegonfBhgSwoJ++UZ9C6cq
+         tUww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796585769; x=1797190569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
+        b=J5P4yghiL8giVZBZABAbMPHtLMTJvJLhssLkLSntvVwZhUH59qn36flTDdK4S2hPB4
+         xbh0BpLId2Co4OFgCez1UY7DlDYR7WzGQSb/uGFIiWunIGueF/cFWJs0o1w8836wuCTp
+         1eFZWmvKcgnOcXmnjBjTDi/Ncgh0v4qQy5neyem8TjGv9OkTcP7DdcAM/tSUfMZ4yR8Q
+         w+mHerGlrlgfhaHBGWEJmTvV1pzwEAxJNvsAcJ21f9dHmZezwfP9DV6hBhpLKw2h32m6
+         qUCwDxdO55xv1LmHpnv5Mb9Fqsrbikhgfpv8y02U2qgiSkCiY9M1pYAB2fC5k/5x1+R7
+         8ozg==
+X-Forwarded-Encrypted: i=1; AL+hErGjbCCz0HTm2YkbTxT38dYWCE3D6X5PtzUmuqKbytBPF5oVLG8oGLplkC0Yb1A0Y4kywAldGs71MvM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE+6NuWMdW2FLOLiPBVf29rX57nypKDXUPm5Iroq83a3a8cG87U
+	ClMjuqu92ux8U9iR/mmiWDqzSvIWiuD23rzYIzz4cBM4oErDQmrnBK/r
+X-Gm-Gg: AZFdTZcNkX3K0w5PHl20nez8DyisYV5m9/yQFObtUaFCpyutYLdg7lqGlBZmfWbcVcx
+	HJncmtNvQMRfaQVv1Yk+0HpOsdw/5N2liRkd6ku7siIm5DEg7Vd6IjXGcC8UUtY8ZvlJmqPklbE
+	gsClYj6dLqNGNtTjS1mHa5RSxQqUJkDK/EOwQEtz0Zybh4LpRsx+k0TnaMDB/+vHR9upLJ0CPPq
+	LsVdmwLqH4Cw0SimAru4Yza2Ko0Ay8I7JbekggcE/FMXrLJXS2oH6bislyh1T3LEOTH55FT0mbK
+	pEANlFZNs0Y5tmNzrovxezsPvDgFNZ2KiBY1ksHH6+lj9/mVUWsEDxmEVknGGoIM22IipwRSmW/
+	Z2LKPZQEnI/WfTYUzEAqpeKysqNLEG7qLvLMoKKc9ik/OdelwxOZIxPk6NwI5npaKndjZZzIAjS
+	iaOARYGr/P0n9zgi1X8Z5RSv7qeqIw7HoNf1STsce7mXlUXrj2zAfaPBoIY/RibI9d6bmx1nFKD
+	eEYIIeJ+vYg8QX6YGIxYfR3hI1M1WXLCRMWtHAe4Fnj2YR8wHyikTFIHDhn9tlMOXFy0Ndwhcbw
+	fE1ODy8DxrSIqVVpoNFiI1vp9NkuKezRjyVy+oVrbAeQ4RX/uhyjSijiiLudSeoYIJHi0ucp6iX
+	RSkWZQgT6SVE07LK4aNDfhjOIlrJ8pd1zLSirsyM=
+X-Received: by 2002:a05:6000:2308:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4d1ea1d5dccmr18525665f8f.32.1796585769187;
+        Sun, 06 Dec 2026 11:36:09 -0800 (PST)
+Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm18641661f8f.0.2026.12.06.11.36.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 11:36:08 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+To: chenhuacai@kernel.org
+Cc: kernel@xen0n.name,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	guodongtai@kylinos.cn,
+	lianyangyang@kylinos.cn,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Haoyu Sun <shyliuli@aosc.io>,
-	stable@vger.kernel.org
-Subject: [PATCH] LoongArch: Avoid livelock when saving sctx_info in signal frame
-Date: Sun,  6 Dec 2026 19:04:41 +0800
-Message-ID: <20261206110441.7802-1-shyliuli@aosc.io>
-X-Mailer: git-send-email 2.56.0
+	linux-trace-kernel@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>
+Subject: [PATCH v2] LoongArch: cleanup dead static ftrace files
+Date: Sun,  6 Dec 2026 19:35:45 +0000
+Message-ID: <20261206193545.14291-1-julianbraha@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -73,324 +106,267 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 722C840073
-X-Rspamd-Server: nf2.mymailcheap.com
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [1.20 / 10.00];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	MIME_GOOD(-0.10)[text/plain];
-	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
-	R_SPF_ALLOW(-0.10)[+mx];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	R_DKIM_ALIGNED(0.00)[strict];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
-	ARC_NA(0.00)[];
-	RCVD_COUNT_ONE(0.00)[1];
-	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
-	DKIM_TRACE(0.00)[aosc.io:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	RCVD_TLS_ALL(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	LOCAL_OUTBOUND(0.00)[];
-	TEXT_WORDS_TRUNCATED(0.00)[sampled=1]
 
-In a LoongArch signal frame, each optional extended context (FPU, LSX,
-LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
-preceding the context body:
+Linux v6.17 removed static ftrace for architectures that support dynamic
+ftrace in commit 9b4d5d330fcd ("ftrace: Make DYNAMIC_FTRACE always enabled
+for architectures that support it"). Now, the DYNAMIC_FTRACE config option
+can not be disabled when FUNCTION_TRACER=y, which makes ftrace.c and
+mcount.S dead code. Accordingly, the '#ifndef CONFIG_DYNAMIC_FTRACE'
+static condition in arch/loongarch/include/asm/ftrace.h will always be
+false.
 
-struct extended_context {
-  // unwritable page!
-  struct sctx_info info;
-  // --- page boundary ---
-  struct {fpu,lsx,lasx,lbt}_context ctx;
-}
+Let's remove this dead code.
 
-Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
-and info->size inside the while (1) retry loop, after unlocking FPU/LBT
-ownership. When a page boundary falls between info and ctx, with info
-on an unwritable page and ctx on a writable page, saving ctx succeeds,
-__put_user() to info->magic fails with -EFAULT, and then the retry path
-only probes ctx on the writable page. That probe succeeds and resets
-err to 0, causing an infinite livelock in kernel mode.
-
-While one could also touch info in the retry path, the retry loop only
-exists because saving the hardware context runs inside
-lock_{fpu,lbt}_owner() with page faults disabled, so resolvable faults
-such as COW cannot be handled inline. Writing sctx_info, however, runs
-with page faults enabled: resolvable faults are handled transparently
-by do_page_fault(), so an -EFAULT here is already unrecoverable and
-should never be retried. Move the __put_user() calls for info->magic
-and info->size before the while (1) loop and return immediately
-on error.
-
-Found with a signal frame page-boundary scanner while investigating
-related LBT signal frame fault-handling issues:
-https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
-
-I tested this patch on Loongson-3B6000 (bare metal and KVM).
-
-Antigravity assisted with writing the reproducer and translating this
-commit message.
-
-Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
-Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
-Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
 ---
-Based on top of the LBT signal frame fault handling series [1] (already
-applied). The scanner below sweeps signal-frame page boundaries across
-all save and restore paths.
+Changes since v1:
+- cleanup the dead '#ifndef CONFIG_DYNAMIC_FTRACE' (sashiko/Jinyang)
 
-Tested together with [1] on mainline on Loongson-3B6000 (bare metal and
-KVM): all four modes complete cleanly with other=0 and hang=0. Note that
-if you run this scanner with only this patch applied (without [1]),
-save_lo passes cleanly, while save_hi will still hit the kernel oops in
-_save_ftop_context() fixed by [1], which is expected.
+Link to v1:
+https://lore.kernel.org/all/20261203193302.2572186-1-julianbraha@gmail.com/
+---
+ arch/loongarch/include/asm/ftrace.h |  10 ---
+ arch/loongarch/kernel/Makefile      |   9 +--
+ arch/loongarch/kernel/ftrace.c      |  73 --------------------
+ arch/loongarch/kernel/mcount.S      | 101 ----------------------------
+ 4 files changed, 2 insertions(+), 191 deletions(-)
+ delete mode 100644 arch/loongarch/kernel/ftrace.c
+ delete mode 100644 arch/loongarch/kernel/mcount.S
 
-[1] https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
-
-Reproducer (scan_sigreturn.c):
-
-  #define _GNU_SOURCE
-  #include <errno.h>
-  #include <signal.h>
-  #include <stdint.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <string.h>
-  #include <sys/mman.h>
-  #include <sys/prctl.h>
-  #include <sys/syscall.h>
-  #include <sys/wait.h>
-  #include <unistd.h>
-
-  void *g_prot_addr;
-  size_t g_pgsz;
-
-  /*
-   * if (g_prot_addr != NULL)
-   *     mprotect(g_prot_addr, g_pgsz, PROT_NONE);  // syscall 226
-   * rt_sigreturn();                                // syscall 139
-   */
-  extern void raw_handler(int sig);
-  __asm__(".text\n"
-          ".globl raw_handler\n"
-          "raw_handler:\n"
-          "  la.local $t0, g_prot_addr\n"
-          "  ld.d     $a0, $t0, 0\n"
-          "  beqz     $a0, 1f\n"
-          "  la.local $t0, g_pgsz\n"
-          "  ld.d     $a1, $t0, 0\n"
-          "  ori      $a2, $zero, 0\n"
-          "  ori      $a7, $zero, 226\n"
-          "  syscall  0\n"
-          "1:\n"
-          "  ori      $a7, $zero, 139\n"
-          "  syscall  0\n");
-
-  static void run_one(int mode, size_t off)
-  {
-      /*
-       * Disable coredumps for expected SIGSEGV children so systemd-coredump
-       * does not slow them down and cause false-positive hang timeouts.
-       */
-      prctl(PR_SET_DUMPABLE, 0);
-      g_pgsz = (size_t)sysconf(_SC_PAGESIZE);
-      char *base = mmap(NULL, 2 * g_pgsz, PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-      if (base == MAP_FAILED)
-          _exit(99);
-      memset(base, 0x41, 2 * g_pgsz);
-
-      if (mode == 2) {
-          if (mprotect(base + g_pgsz, g_pgsz, PROT_NONE) != 0)
-              _exit(98);
-          g_prot_addr = NULL;
-      } else if (mode == 3) {
-          if (mprotect(base, g_pgsz, PROT_NONE) != 0)
-              _exit(98);
-          g_prot_addr = NULL;
-      } else if (mode == 0) {
-          g_prot_addr = base;
-      } else {
-          g_prot_addr = base + g_pgsz;
-      }
-
-      stack_t ss = { .ss_sp = base, .ss_size = g_pgsz + off, .ss_flags = 0 };
-      if (sigaltstack(&ss, NULL) != 0)
-          _exit(97);
-
-      struct sigaction sa = { 0 };
-      sa.sa_handler = raw_handler;
-      sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
-      if (sigaction(SIGUSR1, &sa, NULL) != 0)
-          _exit(96);
-
-      /* Activate FPU, LASX, and LBT state */
-      __asm__ volatile("movgr2fr.d $f0, $zero\n"
-                       "xvldi      $xr0, 0\n"
-                       "movgr2scr  $scr0, $zero\n");
-
-      raise(SIGUSR1);
-      _exit(0);
-  }
-
-  int main(void)
-  {
-      setvbuf(stdout, NULL, _IONBF, 0);
-      size_t pgsz = (size_t)sysconf(_SC_PAGESIZE);
-      const char *names[4] = { "restore_lo", "restore_hi", "save_hi", "save_lo" };
-      printf("Page size: %zu bytes\n", pgsz);
-
-      for (int mode = 0; mode < 4; mode++) {
-          int n_ok = 0, n_segv = 0, n_other = 0, n_hang = 0;
-          printf("=== mode: %s ===\n", names[mode]);
-          for (size_t off = 16; off <= 2048; off += 16) {
-              pid_t pid = fork();
-              if (pid == 0)
-                  run_one(mode, off);
-              int status = 0, waited = 0;
-              for (int i = 0; i < 50; i++) {
-                  if (waitpid(pid, &status, WNOHANG) == pid) {
-                      waited = 1;
-                      break;
-                  }
-                  usleep(10000);
-              }
-              if (!waited) {
-                  n_hang++;
-                  printf("[%s] off=%4zu: HANG/LIVELOCK!\n", names[mode], off);
-                  kill(pid, SIGKILL);
-                  usleep(50000);
-                  waitpid(pid, &status, WNOHANG);
-              } else if (WIFSIGNALED(status)) {
-                  int s = WTERMSIG(status);
-                  if (s == SIGSEGV)
-                      n_segv++;
-                  else {
-                      n_other++;
-                      printf("[%s] off=%4zu: sig=%d\n", names[mode], off, s);
-                  }
-              } else if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
-                  n_other++;
-                  printf("[%s] off=%4zu: exit=%d\n", names[mode], off,
-                         WEXITSTATUS(status));
-              } else {
-                  n_ok++;
-              }
-          }
-          printf("[%s] summary: ok=%d segv=%d other=%d hang=%d\n",
-                 names[mode], n_ok, n_segv, n_other, n_hang);
-      }
-      printf("DONE\n");
-      return 0;
-  }
-
- arch/loongarch/kernel/signal.c | 36 +++++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
-
-diff --git a/arch/loongarch/kernel/signal.c b/arch/loongarch/kernel/signal.c
-index 57231a4d580d..843607173935 100644
---- a/arch/loongarch/kernel/signal.c
-+++ b/arch/loongarch/kernel/signal.c
-@@ -373,6 +373,11 @@ static int protected_save_fpu_context(struct extctx_layout *extctx)
- 	uint64_t __user *fcc	= &fpu_ctx->fcc;
- 	uint32_t __user *fcsr	= &fpu_ctx->fcsr;
+diff --git a/arch/loongarch/include/asm/ftrace.h b/arch/loongarch/include/asm/ftrace.h
+index f4caaf764f9e..27260eb4135d 100644
+--- a/arch/loongarch/include/asm/ftrace.h
++++ b/arch/loongarch/include/asm/ftrace.h
+@@ -16,14 +16,6 @@
  
-+	err |= __put_user(FPU_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->fpu.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_fpu_owner())
-@@ -380,10 +385,6 @@ static int protected_save_fpu_context(struct extctx_layout *extctx)
- 		else
- 			err = copy_fpu_to_sigcontext(fpu_ctx);
- 		unlock_fpu_owner();
--
--		err |= __put_user(FPU_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->fpu.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the FPU context and try again */
-@@ -442,6 +443,11 @@ static int protected_save_lsx_context(struct extctx_layout *extctx)
- 	uint64_t __user *fcc	= &lsx_ctx->fcc;
- 	uint32_t __user *fcsr	= &lsx_ctx->fcsr;
+ #ifndef __ASSEMBLER__
  
-+	err |= __put_user(LSX_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lsx.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_lsx_enabled())
-@@ -452,10 +458,6 @@ static int protected_save_lsx_context(struct extctx_layout *extctx)
- 			err = copy_lsx_to_sigcontext(lsx_ctx);
- 		}
- 		unlock_fpu_owner();
+-#ifndef CONFIG_DYNAMIC_FTRACE
 -
--		err |= __put_user(LSX_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lsx.size, &info->size);
+-#define mcount _mcount
+-extern void _mcount(void);
+-extern void prepare_ftrace_return(unsigned long self_addr, unsigned long callsite_sp, unsigned long old);
 -
- 		if (likely(!err))
- 			break;
- 		/* Touch the LSX context and try again */
-@@ -518,6 +520,11 @@ static int protected_save_lasx_context(struct extctx_layout *extctx)
- 	uint64_t __user *fcc	= &lasx_ctx->fcc;
- 	uint32_t __user *fcsr	= &lasx_ctx->fcsr;
+-#else
+-
+ struct dyn_ftrace;
+ struct dyn_arch_ftrace { };
  
-+	err |= __put_user(LASX_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lasx.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_lasx_enabled())
-@@ -530,10 +537,6 @@ static int protected_save_lasx_context(struct extctx_layout *extctx)
- 			err = copy_lasx_to_sigcontext(lasx_ctx);
- 		}
- 		unlock_fpu_owner();
--
--		err |= __put_user(LASX_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lasx.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LASX context and try again */
-@@ -599,6 +602,11 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
- 	uint32_t __user *ftop	= &lbt_ctx->ftop;
+@@ -39,8 +31,6 @@ static inline unsigned long ftrace_call_adjust(unsigned long addr)
  
-+	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lbt.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_lbt_owner();
- 		if (is_lbt_owner())
-@@ -610,10 +618,6 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
- 		else
- 			err |= copy_ftop_to_sigcontext(lbt_ctx);
- 		unlock_lbt_owner();
+ void prepare_ftrace_return(unsigned long self_addr, unsigned long *parent);
+ 
+-#endif /* CONFIG_DYNAMIC_FTRACE */
 -
--		err |= __put_user(LBT_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lbt.size, &info->size);
+ #ifdef CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS
+ struct ftrace_ops;
+ 
+diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
+index 6260c15adaba..afc2c3dc0f1e 100644
+--- a/arch/loongarch/kernel/Makefile
++++ b/arch/loongarch/kernel/Makefile
+@@ -27,13 +27,8 @@ CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
+ CFLAGS_perf_event.o	+= $(call cc-disable-warning, override-init)
+ 
+ ifdef CONFIG_FUNCTION_TRACER
+-  ifndef CONFIG_DYNAMIC_FTRACE
+-    obj-y += mcount.o ftrace.o
+-    CFLAGS_REMOVE_ftrace.o = $(CC_FLAGS_FTRACE)
+-  else
+-    obj-y += mcount_dyn.o ftrace_dyn.o
+-    CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
+-  endif
++  obj-y += mcount_dyn.o ftrace_dyn.o
++  CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
+   CFLAGS_REMOVE_inst.o = $(CC_FLAGS_FTRACE)
+   CFLAGS_REMOVE_time.o = $(CC_FLAGS_FTRACE)
+   CFLAGS_REMOVE_perf_event.o = $(CC_FLAGS_FTRACE)
+diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
+deleted file mode 100644
+index 8c3ec1bc7aad..000000000000
+--- a/arch/loongarch/kernel/ftrace.c
++++ /dev/null
+@@ -1,73 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-/*
+- * Copyright (C) 2022 Loongson Technology Corporation Limited
+- */
 -
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
+-#include <linux/init.h>
+-#include <linux/ftrace.h>
+-#include <linux/syscalls.h>
+-#include <linux/uaccess.h>
+-
+-#include <asm/asm.h>
+-#include <asm/asm-offsets.h>
+-#include <asm/cacheflush.h>
+-#include <asm/inst.h>
+-#include <asm/loongarch.h>
+-#include <asm/syscall.h>
+-
+-#include <asm-generic/sections.h>
+-
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-
+-/*
+- * As `call _mcount` follows LoongArch psABI, ra-saved operation and
+- * stack operation can be found before this insn.
+- */
+-
+-static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
+-{
+-	int limit = 32;
+-	union loongarch_instruction *insn;
+-
+-	insn = (union loongarch_instruction *)insn_addr;
+-
+-	do {
+-		insn--;
+-		limit--;
+-
+-		if (is_ra_save_ins(insn))
+-			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
+-
+-	} while (!is_stack_alloc_ins(insn) && limit);
+-
+-	if (!limit)
+-		return -EINVAL;
+-
+-	return 0;
+-}
+-
+-void prepare_ftrace_return(unsigned long self_addr,
+-		unsigned long callsite_sp, unsigned long old)
+-{
+-	int ra_off;
+-	unsigned long return_hooker = (unsigned long)&return_to_handler;
+-
+-	if (unlikely(ftrace_graph_is_dead()))
+-		return;
+-
+-	if (unlikely(atomic_read(&current->tracing_graph_pause)))
+-		return;
+-
+-	if (ftrace_get_parent_ra_addr(self_addr, &ra_off))
+-		goto out;
+-
+-	if (!function_graph_enter(old, self_addr, 0, NULL))
+-		*(unsigned long *)(callsite_sp + ra_off) = return_hooker;
+-
+-	return;
+-
+-out:
+-	ftrace_graph_stop();
+-	WARN_ON(1);
+-}
+-#endif	/* CONFIG_FUNCTION_GRAPH_TRACER */
+diff --git a/arch/loongarch/kernel/mcount.S b/arch/loongarch/kernel/mcount.S
+deleted file mode 100644
+index b6850503e061..000000000000
+--- a/arch/loongarch/kernel/mcount.S
++++ /dev/null
+@@ -1,101 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * LoongArch specific _mcount support
+- *
+- * Copyright (C) 2022 Loongson Technology Corporation Limited
+- */
+-
+-#include <linux/export.h>
+-#include <asm/ftrace.h>
+-#include <asm/regdef.h>
+-#include <asm/stackframe.h>
+-
+-	.text
+-
+-#define MCOUNT_S0_OFFSET	(0)
+-#define MCOUNT_RA_OFFSET	(SZREG)
+-#define MCOUNT_STACK_SIZE	(2 * SZREG)
+-
+-	.macro MCOUNT_SAVE_REGS
+-	PTR_ADDI	sp, sp, -MCOUNT_STACK_SIZE
+-	PTR_S		s0, sp, MCOUNT_S0_OFFSET
+-	PTR_S		ra, sp, MCOUNT_RA_OFFSET
+-	move		s0, a0
+-	.endm
+-
+-	.macro MCOUNT_RESTORE_REGS
+-	move		a0, s0
+-	PTR_L		ra, sp, MCOUNT_RA_OFFSET
+-	PTR_L		s0, sp, MCOUNT_S0_OFFSET
+-	PTR_ADDI	sp, sp, MCOUNT_STACK_SIZE
+-	.endm
+-
+-SYM_FUNC_START(_mcount)
+-	la.pcrel	t1, ftrace_stub
+-	la.pcrel	t2, ftrace_trace_function	/* Prepare t2 for (1) */
+-	PTR_L		t2, t2, 0
+-	beq		t1, t2, fgraph_trace
+-
+-	MCOUNT_SAVE_REGS
+-
+-	move		a0, ra				/* arg0: self return address */
+-	move		a1, s0				/* arg1: parent's return address */
+-	jirl		ra, t2, 0			/* (1) call *ftrace_trace_function */
+-
+-	MCOUNT_RESTORE_REGS
+-
+-fgraph_trace:
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-	la.pcrel	t1, ftrace_stub
+-	la.pcrel	t3, ftrace_graph_return
+-	PTR_L		t3, t3, 0
+-	bne		t1, t3, ftrace_graph_caller
+-	la.pcrel	t1, ftrace_graph_entry_stub
+-	la.pcrel	t3, ftrace_graph_entry
+-	PTR_L		t3, t3, 0
+-	bne		t1, t3, ftrace_graph_caller
+-#endif
+-
+-SYM_INNER_LABEL(ftrace_stub, SYM_L_GLOBAL)
+-	jr		ra
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-SYM_INNER_LABEL(ftrace_graph_func, SYM_L_GLOBAL)
+-	bl		ftrace_stub
+-#endif
+-SYM_FUNC_END(_mcount)
+-EXPORT_SYMBOL(_mcount)
+-
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-SYM_FUNC_START(ftrace_graph_caller)
+-	MCOUNT_SAVE_REGS
+-
+-	PTR_ADDI	a0, ra, -4			/* arg0: Callsite self return addr */
+-	PTR_ADDI	a1, sp, MCOUNT_STACK_SIZE	/* arg1: Callsite sp */
+-	move		a2, s0				/* arg2: Callsite parent ra */
+-	bl		prepare_ftrace_return
+-
+-	MCOUNT_RESTORE_REGS
+-	jr		ra
+-SYM_FUNC_END(ftrace_graph_caller)
+-
+-SYM_FUNC_START(return_to_handler)
+-	/* Save return value regs */
+-	PTR_ADDI	sp, sp, -PT_SIZE
+-	PTR_S		a0, sp, PT_R4
+-	PTR_S		a1, sp, PT_R5
+-	PTR_S		zero, sp, PT_R22
+-
+-	move		a0, sp
+-	bl		ftrace_return_to_handler
+-
+-	/* Restore the real parent address: a0 -> ra */
+-	move		ra, a0
+-
+-	/* Restore return value regs */
+-	PTR_L		a0, sp, PT_R4
+-	PTR_L		a1, sp, PT_R5
+-	PTR_ADDI	sp, sp, PT_SIZE
+-
+-	jr		ra
+-SYM_FUNC_END(return_to_handler)
+-#endif /* CONFIG_FUNCTION_GRAPH_TRACER */
 -- 
-2.56.0
+2.56.1
 
