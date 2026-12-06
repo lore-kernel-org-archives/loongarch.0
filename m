@@ -1,69 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.208.246.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535109;
-	b=smsUj/ipoZ4L4QFk2nT+CAacbMFzT6GOxyxP2+He5JOHUOfRGwj/LfIeEF3hTkJtEGEg
-	 Y50ojc8a6oEkImxEX/hlhk4pyd/8iYSl4ujai6n9jZc3U4bKuO0wUCdlkiPnvQbipZL/U
-	 43no8MWTpH4TX+polkm6qdb3Ua2W5guUSEvTZuuw7g1RW0ChCiKYiuXlivK3Egli3sKh4
-	 dopwNBy3fH9nrPcLe7bIUhg/UPMG/0ojV8I0EaK8sBIYkCV8sdEdrUI/fPk8z6Aw+GULb
-	 zU65soecq33LPjeNBH3+uqcfnPUjB356bBH91tYL47XShO9Fjtzvk9zrZyaKSzTBPKg==
+	t=1796536145;
+	b=QqpEOBNjHW8ol1cOZtK2j6+rtNx9mXf33NlRoDcrDecTSOPlOu25ZbE9Bz9Wlobwv92t
+	 1w2cs8f0YFtChmf17FPCFbCQmTzSc0zHj4w2YYy06JphXiIwFpbJeT97+YHBPMOlXmxVA
+	 +BCz2mg5K+VZwhddjcoGLcWtcYcJUDUzSPEJy5/e12WbAYb71tbkhDedwipbAOc9HJrA0
+	 tel7wt1AvYIw2w0zCj+lHPokT+L6ixUB0hp+KoO1eIp9/yq+TMLIFshTKxm2DM56I5nPM
+	 e/UJCOZQGalwt+01wdbF2oemgxRHwPLTP+zvj38+FNmHvZkfskuKQw0ZZnD3rxX2xBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535109;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wB3sqcFsQ26xgSz6JmnV9FS0QxEeW0iNk/PIzRmAuyM=;
-	b=4tKG3g6Vuo52jTakHhGGDYVqwdaR0I2fdhCNAVpwEidag7w1w2+kl2lfe1lQsq0BRZJO
-	 b1yVOoYYw33VEY5V2eX6UNt7SgxVKKfEnUApdSYP74XTY7/+QUjP6QTbN9tt649GZf256
-	 sixyfKwin4oK9MJdXBtz7nXpVicboh68teh2nFJPuM41bNDm33KShQRl4trcvvl70jqP3
-	 1AQkIhPXld4lMWr/lEcj78tn+W71lb3WQYDfNitfvkJ+377CxTTNfOOQrz3r5XvFbL23U
-	 M3iyt72iyeOW63R1rxggymnEceDW3vZqiTZwb/+CQtLXKJnm3igMcfFq9x/wYh/PIJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536145;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=zje15FHeQBXtalAHRXyo4wJIGmBbrcdgZwIY1d0dHas=;
+	b=rr3fP+eO/IiPxMe6vjqz0dXdCstkba11at/Clea0aukyEt98UGD9HwwbtqzQM4j7IXAF
+	 Bq4D0hV9iIxtIvtm/5HQs/mM032pacMwl4MK8ptoocHveASjYdaR3zxVEP05aXQhPKa5f
+	 iuu0QfG4reQmJueW8EhRda5bbW8gG51na32V5Tpfi7f1E2e6FE4dDWGwlKl73Mj9AzNwX
+	 kd5xbPiPamM2kwq5mSJ784BWEyHrTz2+LDaHR87hyNGBLJLtUZHcQxUK3suYyFvmwyUxe
+	 gcL/ZrMkqTGYFnREKIPtidK3morv8Ta4cuHCkE5VTsCDbuc0Q6My+z7rx3GoNVL8QAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vqGJPBHQ;
-	arc=none smtp.remote-ip=91.218.175.87
-Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=xry111.site;
+	spf=pass smtp.mailfrom=xry111.site;
+	dkim=pass header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=AThTTVY6;
+	arc=none smtp.remote-ip=89.208.246.23
+Received: from xry111.site (xry111.site [89.208.246.23])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19F2606A322
-	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 05:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19F2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11173606A321
+	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 05:49:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11173606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xry111.site
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xry111.site
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vqGJPBHQ
-X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=KAc3C0j7JdTH7DqF3wkSvgl2lwyJmY02vAG/zr3fV2Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796535106; v=1; x=1797139906;
- b=vqGJPBHQiwgqNwb7yTprY/ZjX805WUa1fqu44Xza8ObFGCG0h6IFikozMLj2c3uJYdrvqpOL
- +qqa/xPsHBJs2aIVxCy2FmmdxOXnauuTMFqi3AkJ3P3KVnRb4zQl4ySby246umzQ0gGlrJQSzCz
- AwQZKa+k7v1M3pyt9QOKLObg=
-X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 3a7baa14cb44dc3a;
-	Sun, 06 Dec 2026 05:31:46 +0000
-X-Mizu-Trace-ID: 3a7baa14cb44dc3a
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: chenhuacai@kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	kernel@xen0n.name,
-	hejinyang@loongson.cn,
-	zhangqing@loongson.cn,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	stable@vger.kernel.org,
-	cui.tao@linux.dev,
-	Tao Cui <cuitao@kylinos.cn>
-Subject: [PATCH] LoongArch: ftrace: Fix return address offset in graph tracing
-Date: Sun,  6 Dec 2026 13:31:33 +0800
-Message-ID: <20261206053133.302153-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=AThTTVY6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xry111.site;
+	s=default; t=1796536138;
+	bh=zje15FHeQBXtalAHRXyo4wJIGmBbrcdgZwIY1d0dHas=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=AThTTVY6Ti2QmuPlNjh66LvV0OAJH5o399nIhEq+MfSfLh4GQmIYQWEz2o3Zxyxoq
+	 w2xmveWYsy6Ph7qcG0T23qklkkNfJkjDIC8y3x+ltGxDc62+3JDpIqRs5ltZfM8BHl
+	 UoUaTl0kwFkgo/jPyn+5A2aTDinCFLiTcV7e1DHA=
+Received: from [IPv6:2408:824e:f07:fc0:1509:e891:d4ba:c559] (unknown [IPv6:2408:824e:f07:fc0:1509:e891:d4ba:c559])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (secp384r1) server-digest SHA384)
+	(Client did not present a certificate)
+	(Authenticated sender: xry111@xry111.site)
+	by xry111.site (Postfix) with ESMTPSA id 51C5065EC4;
+	Sun,  6 Dec 2026 00:48:52 -0500 (EST)
+Message-ID: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
+Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
+From: Xi Ruoyao <xry111@xry111.site>
+To: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen
+	 <chenhuacai@kernel.org>
+Cc: Huacai Chen <chenhuacai@loongson.cn>, loongarch@lists.linux.dev, Xuefeng
+ Li	 <lixuefeng@loongson.cn>, Guo Ren <guoren@kernel.org>, Xuerui Wang	
+ <kernel@xen0n.name>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 06 Dec 2026 13:48:41 +0800
+In-Reply-To: <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn>
+References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+	 <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
+	 <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+	 <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -73,66 +74,119 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Tao Cui <cuitao@kylinos.cn>
+On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
+> HI, Ruoyao
+>=20
+> =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=81=
+=93:
+> > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site> =
+wrote:
+> > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
+> > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revision=
+s
+> > > > of LS7A2000 supports WriteCombine (WUC) now.
+> > > We've accidentally enabled WriteCombine in AOSC OS kernel configurati=
+on
+> > > and we still observed display artifacts with AMD GPUs and crashes wit=
+h
+> > > Intel GPUs on 3B6000/3C6000.=C2=A0 I don't think this is real.
+> Thanks for the report. The symptoms you observed with WriteCombine enable=
+d
+> are real =E2=80=94 but they are not evidence that WC is broken on LoongAr=
+ch. We have
+> root-caused this class of issues on 3C/D6000.
+>=20
+> x86 write-combining (PAT WC type) comes with architecturally documented
+> drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instructions,=
+ reads/
+> writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flush =
+the core's
+> WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xadd=
+/
+> cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked atomi=
+c RMW on
+> x86 at all. So every mutex/atomic handoff in userspace incidentally drain=
+s
+> WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
+> submitting core before ringing. Mesa therefore never needed explicit fenc=
+es
+> except in tight same-function windows (e.g. the mfence in the amdgpu
+> user-queue submit path).
+>=20
+> LoongArch expresses WC via the page-table MAT field as WUC (weakly-ordere=
+d
+> uncached). Now, the hardware implements the fine-grained dbar
+> hints, so ordering-class barriers do what they say =E2=80=94 and nothing =
+more:
+>=20
+> =C2=A0=C2=A0 - C11 release/acquire compile to ordering-class "dbar 0x12/0=
+x14";
+> =C2=A0=C2=A0 - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x70=
+0" (LL/SC
+> =C2=A0=C2=A0=C2=A0=C2=A0 same-address barrier);
+> =C2=A0=C2=A0 - none of these drain the WUC write-merge buffers;
+> =C2=A0=C2=A0 - completion-class barriers (like dbar 0, i.e. kernel mb(); =
+or wmb() =3D
+> =C2=A0=C2=A0=C2=A0=C2=A0 dbar 0x0a) guarantee the buffered writes are pus=
+hed out.
+>=20
+> For the issue you observed, the cause is that CPU writes to WC-mapped
+> VRAM/GTT (command buffers, shader code, batch buffers) may still be sitti=
+ng
+> in the core's WUC merge buffer when the GPU is signalled =E2=80=94 either=
+ by a
+> doorbell/userq ring, or by another CPU whose release/acquire handoff does
+> not drain the writer's buffer. The GPU then reads stale data: exactly the
+> display corruption you saw on AMD, and the same structural failure applie=
+s
+> to the Intel driver stack. (Kernel-side LoongArch is mostly fine because
+> device-facing wmb()/mb() are completion-class on LoongArch; the risk
+> concentrates in userspace UMDs.)
+>=20
+> We prepared Mesa patches that add a completion barrier ("dbar 0", guarded
+> by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundary.
+>=20
+> This kernel change is a forerunner and does not force WC on. The platform
+> will carry one firmware bit indicating whether WC is supported/validated =
+on
+> that machine; actual enablement is deferred until the ecosystem=20
+> (userspace fixes
+> like the above, validation on 3B6000/3C6000) is mature; and it remains
+> user-tunable
+> =E2=80=94 LoongArch already supports the "writecombine=3D" kernel command=
+-line option
+> and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
+>=20
+> So there is no forced behaviour change: default stays conservative, the
+> firmware bit only opens the door when the platform is ready, and anyone c=
+an
+> override it locally.
+>=20
+> We believe WC is worth having on LoongArch =E2=80=94 the GPU performance =
+gap
+> between cached-UC and WC mappings is significant =E2=80=94 and the right =
+path is
+> to fix userspace, not to keep WC off forever. Other feedback and testing
+> is very welcome.
 
-Enabling the function graph tracer on LoongArch breaks tracing: the
-recorded call tree does not match what the traced function actually
-calls, and set_graph_function cannot scope the trace to the requested
-function.  With set_graph_function set to vfs_write, the tracer
-records a bogus vfs_write frame whose children are unrelated IRQ
-handlers:
+I agree but the general policy of kernel is not to break the userspace
+(even if the userspace only "happens to work").  IMO it's better to
+change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
+and explicit state "auto" can be only used if the userspace is fixed,
+and "on" can be used if the userspace is fixed and the hardware is new
+enough.
 
-  0)               |  vfs_write() {
-  0)               |    irq_enter_rcu() {
-  0) ! 130.380 us  |      irqtime_account_irq();
-  0)               |    handle_cpu_irq() {
-  0)               |          hrtimer_interrupt() { ...
+There's also a possible subtle issue even with the barriers fixed: in
+Mesa we have:
 
-Worse, for shallow frames the tracer writes 8 bytes below the thread
-stack, and LoongArch has no VMAP_STACK, so neighbouring kernel
-allocations get corrupted.
+#define p_atomic_cmpxchg(v, old, _new) \
+   __sync_val_compare_and_swap((v), (old), (_new))
 
-The offset of the saved return address is computed by
-ftrace_get_parent_ra_addr(), which scans the function prologue for the
-"st.d ra, sp, imm" instruction.  is_ra_save_ins() only accepts a
-non-negative imm, so the slot is sp + imm, but the offset is evaluated
-as -((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent
-address from, and stores its return hook 4096 bytes below, the real
-slot.
+This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
+use p_atomic_cmpxchg on device memory because our LL instruction has
+unpredictable result with WUC (anything other than CC per the manual).
 
-Compute the offset directly from the encoded immediate.  The graph
-tracer then records the scoped subtree:
 
-  1)               |  vfs_write() {
-  1)               |    rw_verify_area() {
-  1) ! 125.050 us  |      security_file_permission();
-  1)              |    }
-
-This path is reached only through the function graph tracer; plain
-function tracing passes the parent address in registers.
-
-Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- arch/loongarch/kernel/ftrace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
-index 8c3ec1bc7aad..acdd5f1f8426 100644
---- a/arch/loongarch/kernel/ftrace.c
-+++ b/arch/loongarch/kernel/ftrace.c
-@@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
- 		limit--;
- 
- 		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
-+			*ra_off = insn->reg2i12_format.immediate;
- 
- 	} while (!is_stack_alloc_ins(insn) && limit);
- 
--- 
-2.43.0
-
+--=20
+Xi Ruoyao <xry111@xry111.site>
