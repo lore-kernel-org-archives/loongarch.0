@@ -1,106 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.182.66.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544843;
-	b=uao9OstAcdDkPlrgdgqfDbAeW9YpA6aLcK1VWza9t/a/qLS+7Ov9oR4G60rAWzSmbVQc
-	 cByHxf4ihAgQLzG7dR2lf1M93b5zUY0DU6WA6jxZIwd0BMpyHJZ3ZpRCVbeeon/3UBT+1
-	 7sYnokinDPiycmyeaDRFub1IwKGVO8AKwo6dth4CuM0tLOMmXzulsCnlA5fMKd1uL7c1s
-	 Tw0lrfO2ueU73V9wukdinmoQblQCfsh2Fu96t/2Ggzv76PuF8VDAus/bAkSOlcZyVzJsK
-	 WuXtCiOaNOXbdMvKpOfiCiPFGunXdCXUZkHl7ABV4sVSK+Wt4WOXCTgTvvs/w4cFgVw==
+	t=1796555103;
+	b=wkeF749pUFEsbXZ3XUGq3WobuOlODhh+ZXStw7uZ3obNOw3FyTxpFA+p9/hPbFPI5j4A
+	 adl34CqRRpYp2zfI0ghPNDbr5ec6hRARUfwOE8yPfu1JOcTXvyd94fDFcxoQU3OVURaE8
+	 Yst0TKElvwD8urr9/736mlGC77ckm+VqLTtdq+IkMlMkkCWrK8J3ziRq90EHCQXCiozdU
+	 Eboy/oJFOWY6fbRABOHhzfauWCJDrZYIE5Ml4nLgFg8gWb6ALpW8ll2aNaTd1CU4U0lRh
+	 oKDIOE1RZzASqrayswF3FMDHzbFDKfEgGpZZHRVxVZshpKf3doJAd7+e3wWX3RbGAzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=N3ZfXorcRBDniK5cexVx3O+uFQs/thHzaWZoR/OWxwM=;
-	b=SG36eArvpDjkth5epR3W81Si+vghfKCk3KLCF8OAKH1cyzuciX/dfn2WON4eGjQzPu6E
-	 YnRWAOBaHT9Tv5+Fjjg4FJQrR2tAbIRNCNVzz6UXi1AhYJkqz1ZxvsHnwzhTuotkcdWR9
-	 12zkLmmCaVL+6PKqIds5iOXm61At6OCJYQ0sYG5/jMvPAnj3dlcpdtarGiqtlSESI3sKB
-	 Tamda/WUDeTzGz4gWgmEYA6H8upo6BeY2IVqP2dD1gFAY7xQ9tEPO3NZlq0rWzRmh9XVZ
-	 dyHyeqTPo3Ut/PqnNTr2bcwZIAUYlm+l+YCfiatxsRF+I9LE/HIF+igF2oZby+Ne+4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555103;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spamd-Result;
+	bh=Q9tpT+nmaJEKx0INfz0HcxWopbXiMGo3i4QqHrHpIDg=;
+	b=zW+HPkL8e+Z2AFsaRyggzw5JP9bhOXPIiwv8ztjMe1bian1qYMitvuJorZeF7qlA5RkN
+	 kPNZDqr40PlNjOd/gLhTMDgVVnAiR8CBGizmVxkrLM1/NVfBPpjQo/IhpYHJ/XUk+DtVU
+	 NsuHjluqNB1MclkH10px2r3qfst2kMHkG77Hxb9W+s0n+XS4QjFl8vw8KlD60M5t8385s
+	 a+mVLsvCfJGSmXKk0Rejwgyn2/8DFp7LCny8HyEnMHfv2M03vyY2XmPFb5xmgGzBox/i1
+	 TJKB64iiiaMGJtpKVYCf+sAXhX3w1+f/aqQFFhDmisJ41SlIT5Tl156GQHu0Q/VRM9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=TlR+rvbK;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=aosc.io;
+	spf=pass smtp.mailfrom=aosc.io;
+	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hMYEPxgp;
+	arc=none smtp.remote-ip=217.182.66.161
+Received: from relay3.mymailcheap.com (relay3.mymailcheap.com [217.182.66.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15A2606A31F
-	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 08:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15A2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87601606A31F
+	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 11:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87601606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=TlR+rvbK
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f020d0169eso11708515ad.0
-        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 00:14:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796544842; x=1797149642; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N3ZfXorcRBDniK5cexVx3O+uFQs/thHzaWZoR/OWxwM=;
-        b=TlR+rvbKIVkv5q0fGho5YC/lfw5hfBlIw17yE2YTbvD7SrIy+Rp7lUAY7QhhK0XafJ
-         nf+ILZojLhiHVKx6L9GB+5QyljUbsTzWzQYa9gScnH7CcvuEMmxfZBBswUxQ1S+e6TM+
-         ahJm4WLgrtSs9LDBtHy9UIOkGKZ3hcA0iywVEeH8fk2Azr9drJJJrtYPGzAqhrC0PVE/
-         AZ/C8X2lrVMRb+H+XPwaNIu5e/uyhj85CilWrv2sNvmq3b/6raH3wBa75Mkj5dhPziu7
-         gf3zoszh7vsP85lw0VR+wYb86cN5vzTx/kGg16X6HtrQ+lACiYzXSmAiUl+4JkpH55vN
-         okJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796544842; x=1797149642;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N3ZfXorcRBDniK5cexVx3O+uFQs/thHzaWZoR/OWxwM=;
-        b=HywnFfBUjo7JuJWguJY3kbgTh/DIYYKUi2aSYyUHKqziT6OVnRnKWR+SzZFJul2gtE
-         wR02z4wKvSivZpUhf/qF0a0+zzCdyxGT1/q5rjI6Ih4FIUTU3PMK0+cyxLnJqgCzAsrM
-         iWufXiVTUtP8jksa9B7CC33pvTCNIvXPoRr/noq33vq/HEOt5+/HslxGQJbpR0kjnNDa
-         NxHzpAdfG2/cejHTcStjVcVSJ/fRNzsb7ImXmtd7dXXdQXqsC6YN/9ek9dH9fOwUrsOj
-         LVWGzw5dsPv/G7y6X1RooNkHJQBNy49E7rEF7laeQdIuLSiuf8+yvc9tfg+7aVi6Wx77
-         6O9g==
-X-Forwarded-Encrypted: i=1; AL+hErFn0kSIgwua9+HVr0roT8TwED7V1dmtYOi4V/jeP1fBEE12cBbWBFAxLNM96ogo9YFiwDMfTSCA5OA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGpj3zfeGo9PPtkWubpxLebIaDamAHkw3v0ujEsYlATqnanU14V
-	4Q75a0PtsoOL6cKRrUe93ZwTOF3cMYuQuRD/AyI2gwFtzJMGh3Hy6tZLi9v6DeV6rtQ=
-X-Gm-Gg: AZFdTZdbx7Py0onaHnK/qRi5+1guc8uUTIqn5NdnesWrJoZo/C7scN3FMeKGsi06E3r
-	RIYfLGfyp//wnHlR4hhY2ap2TNyIclyz2OYJ2P5iWxmRE95/LNoMv5615kN3JGuOaoS2iogNes2
-	KaJZP89Xtm2bduAaQuf1yDdN6M8DUnhHNqAz5tqrSuP0T23Bj9yO5O8EOvekD8aV0hOv0VOWjn8
-	DjMOdxKnXbh4Dv4dVqtYH93YQQ+cJYI9/fIjdK5XFFyv6wDiQTvjgfMAJKVOpbceLWiGLu1jacq
-	Bt0JznUisZO7sVjIWVX6r1ymzsH7+d0oSyGJBj4tcBlyqziI+rniBXXyefKLp55DJv3tnrCBe9f
-	iBLSdGKYzpbZONDacnH1LiXSLG2hB+slnWLKA7KJdHXmgsgOfBAQeDODSpdkR5lKFdWfZ0gOF4J
-	GDGWPq3JxTFQt61D10pEQCGR6UYzZrHilkiBI48YdLVEnaEYXGmSSRKKIxZzmgPeI+bupnN7M1k
-	X2f0g9aj+QuFwJsYbOt46sHbQZ8FA838SEPaUQtXI8Y0d9ZyDl7tbs73BMTeU7j/bHN6/GdDfUb
-	RiiPqYmvlIBfi6pnajtn3pWwPbJrQ7RVRk0qSaTXnFpFE1bQ4GiW8UY=
-X-Received: by 2002:a17:902:d507:b0:2f0:7f99:e46b with SMTP id d9443c01a7336-2f1ba1f3069mr70245265ad.47.1796544841905;
-        Sun, 06 Dec 2026 00:14:01 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:b956:4650:9531:d810])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d29dsm33968655ad.37.2026.12.06.00.13.55
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 00:14:01 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Oscar Salvador <osalvador@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
+	dkim=pass (1024-bit key, unprotected) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hMYEPxgp
+Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
+	by relay3.mymailcheap.com (Postfix) with ESMTPS id 8B6103E9A2;
+	Sun,  6 Dec 2026 11:04:55 +0000 (UTC)
+Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
+	by nf2.mymailcheap.com (Postfix) with ESMTPSA id 722C840073;
+	Sun,  6 Dec 2026 11:04:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
+	t=1796555093; bh=Q9tpT+nmaJEKx0INfz0HcxWopbXiMGo3i4QqHrHpIDg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=hMYEPxgprXWvTov2i/33yoJPQjSndWxbgYAzhOtRpYhTiKVHn7LzQzZQiuTHB5JF8
+	 cJl3l3VbbFEFhhyaGoaqtLckVfeDmS5HogCyYpJagZoDsKjzrYxB8j5jSQ9pmJwa/m
+	 LDrvkooIZiaynw1ocE3TsElbldeHpZqKSsy9jgJE=
+Received: from aosc-loongarch (unknown [113.200.174.85])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by mail20.mymailcheap.com (Postfix) with ESMTPSA id F3B2FE1E54;
+	Sun, 06 Dec 2026 11:04:49 +0000 (UTC)
+From: Haoyu Sun <shyliuli@aosc.io>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>,
 	loongarch@lists.linux.dev,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v2 3/3] mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
-Date: Sun,  6 Dec 2026 16:13:24 +0800
-Message-ID: <20261206081324.8274-4-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261206081324.8274-1-songmuchun@bytedance.com>
-References: <20261206081324.8274-1-songmuchun@bytedance.com>
+	linux-kernel@vger.kernel.org,
+	Haoyu Sun <shyliuli@aosc.io>,
+	stable@vger.kernel.org
+Subject: [PATCH] LoongArch: Avoid livelock when saving sctx_info in signal frame
+Date: Sun,  6 Dec 2026 19:04:41 +0800
+Message-ID: <20261206110441.7802-1-shyliuli@aosc.io>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -111,219 +73,324 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 722C840073
+X-Rspamd-Server: nf2.mymailcheap.com
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [1.20 / 10.00];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	MIME_GOOD(-0.10)[text/plain];
+	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
+	R_SPF_ALLOW(-0.10)[+mx];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	R_DKIM_ALIGNED(0.00)[strict];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
+	DKIM_TRACE(0.00)[aosc.io:+];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_TLS_ALL(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	LOCAL_OUTBOUND(0.00)[];
+	TEXT_WORDS_TRUNCATED(0.00)[sampled=1]
 
-HPG_vmemmap_optimized duplicates the state recorded in the shared vmemmap
-backing page and must be updated on every mapping transition.  Derive the
-state with folio_vmemmap_optimized() instead and remove the flag and its
-explicit updates to simplify the code.
+In a LoongArch signal frame, each optional extended context (FPU, LSX,
+LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
+preceding the context body:
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+struct extended_context {
+  // unwritable page!
+  struct sctx_info info;
+  // --- page boundary ---
+  struct {fpu,lsx,lasx,lbt}_context ctx;
+}
+
+Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
+and info->size inside the while (1) retry loop, after unlocking FPU/LBT
+ownership. When a page boundary falls between info and ctx, with info
+on an unwritable page and ctx on a writable page, saving ctx succeeds,
+__put_user() to info->magic fails with -EFAULT, and then the retry path
+only probes ctx on the writable page. That probe succeeds and resets
+err to 0, causing an infinite livelock in kernel mode.
+
+While one could also touch info in the retry path, the retry loop only
+exists because saving the hardware context runs inside
+lock_{fpu,lbt}_owner() with page faults disabled, so resolvable faults
+such as COW cannot be handled inline. Writing sctx_info, however, runs
+with page faults enabled: resolvable faults are handled transparently
+by do_page_fault(), so an -EFAULT here is already unrecoverable and
+should never be retried. Move the __put_user() calls for info->magic
+and info->size before the while (1) loop and return immediately
+on error.
+
+Found with a signal frame page-boundary scanner while investigating
+related LBT signal frame fault-handling issues:
+https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
+
+I tested this patch on Loongson-3B6000 (bare metal and KVM).
+
+Antigravity assisted with writing the reproducer and translating this
+commit message.
+
+Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
+Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
 ---
- include/linux/hugetlb.h |  3 ---
- mm/hugetlb.c            | 15 ++++++--------
- mm/hugetlb_vmemmap.c    | 43 +++++++----------------------------------
- mm/memory-failure.c     |  4 ++--
- 4 files changed, 15 insertions(+), 50 deletions(-)
+Based on top of the LBT signal frame fault handling series [1] (already
+applied). The scanner below sweeps signal-frame page boundaries across
+all save and restore paths.
 
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 14af4396de7e..98338392789f 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -612,7 +612,6 @@ hugetlb_get_unmapped_area(struct file *file, unsigned long addr,
-  *	modifications require hugetlb_lock.
-  * HPG_freed - Set when page is on the free lists.
-  *	Synchronization: hugetlb_lock held for examination and modification.
-- * HPG_vmemmap_optimized - Set when the vmemmap pages of the page are freed.
-  * HPG_raw_hwp_unreliable - Set when the hugetlb page has a hwpoison sub-page
-  *     that is not tracked by raw_hwp_page list.
-  */
-@@ -621,7 +620,6 @@ enum hugetlb_page_flags {
- 	HPG_migratable,
- 	HPG_temporary,
- 	HPG_freed,
--	HPG_vmemmap_optimized,
- 	HPG_raw_hwp_unreliable,
- 	HPG_cma,
- 	__NR_HPAGEFLAGS,
-@@ -681,7 +679,6 @@ HPAGEFLAG(RestoreReserve, restore_reserve)
- HPAGEFLAG(Migratable, migratable)
- HPAGEFLAG(Temporary, temporary)
- HPAGEFLAG(Freed, freed)
--HPAGEFLAG(VmemmapOptimized, vmemmap_optimized)
- HPAGEFLAG(RawHwpUnreliable, raw_hwp_unreliable)
- HPAGEFLAG(Cma, cma)
+Tested together with [1] on mainline on Loongson-3B6000 (bare metal and
+KVM): all four modes complete cleanly with other=0 and hang=0. Note that
+if you run this scanner with only this patch applied (without [1]),
+save_lo passes cleanly, while save_hi will still hit the kernel oops in
+_save_ftop_context() fixed by [1], which is expected.
+
+[1] https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
+
+Reproducer (scan_sigreturn.c):
+
+  #define _GNU_SOURCE
+  #include <errno.h>
+  #include <signal.h>
+  #include <stdint.h>
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <string.h>
+  #include <sys/mman.h>
+  #include <sys/prctl.h>
+  #include <sys/syscall.h>
+  #include <sys/wait.h>
+  #include <unistd.h>
+
+  void *g_prot_addr;
+  size_t g_pgsz;
+
+  /*
+   * if (g_prot_addr != NULL)
+   *     mprotect(g_prot_addr, g_pgsz, PROT_NONE);  // syscall 226
+   * rt_sigreturn();                                // syscall 139
+   */
+  extern void raw_handler(int sig);
+  __asm__(".text\n"
+          ".globl raw_handler\n"
+          "raw_handler:\n"
+          "  la.local $t0, g_prot_addr\n"
+          "  ld.d     $a0, $t0, 0\n"
+          "  beqz     $a0, 1f\n"
+          "  la.local $t0, g_pgsz\n"
+          "  ld.d     $a1, $t0, 0\n"
+          "  ori      $a2, $zero, 0\n"
+          "  ori      $a7, $zero, 226\n"
+          "  syscall  0\n"
+          "1:\n"
+          "  ori      $a7, $zero, 139\n"
+          "  syscall  0\n");
+
+  static void run_one(int mode, size_t off)
+  {
+      /*
+       * Disable coredumps for expected SIGSEGV children so systemd-coredump
+       * does not slow them down and cause false-positive hang timeouts.
+       */
+      prctl(PR_SET_DUMPABLE, 0);
+      g_pgsz = (size_t)sysconf(_SC_PAGESIZE);
+      char *base = mmap(NULL, 2 * g_pgsz, PROT_READ | PROT_WRITE,
+                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+      if (base == MAP_FAILED)
+          _exit(99);
+      memset(base, 0x41, 2 * g_pgsz);
+
+      if (mode == 2) {
+          if (mprotect(base + g_pgsz, g_pgsz, PROT_NONE) != 0)
+              _exit(98);
+          g_prot_addr = NULL;
+      } else if (mode == 3) {
+          if (mprotect(base, g_pgsz, PROT_NONE) != 0)
+              _exit(98);
+          g_prot_addr = NULL;
+      } else if (mode == 0) {
+          g_prot_addr = base;
+      } else {
+          g_prot_addr = base + g_pgsz;
+      }
+
+      stack_t ss = { .ss_sp = base, .ss_size = g_pgsz + off, .ss_flags = 0 };
+      if (sigaltstack(&ss, NULL) != 0)
+          _exit(97);
+
+      struct sigaction sa = { 0 };
+      sa.sa_handler = raw_handler;
+      sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
+      if (sigaction(SIGUSR1, &sa, NULL) != 0)
+          _exit(96);
+
+      /* Activate FPU, LASX, and LBT state */
+      __asm__ volatile("movgr2fr.d $f0, $zero\n"
+                       "xvldi      $xr0, 0\n"
+                       "movgr2scr  $scr0, $zero\n");
+
+      raise(SIGUSR1);
+      _exit(0);
+  }
+
+  int main(void)
+  {
+      setvbuf(stdout, NULL, _IONBF, 0);
+      size_t pgsz = (size_t)sysconf(_SC_PAGESIZE);
+      const char *names[4] = { "restore_lo", "restore_hi", "save_hi", "save_lo" };
+      printf("Page size: %zu bytes\n", pgsz);
+
+      for (int mode = 0; mode < 4; mode++) {
+          int n_ok = 0, n_segv = 0, n_other = 0, n_hang = 0;
+          printf("=== mode: %s ===\n", names[mode]);
+          for (size_t off = 16; off <= 2048; off += 16) {
+              pid_t pid = fork();
+              if (pid == 0)
+                  run_one(mode, off);
+              int status = 0, waited = 0;
+              for (int i = 0; i < 50; i++) {
+                  if (waitpid(pid, &status, WNOHANG) == pid) {
+                      waited = 1;
+                      break;
+                  }
+                  usleep(10000);
+              }
+              if (!waited) {
+                  n_hang++;
+                  printf("[%s] off=%4zu: HANG/LIVELOCK!\n", names[mode], off);
+                  kill(pid, SIGKILL);
+                  usleep(50000);
+                  waitpid(pid, &status, WNOHANG);
+              } else if (WIFSIGNALED(status)) {
+                  int s = WTERMSIG(status);
+                  if (s == SIGSEGV)
+                      n_segv++;
+                  else {
+                      n_other++;
+                      printf("[%s] off=%4zu: sig=%d\n", names[mode], off, s);
+                  }
+              } else if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+                  n_other++;
+                  printf("[%s] off=%4zu: exit=%d\n", names[mode], off,
+                         WEXITSTATUS(status));
+              } else {
+                  n_ok++;
+              }
+          }
+          printf("[%s] summary: ok=%d segv=%d other=%d hang=%d\n",
+                 names[mode], n_ok, n_segv, n_other, n_hang);
+      }
+      printf("DONE\n");
+      return 0;
+  }
+
+ arch/loongarch/kernel/signal.c | 36 +++++++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
+
+diff --git a/arch/loongarch/kernel/signal.c b/arch/loongarch/kernel/signal.c
+index 57231a4d580d..843607173935 100644
+--- a/arch/loongarch/kernel/signal.c
++++ b/arch/loongarch/kernel/signal.c
+@@ -373,6 +373,11 @@ static int protected_save_fpu_context(struct extctx_layout *extctx)
+ 	uint64_t __user *fcc	= &fpu_ctx->fcc;
+ 	uint32_t __user *fcsr	= &fpu_ctx->fcsr;
  
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index a0f25fbb1a74..a664bcb50005 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1510,7 +1510,7 @@ void remove_hugetlb_folio(struct hstate *h, struct folio *folio,
- 	 * pages.  Otherwise, someone (memory error handling) may try to write
- 	 * to tail struct pages.
- 	 */
--	if (!folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (!folio_vmemmap_optimized(folio))
- 		__folio_clear_hugetlb(folio);
- 
- 	h->nr_huge_pages--;
-@@ -1522,14 +1522,13 @@ void add_hugetlb_folio(struct hstate *h, struct folio *folio,
- {
- 	int nid = folio_nid(folio);
- 
--	VM_BUG_ON_FOLIO(!folio_test_hugetlb_vmemmap_optimized(folio), folio);
-+	VM_BUG_ON_FOLIO(!folio_vmemmap_optimized(folio), folio);
- 
- 	lockdep_assert_held(&hugetlb_lock);
- 
- 	/* Callers must clear transient flags before returning to the pool. */
- 	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
--			      ~(BIT(HPG_vmemmap_optimized) |
--				BIT(HPG_raw_hwp_unreliable) |
-+			      ~(BIT(HPG_raw_hwp_unreliable) |
- 				BIT(HPG_cma)), folio);
- 
- 	INIT_LIST_HEAD(&folio->lru);
-@@ -1550,7 +1549,7 @@ void add_hugetlb_folio(struct hstate *h, struct folio *folio,
- static void __update_and_free_hugetlb_folio(struct hstate *h,
- 						struct folio *folio)
- {
--	bool clear_flag = folio_test_hugetlb_vmemmap_optimized(folio);
-+	bool clear_flag = folio_vmemmap_optimized(folio);
- 
- 	if (hstate_is_gigantic_no_runtime(h)) {
- 		/* Callers must filter gigantic_no_runtime upstream. */
-@@ -1658,7 +1657,7 @@ static inline void flush_free_hpage_work(struct hstate *h)
- static void update_and_free_hugetlb_folio(struct hstate *h, struct folio *folio,
- 				 bool atomic)
- {
--	if (!folio_test_hugetlb_vmemmap_optimized(folio) || !atomic) {
-+	if (!folio_vmemmap_optimized(folio) || !atomic) {
- 		__update_and_free_hugetlb_folio(h, folio);
- 		return;
- 	}
-@@ -3481,8 +3480,6 @@ static void __init gather_bootmem_prealloc_node(unsigned long nid)
- 		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
- 		init_new_hugetlb_folio(folio);
- 
--		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
--			folio_set_hugetlb_vmemmap_optimized(folio);
- 		section_set_compound_order_range(pfn, nr_pages, 0);
- 
- 		list_add(&folio->lru, &folio_list);
-@@ -4115,7 +4112,7 @@ static long demote_free_hugetlb_folios(struct hstate *src, struct hstate *dst,
- 		int i;
- 		bool cma;
- 
--		if (folio_test_hugetlb_vmemmap_optimized(folio))
-+		if (folio_vmemmap_optimized(folio))
- 			continue;
- 
- 		cma = folio_test_hugetlb_cma(folio);
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 96203d3eba91..199b157b8f2b 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -393,6 +393,9 @@ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
- 	int ret, nid = folio_nid(folio);
- 	LIST_HEAD(vmemmap_pages);
- 
-+	if (!folio_vmemmap_optimized(folio))
-+		return 0;
++	err |= __put_user(FPU_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->fpu.size, &info->size);
++	if (err)
++		return err;
 +
- 	start += VMEMMAP_OPTIMIZATION_SIZE;
- 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
- 				      nid, GFP_KERNEL);
-@@ -412,18 +415,8 @@ early_param("hugetlb_free_vmemmap", hugetlb_vmemmap_optimize_param);
+ 	while (1) {
+ 		lock_fpu_owner();
+ 		if (is_fpu_owner())
+@@ -380,10 +385,6 @@ static int protected_save_fpu_context(struct extctx_layout *extctx)
+ 		else
+ 			err = copy_fpu_to_sigcontext(fpu_ctx);
+ 		unlock_fpu_owner();
+-
+-		err |= __put_user(FPU_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->fpu.size, &info->size);
+-
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the FPU context and try again */
+@@ -442,6 +443,11 @@ static int protected_save_lsx_context(struct extctx_layout *extctx)
+ 	uint64_t __user *fcc	= &lsx_ctx->fcc;
+ 	uint32_t __user *fcsr	= &lsx_ctx->fcsr;
  
- static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long flags)
- {
--	int ret;
++	err |= __put_user(LSX_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->lsx.size, &info->size);
++	if (err)
++		return err;
++
+ 	while (1) {
+ 		lock_fpu_owner();
+ 		if (is_lsx_enabled())
+@@ -452,10 +458,6 @@ static int protected_save_lsx_context(struct extctx_layout *extctx)
+ 			err = copy_lsx_to_sigcontext(lsx_ctx);
+ 		}
+ 		unlock_fpu_owner();
 -
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+-		err |= __put_user(LSX_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->lsx.size, &info->size);
 -
--	if (!folio_test_hugetlb_vmemmap_optimized(folio))
--		return 0;
--
--	ret = vmemmap_restore_folio(folio, flags);
--	if (!ret)
--		folio_clear_hugetlb_vmemmap_optimized(folio);
--
--	return ret;
-+	return vmemmap_restore_folio(folio, flags);
- }
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LSX context and try again */
+@@ -518,6 +520,11 @@ static int protected_save_lasx_context(struct extctx_layout *extctx)
+ 	uint64_t __user *fcc	= &lasx_ctx->fcc;
+ 	uint32_t __user *fcsr	= &lasx_ctx->fcsr;
  
- /**
-@@ -461,7 +454,7 @@ long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
- 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
- 
- 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
--		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
-+		if (folio_vmemmap_optimized(folio)) {
- 			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
- 			if (ret)
- 				break;
-@@ -483,37 +476,15 @@ static int __hugetlb_vmemmap_optimize_folio(struct folio *folio,
- 					    struct list_head *vmemmap_pages,
- 					    unsigned long flags)
- {
--	int ret;
++	err |= __put_user(LASX_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->lasx.size, &info->size);
++	if (err)
++		return err;
++
+ 	while (1) {
+ 		lock_fpu_owner();
+ 		if (is_lasx_enabled())
+@@ -530,10 +537,6 @@ static int protected_save_lasx_context(struct extctx_layout *extctx)
+ 			err = copy_lasx_to_sigcontext(lasx_ctx);
+ 		}
+ 		unlock_fpu_owner();
 -
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+-		err |= __put_user(LASX_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->lasx.size, &info->size);
 -
--	/*
--	 * Very Subtle
--	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
--	 * immediately after remapping.  As a result, subsequent accesses
--	 * and modifications to struct pages associated with the hugetlb
--	 * page could be to the OLD struct pages.  Set the vmemmap optimized
--	 * flag here so that it is copied to the new head page.  This keeps
--	 * the old and new struct pages in sync.
--	 * If there is an error during optimization, we will immediately FLUSH
--	 * the TLB and clear the flag below.
--	 */
--	folio_set_hugetlb_vmemmap_optimized(folio);
--	ret = vmemmap_optimize_folio(folio, vmemmap_pages, flags);
--	if (ret)
--		folio_clear_hugetlb_vmemmap_optimized(folio);
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LASX context and try again */
+@@ -599,6 +602,11 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
+ 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
+ 	uint32_t __user *ftop	= &lbt_ctx->ftop;
+ 
++	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->lbt.size, &info->size);
++	if (err)
++		return err;
++
+ 	while (1) {
+ 		lock_lbt_owner();
+ 		if (is_lbt_owner())
+@@ -610,10 +618,6 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
+ 		else
+ 			err |= copy_ftop_to_sigcontext(lbt_ctx);
+ 		unlock_lbt_owner();
 -
--	return ret;
-+	return vmemmap_optimize_folio(folio, vmemmap_pages, flags);
- }
- 
- /**
-  * hugetlb_vmemmap_optimize_folio - optimize @folio's vmemmap pages.
-  * @folio:     the folio whose vmemmap pages will be optimized.
-  *
-- * This function only tries to optimize @folio's vmemmap pages and does not
-- * guarantee that the optimization will succeed after it returns. The caller
-- * can use folio_test_hugetlb_vmemmap_optimized(@folio) to detect if @folio's
-- * vmemmap pages have been optimized.
-+ * On success, folio_vmemmap_optimized(@folio) returns true.
-  */
- void hugetlb_vmemmap_optimize_folio(struct folio *folio)
- {
-diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-index a45e0cfcb9e9..2be5b4d4057a 100644
---- a/mm/memory-failure.c
-+++ b/mm/memory-failure.c
-@@ -2028,7 +2028,7 @@ static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
- 	 * hugetlb_vmemmap_optimized hugepages can't be freed because struct
- 	 * pages for tail pages are required but they don't exist.
- 	 */
--	if (move_flag && folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (move_flag && folio_vmemmap_optimized(folio))
- 		return 0;
- 
- 	/*
-@@ -2045,7 +2045,7 @@ void folio_clear_hugetlb_hwpoison(struct folio *folio)
- {
- 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
- 		return;
--	if (folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (folio_vmemmap_optimized(folio))
- 		return;
- 	folio_clear_hwpoison(folio);
- 	folio_free_raw_hwp(folio, true);
+-		err |= __put_user(LBT_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->lbt.size, &info->size);
+-
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LBT context and try again */
 -- 
-2.54.0
+2.56.0
 
