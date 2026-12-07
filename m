@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585771;
-	b=Cr5wLNWPZ4Hw1fmNRhrqK4an4JIMtlnnRmxtT7hFdv3EPHc9LuiF91sGvyZqySsLPCyx
-	 rXlvDrRPSSLHtDPvQJijqi3chfgsqoRAFBisRt3vxFwnUVY76j0Luu7kFXMRee7YrQdUv
-	 8471qzL0omKLnIpB0k5GhuX0dgtcJxDx5Hk8vYJoqwwU3xD6j/KHp5YF5bKfDji8urjqv
-	 odFsL0wp5IMJQ6xqR5yL3oq9KD0XwytPtAC0sdQOq/32hR3UCKIEMsYoj9OpilwiTZhE7
-	 T9g1VEI0sgLhrsUm02jwv7gZhPi8JUiH+LxShC7SuLZ/k3fgckSTldw54TXhsZf0e2g==
+	t=1796608062;
+	b=C3hncGDgrogV30tQJzEdVvwFGU2qoDVgkUuzRCkU+0xJd2o6SDynRQBc7UXUKpu15QIu
+	 vj41VA7FWR8x8dPVWUyX0m+PWyVJ6Flp1/ye0vPvUTa24UJigTBF9eVe2diWyiZhDyC9e
+	 fx6+hWO3QiZ+MhWlVao2PaPk2vU3Lt16eVWBF3RrGT736CMkJNhi+G73AUS9f+OqoPLxq
+	 4XAJKHuovRl+BeOL0hs5DlV53tvOpEByzlPXopJ75X+BslcPDGThtxci0XLYZk82pR6wT
+	 QXe3Hh7YeoVtC7uB0lxHphP5nigQC/xQUlx7ON/yftNyCzIKXvtKDBf2VNhaBFpJsSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585771;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
-	b=nLQbYWv/ZmW6L+434ieW15PEyI3gPsqnbLGXJuLdX7TyhlpYhN8Wwgafm+tJOR5DZUOr
-	 vFqiaFXibMrjbAt3zOwyVjsRhWjjG+PkPi9Iwln+2tDrAqlenSidepeOSHqrMDZLwPkMn
-	 2bxwqhAUPtgGKcIHcIxpoR0BfcQrwaB6wJ6/4lCbbw6CZKjy87HLmO9NG/bd+I1qUGhT7
-	 4xmh9T8ZMlja7TX5ysA09RO+/T625oXs+r8tsGLiDtYFx/fBleywoHgRL3lMXfHlrR6uQ
-	 QVNqdJVPPtE7Dn9pWECpDxC0fxvsW7Xn97LgBVp53ZpBvJo8uiOchq3W0DhkZScxdqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608062;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=ZmWJLgKnQ1mKHW/PKT+Ox7JC4I2AVxdc+WdaWYARqk4=;
+	b=W9qXJkCa7RIO02GFgHOgGh0U/wzkxWgqZ4tR98IWnweoGGy5psnPA8D6YwuY3OUxQu5F
+	 vyHMF73dAQvVlc6TPOKgnkfPyEk34gnNexVbHUDQrQN3T0nzzsn+jdTC9chuzTdQkpFWZ
+	 N5Ydxr8lcw1TdrkPWcOMV27yMalmrAUGnhg/Uizm+j96wK/afiDa1ntg7L2BaKliAj0bh
+	 z/IJrW054OMBzZ6YVPClCxjvgeh4OUZj+A6ltLSmbrz3p0Ewu+vyDGo4TfuRbTusya5op
+	 UWv5ZhOxO1HDCzgzYYKjYnQ5KpJysqkFTcVLXJfzYie6ujhntrULVQ0tIG2tj03me5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQChl8dk;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BFB606A324
-	for <loongarch@lists.linux.dev>; Sun,  6 Dec 2026 19:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BFB606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQChl8dk
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso2470620f8f.2
-        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 11:36:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796585769; x=1797190569; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
-        b=sQChl8dkrfPl+Jow4iN4/GwSDh+zqhDazlnFp/Zh7aL7scoQcSpbtzvFxP3ZKWnn+i
-         eYxZEqBNwju2JIv4zk7+nMh29IisTuDkoOG+L3enCUNghpOnmY/TBX55+rkHB4nXPjmQ
-         gaRyV9ek57XJsA1FnwNs4zaHb4jqTIH9+u+fhhoSxfUAi2pmx/QCWA8rrB8togaDqbp6
-         8feCkCSaGruCbF9MLcAEsPgnpnxAgP/+Zu+6xAftuo8QBhCMzO4dOGbgrgM53L+6y1Yb
-         ZDSt9NExAPAut9fUwWrhWKZ6QaZeF2Mi+KYa56N3IAt4j+cegonfBhgSwoJ++UZ9C6cq
-         tUww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796585769; x=1797190569;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
-        b=J5P4yghiL8giVZBZABAbMPHtLMTJvJLhssLkLSntvVwZhUH59qn36flTDdK4S2hPB4
-         xbh0BpLId2Co4OFgCez1UY7DlDYR7WzGQSb/uGFIiWunIGueF/cFWJs0o1w8836wuCTp
-         1eFZWmvKcgnOcXmnjBjTDi/Ncgh0v4qQy5neyem8TjGv9OkTcP7DdcAM/tSUfMZ4yR8Q
-         w+mHerGlrlgfhaHBGWEJmTvV1pzwEAxJNvsAcJ21f9dHmZezwfP9DV6hBhpLKw2h32m6
-         qUCwDxdO55xv1LmHpnv5Mb9Fqsrbikhgfpv8y02U2qgiSkCiY9M1pYAB2fC5k/5x1+R7
-         8ozg==
-X-Forwarded-Encrypted: i=1; AL+hErGjbCCz0HTm2YkbTxT38dYWCE3D6X5PtzUmuqKbytBPF5oVLG8oGLplkC0Yb1A0Y4kywAldGs71MvM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE+6NuWMdW2FLOLiPBVf29rX57nypKDXUPm5Iroq83a3a8cG87U
-	ClMjuqu92ux8U9iR/mmiWDqzSvIWiuD23rzYIzz4cBM4oErDQmrnBK/r
-X-Gm-Gg: AZFdTZcNkX3K0w5PHl20nez8DyisYV5m9/yQFObtUaFCpyutYLdg7lqGlBZmfWbcVcx
-	HJncmtNvQMRfaQVv1Yk+0HpOsdw/5N2liRkd6ku7siIm5DEg7Vd6IjXGcC8UUtY8ZvlJmqPklbE
-	gsClYj6dLqNGNtTjS1mHa5RSxQqUJkDK/EOwQEtz0Zybh4LpRsx+k0TnaMDB/+vHR9upLJ0CPPq
-	LsVdmwLqH4Cw0SimAru4Yza2Ko0Ay8I7JbekggcE/FMXrLJXS2oH6bislyh1T3LEOTH55FT0mbK
-	pEANlFZNs0Y5tmNzrovxezsPvDgFNZ2KiBY1ksHH6+lj9/mVUWsEDxmEVknGGoIM22IipwRSmW/
-	Z2LKPZQEnI/WfTYUzEAqpeKysqNLEG7qLvLMoKKc9ik/OdelwxOZIxPk6NwI5npaKndjZZzIAjS
-	iaOARYGr/P0n9zgi1X8Z5RSv7qeqIw7HoNf1STsce7mXlUXrj2zAfaPBoIY/RibI9d6bmx1nFKD
-	eEYIIeJ+vYg8QX6YGIxYfR3hI1M1WXLCRMWtHAe4Fnj2YR8wHyikTFIHDhn9tlMOXFy0Ndwhcbw
-	fE1ODy8DxrSIqVVpoNFiI1vp9NkuKezRjyVy+oVrbAeQ4RX/uhyjSijiiLudSeoYIJHi0ucp6iX
-	RSkWZQgT6SVE07LK4aNDfhjOIlrJ8pd1zLSirsyM=
-X-Received: by 2002:a05:6000:2308:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4d1ea1d5dccmr18525665f8f.32.1796585769187;
-        Sun, 06 Dec 2026 11:36:09 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm18641661f8f.0.2026.12.06.11.36.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:36:08 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: chenhuacai@kernel.org
-Cc: kernel@xen0n.name,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	guodongtai@kylinos.cn,
-	lianyangyang@kylinos.cn,
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F869606A31F
+	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 01:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F869606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [223.64.69.66])
+	by gateway (Coremail) with SMTP id _____8Bx69E1EBZrkEQmAA--.1171S3;
+	Mon, 07 Dec 2026 09:47:33 +0800 (CST)
+Received: from kernelserver (unknown [223.64.69.66])
+	by front1 (Coremail) with SMTP id qMiowJCxPs8xEBZrphU6AA--.47732S2;
+	Mon, 07 Dec 2026 09:47:31 +0800 (CST)
+From: Binbin Zhou <zhoubinbin@loongson.cn>
+To: Binbin Zhou <zhoubb.aaron@gmail.com>,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Yinbo Zhu <zhuyinbo@loongson.cn>,
+	Mark Brown <broonie@kernel.org>
+Cc: Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>,
 	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH v2] LoongArch: cleanup dead static ftrace files
-Date: Sun,  6 Dec 2026 19:35:45 +0000
-Message-ID: <20261206193545.14291-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	devicetree@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bingxiong Li <libingxiong@loongson.cn>,
+	Binbin Zhou <zhoubinbin@loongson.cn>
+Subject: [PATCH v3 0/5] spi: loongson: SPI-IO driver for Loongson-2K0300
+Date: Mon,  7 Dec 2026 09:47:18 +0800
+Message-ID: <cover.1796607746.git.zhoubinbin@loongson.cn>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -106,267 +62,126 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxPs8xEBZrphU6AA--.47732S2
+X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAgEOCGsU0oEIMgAAsT
+X-Coremail-Antispam: 1Uk129KBj93XoWxCFWxKw48Xw1xAr47ZF48KrX_yoWrXw4Upa
+	yrWwsIkr4ktrWIyrs3GrW0vF4rZ34fGw17GrW0yw48Zrs8Cw1jqFyUtas0vF47Cr92qa4j
+	vFZ5Cr15Way5urXCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUk0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
+	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAF
+	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7V
+	AKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
+	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6x
+	IIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAI
+	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x
+	0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU25EfUUUUU
 
-Linux v6.17 removed static ftrace for architectures that support dynamic
-ftrace in commit 9b4d5d330fcd ("ftrace: Make DYNAMIC_FTRACE always enabled
-for architectures that support it"). Now, the DYNAMIC_FTRACE config option
-can not be disabled when FUNCTION_TRACER=y, which makes ftrace.c and
-mcount.S dead code. Accordingly, the '#ifndef CONFIG_DYNAMIC_FTRACE'
-static condition in arch/loongarch/include/asm/ftrace.h will always be
-false.
+Hi all:
 
-Let's remove this dead code.
+This series adds Device Tree bindings and a new platform driver for the
+Loongson SPI-IO controller found on Loongson-2K0300 (SPI2/SPI3), along
+with the DT compatible update for the legacy SPI0/SPI1 flash controllers.
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
-Changes since v1:
-- cleanup the dead '#ifndef CONFIG_DYNAMIC_FTRACE' (sashiko/Jinyang)
+Unlike SPI0/SPI1 which use the legacy Loongson SPI IP block, SPI2 and
+SPI3 on Loongson-2K0300 integrate a separate SPI-IO controller IP with
+enhanced register definitions and capabilities. The new driver supports
+8/16/32-bit word sizes, SPI modes 0-3, LSB-first transfers, hardware
+chip-select, interrupt-driven FIFO batches, and optional full-duplex DMA
+transfers with automatic fallback to interrupt mode.
 
-Link to v1:
-https://lore.kernel.org/all/20261203193302.2572186-1-julianbraha@gmail.com/
----
- arch/loongarch/include/asm/ftrace.h |  10 ---
- arch/loongarch/kernel/Makefile      |   9 +--
- arch/loongarch/kernel/ftrace.c      |  73 --------------------
- arch/loongarch/kernel/mcount.S      | 101 ----------------------------
- 4 files changed, 2 insertions(+), 191 deletions(-)
- delete mode 100644 arch/loongarch/kernel/ftrace.c
- delete mode 100644 arch/loongarch/kernel/mcount.S
+Test results
+  SPI NOR flash on SPI2, spi-max-frequency = 28000000:
+  DMA:
+    read:  ~3.1 MB/s
+    write: ~401 kB/s
+  Intterupt:
+    read:  ~750 KB/s
+    write: ~300 kB/s
 
-diff --git a/arch/loongarch/include/asm/ftrace.h b/arch/loongarch/include/asm/ftrace.h
-index f4caaf764f9e..27260eb4135d 100644
---- a/arch/loongarch/include/asm/ftrace.h
-+++ b/arch/loongarch/include/asm/ftrace.h
-@@ -16,14 +16,6 @@
- 
- #ifndef __ASSEMBLER__
- 
--#ifndef CONFIG_DYNAMIC_FTRACE
--
--#define mcount _mcount
--extern void _mcount(void);
--extern void prepare_ftrace_return(unsigned long self_addr, unsigned long callsite_sp, unsigned long old);
--
--#else
--
- struct dyn_ftrace;
- struct dyn_arch_ftrace { };
- 
-@@ -39,8 +31,6 @@ static inline unsigned long ftrace_call_adjust(unsigned long addr)
- 
- void prepare_ftrace_return(unsigned long self_addr, unsigned long *parent);
- 
--#endif /* CONFIG_DYNAMIC_FTRACE */
--
- #ifdef CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS
- struct ftrace_ops;
- 
-diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
-index 6260c15adaba..afc2c3dc0f1e 100644
---- a/arch/loongarch/kernel/Makefile
-+++ b/arch/loongarch/kernel/Makefile
-@@ -27,13 +27,8 @@ CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
- CFLAGS_perf_event.o	+= $(call cc-disable-warning, override-init)
- 
- ifdef CONFIG_FUNCTION_TRACER
--  ifndef CONFIG_DYNAMIC_FTRACE
--    obj-y += mcount.o ftrace.o
--    CFLAGS_REMOVE_ftrace.o = $(CC_FLAGS_FTRACE)
--  else
--    obj-y += mcount_dyn.o ftrace_dyn.o
--    CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
--  endif
-+  obj-y += mcount_dyn.o ftrace_dyn.o
-+  CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_inst.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_time.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_perf_event.o = $(CC_FLAGS_FTRACE)
-diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
-deleted file mode 100644
-index 8c3ec1bc7aad..000000000000
---- a/arch/loongarch/kernel/ftrace.c
-+++ /dev/null
-@@ -1,73 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * Copyright (C) 2022 Loongson Technology Corporation Limited
-- */
--
--#include <linux/init.h>
--#include <linux/ftrace.h>
--#include <linux/syscalls.h>
--#include <linux/uaccess.h>
--
--#include <asm/asm.h>
--#include <asm/asm-offsets.h>
--#include <asm/cacheflush.h>
--#include <asm/inst.h>
--#include <asm/loongarch.h>
--#include <asm/syscall.h>
--
--#include <asm-generic/sections.h>
--
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--
--/*
-- * As `call _mcount` follows LoongArch psABI, ra-saved operation and
-- * stack operation can be found before this insn.
-- */
--
--static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
--{
--	int limit = 32;
--	union loongarch_instruction *insn;
--
--	insn = (union loongarch_instruction *)insn_addr;
--
--	do {
--		insn--;
--		limit--;
--
--		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
--
--	} while (!is_stack_alloc_ins(insn) && limit);
--
--	if (!limit)
--		return -EINVAL;
--
--	return 0;
--}
--
--void prepare_ftrace_return(unsigned long self_addr,
--		unsigned long callsite_sp, unsigned long old)
--{
--	int ra_off;
--	unsigned long return_hooker = (unsigned long)&return_to_handler;
--
--	if (unlikely(ftrace_graph_is_dead()))
--		return;
--
--	if (unlikely(atomic_read(&current->tracing_graph_pause)))
--		return;
--
--	if (ftrace_get_parent_ra_addr(self_addr, &ra_off))
--		goto out;
--
--	if (!function_graph_enter(old, self_addr, 0, NULL))
--		*(unsigned long *)(callsite_sp + ra_off) = return_hooker;
--
--	return;
--
--out:
--	ftrace_graph_stop();
--	WARN_ON(1);
--}
--#endif	/* CONFIG_FUNCTION_GRAPH_TRACER */
-diff --git a/arch/loongarch/kernel/mcount.S b/arch/loongarch/kernel/mcount.S
-deleted file mode 100644
-index b6850503e061..000000000000
---- a/arch/loongarch/kernel/mcount.S
-+++ /dev/null
-@@ -1,101 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * LoongArch specific _mcount support
-- *
-- * Copyright (C) 2022 Loongson Technology Corporation Limited
-- */
--
--#include <linux/export.h>
--#include <asm/ftrace.h>
--#include <asm/regdef.h>
--#include <asm/stackframe.h>
--
--	.text
--
--#define MCOUNT_S0_OFFSET	(0)
--#define MCOUNT_RA_OFFSET	(SZREG)
--#define MCOUNT_STACK_SIZE	(2 * SZREG)
--
--	.macro MCOUNT_SAVE_REGS
--	PTR_ADDI	sp, sp, -MCOUNT_STACK_SIZE
--	PTR_S		s0, sp, MCOUNT_S0_OFFSET
--	PTR_S		ra, sp, MCOUNT_RA_OFFSET
--	move		s0, a0
--	.endm
--
--	.macro MCOUNT_RESTORE_REGS
--	move		a0, s0
--	PTR_L		ra, sp, MCOUNT_RA_OFFSET
--	PTR_L		s0, sp, MCOUNT_S0_OFFSET
--	PTR_ADDI	sp, sp, MCOUNT_STACK_SIZE
--	.endm
--
--SYM_FUNC_START(_mcount)
--	la.pcrel	t1, ftrace_stub
--	la.pcrel	t2, ftrace_trace_function	/* Prepare t2 for (1) */
--	PTR_L		t2, t2, 0
--	beq		t1, t2, fgraph_trace
--
--	MCOUNT_SAVE_REGS
--
--	move		a0, ra				/* arg0: self return address */
--	move		a1, s0				/* arg1: parent's return address */
--	jirl		ra, t2, 0			/* (1) call *ftrace_trace_function */
--
--	MCOUNT_RESTORE_REGS
--
--fgraph_trace:
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--	la.pcrel	t1, ftrace_stub
--	la.pcrel	t3, ftrace_graph_return
--	PTR_L		t3, t3, 0
--	bne		t1, t3, ftrace_graph_caller
--	la.pcrel	t1, ftrace_graph_entry_stub
--	la.pcrel	t3, ftrace_graph_entry
--	PTR_L		t3, t3, 0
--	bne		t1, t3, ftrace_graph_caller
--#endif
--
--SYM_INNER_LABEL(ftrace_stub, SYM_L_GLOBAL)
--	jr		ra
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--SYM_INNER_LABEL(ftrace_graph_func, SYM_L_GLOBAL)
--	bl		ftrace_stub
--#endif
--SYM_FUNC_END(_mcount)
--EXPORT_SYMBOL(_mcount)
--
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--SYM_FUNC_START(ftrace_graph_caller)
--	MCOUNT_SAVE_REGS
--
--	PTR_ADDI	a0, ra, -4			/* arg0: Callsite self return addr */
--	PTR_ADDI	a1, sp, MCOUNT_STACK_SIZE	/* arg1: Callsite sp */
--	move		a2, s0				/* arg2: Callsite parent ra */
--	bl		prepare_ftrace_return
--
--	MCOUNT_RESTORE_REGS
--	jr		ra
--SYM_FUNC_END(ftrace_graph_caller)
--
--SYM_FUNC_START(return_to_handler)
--	/* Save return value regs */
--	PTR_ADDI	sp, sp, -PT_SIZE
--	PTR_S		a0, sp, PT_R4
--	PTR_S		a1, sp, PT_R5
--	PTR_S		zero, sp, PT_R22
--
--	move		a0, sp
--	bl		ftrace_return_to_handler
--
--	/* Restore the real parent address: a0 -> ra */
--	move		ra, a0
--
--	/* Restore return value regs */
--	PTR_L		a0, sp, PT_R4
--	PTR_L		a1, sp, PT_R5
--	PTR_ADDI	sp, sp, PT_SIZE
--
--	jr		ra
--SYM_FUNC_END(return_to_handler)
--#endif /* CONFIG_FUNCTION_GRAPH_TRACER */
+Thanks.
+Binbin
+
+========
+V3:
+
+Issues from sashiko.
+Patch (1/5):
+- Update commit message preserving DTS ABI compatibility with the optional
+  interrupts property.
+
+Patch (3/5):
+- Track divider via `priv->brint` instead of `priv->hz` and initialize default
+  clock rate in probe.
+- Preserve CS level across `cfg_write()` by toggling `SSREV` in lockstep with
+  `SPE`, and keep CS deasserted (`SSREV`) in `reginit()`.
+- Program first batch (`TSIZE`) before unmasking IRQs and call
+  `synchronize_irq()` on timeout to prevent race conditions.
+- Add `LOONGSON_SPI_IO_SR1_CLEAR_MASK` macro.
+
+Patch 4/5:
+- Rely directly on `ctrl->dma_tx`/`ctrl->dma_rx` and `xfer->tx_sg_mapped` /
+  `xfer->rx_sg_mapped` instead of redundant private fields.
+- Delegate DMA setup failure fallback to the SPI core via
+  `SPI_TRANS_FAIL_NO_START` and `-EAGAIN` instead of calling PIO directly on
+  DMA-mapped buffers.
+- Add RX DMA completion callback (`dma_rx_completion`) to wait for FIFO drain
+  on success before terminating DMA channels.
+- Split DMA-capable messages at the 16-bit TSIZE ceiling (`MAX_FRAMES * 4`)
+  instead of 64 KiB, and program the first chunk before unmasking IRQs.
+
+Link to v2:
+https://lore.kernel.org/all/cover.1796005812.git.zhoubinbin@loongson.cn/
+
+V2:
+Issues from sashiko.
+
+Patch (2/5):
+  - Add Acked-vy tag from Conor, thanks.
+Patch (3/5):
+  - Drop SPI_3WIRE support;
+  - Add optimize_message()/prepare_message()/unprepare_message() callbacks;
+  - Split transfer_one() into setup_transfer()/transfer_one_irq()/
+    transfer_one_dma(), and share the idle restore via reset_state()
+    between handle_err() and unprepare_message().
+  - Enable the OVR/UDR/CRC/MODF interrupts (new IER_ERR_MASK); in the IRQ
+    handler clear the W1C status first and ignore errors while idle.
+  - Use DIV64_U64_ROUND_UP() for the timeout math (fixes 32-bit builds) and
+    derive max/min_speed_hz from the CFG2_BRINT limits.
+  - Request the IRQ without IRQF_SHARED, use a fixed "loongson-spi-io" name,
+    and initialize the controller before requesting the IRQ.
+Patch (4/5):
+  - Tighten can_dma(): require both tx_buf and rx_buf, non-zero length,
+    4-byte aligned length and buffers.
+  - Return PTR_ERR()/-ENOMEM on dmaengine_prep_slave_sg() failure instead of a
+    fixed -EINVAL, so the fallback to interrupt mode is taken correctly.
+
+Link to V1:
+https://lore.kernel.org/all/cover.1795425389.git.zhoubinbin@loongson.cn/
+
+Binbin Zhou (5):
+  spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi
+    compatible
+  spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io
+    compatible
+  spi: loongson: Add SPI-IO interrupt-driven driver
+  spi: loongson: Add DMA support to SPI-IO driver
+  MAINTAINERS: Add myself as Loongson SPI maintainer
+
+ .../bindings/spi/loongson,ls2k-spi.yaml       |   45 +
+ MAINTAINERS                                   |    2 +
+ drivers/spi/Kconfig                           |   16 +
+ drivers/spi/Makefile                          |    1 +
+ drivers/spi/spi-loongson-io.c                 | 1308 +++++++++++++++++
+ 5 files changed, 1372 insertions(+)
+ create mode 100644 drivers/spi/spi-loongson-io.c
+
+
+base-commit: 0652ebc58c33f1d35a90ea607bbfbf2a0b6f2c40
 -- 
-2.56.1
+2.52.0
 
