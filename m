@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633678;
-	b=riAaPOkYGmpRSRaVhyv60Z59EItBBo6ANxna2hTy623qYsNsfqB8ngxHiAFmQY24EPku
-	 LrNRMxq6stuAb/S55coUQjRQ8/uG5IORAjY/XY8z6W7zuKdBSwKnAn8Bfo91l511m0i8d
-	 AMoI5TiXfCJyIhdYnWr+OeRKu7MrqEN+x7Ed/oBRYitZ/WrMgJRTG0EEVtnQhSwIpPIdj
-	 2/exSq56X9jO2Q5h6/eG25y8ztW13/4lDtXg4z/Q4K7c+E4JBc2VUp68JX4pOHeT8ie4J
-	 RAoqJv23iiN41fjBOKjsBn9HJLVfRFXkt4OybPCfUQYEKtA1Hb+mLfXmA0nl4bWzfgw==
+	t=1796638898;
+	b=d5yb1r9ALdq1/ZMBX3NCAT/46S8YOOqyPDo1/lwO4wz8Ye9bB0XCQkKvx3eXxCHyFcRb
+	 4djuuWBAbhuw4y6DFKamO97TZuuuX+Tu4I5QfIzvT6B0h6mGUEifYxNq+M6MMciiDKQSj
+	 1bH25IjEtQEDW+q1SDBMMHMcz65EfLbvIKYXMDb0X62lTu8z2pCWP7DKWM2Ggmt+1LlmQ
+	 VYOHfBeQDkzUpIdQXooM94IRbG5F2pMRk6LcFFqj3kV5nr4Wn6KrrMFDdahytXLxD9BMC
+	 uMvJUQN7gS+VO0jD/Mr7nVXLLke+DYcD3DfETAtve6w4L5j2UR9LLU9uM4SmhQglNSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633678;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=eZs01UW1BFcM4NcCoJcMvS8rzMjzfJcntgYXREDxALKv70I1W2GFX1tHDstT7xgNhxuu
-	 wZoGT4PgfD9GbgWXlclx7gyvrTJjaz9gz88vN/8QsRH/a4ZgqFuiGiADyhBwIkJ0VNGLq
-	 txFNDD2APSDBpOKrX/V7H9/uIM3G8xBcUqejccWOGGTahYPeT0Qxxt1VEmSR2XpM3jBp8
-	 +wbQY/zXaBFkApJVD5SAJEXt9YQcBjQ4RTQIluSp1DSpn94WqbbNaG9G15bwogAq2Pk+X
-	 Fw0bXNpVHl8vclGhUJuUeR0YEGbafuyBa/JzyHwIyx/6TTDczIkPXpkoH+2K/E4BxGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638898;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=vz3ki7YrVvHW6al0Vwn0xxXsEB3lJyJa8KnwRMBMjxw=;
+	b=xy2gTHwsfQMBGWvDwZWQhAxbaIoAy9wR+fwJp1rjB6TcF+Hz4eHIm7tQhd/6wgCp4dtp
+	 XFT87xa7BETvU3O2jyscwiEYptNRLe8VORfWfHWvqsJuBb+RjvIFyqRT5V5vC6yrLd4Ud
+	 EjehKWFItGMpaaSHo8QvrDgAb35g3vJO+UVmBs8hViaq2WAfhjOw5k8RNRjR4lyWDnV1w
+	 RoeMKxZ3mLkr8+d2TTYL2LsVxIH+LYraT2T736NlWTDILLnxApBNaaenbiyaNjHhK/kJX
+	 4WvJzCt7pqXlWNnhU++T/K8uNIA84zBswTF0sHR8RV9u/+A+RTKH4hYnjEFhR1lBuXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uz61KBau;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wQZy3goU;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4E2606A338
-	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 08:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4E2606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uz61KBau;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wQZy3goU
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=Uz61KBaufsk4oRs26mouS4ZltthFYYr5I3SE1di7NGm5CBhhHuIs9HvXTyZlZmhds+g7DI
-	ocSEksiqpIBXnr2UshJ1GSGSV2lz9TBINYiB8PU5nlGX0i430whOBQf7kn2z15fdNMfxmf
-	Y+m06OHJTT8nZyicoKnINkhB3FQwy4cxSuIsFZza9Xz1qxHu8j1wN482NQCa3HkMkR85Wu
-	i4QIAi6SwCzqz/V50zqB1qghlvRcuo+2ZapvADL3pQ44ojDueDSzbOF4aVBvWzWefRi6xC
-	5rhUxoSi4aTFgsFQIU8YCLgf3oPslr2EGIt7vROHhM4NLiMdtZQU9jusvsloog==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=wQZy3goU/oxPofAUgpoCGk+Dak1ugNuNpa2tuMuyoFZnFpD986eEukNeDBB71YRDhBZnbh
-	Y/8JWlOd/hkT0NAQ==
-Date: Mon, 07 Dec 2026 09:54:23 +0100
-Subject: [PATCH v2 4/4] clocksource: Drop the inclusion of
- asm/clocksource.h
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE186606A32F
+	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 10:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE186606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8BxNrWtiBZrRGImAA--.13490S3;
+	Mon, 07 Dec 2026 18:21:34 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJCxPs+piBZrrjQ6AA--.47941S2;
+	Mon, 07 Dec 2026 18:21:30 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: Xi Ruoyao <xry111@xry111.site>,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1] LoongArch: Make ARCH_STRICT_ALIGN configurable without EXPERT
+Date: Mon,  7 Dec 2026 18:21:28 +0800
+Message-ID: <20261207102129.29681-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -69,201 +51,72 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-vdso-asm-clocksource-v2-4-b18f58d1758b@linutronix.de>
-References: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-In-Reply-To: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633668; l=5643;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=z4H3rfYSOyit4WjzliLyGCACoCpx5g15lw+vaZeIM5Y=;
- b=CeyFwj592nM81ly0ao3De9VuSJ602ub1wfKSsuCsDt0ZljcI1rfL3jnsIU45MpcJzyIhFaNnn
- XeGsX6ruivTCMp5ueU4LLUMS2mXQDVZQLyuZ3PyUn+QeoRC+kydS4yy
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+X-CM-TRANSID:qMiowJCxPs+piBZrrjQ6AA--.47941S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7ZFyftrWUAF4fKFy7Zr4kXwc_yoW8Cr4kpr
+	4fCrWqkrWYgr1rGayDu3s3WFWavrn3GrWxuFWjy34UurZ8Z347ZrsrWr9rWFZrWw4kJFy0
+	qr93K3Wjv3W8JacCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUU9Yb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	XVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7V
+	AKI48JMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v2
+	6r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17
+	CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF
+	0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIx
+	AIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIev
+	Ja73UjIFyTuYvjxU74lkDUUUU
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
+Currently, the prompt of CONFIG_ARCH_STRICT_ALIGN depends on
+CONFIG_EXPERT, which implies that ARCH_STRICT_ALIGN is only
+for expert users.
 
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
+However, most modern mainstream Loongson processors natively
+support unaligned memory accesses in hardware, making this
+strict alignment requirement unnecessary on these platforms.
 
-Also remove all the now unused architecture-specific files.
+Removing the CONFIG_EXPERT condition makes ARCH_STRICT_ALIGN
+a regular configurable option, which will always be visible
+when running "make menuconfig" even if CONFIG_EXPERT is not
+set, allowing normal users to disable it for smaller kernel
+size and better performance.
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+For example, disabling CONFIG_ARCH_STRICT_ALIGN with 64-bit
+defconfig reduces the vmlinux text size by ~583 KB (-2.35%)
+and total size by ~602 KB (-1.17%):
 
+  $ size -G vmlinux.before vmlinux.after
+        text       data        bss      total filename
+    25396168   25552384    1788916   52737468 vmlinux.before
+    24799352   25542121    1779700   52121173 vmlinux.after
+
+Suggested-by: Xi Ruoyao <xry111@xry111.site>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
-An alternative would be to have an empty asm-generic/clocksource.h.
-But given that the header only exsits on x86 and all users are
-architecture-specific, I went with this aproach.
----
- arch/arm/include/asm/clocksource.h       |  7 -------
- arch/arm64/include/asm/clocksource.h     |  7 -------
- arch/csky/include/asm/clocksource.h      |  8 --------
- arch/loongarch/include/asm/clocksource.h | 12 ------------
- arch/mips/include/asm/clocksource.h      | 11 -----------
- arch/powerpc/include/asm/clocksource.h   |  7 -------
- arch/riscv/include/asm/clocksource.h     |  7 -------
- arch/s390/include/asm/clocksource.h      |  7 -------
- arch/sparc/include/asm/clocksource.h     |  8 --------
- include/linux/clocksource.h              |  4 ----
- 10 files changed, 78 deletions(-)
+Previous RFC discussion:
+https://lore.kernel.org/loongarch/20261205100121.3605-1-yangtiezhu@loongson.cn/
 
-diff --git a/arch/arm/include/asm/clocksource.h b/arch/arm/include/asm/clocksource.h
-deleted file mode 100644
-index 13651c731a81..000000000000
---- a/arch/arm/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_CLOCKSOURCE_H */
-diff --git a/arch/arm64/include/asm/clocksource.h b/arch/arm64/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/arm64/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/csky/include/asm/clocksource.h b/arch/csky/include/asm/clocksource.h
-deleted file mode 100644
-index 54da0e49efa1..000000000000
---- a/arch/csky/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--
--#ifndef __ASM_VDSO_CSKY_CLOCKSOURCE_H
--#define __ASM_VDSO_CSKY_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/loongarch/include/asm/clocksource.h b/arch/loongarch/include/asm/clocksource.h
-deleted file mode 100644
-index 58e64aa05d26..000000000000
---- a/arch/loongarch/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * Author: Huacai Chen <chenhuacai@loongson.cn>
-- * Copyright (C) 2020-2022 Loongson Technology Corporation Limited
-- */
--
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/mips/include/asm/clocksource.h b/arch/mips/include/asm/clocksource.h
-deleted file mode 100644
-index 2f1ebbea3d72..000000000000
---- a/arch/mips/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,11 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-or-later */
--/*
-- * Copyright (C) 2015 Imagination Technologies
-- * Author: Alex Smith <alex.smith@imgtec.com>
-- */
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/powerpc/include/asm/clocksource.h b/arch/powerpc/include/asm/clocksource.h
-deleted file mode 100644
-index 0a26ef13a34a..000000000000
---- a/arch/powerpc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_POWERPC_CLOCKSOURCE_H
--#define _ASM_POWERPC_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_POWERPC_CLOCKSOURCE_H */
-diff --git a/arch/riscv/include/asm/clocksource.h b/arch/riscv/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/riscv/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/s390/include/asm/clocksource.h b/arch/s390/include/asm/clocksource.h
-deleted file mode 100644
-index 03434369fce4..000000000000
---- a/arch/s390/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/* s390-specific clocksource additions */
--
--#ifndef _ASM_S390_CLOCKSOURCE_H
--#define _ASM_S390_CLOCKSOURCE_H
--
--#endif /* _ASM_S390_CLOCKSOURCE_H */
-diff --git a/arch/sparc/include/asm/clocksource.h b/arch/sparc/include/asm/clocksource.h
-deleted file mode 100644
-index 68303ad26eb2..000000000000
---- a/arch/sparc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/*
-- * Copyright (c) 2017 Oracle and/or its affiliates. All rights reserved.
-- */
--
--#ifndef _ASM_SPARC_CLOCKSOURCE_H
--#define _ASM_SPARC_CLOCKSOURCE_H
--
--#endif /* _ASM_SPARC_CLOCKSOURCE_H */
-diff --git a/include/linux/clocksource.h b/include/linux/clocksource.h
-index 283d7297aa79..f5939229697c 100644
---- a/include/linux/clocksource.h
-+++ b/include/linux/clocksource.h
-@@ -25,10 +25,6 @@ struct clocksource_base;
- struct clocksource;
- struct module;
- 
--#if defined(CONFIG_GENERIC_GETTIMEOFDAY)
--#include <asm/clocksource.h>
--#endif
--
- #include <vdso/clocksource.h>
- 
- /**
+ arch/loongarch/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+index b5ed4881d3c0..0ef660594022 100644
+--- a/arch/loongarch/Kconfig
++++ b/arch/loongarch/Kconfig
+@@ -603,7 +603,7 @@ config ARCH_WRITECOMBINE
+ 	  You can override this setting via writecombine=on/off boot parameter.
+ 
+ config ARCH_STRICT_ALIGN
+-	bool "Enable -mstrict-align to prevent unaligned accesses" if EXPERT
++	bool "Enable -mstrict-align to prevent unaligned accesses"
+ 	default y
+ 	help
+ 	  Not all LoongArch cores support h/w unaligned access, we can use
 -- 
-2.56.1
+2.42.0
 
