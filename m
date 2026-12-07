@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619833;
-	b=pIxrmikteh5GJEduaDoDDvIKRNopj5sJVIuMXl/btbQas+kOE3/RBglNk5AEQenAt7Xx
-	 GK1i1skEGYe1uT1177WdHULbz2T8WGt6LoXxI0Q1KN+YGMgtNT8OgYyjhdihyjVihIcZG
-	 lkbbi50wgEqi3S3cDMTvcx1gD/WWbvJBDLQQxVPr8i+niPbmMHLh+4LS4mcNlz6sWrukr
-	 a+910Cxfyv7m2uWuBDVTPeJYvxN/o4v+mUQ0b7UbQZZqixeMOdT8lsVBMhAPtdq79KuOV
-	 5G8WU+QNYPNzLXyBIcjBIGoLCvauyeVA02bXzv1S8lwAJzhaXF7oma/h07B4Hcmff8g==
+	t=1796620349;
+	b=StzLkW6gBehxgzdVrKRWRQ5+i6IcdfhhvalH4r7symExIffL9XE1IYO9fykk3lLtJfYf
+	 5wZDpGBBI/JC3bdgUsEVuF02Ujp2UpepDTCR18msLRxFzYs5rW96C8w4ZVBlq/EJHxVmf
+	 bud3tz+9YgCpQAXh5Vw5UuLU+9SudS/gOFWopxN2hI2Jk8t4ykZCnTuK5NBO5IMPn29UC
+	 POK7STUsDv9tOGAYxWKRiByQWKqReHQvrWRQtgnde9CYQryXEgpG/LV3lKQE5FdZwW1uU
+	 H52QOA/PonL+A7vutNdagfzCX7brve1ACOAJ2GOvjirFCbr9sKmwu7jvNogVUe/lZhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620349;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
-	b=TGhea8OpdbtzK50qrzpHlr1DM+a4JSANDT41dtjBmK7rxOK+rq7qsJZmtekVPZ+m7VjP
-	 w5N7bMhAHSAZA8QPxjjb3thGssM9/F7DxC7M/iRNYXt7JhlBOzfMJvm9fvwqDusGeOtuO
-	 epOBnhukULwsrcHWWCxNuf90Mq7aOdJxg7S2twTEXzM8hS3l3uxonMog1FeUMfxZb+1my
-	 NFGW2oBEhaGUm1+NaPDK6gcpJhugDbN6E4JdTt9k9cj4x4Tuczyvu6tjYrHLN72k2Uc0O
-	 4V1cA+3ckNsRcm0Z/XvISWvhl/FXbkX/7MwsAyNmMVqublOWOhHnmbxr/XmlmzUkgOg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rkScANBDaq1LxJYec98rdCRII2MvNhn4NXEeM59IFjo=;
+	b=Ii94WLm8BFnT8bPkv+baUgMm7JN7Zr9rekcpW8zpw2TQSpR7oD0bmD/QaVPIur8YAwtc
+	 FBPz31LhgLn+CM0gSvb/u/gsPsBa4Z5kRtGIuayiGJH0rKIjNll76fQR0Eksah/xw3kuh
+	 y9ozj6NVaGqZephKF9hT7JLJ4F94roKroSW1/UeUM0svuwYP3WzE7LGtSKyQCwM2N6UQA
+	 rX9E9sMtYh1c0ZBf0djKAJngAhEvDNB+7U4h1vJOvuBAn5dWGugcT5t0lTgzFkVscG5X1
+	 rf0KT0LSfgZ5t7tuph1Sn7GwI2yNvW84egDQd+TNFc1/OEDD7KzxOpbMnscu9noWAlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZ9bYHZl;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGknF6fi;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4828606A334
-	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 05:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4828606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87FB606A681
+	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 05:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D87FB606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZ9bYHZl
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1356576a91.1
-        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGknF6fi
+Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b3fa8df5c4so1340909a91.0
+        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 21:12:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796619832; x=1797224632; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
-        b=VZ9bYHZlqVXBBK3rLKGhPrMyt4vXLCPaxIIjxKELsGTG9uuTtZ6+9ZkuLOGLPGYoF3
-         hfZFZ1+jZkQNqzjJnzI1n4S54QS1GIyGP4ZBT8niT7lV8pJJ2A6J2M0RPkIEo3lmizGF
-         Eb7thuy7lPQPEm5Eojxxe7yQaKeObo5cUZ1gYluhXWZv2dl/5aNJ7E1esZTtyWLeutUQ
-         bgDQQ2UF8UceOMimnCPOJX673uPwBzk4NSgY4DamutnJzRFKwfvlT/ijm2HVjX/Yxvag
-         4aQHyeXfl7m9SLKlu75PD+Ue1ZjA8tzztfEKBxqiAyz6qTpjHeQwEhOOBEd8CM+pQSp5
-         we2g==
+        d=gmail.com; s=20260707; t=1796620348; x=1797225148; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rkScANBDaq1LxJYec98rdCRII2MvNhn4NXEeM59IFjo=;
+        b=xGknF6fi2NS3Pb1Dwjv3ke3zdtghxD+Fn3vwQocL6pyK1FNSv5LPWYw9b00xeQ7XfR
+         5kcLYEPRHsJ5xafheSCtA/0Zha7DNTSh136HhHRhq/x/kTekzc9OxtU28dZOkP/KIOXf
+         xlO+Yfb4zLHeavO3qeeCPzBAfkjCs7761VbGSFnDJnKBSSu4zZ+4egxvxgAacf32MdLK
+         uoP+hYmIFt5wQRt+QZKqvghxvdJXI0V1DXZCBnXr8uDjm1ReqZ3RxvsBmfgsGJ00M5FI
+         woOL9QOXN9YcWnyzOwo+PHOvUFvA2lcBImLg6zjFM9WGfsmLdZtHrl0mno+LcUouLQQX
+         30AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796619832; x=1797224632;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796620348; x=1797225148;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
-        b=r9S9j7bIDo8dP+VURIOHFr63w73UMbMpZhsX3d1gwTsmF7VVuHGred7ZF2tpLz/j5f
-         GUITWgtWWjx8j5szPMTDmV0TKF9DusGM0JsGeYRJbmI+HleiLvyk0573X2LMzNixKXoo
-         /pEMu1q4hFLEtzNzk94Acx226Rm+6R7VRpATEaYLAyXr+g2Y1XM05Er64DhDSBWf5shY
-         E46zWVDamyfsDDyQR6D5HfOGO0vvfCQM0j8crszz22XQfousnr0KSiDAz/CujQ+pABjR
-         N+5SXz7yRlJZTIxnfj1K6760km5UmI1KI7TwUGI8/Eac4/93FFPvDNwUY9/4SpT07ogV
-         36aw==
-X-Forwarded-Encrypted: i=1; AL+hErG+2IB4qCEepjtOClCArq/vILj3w392pnrx4aMkQFAAHg5DZMU/N1ljd4o/SgGl7srK3njJp9xTJKk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFuqZ5tsE/OcrsN5+t6lLt0hErg3XmSeB0aVd3Mk9/KvlWl+FPS
-	oxj7I0CBL5xlLeLNthgqVTiIr7PSMc+XF6+sQiVz7kNl2mPjk6GNWlfJ
-X-Gm-Gg: AZFdTZeE786aH7JS2z0+lSQBzRdWEmn36EI2elT+fpM1MtktzH8BXq7+cDFwoUTcvCa
-	yN5GGWfpY8qNwLwhSXcqFg/JlEwkxvcG7LAenV8cLOO4e5v4UZAke+hosl7UsAAtxnmt8RpBdpp
-	8FVpZUYa8T2rw/8GrqcomUFz84c8DJhbtz+pBwYd4s3a8doiazFfFt428woRDqR6/103vBHXCQ/
-	9G/pCLWNDa2c4wNoY4mgK7//WREgio3VIBNALQk+DdCmF4Rx04syqTsCd7HDprCPcS2oKVHM3Oy
-	V9+BF//ShH4h6D+jgwZbCBX7JhPfXEFosqRrRRRbTLYMnJHf6SY1jFcqpgCsx2ZuUZWMPuws3cM
-	/d6+664esnvEQkaQJ14ssL3pGibwYsLOdAw9rSaC48S7RI0RKw9le0VV4gCEF0NRCqLzRESf/WM
-	nHT83wwihn9UYCkPnM4jIKTzbBG7ocz032Y3PS1+OQ/rfD8I/0qgxA3dfj7vM9VaHxpVatuGrhJ
-	u4wtvnkHYj6kViFbmOFLyK1xVxYa7DbRiSn3HjY1To+3srYU5pIaO0AjhQQvnM1EC6gP2k+oOQk
-	5KGuct8GYUgfdZD/lwPuEoI9EWRRlmn4/o+tPxM7KddzzwrSOXmk9jKLsIbmWDlC69DPwiFRGTr
-	CYh6UzxqmpxehB1vAoBGQj/8+CFkz16KqJjpZM8eLBN/Gt8Ul+8rH9IY0SZ+3KILXunURafgHLh
-	OvHxNFjAVegaOzvn7ytL9E8LDeJxYtq6w=
-X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr8908694a91.60.1796619832180;
-        Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+        bh=rkScANBDaq1LxJYec98rdCRII2MvNhn4NXEeM59IFjo=;
+        b=zhk1idTw9GGzEmynH6GMkn0iVpjO50qTalF2wDdJ8fTwRGmPbQHizvtqcYbicroPW+
+         Qu+vO0q2zmyy1ePAqUjpCcG1ULOsh2TU+bmNLo9gAsor/CEaeI8k6GlH7vZtCkndtfuF
+         1XJ02OvCMckpqW3F98tlvGD5BU54iGgML8NW8AchA+98zcyMwnWpMGWYmgOhOaHTtpCr
+         OJo0coeJzgYNlqB8G9wwlkqBHCJHa3DSqoxmbYoOjbDpzKCUJ3wVXrxRtB+K1ABcGovD
+         tj5QHySShO3c9Sk9Mb3Z62IDXVoJsf1nk1hJpoRB2PxPgvFpAbmAxFrxoSGopQiOXQC+
+         fCtA==
+X-Forwarded-Encrypted: i=1; AL+hErF8PEPlUGJmmVjOBNLIWTYHfhNHyvI7WQCDqJjhMRS2jH5GtIioufkAPLLmfJfTdSruTNvbs6o2Oms=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFOL1bf6d2m3VgyJ9t3+wJPmTE4X8OpFbW75IugxlHVXsQv3jKc
+	oC3YMMyGo4C67aMbDQnDbZKb2cG+7wulXacRcym6TiPJD38eCJDsrwJm
+X-Gm-Gg: AZFdTZe0xmqzFlm3bM0R9HUvAvju7RDX2HtylC0f7FJAlpfY99s4sjDlS6P7i/QeDSA
+	xuAb8ftL/m8nji25C517Iz9DjPmD9o4zN7Vpgube2RBY3vF17sgOBqneAHGJ1B/jGL9WPYJiHCS
+	ZjyfXudnKqWQyP9VQj1LRQuB9f+OMjty7dgnCl0oIh9/DmroYRT02D35XEt3axrvgKTQWlKPl3a
+	RSjO3Xoa6Kni93rHBVre3tXEJqOuzBs9uz0t2QoFDqZFr3jSGTBgQrMkXzkwLAw+HTEhdGGncZr
+	a1CVKDdyUUaS59VuZB6UpT8VjBYUCAxbMmt1OZDBFuhQioTqeJ89KeLTF9LJcz4tUcrKQ0FTweA
+	sqY2RmwAC69UZx3cb/JyzIKhAV1vPcyFR7qGY3wEQgYmqX8dS5XrBx+msxLcc5Ypm/+hoAZ+hkA
+	ayoTe3VgOnmfMJy9V2x1JeCUZXTPuuV2CqLQyInNtEhhkyPWrU/PQmgDKr1HOtiq5VF/OtcR0VC
+	bfsYWbnq3Rx27BslOcj8928kenl+ZrAQlh82iCvlGywT4KMNdMQxSCsKdTtwMENylu6c3MKY2ZP
+	SZiT1tz5G6W5wMebSylZ7Xbi1DmzVq481vQ7T/qffQlR2I8IVcnfLqQL0ajvwSlEikIUJt1R8yv
+	1NEyzyLiTRG1TLiz07CS1WGCLL4i8/EXiPqdQ/yVyTyXrds8Qd1DfVUetbdZi2ePGzA9O5U72vr
+	rcVvqXtGEE0w==
+X-Received: by 2002:a17:90b:53c8:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b5e0691245mr8533113a91.40.1796620348168;
+        Sun, 06 Dec 2026 21:12:28 -0800 (PST)
 Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm20456871a91.10.2026.12.06.21.03.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm6507188a91.2.2026.12.06.21.12.22
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 21:03:51 -0800 (PST)
-Message-ID: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
-Date: Sun, 6 Dec 2026 21:03:46 -0800
+        Sun, 06 Dec 2026 21:12:27 -0800 (PST)
+Message-ID: <1fd5f6e4-f065-4bce-a6bd-9e8a5c2cee38@gmail.com>
+Date: Sun, 6 Dec 2026 21:12:22 -0800
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -96,6 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Qingfang Deng <qingfang.deng@linux.dev>,
  Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
  Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
@@ -156,61 +155,19 @@ Cc: Paul Mackerras <paulus@ozlabs.org>,
  <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
  Linux Verification Center <lvc-project@linuxtesting.org>
 References: <20261028063452.25812-1-qingfang.deng@linux.dev>
+ <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
 Content-Language: en-US
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-In-Reply-To: <20261028063452.25812-1-qingfang.deng@linux.dev>
+In-Reply-To: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 10/27/26 23:33, Qingfang Deng wrote:
-> The BSD-Compress decoder assumes that accm is 32 bits, but declares it
-> as unsigned long. On 64-bit systems, consumed code bits survive the
-> left shift and corrupt the next code. An x86-64 PPP-over-PTY loopback
-> test reproduces a fatal bad-code error on the first compressed packet.
-> 
-> pppd normally requests Deflate in preference to BSD-Compress when both
-> methods can be negotiated. If BSD-Compress is selected and encounters
-> this fatal error, pppd disables compression and logs:
-> 
->    Lost compression sync: disabling compression
-> 
-> The link remains up and traffic can continue uncompressed.
-> 
-> The core compression routine has remained unchanged since Linux 2.1.67
-> (1997), and the decompression routine since its introduction in Linux
-> 1.3.33 (1995). Later changes have updated module integration and
-> lifetime handling, kernel APIs, allocation hardening, metadata and code
-> organization, without correcting the decoder's accumulator width.
-> 
-> A related problem was reported in 2024, when review suggested using
-> unsigned int. The decoder still uses unsigned long. The PPP protocol
-> drivers and compressors are orphaned.
-> 
-> Retire the optional and unmaintained BSD-Compress codec and remove its
-> Kconfig and Kbuild entries and defconfig/selftest selections. Remove the
-> unused internal DO_BSD_COMPRESS definition. Preserve the UAPI protocol
-> definitions and generic compressor interface. Deflate and MPPE support
-> are unchanged.
-> 
-> With the optional BSD codec absent, PPPIOCSCOMPRESS returns -EINVAL.
-> pppd already probes kernel support and disables BSD-Compress negotiation
-> when the probe fails.
-> 
-> OpenAI Codex assisted with the commit message, cleanup, and PTY testing.
-> 
-> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
-> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
-Hi, Qingfang,
+On 12/6/26 21:03, Ethan Nelson-Moore wrote:
+> If you fix that (just replace it with "Deflate compression or MPPE 
+> encryption"):
+> Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-Thanks for this cleanup. I wonder if this is a record for the longest 
-broken feature that went unnoticed by users...
-
-There is a remaining reference to BSD-Compress in documentation:
-Documentation/networking/ppp_generic.rst:(Deflate or BSD-Compress 
-compression), as appropriate.  After this
-
-If you fix that (just replace it with "Deflate compression or MPPE 
-encryption"):
-Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+On second thought, that's confusing (MPPE uses the compressor framework, 
+but adding it makes the sentence seem wrong). Just remove the list of 
+compressors.
 
 Ethan
