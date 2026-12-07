@@ -1,81 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648765;
-	b=qpb8eJmid0iX9DDUA+ONuoaKQHILsuh+DxuN0tog6wJOYJHyNzswraqug1PDwPNvDbDF
-	 nAClO5SQsZTGe7VYrfYm7wPr6dvsposGnRumpgbn0GmnXSWte4u02BSuO/sCUWeutEx5n
-	 yD9Nc+ouiJMqh7i7RctT5EwSWo8AkN8LRph2+tFA3NDrVG9jx2HFdBRrXmkQoHg5gJwZO
-	 QQm//GhFGNUxltO/A41aAdQjghDRTfgDBObcL68t4O9Jt7XvG33sFE0tVCNeDOhQOPS7S
-	 EOPyj/qIVgdPGZEoVM3A7oKvOz2y6VpOlUJ6Mwf7uDUpvF3ou0irQkpIdmZMA3qxeaA==
+	t=1796658591;
+	b=31ldbAv7RYXZnnNEe6PEz8BJDLnkdZnIGPEDHX0lit0V1uC/JGRCz5hg14+FB6BwXra+
+	 7ju7NBxepRj9Ye/22aO/owl3CpgeHYbM8ElAWqaWra8bJei0yciCCWXS4lTmdy0wjwDKw
+	 ZFilSlgnMmZEagtoDYljg6fBn5atMN+9nzkyiedYdc4SsgwL3uklAu5qDs5oNGbZPT9hX
+	 Elx9YS+sCKpm1ace6ThmitbYquqgnp/H4UGN4Pe9YGdk3/4z4EcEwuTWF2r3Z44Hg5zab
+	 oYtcmFEgJLGE75lrsldhSbs5MnGauT045v/yejR5CgtzlRHSkSVfOY7h/sj9dQYURSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648765;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jQ6tbfPTViDtqnb/fSQfktQMepggWJPxKfncFroc+3M=;
-	b=pR4YUIPeb1BYbZAkwv2ridFLlJloMSw0aJSFSrVgcN2od4rSLHJ/awcmjOZnpo+xIlNd
-	 9RNvU2Y4ZV20LJ09CozhCJ/fcuLgDgE2s5eNdprupAj4queZKlXpe3mDuOZn2tgWTIYlu
-	 8qjoLF2Sz2e24sS47AtQi+BVfIwoP4SS4vaIFPoBFBIRGdt6haRFqBU+jU1W4+NmDctV1
-	 OLt9ARBqLpNVYln0v/fCAxHk5sl3mdRqFzZfc+JxMasv7ffnM09JmtT00qzQ9bmhqP6AT
-	 VmgnFanggV+T+NK9n5OaVeBcy702rkZvEaSQSBXG+byOIRfgr2r38cXXNDO1mou4Y6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658591;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ZwphXG+lMY0nXpyLt84+IPz/lrIJhRBk5W7Me409zUY=;
+	b=IMTJcBS077IFVOEssgb7TL4X0B1fhqIUzvJ78qZdE+ycQpgQLAyhl/y7kjipQG4plAYK
+	 +hHLkcbZL6/Ve4sQKmm2lETqJuVcdCoE4NVU0iXCQWnotzqrqy9uMgVfOJhJ3wodv1Uaq
+	 fLitILQU+Adluofx6DveNcteADkDdTEkQ2fllciCfx6x3nRpqkBy+D/AnGXD46zAwTdIU
+	 GVSuGHgaWOfzlvOUZ9ecqUIWSIXyj4waPy3w4XT02YQM8gGovLdaOTNnQo/jVZtSDQRe4
+	 QAKMbb0L/VqHlM/TAE39N4TgyZK4hzfb8y7UhJI8sR76EL2cqK3mfzM41iCKJWfTLgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xr06h3p+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AyZZM6Vd;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848EA606A31D;
-	Mon,  7 Dec 2026 13:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EB5606A339
+	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 15:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EB5606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xr06h3p+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2200C1F00936;
-	Mon,  7 Dec 2026 13:05:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648765;
-	bh=jQ6tbfPTViDtqnb/fSQfktQMepggWJPxKfncFroc+3M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xr06h3p+IUaqeEgKfHvgZOzLg5N0g0552IRIzBL1UrOjt3o7btqSLsO10nVdrG+MW
-	 rzut/fnwHmFYUoOiGr9/4eqrbGNxCRuRsOmoPrTjY9lTyqf2ZB/Xk2+vpAM2QOdmHS
-	 ZfurNVe0hm5dIK9vpBiC2ll44CaLLjhDuPFAXKkr4GlOWRPUYVUZl76AO9ERZUhPdV
-	 matZnpReHVtmWypua3U31bzYqpbRazBoqP5+h3USErS5YlPdeO33b+nMgk2X6F9cQ/
-	 7RtGsgAVIR7NahzrPuLs87tI1IN8CGllQHul7UQxNLrmwJooQbswHjSVY0ovJh2J2U
-	 H0IKWuLljKWrw==
-Date: Mon, 7 Dec 2026 15:05:51 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-Message-ID: <axavL84eu2wEA5t1@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AyZZM6Vd
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FUcRw2536822;
+	Mon, 7 Dec 2026 15:49:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=ZwphXG+lMY0nXpyLt84+IPz/lrIJhR
+	Bk5W7Me409zUY=; b=AyZZM6VdTxWvI1Q1zdZaXjnntisAusb0XdrLPO++mV35xY
+	WKZSLow167f89LP5F3IBmSeVokLRn/UBS3/3wz3wcUuFxj8zi6tpMipvdb9+ieZb
+	QRgLBET2M3euQ4EC5qb+KcMSAyHSCMsWzsE7F/g6nG7NG6evwVtCfE/Q/z/0PUKW
+	BG7aWWlaFVGA5np8mZt3Gda1NO9esxfcGceTwLOn5MQVrhD7ekAW1eht/PueQwGQ
+	u5ucjRNMbvXhbBYzIKH8e7stlREhUVTbNkuhXF1rvdsGy0rg7LIBFNNr7VSU5CtW
+	LeptqAnBlcmGLnbGgWzjgJsbH1NuGalmh8FxxArQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1frp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:49:18 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FYKtF1982968;
+	Mon, 7 Dec 2026 15:49:18 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavnxyu-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:49:18 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7FnHMb31130160
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 15:49:17 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F420B58052;
+	Mon,  7 Dec 2026 15:49:16 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6685E5805A;
+	Mon,  7 Dec 2026 15:49:11 +0000 (GMT)
+Received: from osiris (unknown [9.87.150.138])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 15:49:11 +0000 (GMT)
+Date: Mon, 7 Dec 2026 16:49:05 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linux-mm@kvack.org,
+        Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Borislav Petkov <bp@alien8.de>,
+        Brendan Jackman <brendan.jackman@linux.dev>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        David Hildenbrand <david@kernel.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261207154905.27838Ecc-hca@linux.ibm.com>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
+ <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -85,31 +119,47 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16d57f cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=WvPB427MvLEKnGw25_YA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: UQ4jd3J9oLDq-_mt10TX8-MNWeBrR_J5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfXwOgN7H52hPjB
+ Vi87ruG3FHMP//xd7+F+0F156TbIhLKV1yXlF4yGhWJmj05tAz2qFJuOgZttMi8drEqLOoWux2u
+ YuooQsjMrWq3fbi+X9BslrpdVTIU7AJWGQTRVYbFt+F+r6dnLOdh3sduzj+8ouTBrarQWTl9VlM
+ wWs8Zv/ahdzUFGGJ5w5adBmvd8+cI99j6efHtF6/0mRzCBPGWxhB2c3cOvU7/agwsmI8jeHxIrG
+ +9ksxjHuiZRzKax4r9vXqv6T4XxIPYRe+SwBUZDm0X5XOjFzjI7zF01Ff8OLbSL3GDp3Z2/MyDO
+ 9b+Jr+z5KsS04GpTZMz6YTPHMHCZnr4rTtfCr7EcFWRkGggIsaMwheRBr6joM4tTVB3RHINoeKM
+ AlOU4jcfDF784VaHvJsMhVoGfqtPN+yxu9go658C4qVkgsOqGYPf3FUZxFAJlA+8E8lSHXFaaB5
+ UspnbF1SwS/TSV0+c7g==
+X-Proofpoint-ORIG-GUID: HHwq3ROejxvb8_O10jb1_7-hHstY7LlS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX5Pxls9VQxhlv
+ I4+cjAJ8Krmq6sPTFhjX+hG2JPS+cGhpzx8OGCw5mct1bT+9777iRyEoQVgbopQoSc2NGBwD/d7
+ sGcPUEkyy56Kecp9iqI1xeo6ZJyesoQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070051
 
-On Tue, Dec 01, 2026 at 04:09:55PM -0800, Dave Hansen wrote:
-> On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
-> > x86's implementation is the most versatile and most battle tested and as
-> > such it is the best base for the generic implementation: it preserves large
-> > mappings when it can, it splits when it must, it handles the direct map
-> > alias, it serializes against itself and it sanity checks the result. The
-> > others are catching up one bug at a time 😉
+On Mon, Dec 07, 2026 at 02:53:36PM +0200, Mike Rapoport wrote:
+> On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+> > RISCV names it set_memory_rw_nx() not set_memory_rwnx().
 > 
-> This is so sad. It's such a mess. :)
-> 
-> To be honest, I wonder if we should just start fresh. Use the x86
-> implementation to build a nice set of comprehensive tests and then try
-> to build a new, generic set_memory from scratch.
+> True, but the essence is the same :)
+> And I like RISCV name better.
 
-Regardless of how we do the generic core, the cleanups set I sent earlier
+s390 would have named it also set_memory_rw_nx() iff set_memory_rox()
+would have been named set_memory_ro_x().
 
-https://lore.kernel.org/lkml/20261112-fixes-x86-v1-0-791adb8d6670@kernel.org/
-
-and patches 6-14 in this set have value on their own. 
-
--- 
-Sincerely yours,
-Mike.
+But maybe it is only me who sees some inconsisteny here :)
