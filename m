@@ -1,88 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620349;
-	b=StzLkW6gBehxgzdVrKRWRQ5+i6IcdfhhvalH4r7symExIffL9XE1IYO9fykk3lLtJfYf
-	 5wZDpGBBI/JC3bdgUsEVuF02Ujp2UpepDTCR18msLRxFzYs5rW96C8w4ZVBlq/EJHxVmf
-	 bud3tz+9YgCpQAXh5Vw5UuLU+9SudS/gOFWopxN2hI2Jk8t4ykZCnTuK5NBO5IMPn29UC
-	 POK7STUsDv9tOGAYxWKRiByQWKqReHQvrWRQtgnde9CYQryXEgpG/LV3lKQE5FdZwW1uU
-	 H52QOA/PonL+A7vutNdagfzCX7brve1ACOAJ2GOvjirFCbr9sKmwu7jvNogVUe/lZhw==
+	t=1796628273;
+	b=rd3zqwwlwiPJT8lz+cFQu8lS9G2dlfqDYCg1OpKGfRaAc5xQv/3SAixFGqO2zN+jtcHP
+	 lK0R4oXhwzL4JU9ppp1siGDzXP4kFxNOCOyCNG1S2SegUoN7edEYjGVoF6hdAKV41ECtA
+	 2LTeV36zG0MtHHp4pCsMNKgRH0AuAJWZ0wtOE154pn610pSaQZkOVUsRGiToOuCH3TWWB
+	 l6zRmK6KvpZZit7jsSWMveoVrRsRpukmk9P/9K5soJr+mIV6jMMPy5s0VrSWSMv3pHnXE
+	 uZVR6Otpm43R7wZspYYzNIwa5oCSxvn1udVorkKs24pcVT1sdLxmwIOlnoSrjMKsNrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rkScANBDaq1LxJYec98rdCRII2MvNhn4NXEeM59IFjo=;
-	b=Ii94WLm8BFnT8bPkv+baUgMm7JN7Zr9rekcpW8zpw2TQSpR7oD0bmD/QaVPIur8YAwtc
-	 FBPz31LhgLn+CM0gSvb/u/gsPsBa4Z5kRtGIuayiGJH0rKIjNll76fQR0Eksah/xw3kuh
-	 y9ozj6NVaGqZephKF9hT7JLJ4F94roKroSW1/UeUM0svuwYP3WzE7LGtSKyQCwM2N6UQA
-	 rX9E9sMtYh1c0ZBf0djKAJngAhEvDNB+7U4h1vJOvuBAn5dWGugcT5t0lTgzFkVscG5X1
-	 rf0KT0LSfgZ5t7tuph1Sn7GwI2yNvW84egDQd+TNFc1/OEDD7KzxOpbMnscu9noWAlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628273;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eQR/Y5+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=;
+	b=mrXpkDleVblVN3MjV2+qvlNtEuZUVT1tQH5UAYunvbysk6QlEvFoVo8tROmJn2k3cyD4
+	 4FAYq5S0bZThrtHxcoZvc7qwGYxqRVetqQHp2Wg/wVSt6dBn54voY0HtSGT8ZdrTdh5PS
+	 FI5O+qUE5YLp/AQSqeG6awIGpzJF+RQpzzVZRkCJhkAbzy27x4EVcnHV1JRTmCHk8hI9D
+	 Io0wxy6kyCVBRseFB4OqoaYhMeN8/WsW5PHk4R0lNvgZ9VEe8Y3E3evMHdm6DaguWBVZK
+	 zSQfQz21hp95+YXr4Gx6HUZEQQjQ9foO2evjMBsbP3S6b7VAfq6NGYouElr9wifSBIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGknF6fi;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87FB606A681
-	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 05:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D87FB606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229DF606A31F;
+	Mon,  7 Dec 2026 07:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229DF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGknF6fi
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b3fa8df5c4so1340909a91.0
-        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 21:12:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796620348; x=1797225148; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rkScANBDaq1LxJYec98rdCRII2MvNhn4NXEeM59IFjo=;
-        b=xGknF6fi2NS3Pb1Dwjv3ke3zdtghxD+Fn3vwQocL6pyK1FNSv5LPWYw9b00xeQ7XfR
-         5kcLYEPRHsJ5xafheSCtA/0Zha7DNTSh136HhHRhq/x/kTekzc9OxtU28dZOkP/KIOXf
-         xlO+Yfb4zLHeavO3qeeCPzBAfkjCs7761VbGSFnDJnKBSSu4zZ+4egxvxgAacf32MdLK
-         uoP+hYmIFt5wQRt+QZKqvghxvdJXI0V1DXZCBnXr8uDjm1ReqZ3RxvsBmfgsGJ00M5FI
-         woOL9QOXN9YcWnyzOwo+PHOvUFvA2lcBImLg6zjFM9WGfsmLdZtHrl0mno+LcUouLQQX
-         30AA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796620348; x=1797225148;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rkScANBDaq1LxJYec98rdCRII2MvNhn4NXEeM59IFjo=;
-        b=zhk1idTw9GGzEmynH6GMkn0iVpjO50qTalF2wDdJ8fTwRGmPbQHizvtqcYbicroPW+
-         Qu+vO0q2zmyy1ePAqUjpCcG1ULOsh2TU+bmNLo9gAsor/CEaeI8k6GlH7vZtCkndtfuF
-         1XJ02OvCMckpqW3F98tlvGD5BU54iGgML8NW8AchA+98zcyMwnWpMGWYmgOhOaHTtpCr
-         OJo0coeJzgYNlqB8G9wwlkqBHCJHa3DSqoxmbYoOjbDpzKCUJ3wVXrxRtB+K1ABcGovD
-         tj5QHySShO3c9Sk9Mb3Z62IDXVoJsf1nk1hJpoRB2PxPgvFpAbmAxFrxoSGopQiOXQC+
-         fCtA==
-X-Forwarded-Encrypted: i=1; AL+hErF8PEPlUGJmmVjOBNLIWTYHfhNHyvI7WQCDqJjhMRS2jH5GtIioufkAPLLmfJfTdSruTNvbs6o2Oms=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFOL1bf6d2m3VgyJ9t3+wJPmTE4X8OpFbW75IugxlHVXsQv3jKc
-	oC3YMMyGo4C67aMbDQnDbZKb2cG+7wulXacRcym6TiPJD38eCJDsrwJm
-X-Gm-Gg: AZFdTZe0xmqzFlm3bM0R9HUvAvju7RDX2HtylC0f7FJAlpfY99s4sjDlS6P7i/QeDSA
-	xuAb8ftL/m8nji25C517Iz9DjPmD9o4zN7Vpgube2RBY3vF17sgOBqneAHGJ1B/jGL9WPYJiHCS
-	ZjyfXudnKqWQyP9VQj1LRQuB9f+OMjty7dgnCl0oIh9/DmroYRT02D35XEt3axrvgKTQWlKPl3a
-	RSjO3Xoa6Kni93rHBVre3tXEJqOuzBs9uz0t2QoFDqZFr3jSGTBgQrMkXzkwLAw+HTEhdGGncZr
-	a1CVKDdyUUaS59VuZB6UpT8VjBYUCAxbMmt1OZDBFuhQioTqeJ89KeLTF9LJcz4tUcrKQ0FTweA
-	sqY2RmwAC69UZx3cb/JyzIKhAV1vPcyFR7qGY3wEQgYmqX8dS5XrBx+msxLcc5Ypm/+hoAZ+hkA
-	ayoTe3VgOnmfMJy9V2x1JeCUZXTPuuV2CqLQyInNtEhhkyPWrU/PQmgDKr1HOtiq5VF/OtcR0VC
-	bfsYWbnq3Rx27BslOcj8928kenl+ZrAQlh82iCvlGywT4KMNdMQxSCsKdTtwMENylu6c3MKY2ZP
-	SZiT1tz5G6W5wMebSylZ7Xbi1DmzVq481vQ7T/qffQlR2I8IVcnfLqQL0ajvwSlEikIUJt1R8yv
-	1NEyzyLiTRG1TLiz07CS1WGCLL4i8/EXiPqdQ/yVyTyXrds8Qd1DfVUetbdZi2ePGzA9O5U72vr
-	rcVvqXtGEE0w==
-X-Received: by 2002:a17:90b:53c8:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b5e0691245mr8533113a91.40.1796620348168;
-        Sun, 06 Dec 2026 21:12:28 -0800 (PST)
-Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm6507188a91.2.2026.12.06.21.12.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 21:12:27 -0800 (PST)
-Message-ID: <1fd5f6e4-f065-4bce-a6bd-9e8a5c2cee38@gmail.com>
-Date: Sun, 6 Dec 2026 21:12:22 -0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770FM0209478;
+	Mon, 7 Dec 2026 07:23:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=eQR/Y5
+	+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=; b=INBfidkr7QRXZfiRm8fXUC
+	X47RnggW+L2AEowLgo1NzSsDOJ4fKF2clzRPKzJZ4C/zkJD90DRs4gYZngmLobhx
+	OUp4GXVwDXKYECaDcgPVQW9xRCas6Vtcy94DJziNOCUI8i+Oziv1DQjA1RRCJaFC
+	vjUfxpThdHY5jMMvtsRWQHMt323zeMyd6/VbYorqkQarGcpIt8WE0xlLY8Hpy3QM
+	2Y8F30EEEb7XGk7dDX+eIkcSa9cZy6wl38XA1C8Q91bl3ZfNvjAlOU7GC1pCrvQQ
+	7TOcySzlEd1vdEeBZubuae9J9sGWWam46kiRaU2Ujp8yVbOh6XocoOAWleOQppNQ
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7csys-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:23:29 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nIlb2034500;
+	Mon, 7 Dec 2026 07:23:28 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpm94f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:23:28 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B77NOQd46596596
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 07:23:24 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8C6A220043;
+	Mon,  7 Dec 2026 07:23:24 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5DE2C20040;
+	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
+Received: from [9.39.24.68] (unknown [9.39.24.68])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
+Message-ID: <4237c0e0-0fc3-45c8-a91e-45c85ca4843d@linux.ibm.com>
+Date: Mon, 7 Dec 2026 12:53:15 +0530
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -93,81 +87,110 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Qingfang Deng <qingfang.deng@linux.dev>,
- Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>, Geert Uytterhoeven <geert@linux-m68k.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- "David S. Miller" <davem@davemloft.net>,
- Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Alexander Sverdlin <alexander.sverdlin@siemens.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "Borislav Petkov (AMD)" <bp@alien8.de>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Ryota Sakamoto <sakamo.ryota@gmail.com>,
- Fernando Fernandez Mancera <fmancera@suse.de>,
- Paolo Pisati <p.pisati@gmail.com>, Kir Chou <note351@hotmail.com>,
- Jan Kara <jack@suse.cz>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
- Catalin Iacob <iacobcatalin@gmail.com>,
- Stephen Hemminger <stephen@networkplumber.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jes Sorensen <jes@trained-monkey.org>,
- Mingyu Wang <25181214217@stu.xidian.edu.cn>,
- Carlos Bilbao <carlos.bilbao@kernel.org>,
- David Christensen <drc@linux.ibm.com>, Ard Biesheuvel <ardb@kernel.org>,
- Niklas Schnelle <schnelle@linux.ibm.com>, Mete Durlu <meted@linux.ibm.com>,
- Halil Pasic <pasic@linux.ibm.com>, Sabrina Dubroca <sd@queasysnail.net>,
- Julian Braha <julianbraha@gmail.com>, Breno Leitao <leitao@debian.org>,
- Taegu Ha <hataegu0826@gmail.com>, Norbert Szetei <norbert@doyensec.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
- sparclinux@vger.kernel.org, netdev@vger.kernel.org,
- linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
-Cc: Paul Mackerras <paulus@ozlabs.org>,
- Julius Bairaktaris <julius@bairaktaris.de>, Roman Smirnov
- <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
- Linux Verification Center <lvc-project@linuxtesting.org>
-References: <20261028063452.25812-1-qingfang.deng@linux.dev>
- <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+Subject: Re: [RFC PATCH v3 06/13] powerpc/setup: Initialize sbm topology based
+ on coregroup / NUMA topology
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>,
+        Vaidyanathan Srinivasan <svaidy@linux.ibm.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>, Chen Yu <yu.c.chen@intel.com>,
+        Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org,
+        linux-arch@vger.kernel.org, linux-s390@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org,
+        loongarch@lists.linux.dev, driver-core@lists.linux.dev
+References: <20261001192849.74788-1-kprateek.nayak@amd.com>
+ <20261001192849.74788-7-kprateek.nayak@amd.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
 Content-Language: en-US
-In-Reply-To: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+In-Reply-To: <20261001192849.74788-7-kprateek.nayak@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX2CRRifpan8Rh
+ Pg/eFbLt9rUGLR5eWTfw7V/vb7KxvrJajQ9fkWc2Uj252HQ2rKc3++muHn9V+xuVSSGMAlh/CVX
+ /vnzVW0pE9Mn/N/z5othDXtN0AVg/JV7+2j3KiJY0+FjcJo6h5w0sgUgoQM875NmEFJ8MLGKOZ8
+ kdy2IL/iILseM6T16azrO+26Dmqs5XmWDN+x+6D8gfNumzg4p2HnpBVhZ41g1wPDOlGthRvRXgL
+ NgzM+1a2PV9BpLVP+yMUHUq+Yqp9tgXoC9l5SNwTTKdmSGwnzVoULBUOaHu7Z4X8poLYU+OX6y5
+ M/Q1i5BvZiPk3OnTvlKeDnWuqNAbFhXKMfVcwsoTulfoZBIPTJxYQbNm9eYFrRWxl3MWAXgAcag
+ fIQmelf7VyHfdXpu3uuV+pak4E1V8jtpBj9Q5jn68h00IAtgX/crTlaT3lj6vfoiqnY37RAb66x
+ YUdISUP1iHjIMgxF9cw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX7xg/jKbAYRTj
+ ahQHeFu7bVdR2t9D/P26fBsBIna+DAxc4zb56iDKJwxhbP9YrGOTgxNiq/KQxSbJc37pSTDQgWE
+ Z3fWTBdE7rOJ4KdF5KGtcDlUg0LCxRA=
+X-Proofpoint-GUID: fP3VmTnqegcHUoTry1YttatZ1oq662gC
+X-Proofpoint-ORIG-GUID: GgRLtKAYfFot-oiAfwOeZ3oMPeKqO14Q
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b165ef2 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=jJrOw3FHAAAA:8
+ a=kNdJqdetL5yr_ruLju0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070017
 
-On 12/6/26 21:03, Ethan Nelson-Moore wrote:
-> If you fix that (just replace it with "Deflate compression or MPPE 
-> encryption"):
-> Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Hi. Sorry for the delayed response.
 
-On second thought, that's confusing (MPPE uses the compressor framework, 
-but adding it makes the sentence seem wrong). Just remove the list of 
-compressors.
+Regarding the LPC discussion we had that powerpc being weird.
+https://youtu.be/Fn3kbVlcSjQ?t=463
 
-Ethan
+That issue of node id can change at runtime is specific to powerVM implementation.
+It doesn't exist in baremetal powerPC (powerNV). A powerVM is still a virtualized
+environment. Similar to QEMU. The difference being in QEMU full topology is
+presented at boot and if hypervisor ends up changing anything underneath guest will
+not react. In powerVM when that node id changes during DLPAR it is being handled to
+optimize the userspace allocation while taking a hit on kernel data structure allocated
+at boot for all possible CPUs.  I believe it done since userspace allocation/dynamic
+kernel allocation of memory can use the new mapping to get the local memory, which
+usage usually far exceed that of kernel boot time allocations.
+But I don't know by how much, since those evaluations done predates me.
+
+On 10/2/26 12:58 AM, K Prateek Nayak wrote:
+> Initialize sparsebitmap (sbm) topology based on the coregroup
+> information. Each coregorup gets its own sparsemask leaf.
+> 
+> pSeries and memory hotplug are interesting since a hotplug can place a
+> newly added CPU on any online node. This requires special care to allow
+> estimating bitmask size considering the worst case scenarios - each CPU
+> onlined is on a separate node, and this is a new N_CPU node.
+>
+
+This is true for DLPAR CPU Add of new CPU. It can come up in any online node.
+
+So strategy of placing all the non-present CPUs at boot into one leaf may be
+reasonable choice since DLPAR is not too frequent IIUC.
+
+The numbers that I had shared in the earlier thread were from the system where
+present == possible. So large number of sbm leaf traversal is likely a different
+problem as we had discussed.
+
+> Platform may enforce a stricter standards for the CPUs being online and
+> what nodes they can be mapped to but the current implementations makes
+> no assumptions and considers each CPU can be onlined on a unique node.
+> 
+> pSeries systems that can hotplug CPUs (detected using smp_ops) use the
+> NUMA topology instead for sbm initialization. arch_sbm_cpu_instance_id()
+> on these systems use cpu_to_node() mappings to match CPUs to sbm
+> instances.
+> 
+> XXX: This requires further optimizations to shorten sparsemask
+> traversals by keeping the number of leaf nodes to a minimum. If there
+> are nuances I'm not aware of, please reach out.
+> 
