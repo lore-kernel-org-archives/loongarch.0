@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608081;
-	b=zr1SQ/pzd5Wqget1BRnViWsLcjM42b4YG90NY5iOhx5fReD/yabkt94yNkk+Aoi2Jnip
-	 83ycFOBe7uxzImLy9BWWWbjF3JgD0DimDkOHeCqOz1pczLkYOtxDYaZnwG4hE9Ijh56a2
-	 mESe9yIBjnXSlAdAugLGw6DYy85ciO4lWqx6Efa8VfkC7RvtgM5F4z52NmMKWykvupbng
-	 dWgWbpeVMPEqnsvb9Mjh+gG6GFNDwvvkjeeurousvg35kOi/pdzcBCTtsIWTFWN5Zy5D4
-	 AGOj3OK46ZpQk8KB3ZwJujz4Lsth0z+UCwUJo2c0VBLE3hrukEQGCkOz6rTsNH3ixZg==
+	t=1796619833;
+	b=pIxrmikteh5GJEduaDoDDvIKRNopj5sJVIuMXl/btbQas+kOE3/RBglNk5AEQenAt7Xx
+	 GK1i1skEGYe1uT1177WdHULbz2T8WGt6LoXxI0Q1KN+YGMgtNT8OgYyjhdihyjVihIcZG
+	 lkbbi50wgEqi3S3cDMTvcx1gD/WWbvJBDLQQxVPr8i+niPbmMHLh+4LS4mcNlz6sWrukr
+	 a+910Cxfyv7m2uWuBDVTPeJYvxN/o4v+mUQ0b7UbQZZqixeMOdT8lsVBMhAPtdq79KuOV
+	 5G8WU+QNYPNzLXyBIcjBIGoLCvauyeVA02bXzv1S8lwAJzhaXF7oma/h07B4Hcmff8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608081;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=wFu1+30K/x5hBausfhiB1YupwQu61FxUdUHHu26FscA=;
-	b=actZ5F4eA89snUx5NaqcWZY3w1iFw32yWJ/FF4+3A+QPGKX8nLSIfrHJZbwSbkqpDIHv
-	 nKa3FHu/xLAmEbBgHGmYv+kIBC1RqyFTtYqQY/tCAVIy9yTllgrlSNDdXFsBUaaXrT4qU
-	 6TPYk6w+G0cUpmOYm0YROh2hJfUnvpg8eVPGRMbp30pDgKGKTMZo9L6hxM2iPjXftx/SI
-	 SCSI9unRL0lRuSacEZssprDYlQ//hsyNY5/CI42l8Bl/VOH+46mQVCexyNKz07buzVitt
-	 gLM3AjS588Nov3SfLL/BB3R2vljqAl3+2Ry0kcAmXLl5MHon5lwwnz4IHb3VgSp24nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+	b=TGhea8OpdbtzK50qrzpHlr1DM+a4JSANDT41dtjBmK7rxOK+rq7qsJZmtekVPZ+m7VjP
+	 w5N7bMhAHSAZA8QPxjjb3thGssM9/F7DxC7M/iRNYXt7JhlBOzfMJvm9fvwqDusGeOtuO
+	 epOBnhukULwsrcHWWCxNuf90Mq7aOdJxg7S2twTEXzM8hS3l3uxonMog1FeUMfxZb+1my
+	 NFGW2oBEhaGUm1+NaPDK6gcpJhugDbN6E4JdTt9k9cj4x4Tuczyvu6tjYrHLN72k2Uc0O
+	 4V1cA+3ckNsRcm0Z/XvISWvhl/FXbkX/7MwsAyNmMVqublOWOhHnmbxr/XmlmzUkgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77D8C606A322
-	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 01:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D8C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8DxTNBJEBZr6UQmAA--.978S3;
-	Mon, 07 Dec 2026 09:47:53 +0800 (CST)
-Received: from kernelserver (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJDxxMxHEBZrvRU6AA--.21589S3;
-	Mon, 07 Dec 2026 09:47:53 +0800 (CST)
-From: Binbin Zhou <zhoubinbin@loongson.cn>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>,
-	Mark Brown <broonie@kernel.org>
-Cc: Huacai Chen <chenhuacai@kernel.org>,
-	Xuerui Wang <kernel@xen0n.name>,
-	loongarch@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bingxiong Li <libingxiong@loongson.cn>,
-	Binbin Zhou <zhoubinbin@loongson.cn>
-Subject: [PATCH v3 5/5] MAINTAINERS: Add myself as Loongson SPI maintainer
-Date: Mon,  7 Dec 2026 09:47:44 +0800
-Message-ID: <1c3a0d69c9438b0318388f22730915cf15db4b73.1796607746.git.zhoubinbin@loongson.cn>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <cover.1796607746.git.zhoubinbin@loongson.cn>
-References: <cover.1796607746.git.zhoubinbin@loongson.cn>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZ9bYHZl;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4828606A334
+	for <loongarch@lists.linux.dev>; Mon,  7 Dec 2026 05:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4828606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZ9bYHZl
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1356576a91.1
+        for <loongarch@lists.linux.dev>; Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796619832; x=1797224632; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=VZ9bYHZlqVXBBK3rLKGhPrMyt4vXLCPaxIIjxKELsGTG9uuTtZ6+9ZkuLOGLPGYoF3
+         hfZFZ1+jZkQNqzjJnzI1n4S54QS1GIyGP4ZBT8niT7lV8pJJ2A6J2M0RPkIEo3lmizGF
+         Eb7thuy7lPQPEm5Eojxxe7yQaKeObo5cUZ1gYluhXWZv2dl/5aNJ7E1esZTtyWLeutUQ
+         bgDQQ2UF8UceOMimnCPOJX673uPwBzk4NSgY4DamutnJzRFKwfvlT/ijm2HVjX/Yxvag
+         4aQHyeXfl7m9SLKlu75PD+Ue1ZjA8tzztfEKBxqiAyz6qTpjHeQwEhOOBEd8CM+pQSp5
+         we2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796619832; x=1797224632;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=r9S9j7bIDo8dP+VURIOHFr63w73UMbMpZhsX3d1gwTsmF7VVuHGred7ZF2tpLz/j5f
+         GUITWgtWWjx8j5szPMTDmV0TKF9DusGM0JsGeYRJbmI+HleiLvyk0573X2LMzNixKXoo
+         /pEMu1q4hFLEtzNzk94Acx226Rm+6R7VRpATEaYLAyXr+g2Y1XM05Er64DhDSBWf5shY
+         E46zWVDamyfsDDyQR6D5HfOGO0vvfCQM0j8crszz22XQfousnr0KSiDAz/CujQ+pABjR
+         N+5SXz7yRlJZTIxnfj1K6760km5UmI1KI7TwUGI8/Eac4/93FFPvDNwUY9/4SpT07ogV
+         36aw==
+X-Forwarded-Encrypted: i=1; AL+hErG+2IB4qCEepjtOClCArq/vILj3w392pnrx4aMkQFAAHg5DZMU/N1ljd4o/SgGl7srK3njJp9xTJKk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFuqZ5tsE/OcrsN5+t6lLt0hErg3XmSeB0aVd3Mk9/KvlWl+FPS
+	oxj7I0CBL5xlLeLNthgqVTiIr7PSMc+XF6+sQiVz7kNl2mPjk6GNWlfJ
+X-Gm-Gg: AZFdTZeE786aH7JS2z0+lSQBzRdWEmn36EI2elT+fpM1MtktzH8BXq7+cDFwoUTcvCa
+	yN5GGWfpY8qNwLwhSXcqFg/JlEwkxvcG7LAenV8cLOO4e5v4UZAke+hosl7UsAAtxnmt8RpBdpp
+	8FVpZUYa8T2rw/8GrqcomUFz84c8DJhbtz+pBwYd4s3a8doiazFfFt428woRDqR6/103vBHXCQ/
+	9G/pCLWNDa2c4wNoY4mgK7//WREgio3VIBNALQk+DdCmF4Rx04syqTsCd7HDprCPcS2oKVHM3Oy
+	V9+BF//ShH4h6D+jgwZbCBX7JhPfXEFosqRrRRRbTLYMnJHf6SY1jFcqpgCsx2ZuUZWMPuws3cM
+	/d6+664esnvEQkaQJ14ssL3pGibwYsLOdAw9rSaC48S7RI0RKw9le0VV4gCEF0NRCqLzRESf/WM
+	nHT83wwihn9UYCkPnM4jIKTzbBG7ocz032Y3PS1+OQ/rfD8I/0qgxA3dfj7vM9VaHxpVatuGrhJ
+	u4wtvnkHYj6kViFbmOFLyK1xVxYa7DbRiSn3HjY1To+3srYU5pIaO0AjhQQvnM1EC6gP2k+oOQk
+	5KGuct8GYUgfdZD/lwPuEoI9EWRRlmn4/o+tPxM7KddzzwrSOXmk9jKLsIbmWDlC69DPwiFRGTr
+	CYh6UzxqmpxehB1vAoBGQj/8+CFkz16KqJjpZM8eLBN/Gt8Ul+8rH9IY0SZ+3KILXunURafgHLh
+	OvHxNFjAVegaOzvn7ytL9E8LDeJxYtq6w=
+X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr8908694a91.60.1796619832180;
+        Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm20456871a91.10.2026.12.06.21.03.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:03:51 -0800 (PST)
+Message-ID: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+Date: Sun, 6 Dec 2026 21:03:46 -0800
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -64,47 +94,123 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxxMxHEBZrvRU6AA--.21589S3
-X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEOCGsUwn4IuAAAs1
-X-Coremail-Antispam: 1Uk129KBj9xXoW7Gr4UAw1Utw1rKFy8Ar47GFX_yoW3Jwc_C3
-	WxJa1xWr1kAF17C3y0vFs2vFyaqayfC3Wfu3ZFqwnFya4Dt3s8tryq9asFk3WfCrZ8uFnx
-	ua1xGryxur4xZosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUb2xYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
-	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2F4iUUUUU
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
+To: Qingfang Deng <qingfang.deng@linux.dev>,
+ Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "David S. Miller" <davem@davemloft.net>,
+ Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Ryota Sakamoto <sakamo.ryota@gmail.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ Paolo Pisati <p.pisati@gmail.com>, Kir Chou <note351@hotmail.com>,
+ Jan Kara <jack@suse.cz>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+ Catalin Iacob <iacobcatalin@gmail.com>,
+ Stephen Hemminger <stephen@networkplumber.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jes Sorensen <jes@trained-monkey.org>,
+ Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+ Carlos Bilbao <carlos.bilbao@kernel.org>,
+ David Christensen <drc@linux.ibm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Niklas Schnelle <schnelle@linux.ibm.com>, Mete Durlu <meted@linux.ibm.com>,
+ Halil Pasic <pasic@linux.ibm.com>, Sabrina Dubroca <sd@queasysnail.net>,
+ Julian Braha <julianbraha@gmail.com>, Breno Leitao <leitao@debian.org>,
+ Taegu Ha <hataegu0826@gmail.com>, Norbert Szetei <norbert@doyensec.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
+ sparclinux@vger.kernel.org, netdev@vger.kernel.org,
+ linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>,
+ Julius Bairaktaris <julius@bairaktaris.de>, Roman Smirnov
+ <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
+ Linux Verification Center <lvc-project@linuxtesting.org>
+References: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add myself as a maintainer for the Loongson SPI driver. I have been
-working on the Loongson SPI and SPI IO controller drivers and would
-like to help review and maintain them.
+On 10/27/26 23:33, Qingfang Deng wrote:
+> The BSD-Compress decoder assumes that accm is 32 bits, but declares it
+> as unsigned long. On 64-bit systems, consumed code bits survive the
+> left shift and corrupt the next code. An x86-64 PPP-over-PTY loopback
+> test reproduces a fatal bad-code error on the first compressed packet.
+> 
+> pppd normally requests Deflate in preference to BSD-Compress when both
+> methods can be negotiated. If BSD-Compress is selected and encounters
+> this fatal error, pppd disables compression and logs:
+> 
+>    Lost compression sync: disabling compression
+> 
+> The link remains up and traffic can continue uncompressed.
+> 
+> The core compression routine has remained unchanged since Linux 2.1.67
+> (1997), and the decompression routine since its introduction in Linux
+> 1.3.33 (1995). Later changes have updated module integration and
+> lifetime handling, kernel APIs, allocation hardening, metadata and code
+> organization, without correcting the decoder's accumulator width.
+> 
+> A related problem was reported in 2024, when review suggested using
+> unsigned int. The decoder still uses unsigned long. The PPP protocol
+> drivers and compressors are orphaned.
+> 
+> Retire the optional and unmaintained BSD-Compress codec and remove its
+> Kconfig and Kbuild entries and defconfig/selftest selections. Remove the
+> unused internal DO_BSD_COMPRESS definition. Preserve the UAPI protocol
+> definitions and generic compressor interface. Deflate and MPPE support
+> are unchanged.
+> 
+> With the optional BSD codec absent, PPPIOCSCOMPRESS returns -EINVAL.
+> pppd already probes kernel support and disables BSD-Compress negotiation
+> when the probe fails.
+> 
+> OpenAI Codex assisted with the commit message, cleanup, and PTY testing.
+> 
+> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Hi, Qingfang,
 
-Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for this cleanup. I wonder if this is a record for the longest 
+broken feature that went unnoticed by users...
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ce35bd7b05c2..cad33e3b8faf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15734,6 +15734,7 @@ F:	include/dt-bindings/clock/loongson,ls2k-clk.h
- 
- LOONGSON SPI DRIVER
- M:	Yinbo Zhu <zhuyinbo@loongson.cn>
-+M:	Binbin Zhou <zhoubinbin@loongson.cn>
- L:	linux-spi@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
--- 
-2.52.0
+There is a remaining reference to BSD-Compress in documentation:
+Documentation/networking/ppp_generic.rst:(Deflate or BSD-Compress 
+compression), as appropriate.  After this
 
+If you fix that (just replace it with "Deflate compression or MPPE 
+encryption"):
+Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+
+Ethan
