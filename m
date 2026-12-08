@@ -1,100 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796693466;
-	b=DQjzjlmsPpqq+UuW4qp91LCp4oqHgxRLVQSD4CNAEK9x5DXlcIVYLNxachUyTZv+8iw2
-	 4tqUESIeIGQEB60jSC15sjZqegE6SbadongwhURQdGjDGdb1ts/HoCGhHxsgl/qCxFskL
-	 R2UdXFCYDIxGMlEQTY5fTLsvfE9WCb2OxRjdVJK78NTiPdjE0junWkGkIlTNi0hQdvFTy
-	 1L8N0PceqGPN9AbT1G8YfsNnY+SEiP/Y6aMx2RodAnlbiBkZWUmgVx3UMwxeMQz6IhRVX
-	 UtWT+jvN5uaOVwb0+pXAzl5kTRzqy93EgpRHDixCo9FzgRrHeSzmjxz7U1UhV1Zdk8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693466;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796698191;
+	b=4gzMQNd4ppMuMJ/Z9WHTwWWSKJ5xvWq7KoTUHZcWEP456V7vLv3KtH1UVEWfljwrcheE
+	 b4uhdEiWXnuGFeD+m6l82amHgRRtbwQgM1aRuCgQR6lzX92UOd1qo6V42nS6x3P5n5QBI
+	 q+OXaxUoxmktElkdXjLhQbPGs3F14Xv97FLkiMSi8GZ2P2S29RNZKyPpnCQkoU0MVGOsZ
+	 bgBILAQqGWnKprQjXccBCPHJY7ki5qQJQszF6IUtOqXZ1iqhAC7nstDrtW6+botnrV3zC
+	 qBXdWDuuebNBU3IkJxEhUHr+jh17mkBycD0+NIC/xqxvhafmI/9z2DdC1eRQdP3nYJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QEEsECLoYpu2BRGssvAkCzhjZ5TZyIJnrrCZReHTRJc=;
-	b=bqTPoLSlg2dBp5ofuY7yvhRQn22i7MO2C4UGCg0SJkptpC97qHNQS8+qxURyAVQFRvjC
-	 W+rBIXrHLVxn+zI1W8ieLFI9ztkO+3ew5DTLhCaFsEnSNCkwfUSRJL4AV8Qggy9mzOk0L
-	 woLB4rWPeMRvi8qlcE83CxgLaXbrmrRudfErVBnIbYGDGtibi81sKt7IpP6KSnhOgTwW6
-	 6xiWBNlILSXpDcs576Mcsa8s1PIhXfnmpFsFhFJZt55Wa0ypD/i+F7YkwqIJkl1Gaozcj
-	 T+KwQdE9AJDTiM0ELtjC+ranxKU8nRRQru2wsev/W1mUaRp5ijsnBCqh3IGvZ9HwuPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+	b=uZH16clFX3WmdImCjV7GHzUbPLONzeQEcRdIxkUL/ZxBrKNwdESPaDasWddJm3Jnb+K8
+	 aKzxshPq7Mh/R4Wddd1sXIUGXDbY+airaag18oxQ4NPHdm29+mq45NZi2YxU1IYEGEke1
+	 EpCBpDQUxhQAlqnrZ3ouCx98NxaWy6sxtBk+Z7SdN3ypa8w21JyxadPdO/saBsL7s+h13
+	 9wbPPZOV7BWR0LyuCJ0+2X/crcJNG/+N3DugIqWfVwR0SG9EQfL+MU819Gx3gMrdmG0+q
+	 t00WC1hRx+6tcwWytk7xkRw+xbmdkOm2n+nsmJl2vQ0HGh/ZaFYIXw9eRp7sAWVoNRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJGhJwdQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaGpO9Qa;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FFA606A32D
-	for <loongarch@lists.linux.dev>; Tue,  8 Dec 2026 01:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FFA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888A9606A32D
+	for <loongarch@lists.linux.dev>; Tue,  8 Dec 2026 02:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 888A9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJGhJwdQ
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so4488117a12.0
-        for <loongarch@lists.linux.dev>; Mon, 07 Dec 2026 17:31:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796693465; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LiL6ATJmHEyP/onoy/ymX1wcJVRz6zWylyRqqJTCHSBREEToVBWw3NFakn2Ta0HTIR
-         AVnP/mqY5s3XAH+tmIxsVYdJ8ahO2ZGALnaRwNI3FjRXG+bMZKhR2PzdcI8ql7noYgYG
-         vj5cRS3PfI38PySo7Kcm24AHQeVlfw/KHvwJ6CNZNrCHUS3ItaxP3rhoCQW4pQOyjxZz
-         STsXEXsbF0gL2C6d5S/79tOFkOu7G6uU9r1a3olPjbMeStomhpO4ViPQ5i++C2eay0h7
-         xrIhQJHDiHMabBO2GMRNr9dEDkZFcgx5NZDXDeXK6Dvle2h5pua40jBk3/eyNaWb7bOO
-         HVww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QEEsECLoYpu2BRGssvAkCzhjZ5TZyIJnrrCZReHTRJc=;
-        fh=qxPiK5IN3mVvBI+7tmqpghf5et3vVh8WJ/8fsxJXIDU=;
-        b=F6v+QC5w/XUnXx5ep3wGUDJfoCDoXsf1HYN7fNbjxb3HB6mRDkje+VcJ4UA/BIS07v
-         C6jI3AnKP4YBeLfvZ5c8QN/b+/tj+eWiZ+rFg89qc8Qq9TIT3vdMXBqVOL4gkizzIUIT
-         3fVfRaZkbV9DBgfZeKrFg0nBwShWKoZ3u2jz0J68JkNP2tRQJsYbWGU1btpL9663RX5M
-         tBa4CLG/fG5MzqhJxSsN738vIuJtv9wDfQ0saPLE9mWdaOlpuebDJKBleI69+h8uSiZR
-         SV6MN8V9ykGVZMuISM/XW41oSh2oDC35gskqXedTV1XNA5sf+nW109397zcFis3mbK19
-         LVRA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaGpO9Qa
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b14c80b210so872600a91.0
+        for <loongarch@lists.linux.dev>; Mon, 07 Dec 2026 18:49:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796693465; x=1797298265; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QEEsECLoYpu2BRGssvAkCzhjZ5TZyIJnrrCZReHTRJc=;
-        b=BJGhJwdQKOlUL3dJ95vNRime71yAaSUmCPwpGqyW5aQbJfO7wshaZ13d9EAxuRYEc8
-         QN4eKIJ0BuuCDqlCBwsC78np1XqQ35e9AbasCvC8rty0cbj7VaG6syFUTMl+hhZcQe/t
-         Xsha0l2k3Rn19ENfUmZno7uZKYgTjJmVhogGn/yeiZzTsjWuVxIqf8Uu4fzGErXifwPM
-         nEtzWzBjuk7UIbAaEhMh6nMbABFC2MaljHDeiXcLLPjWsqLF9FwcnWgcO3kGSkaK+sK2
-         KXvVj1vIf02Eaqo7lHjAjoMy7JFh0JO0VOLAj/F5WpROeaE5ecJJDj6wZWi6aEfAZTPH
-         dJYw==
+        d=gmail.com; s=20260707; t=1796698190; x=1797302990; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=EaGpO9QaHM205yH6LywdmV3SFm0UHoObF2oxAeacO46u1PQLDx7upcrfzL5TiD6aLE
+         C686uNJIBrn7kojcr7TcQXH0+45AWuFKE9Gueuij2BVbpP894w5nZY5ZZiba2nC7oxTN
+         GM4IGOZiN3/gomIiGjHevW3JLqCi9SwydGPwoCezNDF0GO2FagdlbIFlWza1g8su7eVX
+         AHsCyg3WjLmMbiOgBQq6BU4rZsRGAe7Yc/imN8zqGTdybuO9ABHUlWgY7rD6RRd0HzkF
+         w/dVO+5quahEYakOIjf0bUAM6WnolDoMg9jsZTfTN9HQWBtNCPwCtYyKqLjx4vFdV6bJ
+         aMmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796693465; x=1797298265;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QEEsECLoYpu2BRGssvAkCzhjZ5TZyIJnrrCZReHTRJc=;
-        b=cnK/azk1p2qrUiG3/MMR1ikOOb5cxR1D4Cl4d7aCZ8K0KBw6h0UZMwR4xOnKWY4yv4
-         MqZoKS+rkXDjE4RsrtkNPLecERaCEEX8EGx052aPOSiFOUeBc7wdiwBYp52WIEKybY+x
-         sCTMwIq1K9uQP93WHNbz6EFqd6Dx/JO8GCnoOZf516TZhSPnGQD+5xhSwvQCDCCkGkE9
-         wAN79h0tjlieVPZAztsh4cZQsqbJiLnsnP5vlXTXD2EzQvAJ6SIM5R083klD8iOGHPr6
-         383CxbguHRxcnF/H47JZnjKkVF5jKTmvRzeU+A7/hyLZcIAzhE5aQYGj9YXq4QvBc+EZ
-         5/Tg==
-X-Forwarded-Encrypted: i=1; AL+hErH3TRqUAa+TXNMfk2/FXAGxry/060tn3zl29+sKDh1Lb7Xg5x43Xc5dUWXrCi8tcVBVMY6kTWcbqAY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEZV1i9Evq1jTYw6jznjW57iall1BudNuQ50awnLIipV0q87P1K
-	wQjny14OqnEkKkKrxc/xQagghUd205djkMWeMQx/xXrB/5JT1Lky/V7+MpHWC6TiEqv0nLh4d8E
-	1RxbFPh1yJTfsceUfxqG8YDW4xmG/aOc=
-X-Gm-Gg: AZFdTZf7ECKKDjQykIaXYL9QoQeqN3a89XaxTpzn2/pAqddnwsPJK5Yb5H5KjYRximG
-	nrQUOfDj/O5OV1Zv5KYK3B5zth4zhBsyoKxtJAzrsXrcnTrbNWflrZjD6cWMB6jm0434Eet6Jtz
-	GDnr/mNI5GEbZDnQSlqXaPBRbM0JgpHOiZ6uvti6wzkfm3Xrdo9FLzHL6pd09NJNQN6MFENVehM
-	EwYANIx4fbis8T4C+YRKgIGd1KHZx+aGmQ0sVn2covvmtJ2YYjW3j4tLleo5EhVjVD17PCcszhX
-	q2poBlvx2S902Ok/BLmFXVY+U9Wc2HaOOC9iJ2ceXqLinZ8/glwHgjEt4w4mG5SLVoHYrkX6klZ
-	VXb4Y6mJV7KUowrpMRRWYPz2geYHrWOvDVFpGJcrCgeR+MbCvhysB5b6XOA==
-X-Received: by 2002:a05:6402:1f82:b0:6bc:a422:faa5 with SMTP id
- 4fb4d7f45d1cf-6bcc125d87bmr7124168a12.42.1796693464457; Mon, 07 Dec 2026
- 17:31:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796698190; x=1797302990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=T4d/1cq1b1kMvvvSvIGoWsMKuB0xeTlL2V3hl6JmvFZTHKHADfCk+QlmoeRtziRcRT
+         l1JLQuSVayoSFVoJrBh4OZciOUiDeqLtSoebjE9lSKNyC9F7VE7ldVVlcMmsrBSMpGPB
+         9vGY7sR0DmEdM/UJmStKycERg2D1j9e0rGC4vON3v1LvCOCkIEHFFZ0waQJ+desXRZq9
+         0oq8a8qZN5/+v8u+Xgh+JquyirE68sGx9ajtH7L4sGDfmWhxNOEXHruYZPM3R7munuV2
+         uxPRXkhmX4fpLGSnKMb1Mga17oOfv5+pBGZBHNI6Ewh8IwHaXQVKqP29zYscFnHZZVZi
+         LBzg==
+X-Forwarded-Encrypted: i=1; AL+hErFLWyy7bR85lFomErJ4YjgnOH6ReXwwKjNO2rVLEDYjq0jxQmb8VQ+v+SXvDMWEGe0MQ1RY53U/evI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFl+53nJwkrKdjLUIKEmgMV6tI3QZkaT+skBodYiHj3piUsqRIE
+	vPkz86UJKheRfTRh7s+/LNRAFlkaF59Luxi5gbcCEHQVynEFQxVkiGxX
+X-Gm-Gg: AZFdTZeYV23qJbu3QWrWh0C/7ntv+LgurPX11s3N3GFpFiU7FjQ7IL/oIWQt6J7q2tH
+	ciJz9nAUI0y5wX8EdpJUvVUeAVv0/yTC/mVQWghk7UKrJTIs45P8tFjiHDIXiqSZ8JLWbO+sa/Z
+	VMLTWP7HkQn0Q8WtZiPvRXz/A7NtdFFRg/y7D5M2P8TReNlrMMOOTATMPmXGInabvfSOYosOePx
+	7fS4tPxnTl7JEUod3k7Mffba+hjqMkZYUjGzc/U7jZ8ZyZhRiHAdHmdoei/XzDAtpcV52HgoNsU
+	1dTw0OgmQ0A6YGsWEqXPJCwmUUvpXcV3APbI+ELmoEonufGe3nDXs9txJ+I4nH4TPWGf7xOtiP9
+	wWLc1hY7Nzyp3C7bmPN1cJT48IEogL/ITbUNz+ifKjcIzy7VUVHDmp+mL9YhEReHodNBi43h+a2
+	95mlU3ItXQ/PJQF4oJFCac5XaBb1FtzsqMqk3NBkV6irAN17GwHjO4PwbfMI/Sg2L79duSqYIVY
+	KOwKodI1k6UqSBttgt5+0b6CmBd636XGsF00dYtoSffzKFcUk9yW81zb5K7qUUSrNCnMhRHPGmU
+	nBkc38B2p/GkCV4TzCHI20j9viu9q9NF2kyN7Zk5pQw=
+X-Received: by 2002:a17:90b:1b0a:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b5e066f000mr10356825a91.61.1796698189546;
+        Mon, 07 Dec 2026 18:49:49 -0800 (PST)
+Received: from intel.company.local ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.49.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 18:49:48 -0800 (PST)
+From: Wandun Chen <chenwandun1@gmail.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	robh@kernel.org,
+	baoquan.he@linux.dev,
+	rppt@kernel.org,
+	m.szyprowski@samsung.com
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	chenhuacai@kernel.org,
+	kernel@xen0n.name,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	saravanak@kernel.org,
+	akpm@linux-foundation.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	ruirui.yang@linux.dev,
+	robin.murphy@arm.com,
+	ruanjinjie@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev
+Subject: [PATCH v11 0/8] kdump: reduce vmcore size and capture time
+Date: Tue,  8 Dec 2026 10:49:24 +0800
+Message-ID: <20261208024932.2843062-1-chenwandun1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -104,96 +125,113 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796005812.git.zhoubinbin@loongson.cn> <179640966005.164407.8143107641004101651.b4-ty@b4>
-In-Reply-To: <179640966005.164407.8143107641004101651.b4-ty@b4>
-From: Binbin Zhou <zhoubb.aaron@gmail.com>
-Date: Tue, 8 Dec 2026 09:30:50 +0800
-X-Gm-Features: Aa3M54qw0zlXAHjfE6HNH9x6R5q5rEFO-Vy0vMwouQD2BNkC4pPLUBayAjgO8Js
-Message-ID: <CAMpQs4+=KyA6ZW_hbWvYfYb9PZaeApZLQAPMZHuXEYMDZWKjAA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/5] spi: loongson: SPI-IO driver for Loongson-2K0300
-To: Mark Brown <broonie@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yinbo Zhu <zhuyinbo@loongson.cn>, 
-	Huacai Chen <chenhuacai@kernel.org>, Binbin Zhou <zhoubinbin@loongson.cn>, 
-	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-spi@vger.kernel.org, Bingxiong Li <libingxiong@loongson.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Mark:
+From: Wandun Chen <chenwandun@lixiang.com>
 
-On Mon, Dec 7, 2026 at 8:56=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> On Mon, 30 Nov 2026 10:32:59 +0800, Binbin Zhou wrote:
-> > spi: loongson: SPI-IO driver for Loongson-2K0300
-> >
-> > Hi all:
-> >
-> > This series adds a new SPI controller driver for the Loongson-2K0300
-> > SPI-IO blocks (SPI2 / SPI3). On the Loongson-2K0300 these blocks reside
-> > in the chip IO address space (0x1610,c000 =E2=80=93 0x1610,ffff) and on=
-ly
-> > support IO-space access; a separate QSPI controller handles the main
-> > SPI pins on the same SoC, so this driver uses the dedicated
-> > compatible "loongson,ls2k0300-spi-io".
-> >
-> > [...]
->
-> Applied to
->
->    https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.=
-5
->
-> Thanks!
->
-> [1/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi=
- compatible
->       https://git.kernel.org/broonie/spi/c/95d4f0e78e12
-> [2/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi=
--io compatible
->       https://git.kernel.org/broonie/spi/c/ee9f90f47cd2
-> [3/5] spi: loongson: Add spi-io interrupt-driven driver
->       https://git.kernel.org/broonie/spi/c/5f826b02881d
-> [4/5] spi: loongson: Add DMA support to SPI-IO driver
->       https://git.kernel.org/broonie/spi/c/0ec25ae95f09
-> [5/5] MAINTAINERS: Add myself as Loongson SPI maintainer
->       https://git.kernel.org/broonie/spi/c/5745abe3ffe0
->
-> All being well this means that it will be integrated into the linux-next
-> tree (usually sometime in the next 24 hours) and sent to Linus during
-> the next merge window (or sooner if it is a bug fix), however if
-> problems are discovered then the patch may be dropped or reverted.
->
-> You may get further e-mails resulting from automated or manual testing
-> and review of the tree, please engage with people reporting problems and
-> send followup patches addressing any issues that are reported if needed.
->
-> If any updates are required or you are submitting further changes they
-> should be sent as incremental updates against current git, existing
-> patches will not be replaced.
+On SoCs that carve out large firmware-owned reserved memory (GPU,
+camera ISP, ...), kdump currently dumps those carveouts as part of
+system RAM even though their contents are firmware state that is not
+useful for kernel crash analysis.
 
-Thank you very much for your acceptance of the patchset.
+ACPI systems already filter reserved memory out of the vmcore through
+their existing path: firmware reports those carveouts as unusable in
+the EFI memory map, they get MEMBLOCK_NOMAP set in memblock.memory
+(is_usable_memory(), efi-init.c), and the ELF header builder has
+always skipped nomap regions; only DT-based systems currently fail
+to filter these regions, which is what this series addresses.
 
-However, this is my V2 from last week; I updated it to V3[1]
-yesterday. I believe some of the changes in it are necessary, such as
-directly using `ctrl->dma_tx`/`ctrl->dma_rx` and `xfer->tx_sg_mapped`
-/
-  `xfer->rx_sg_mapped`, and removing the duplicate definitions in `priv`.
+This series introduces a MEMBLOCK_NODUMP flag (suggested by Rob) in
+memblock to filter reserved memory on DT-based architectures. A new
+flag is needed because MEMBLOCK_NOMAP can only express regions without
+a linear mapping, while MEMBLOCK_NODUMP can filter regions that are
+linearly mapped. Reserved regions are marked MEMBLOCK_NODUMP by default
+so kdump omits them; reusable CMA regions are different because their
+pages are handed back to the buddy allocator and may carry crash-relevant
+data.
 
-Should I submit a new fixed patch based on this, or would you like to
-review the V3 patchset again?
+Since the reserved memory regions are filtered out, the vmcore is
+smaller in size and faster to produce.
 
-[1]: https://lore.kernel.org/all/cover.1796607746.git.zhoubinbin@loongson.c=
-n/
->
-> Please add any relevant lists and maintainers to the CCs when replying
-> to this mail.
->
-> Thanks,
-> Mark
->
+The series is based on linux-next and is organized as follows:
 
---=20
-Thanks.
-Binbin
+Patches 1-3: Preparation and bugfixes: switch riscv crash_mem to
+             memblock, fold the duplicated per-arch memblock walks
+             into the weak defaults, and serialize crash header
+             preparation against memory hotplug.
+Patches 4-7: NODUMP infrastructure: switch crash_core to
+             for_each_mem_region(), introduce the MEMBLOCK_NODUMP
+             flag, add a dumpable flag to struct reserved_mem, and
+             mark /reserved-memory entries with MEMBLOCK_NODUMP.
+Patch 8:     Skip MEMBLOCK_NODUMP regions when building the vmcore
+             ELF header.
+
+v10 -> v11:
+1. Patch 7: reworked per Sashiko review feedback [1], the marking now
+   runs from an early_initcall instead of unflatten_device_tree(), so
+   the boot-time memblock walkers (KASAN, pKVM on arm64, iomem resource
+   registration) no longer observe the NODUMP splits, The Reviewed-by
+   and Acked-by from earlier versions are dropped accordingly.
+
+2. Patches 2, 3: minor fixes per review feedback (commit message
+   wording, header file ordering).
+
+3. Rebase on the latest linux-next and collect Reviewed-by tag.
+
+[1] https://sashiko.dev/#/message/sashiko-outbox-238578@kernel.org
+
+
+v9 --> v10:
+1. Rebased on the latest linux-next, which includes the
+   reserved-memory rework.
+2. Patch 7: fix two issues found by Sashiko [2], by skipping
+   the NODUMP marking entirely when early reservation fail
+   and clamping the marked range to page boundaries.
+   The changes only tighten the conditions for marking NODUMP
+   and the overall logic is unchanged, so the Acked-by and
+   Reviewed-by tags are kept -- Marek, Rob, please let me know
+   if you disagree and I will drop them.
+3. The remaining x86-specific race in patch 3 found by Sashiko [3]
+   (Xen balloon inserting a System RAM resource outside
+   device_hotplug_lock) is pre-existing, and fixing it depends on
+   resolving other pre-existing issues first, so it will be sent
+   separately.
+
+[2] https://sashiko.dev/#/message/sashiko-outbox-181183@kernel.org
+[3] https://sashiko.dev/#/message/sashiko-outbox-181179@kernel.org
+
+v8: https://lore.kernel.org/lkml/20261016061549.4181390-1-chenwandun1@gmail.com/
+v7: https://lore.kernel.org/lkml/20260922084256.1515554-1-chenwandun1@gmail.com/
+v6: https://lore.kernel.org/lkml/20260902073116.802752-1-chenwandun1@gmail.com/
+v5: https://lore.kernel.org/lkml/20260806093519.2907771-1-chenwandun1@gmail.com/
+v4: https://lore.kernel.org/lkml/20260630074715.4126796-1-chenwandun1@gmail.com/
+
+Wandun Chen (8):
+  riscv: build crash_mem ranges from memblock instead of resource tree
+  crash_core: fold duplicated memblock arch hooks into the weak default
+  crash_core: serialize crash header preparation against hotplug
+  crash_core: replace for_each_mem_range() with for_each_mem_region()
+  memblock: introduce MEMBLOCK_NODUMP flag
+  of: reserved_mem: add dumpable flag to opt-in vmcore
+  of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+  crash_core: skip MEMBLOCK_NODUMP regions when building vmcore ELF
+    header
+
+ arch/arm64/kernel/machine_kexec_file.c     | 29 ------------
+ arch/loongarch/kernel/machine_kexec_file.c | 27 -----------
+ arch/riscv/Kconfig                         |  2 +-
+ arch/riscv/kernel/crash.c                  |  2 +-
+ arch/riscv/kernel/machine_kexec_file.c     | 33 --------------
+ arch/x86/kernel/crash.c                    |  2 +-
+ drivers/of/of_reserved_mem.c               | 29 ++++++++++++
+ include/linux/crash_core.h                 |  2 +
+ include/linux/memblock.h                   |  9 ++++
+ include/linux/of_reserved_mem.h            |  1 +
+ kernel/crash_core.c                        | 53 +++++++++++++++++++++-
+ kernel/dma/contiguous.c                    |  1 +
+ mm/memblock.c                              | 16 +++++++
+ 13 files changed, 112 insertions(+), 94 deletions(-)
+
+-- 
+2.43.0
+
