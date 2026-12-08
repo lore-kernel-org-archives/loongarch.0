@@ -1,147 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701577;
-	b=wnbg+YCpw2kzKgrcuTFNQxtPLfaKD2KLMkKOWV9rYLN7MxX3nUiWTkwnnUl/d+pOOQ7i
-	 JqIG8kIG7nJ7g79+bHyG0qg2RhrUGCHkHbUlxeAakCS5+SPUHH9tdy34L/3N9LisxjkL0
-	 nzDrt8aCjcWIqXz3fZygnFWME74SFNRLiUfIn+JcjEdgiQkvToqtESM/+DMYMX8Q8nrex
-	 C44Egkt/u/dey0KApvxWNzWoRnQrn1ZvdT6QUljjtpD5MQsIdjUnMswb7YCQwcpvG7Fpg
-	 FvuFzXauDgWdkW1QoqBCg56REtUynj1+eL8gLPqjijVF5E5fJfi6OgA8Hb+gVMQNNYw==
+	t=1796704229;
+	b=U8zSD7Q9hkHN1dPgrJnBIJlQsMLRSBdPefwdab5Dd7kIxXkFkd5OYO8KLkVJkNwAkU52
+	 GptWRMbOBq/NgfzaxXE+WB2RgarsGooh1phhx/kY2rgFYtZkPeJ4vjfwP9wcI1+0JIC9O
+	 Mu51b/gMdYJWVmtGfwHvCMs5inzhf7IOcj6Qmi0V8aUGT/Rekv7dBsabfYWHZdwCxCbb7
+	 fMuZtSnBW6xqn3N7Kwo9A54eeiipHMzbLBPaVXch77m/wTWTex1WXVOyaYFBVl5OGZpsw
+	 8Y5MEGaYUkFteCnN9/4/Udcom63UndfUePV6IIq8PvKfHay0BwzhHk+10Y0vObn9otw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-	b=ePf/Vjd+MTVH9mf2Uvc4TIn0iSAa/G3WvSmFqpOUB4dKPPOM762qHdV/xtHkoedF4LFR
-	 sX6tug1tAI5ySzBozJOCrCocDGtMzZexfm/eqWrwq0D7D+5xYnSNs4YetVXfjvuQ1vDAP
-	 pr/6/GVXx6t0kyd9pT4zLuBvzWii1n6hOcx3zgc5sUUo9HIio7SDli/+KM9fu6A8NJ2fR
-	 /UlOHCAdjCZ4UGEsWlyNWh4dtsO6lJnN3Qltioilhg+jxjqZDYxb0M6pseVgB0jpCX0iY
-	 r5BcBcdSOR+r5SApznTqAl1ydSkT9Mw/NqHTq0/tALFnmpXy9n3WdDbFcMKQnobAqYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704229;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=qPr8fct5H0UnThJkE1zKsxAtHVJ9GY2CLUIqGcHE1Dc=;
+	b=EtMSXn/H7MqrAaWbjhjJGNSlsIxs9YSStZuRJ+Y3GKHH75Qlhht+RNd3aF/hCjpmUwrM
+	 dI6p41Zq5EdXResqVjuNH/AAxasc33ObvVpqgYWXKJIajS4VHz2iSNR5RYCy/OQq6RWfX
+	 MF2xcGXxyGIBOFid4/gIY8OjmKutjhbHlY3xWyFNTU0khbBVOB1siexxh9xSoHDlppiyI
+	 djR1yD6ugpq/f8eVvsMpYMR/inPMl/3ZVvqhXy2Rix90HyJkxKZzkhh+sfFJ8uqburK5T
+	 ZMVsHhWbUySHDJoo0ZmfRwMD13t9H23RaZyx3hbpnj0LRXAlFSs1JPtv86nDzdPMmWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZD6lkZBM;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19605606A339
-	for <loongarch@lists.linux.dev>; Tue,  8 Dec 2026 03:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19605606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZD6lkZBM
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2338599f8f.3
-        for <loongarch@lists.linux.dev>; Mon, 07 Dec 2026 19:46:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796701575; x=1797306375; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=ZD6lkZBMHDjJN2GMnYKz/V1dVZEI1yH4e0hUqxyla9VRuwmTqG5ZcgxkHDH3YylCND
-         HI0JxMVz4uwPJEGU94Ih71avpY1WJdi0M6JCmy7QThPBJZeLGGRjNkDSb5WMW7qr1jzq
-         P8fZdoahMV1sC+ajhtD43vwx9Pk7/YdOWe+BE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701575; x=1797306375;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=q4L28P6j2i3DRvsM1nApnnE8SFjhmQpSEPDN+wTiY19/0lDsYfpWb4eEZp/7DkMhAG
-         Nm1mLL1XoJaP3zZT0ThKUt0ydqsR35o5K7C1UF7TaERY8EsXAygeO4aKYi/Gk3xI92ka
-         sQ7VREP0l696yqf/AKj0FMOrgR/CliHqiWT4H3dTElUVUKmxXZp6EoXQfbcvCW9yXTzh
-         KgwY1Z2IW/NTSzwqNdGbYkP69G+aNoH0p7UE4DhEzB1qwsLOwHfyoFtZrv27GB//4p5l
-         FTKV9fD1E+aAvWaDckP3DGpba9dTCW09o5sm1zvnqjIuw5e6aQMWLXpcPWs1YFx9Jcu5
-         kUKA==
-X-Forwarded-Encrypted: i=1; AL+hErECnQqdR+JhzUP5kXecS89oNuWHdSm/CdKePR0QgE5hYySjiHZl3nn/if5g6CVjS529boT458b/a1Q=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH73FaslJOt3a+qU09x2MBJsg7quJ3wfSE0mKYkSqS4xbHB6is3
-	LngGYFkx7tme13Te9UvCRWKqli7Ntd8WOzANruCVTTPDv0CqOy5/VqwhtnzcF04ROSA=
-X-Gm-Gg: AZFdTZc86PtiCBlfzU0G3fChHez7seoWNkDWIEYh0ciwLkILrHt3BkdRWczySoDX3HK
-	CgSzawrLTzxRZbTHACMkVtWDEqlQpxQLr32dZCVazw/8EJ39t8ADDZ7Lps4n+T5weF3hVAFyQ6j
-	rYpTgkrerJhQekfJftGHy/wV+wQudofrdgcbT2ixoLFKVsk771tXeBs+Gymjc4LrLi17zUNJaP4
-	24+TzIqsCWMwxkm6IGMECN5KhLazAhMA9xoJz3TGIXzBeMPgmgK2AH5VoNR1eq9efi+vWaQjZs+
-	5fn0CxO26Pc8FBplOCsIZ3UlntOiKknT6vjcwXgG7w07qZISkBCZgZHYi/E9Beza7KQSWGsQgwm
-	SkXe2DDJfhLoQt+eSAdyPqA/Viv5LIlh1KSs5JWJutSjjnOOLjw39YWbyu4S73V79MI7fE4j9DH
-	M/vrh3DMGmZjS7dwM8ECftUtSpHdXMlOGZxEzLJggXnl+oPJ8fO3MlHohtRqu+8N+FJNSvZJuLc
-	lTFifYiIIqfvymcCEfBW9ABsBeWm0hkvb6A4/LxQe4lzy2xYWMaTkHc1g+y2ZhsZb9XWPFSZ5CD
-	+vda1geDlrT/aYnmIBzGLJZ5CrddqmdBZTzgwvlZ3J2w/sq26PWjt5ZzYh++XkpMqM2aN/+02mQ
-	JWeGQC/XhGpWR5YOp0jQiMMdUVyIT/BnWG6B0qwtdlnVIBoUg4k0g80Lu1P1jzgaUYItrpkxReL
-	9Lg+Avpf5hQPS2P2bY2tYkvimT2KERyJGcRGLg+Bz7c2EiDGeri46SmS7G3Ewh
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr24127695f8f.9.1796701575279;
-        Mon, 07 Dec 2026 19:46:15 -0800 (PST)
-Received: from [172.18.0.2] ([37.120.207.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm4900297f8f.37.2026.12.07.19.46.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:13 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:46:02 -0800
-Message-ID: <fc20abc860f63154161465bcb7b0185ec90e1f59.1796692823.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796692823.git.chris@chrisdown.name>
-References: <cover.1796692823.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-To: Andrew Morton <akpm@linux-foundation.org>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>,
-    David Hildenbrand <david@kernel.org>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Jann Horn <jannh@google.com>,
-    Pedro Falcato <pfalcato@suse.de>,
-    Mike Rapoport <rppt@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Michal Hocko <mhocko@suse.com>,
-    Kees Cook <kees@kernel.org>,
-    Andrey Vagin <avagin@gmail.com>,
-    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-    Shuah Khan <shuah@kernel.org>,
-    Oleg Nesterov <oleg@redhat.com>,
-    Masami Hiramatsu <mhiramat@kernel.org>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Jiri Olsa <jolsa@kernel.org>,
-    Thomas Gleixner <tglx@kernel.org>,
-    Ingo Molnar <mingo@redhat.com>,
-    Borislav Petkov <bp@alien8.de>,
-    Dave Hansen <dave.hansen@linux.intel.com>,
-    "H. Peter Anvin" <hpa@zytor.com>,
-    Andy Lutomirski <luto@kernel.org>,
-    Catalin Marinas <catalin.marinas@arm.com>,
-    Will Deacon <will@kernel.org>,
-    Mark Rutland <mark.rutland@arm.com>,
-    Huacai Chen <chenhuacai@kernel.org>,
-    WANG Xuerui <kernel@xen0n.name>,
-    Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>,
-    Alexandre Ghiti <alex@ghiti.fr>,
-    Heiko Carstens <hca@linux.ibm.com>,
-    Vasily Gorbik <gor@linux.ibm.com>,
-    Alexander Gordeev <agordeev@linux.ibm.com>,
-    Christian Borntraeger <borntraeger@linux.ibm.com>,
-    Sven Schnelle <svens@linux.ibm.com>,
-    Vincenzo Frascino <vincenzo.frascino@arm.com>,
-    Paul Moore <paul@paul-moore.com>,
-    James Morris <jmorris@namei.org>,
-    "Serge E. Hallyn" <serge@hallyn.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-mm@kvack.org,
-    linux-hardening@vger.kernel.org,
-    linux-kselftest@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-security-module@vger.kernel.org,
-    linux-trace-kernel@vger.kernel.org,
-    x86@kernel.org,
-    linux-arm-kernel@lists.infradead.org,
-    loongarch@lists.linux.dev,
-    linux-riscv@lists.infradead.org,
-    linux-s390@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B80AB606A32D
+	for <loongarch@lists.linux.dev>; Tue,  8 Dec 2026 04:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B80AB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxX9PghxdrA6QmAA--.41896S3;
+	Tue, 08 Dec 2026 12:30:24 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJBx5czfhxdrgHA6AA--.22166S2;
+	Tue, 08 Dec 2026 12:30:23 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] LoongArch: Only send SIGTRAP signal for ptrace in do_watch()
+Date: Tue,  8 Dec 2026 12:30:21 +0800
+Message-ID: <20261208043021.19809-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -151,175 +51,181 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJBx5czfhxdrgHA6AA--.22166S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWFyDtw1UCFW7Kr4rGr47ZFc_yoW7Jw4DpF
+	ZrZFn7KrWDGr1Du3Wakw1DZa13Ar9Y9w47WaySy34Fvr4qgrWFqFn2ywnIqFW5K3s5Xa4I
+	qr1FqF1S9F45J3XCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
+	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUUUUU==
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
+This partially reverts commit f087903018e3 ("LoongArch: Only send
+SIGTRAP signal if necessary in do_watch()"), the actual change is
+to simplify the logic:
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+        if (current->ptrace)
+                force_sig(SIGTRAP);
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
+In the previous commit, the main aim was to avoid forcing a SIGTRAP
+signal when attr.sigtrap is 0 so that standard perf tests could run
+properly. However, it mistakenly assumed perf_bp_event() would not
+send a signal when attr.sigtrap is 1, which led to adding redundant
+checks in breakpoint_handler() and watchpoint_handler().
 
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
+Given that the generic perf subsystem already handles attr.sigtrap
+via perf_bp_event() and send_sig_perf(), the extra SIGTRAP signal
+in do_watch() breaks perf_event semantics by delivering unexpected
+si_code SI_KERNEL instead of TRAP_PERF, causing the BPF selftest
+"perf_skip" to fail.
 
-Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-default and already documents that it breaks CRIU, so let's drop the
-dependency. For the same reason, the documentation no longer needs to
-say that it can't be enabled universally.
+Only preserve the necessary current->ptrace check and remove the
+redundant attr.sigtrap handling.
 
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html # [0]
-Reviewed-by: Jeff Xu <jeffxu@google.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Before:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
+  ...
+  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
+
+After:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
+
+Cc: stable@vger.kernel.org
+Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  9 +++++----
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- security/Kconfig                                | 12 ++++++++----
- 5 files changed, 36 insertions(+), 9 deletions(-)
+v2: Update commit message to clarify the partial revert
+    and history of commit f087903018e3, no code changes.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..3d01876de9d9 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
+ arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
+ arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
+ arch/loongarch/kernel/traps.c              |  8 +++-----
+ 3 files changed, 7 insertions(+), 23 deletions(-)
+
+diff --git a/arch/loongarch/include/asm/hw_breakpoint.h b/arch/loongarch/include/asm/hw_breakpoint.h
+index f4478936787d..c8a9aa264080 100644
+--- a/arch/loongarch/include/asm/hw_breakpoint.h
++++ b/arch/loongarch/include/asm/hw_breakpoint.h
+@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint(struct perf_event *bp);
+ extern int hw_breakpoint_slots(int type);
+ extern void hw_breakpoint_pmu_read(struct perf_event *bp);
  
- 	nomodule	Disable module load
+-bool breakpoint_handler(struct pt_regs *regs);
+-bool watchpoint_handler(struct pt_regs *regs);
++void breakpoint_handler(struct pt_regs *regs);
++void watchpoint_handler(struct pt_regs *regs);
  
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
-+
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index 060c9829306b..0efdc5469085 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -143,12 +143,13 @@ Use cases
- 
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
- 
-   WARNING: This feature breaks programs which rely on relocating
--  or unmapping system mappings. Known broken software at the time
--  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--  this config can't be enabled universally.
-+  or unmapping system mappings. Software known to break with it
-+  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+  and rr.
- 
- When not to use mseal
- =====================
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
+ #ifdef CONFIG_HAVE_HW_BREAKPOINT
+ extern void ptrace_hw_copy_thread(struct task_struct *task);
+diff --git a/arch/loongarch/kernel/hw_breakpoint.c b/arch/loongarch/kernel/hw_breakpoint.c
+index df149ff06dd5..ad677c985a38 100644
+--- a/arch/loongarch/kernel/hw_breakpoint.c
++++ b/arch/loongarch/kernel/hw_breakpoint.c
+@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
+ /*
+  * Debug exception handlers.
   */
- 
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
- 
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
-+
-+static int __init early_no_mseal_sys_mappings(char *buf)
-+{
-+	mseal_system_mappings_disabled = true;
-+	return 0;
-+}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
-+#endif
-+
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
+-bool breakpoint_handler(struct pt_regs *regs)
++void breakpoint_handler(struct pt_regs *regs)
  {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index f519d13e119b..82245fbdf250 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *bp, **slots;
+ 
+ 	slots = this_cpu_ptr(bp_on_reg);
+@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *regs)
+ 			bp = slots[i];
+ 			if (bp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(bp, regs);
+-			if (bp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
+-
+-	return need_sigtrap;
  }
+ NOKPROBE_SYMBOL(breakpoint_handler);
+ 
+-bool watchpoint_handler(struct pt_regs *regs)
++void watchpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *wp, **slots;
+ 
+ 	slots = this_cpu_ptr(wp_on_reg);
+@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *regs)
+ 			wp = slots[i];
+ 			if (wp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(wp, regs);
+-			if (wp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(watchpoint_handler);
+ 
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 790db6c1926e..bef02ca90429 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -821,8 +821,6 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ #ifndef CONFIG_HAVE_HW_BREAKPOINT
+ 	pr_warn("Hardware watch point handler not implemented!\n");
+ #else
+-	bool need_sigtrap = !!current->ptrace;
+-
+ 	if (kgdb_breakpoint_handler(regs))
+ 		goto out;
+ 
+@@ -859,11 +857,11 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ 			}
+ 		}
+ 	} else {
+-		need_sigtrap |= breakpoint_handler(regs);
+-		need_sigtrap |= watchpoint_handler(regs);
++		breakpoint_handler(regs);
++		watchpoint_handler(regs);
+ 	}
+ 
+-	if (need_sigtrap)
++	if (current->ptrace)
+ 		force_sig(SIGTRAP);
+ out:
  #endif
- 
-+extern bool mseal_system_mappings_disabled;
-+
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
- }
- 
- #if defined(CONFIG_STACK_GROWSUP)
-diff --git a/security/Kconfig b/security/Kconfig
-index a773985726a3..3af1b94665fb 100644
---- a/security/Kconfig
-+++ b/security/Kconfig
-@@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
- 	bool "mseal system mappings"
- 	depends on 64BIT
- 	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
--	depends on !CHECKPOINT_RESTORE
- 	help
- 	  Apply mseal on system mappings.
- 	  The system mappings includes vdso, vvar, vvar_vclock,
-@@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  No specific hardware features from the CPU are needed.
- 
- 	  WARNING: This feature breaks programs which rely on relocating
--	  or unmapping system mappings. Known broken software at the time
--	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--	  this config can't be enabled universally.
-+	  or unmapping system mappings. Software known to break with it
-+	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+	  and rr.
-+
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
- 
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
-+
- config SECURITY
- 	bool "Enable different security models"
- 	depends on SYSFS
 -- 
-2.56.1
+2.42.0
 
