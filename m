@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712049;
-	b=TSJmkCbWGnXHdssjxfA5x2JzRUDn0kTRHvFQf9oVbz++T6P+sjS6PkWWIqgBI1aE8X/5
-	 rTTMuq5N5yA6/zHJa42fpc04AFLyu4nPC3+29iPBtcFtS4cGmWeTfj2DJ1jEwHSPfIHin
-	 upkFCWC5N0K37/nBhWf4mQMPQUIBJlfaj3tk/K0eeEH0F3AQcTICNWJFAzhGTNXjo8HU9
-	 xHPbeO7gU7/+zx0QM53oL0ZgezMC8x4EvFGx9xHBlca+udtGmAVPPJaSxSgdDFgE98BcB
-	 Us7E6Da8ycnQ5Yqr6pqJvM259nyzPULf6UHzFIDDWS85addL6EtkCyDizyPa652z7Mw==
+	t=1796726293;
+	b=E/mkdgCFeAuBKlNZFeBCSo3ZximUK8iFlI7eJaFPl25iPnaIpM2XmX93/Eaf16GTzLJr
+	 K5GfXdJhhyn62InG/BR566TdmpGOSqLwySo2plq9RQuYi2amrUjLgLaXZMP3Sid7p7BYs
+	 b66gseTKTZz6zLWfSYwbE7Yu/eh/un001CVJ8ZTq0IJvYlpy0z/KGBYf9spX8q8rVcxpi
+	 8GDBvhuL+jnIkk74KMzadrkbtfW2/VTjvszDf5OFOIeU9YP1N/ollEOi2pIMJXIizEVgw
+	 W+NgAW29IHxhmC9szaHA+WZKMrkxD38KidvsQMCL6Sq6/lFJejAGdTMW0kdtwhMey1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712049;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
-	b=Q8r9rMCqmuAfTFqXXjnwcRCE/KaPTXFZZ+CSeViw4JQWq3g8fCiQguepAdFtFESAGkM6
-	 VrGBlc5AJ2ISgEK5SDkpTDUiIYlAtg79aJTkWNkBT/u21gYAAv3T156QRV4bkiXne7NvQ
-	 AZEzO2zbdfnb92R9Fb73FdgW6Y4dP9j0JyiNstIjpAGPvxAp3fABBpPjk2jmHTI/NJMP3
-	 B+ey/bDfxzTRRl1FpiEJ2u7VB/btMsg2YeIWLSRxPbaR/ULQOBesMt15lfy/JfLK5ngem
-	 r3tvzyjJl3KjWv3W37VY1LUNC5xQvIOHMjdeoDcL2cxmBDJE6ZoUOBrXoQdWHnrhZgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726293;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
+	b=45gmLUTW0riOkluXqFeR2FAGN1RS73od3aEuro6zbthsrBMersLq03TJoaYSyB8w3zYW
+	 kRM85GWO2y1PJ0ryyXAwrN14Nm4qBjIozcqiySSxZ6NJ1wfjqsLLEi1lbVbsdOlw4XK8S
+	 ETvpMNwPHdohqDKtGeSoyBqohTJdxovylD5UxBTeL6WkUz4Fgc2Wx1TISUJ2ynzY81mcx
+	 uj+dcHLx8jnS5scSCeWHvc3n3Vz5Udulv1cPCG175AU5+AI2FoAU5GYmql9OZQNVdwHl7
+	 FpAezKev9q/HMq2rKDT9iug7Z8sGp3DRazZLh2rBx50q6/SZkSF+O+PkSzftxr4a7NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j0G/ol7B";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="GhK/WwDs";
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7C2606A31D;
-	Tue,  8 Dec 2026 06:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A696606A32D;
+	Tue,  8 Dec 2026 10:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A696606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF621F0092B;
-	Tue,  8 Dec 2026 06:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796712049;
-	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j0G/ol7BPobwclH3/Lz5Z5KNI4bh7LyS1p6j/Js4vTFbNnbkFh9lG8ZwLdnRiB52x
-	 mlC8c11fO8SkNZip+O8AT+WJn/n+xaEq0lglHFM3grn+V3SZ2VxZ06RWKZDZNqWt0F
-	 slSoDkZE1kPY5NQONp3qMsQjTv2fziTmCnWSQDdBuDhT80KnekD8Sf5YqseznwEpVj
-	 Zr4LDjrv0hvzFzODgzFFjbzvS1uQe0BRBj0IrKpWJ40Qa+mZQj1eY7KMyiAPoTt+ZE
-	 /3V6esQlOgXBKH4b4BLDeumk7VbSGgix34xkLpUqzuZI10ESdpCKa2wtOSzZ8Kmjyh
-	 I7pB8kchjKdKQ==
-Message-ID: <eefbe298-44f4-4be9-a866-8ca61df206df@kernel.org>
-Date: Tue, 8 Dec 2026 07:40:39 +0100
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GhK/WwDs
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S;
+	Tue,  8 Dec 2026 10:38:05 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796726285;
+	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=GhK/WwDs7KLC51wDe6mtDNcNxAHnlvBadzAc43PNIEHMkzs36SRn2ZbS1lYM/MTpa
+	 SwiZExndDVCgpkSn+jdOmMAH7AtTM65LpdyeSj104Tcu5mS/FgAEM8fZzQsQuIhlec
+	 GKkkQAGAJmTvsgBTKEU9uNAfqky8IJjZlCkAddVQ=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103804eucas1p1fc011014526369da246585c4adb8b522~vQQlhefIK2523425234eucas1p1-;
+	Tue,  8 Dec 2026 10:38:04 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103803eusmtip236c0da9d43ae7d910faa4e726168d50e~vQQjz8SJ82613026130eusmtip2c;
+	Tue,  8 Dec 2026 10:38:02 +0000 (GMT)
+Message-ID: <397762e6-7cb9-4aa7-bc7b-62274c757376@samsung.com>
+Date: Tue, 8 Dec 2026 11:38:02 +0100
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -51,91 +64,70 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
- =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
- <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- David Hildenbrand <david@kernel.org>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
- Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
- <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
- <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
- <axasUJOknSdOWZfc@kernel.org>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
+ with MEMBLOCK_NODUMP
+To: Wandun <chenwandun1@gmail.com>, robh@kernel.org
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+	saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
+	pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
+	ruanjinjie@huawei.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
+	kexec@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	baoquan.he@linux.dev, rppt@kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261208103804eucas1p1fc011014526369da246585c4adb8b522
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
+X-EPHeader: CA
+X-CMS-RootMailID: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
+References: <20261208024932.2843062-1-chenwandun1@gmail.com>
+	<20261208024932.2843062-8-chenwandun1@gmail.com>
+	<CGME20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0@eucas1p1.samsung.com>
+	<06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
 
-
-
-Le 07/12/2026 à 13:53, Mike Rapoport a écrit :
-> On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+On 08.12.2026 03:59, Wandun wrote:
+> On 12/8/26 10:49, Wandun Chen wrote:
+>> From: Wandun Chen <chenwandun@lixiang.com>
 >>
+>> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
+>> kdump can omit them from the vmcore.
 >>
->> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
->>> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
->>>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
->>>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
->>>>> inittext section writable").
->>>>>
->>>>> Remove it.
->>>>>
->>>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->>>>> ---
->>>>>    arch/s390/include/asm/set_memory.h | 1 -
->>>>>    1 file changed, 1 deletion(-)
->>>>
->>>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
->>>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
->>>> set_memory_rwnx().
->>>>
->>>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
->>>> architectures). Collapsing calls doesn't seem to be the worst idea.
->>>
->>> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
->>> added on x86 and maybe others as well.
->>>
->>> Since the rework is going to be slow, I can take it from here and post
->>> a more general patch that updates other architectures too.
+>> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
+>> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
+>> ELF headers do not pay the cost of splitting memblock.memory entries
+>> at NODUMP boundaries.
 >>
->> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
-> 
-> True, but the essence is the same :)
-> And I like RISCV name better.
->   
->>>> Something like the below maybe?
+>> Mark the regions from an early initcall, after iomem resource
+>> registration, KASAN initialization, and arm64 pKVM setup have
+>> completed. This addresses the boot-time issues reported in [1].
 >>
->> Yes would be nice to just do like for set_memory_rox(), with a fallback in
->> include/linux/set_memory.h
-> 
-> I'm rather thinking that all architectures that support set_memory should
-> have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
-> include/linux/set_memory.h will be empty.
+>> The main reason to use early_initcall() instead of any other initcalls
+>> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
+>> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
+>> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
+>> as early as possible in the initcall sequence.
+> Hi Rob, Marek,
+>
+> This patch was reworked since the version you reviewed: the marking
+> now runs from an early_initcall instead of unflatten_device_tree().
+> I dropped your Reviewed-by and Acked-by accordingly, could you take
+> another look when you get a chance?
 
-For powerpc I'm fine adding set_memory_rw_nx() , it already has 
-set_memory_rox() anyway. Make failure handling easier, avoiding partial 
-changes.
+It's fine from of_reserved_mem perspective.
 
-Christophe
+Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
+
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
