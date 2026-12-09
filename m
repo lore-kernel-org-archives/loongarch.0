@@ -1,73 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845744;
-	b=qanVcT9d+an79DDzWIR8qWAhcJDgzeBI+cYEwk/j5/MxgoSqMZLwyFDK4an5d4Q86Zuk
-	 TxBMUEEs7/XM6Dy1fkUQnU2vbqugG1F9mgugbslLD6LOVvEQp0Ywi0S1T3YjSPrBLgI2G
-	 8xBxduRbNdveqXJ0MbR3X+7xo7XzHWst5IR1WRo/0E1faGnVoRAya2C1bRxiPeJgG/RCV
-	 VrzgT6Kx4DDaGZihR/YGxnKjaTGmYbqjvDO3danYNfUaBVmA5eWQAwxE4cXFUJlw6ASmb
-	 r+cWmy/TEBat23pImN63QWXVrxgjnC6a5KbcoR3DBehrcXRpnFgVezJf6FJ3RBX39tg==
+	t=1796854808;
+	b=VMx5VSLx30iPQUviY8NWbOBow7v8tToR/mqMwXCvn835+ZlrYvHz62mOpTrsd5oaVZoX
+	 7MEKmpBM+Huwpk+n639iqAqJZST+31l3rTAQofY9YaHt/+G1/R+4aweu2SMvlyi+RT/YY
+	 bvX0YdkAZLzNwrcwtAhZjAe+JA2qkuHee9rJPUTLg2o8WLDFxej3jeVPUJdlndbChY1CE
+	 pauGhDqtHLvfgqMytzJMIzZhlDYVfKX8CgSnTFK4Z62VvGkXgCWuPetp4q9A2Af6r3CGG
+	 dk7ERM3MFzzxwc7k1Sp3QrSW3PhyAV6p9nm1nGRNed2cIn5cbuz1d9NlGURgVKKH+Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845744;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OPC4ml6Vvk5KXxHr567smFWjAwP7oV8vUpwHpIpAtTY=;
-	b=kMuKZaVTxpeX6zAOUpbNfRIXCyVj98xb3mp/8ESPuMBmWtDgZNefkbwLkLPZ06eOja9Z
-	 4qW6WiZKrjK4mhKQRvOQAKjN3IVbTkyS3da+tspFhcqC6u2lImG35m6qRzasHBtpM+3bc
-	 4yEo0q9TmBEepUBzQBSXjPdNQiGuG9K3mwUMGL8PXLKF9H0er1ZUgljq6UidVbK4D2W9R
-	 EF7xZsB8TOdGNZTFRAoCxfuQWsNRTMCa6UG6h0+15nynMQ5AF4NBEGhZZoEnllxIRYsFi
-	 inwp5wC15DkViHBhQiKzuXbaOEveOY+Y+dVJ4sEmLvd/NYK4+jWkPSj3PCXBpa+v2kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oAmlijqIzLeBBhGuHUP0vuRlBAns1u8GQVgFisGzP/I=;
+	b=POVZ41BiTfOZAubCEd2lFw+8hjiA5UJao+8R220lxGm05d5GxTzXBclTTtd20oC4BbOR
+	 SenzQsmJYgpGr8+TNuUkUkMrik/YTFV2aDgFxT1vvFwDJOf5oz090tParlvJ5usu9i+yT
+	 Jj6L3+SVz5t6vZ4HAuFVkQHt2h0+srk6QR6UHqx4LcmcYUySF4h/hWEeDjfFWY8ZbZAs/
+	 8Cqi/gGsLWSn/of9QWM4wOZuXlpPgqlH97MjtLqbhKvhQc7O1P+QO477uKeGnl3KUBDZ3
+	 tOGJQXJcClaDYC9uyX8y1bl/ThYsAHenPgRZdDASFgKifgQaqkfnzJS5sHTl5l9uTcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d9S/oVAV";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1Jv2dET;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D52C606A32A;
-	Wed,  9 Dec 2026 19:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017E0606A31D
+	for <loongarch@lists.linux.dev>; Wed,  9 Dec 2026 22:20:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9S/oVAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A01EB1F00A04;
-	Wed,  9 Dec 2026 19:49:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845744;
-	bh=OPC4ml6Vvk5KXxHr567smFWjAwP7oV8vUpwHpIpAtTY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=d9S/oVAV/iX5rbw6Op6uDnqDlnuJjhbTzfpOhYQ/4G6xTFiCXV6tRn1qCFrqlpjyU
-	 1ctR+oXSt7Hu1ykfFpk3qqaWZ3tf8cnsZ9mvK+KoqeaeNjYXXkOfs79Dd5tHHPtZQF
-	 VGXMtZegYmHhdnqU2JAY/zRIvdF+M4DTtFmRutoNnHGAZBTkpQMxfLBT7DfTgq9uIi
-	 9zlIcOrr0QTaQvHZYw+u2ETSrSk8Xsy/OefR5xHsOdqwV3DpwvESCE+gydzITX1ipn
-	 Sd0X3PQWvRwKPBHw9taasKb/god7xQNUQURYhieQeprjyw5Fl0HHh/YSO+X7i8/Ur4
-	 KU3zhtC9PloNA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 33253780043;
-	Wed,  9 Dec 2026 14:49:03 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:49:03 -0500
-X-ME-Sender: <xms:rrAZa6YGAGAfBeWbLEkPFhaJKOUjI7aEoKbLIf0-4tCFY4vZicYa0w>
-    <xme:rrAZa4PMktYxfICuNcCcjdEhuDQYzQJh58B9jbDvJkRn_sUBhoR1cTrF2Pu6CPN4B
-    1rSa6Pwaiy5BTAixYudR5mEsJxspjOe4oBqJCbzQp2HvltQ1UFNSRU2>
-X-ME-Proxy-Cause: dmFkZTEXC6Mt2DnNE2e55gqLp6C4UjlShKFe4AhdCtgCermjHR9LRALYF/qmH0NAFPyvhb
-    7T6ZYsxWjbOvYeXoGVZJczoLE2SFriPdnddndUM2D5EIOz+4AXC8Fp2XVVgn7fenUjFz/t
-    wBXZPLir8wWX+UfdJPc0jzgie5GUJFOeGaMzmjNGC7nsvSmiLsXZyrDmlWAoVThx+USCM9
-    Jd+beMjBdGPJqA4BnQmSYH9pCIxc34wsA+zWpLxXHrgJ1hMs8PN6Rx4jHh3tQU6yZTtABn
-    vYgSTyEmzX9SYGh2La5sBRUTwICQljoyzbkQaIrJQq+9oPzdTrocI6qiXzh+KAAuPBTWPM
-    ecQg8l2PYbJ1UU7/sIwGBPymwFQP3XhE2D61wUlDSYiWoJhldiZ6aQ1ijKAyJI54EbebUw
-    I6S1SgM+sToHgKzAD+11y8K6Jyb3xcC98h8TMlkpPqGQ/Ap77+ug4S3lUDz4eV/W5vqHJX
-    zf0sZxm2PYTm96LpuaFX7+VjSqEkTvg6E13YExRtRHH9kLjEZSNnMITeSsbBJr9pjy9vOo
-    YWFEl33+QdhGV44WefoH9OzWGmoXh2fjvpym5RSl7I2xtsGEQ6Tj5gX/B244cq9Fht4CDy
-    ItiBIYXgs3YPhGKyUAhqGV3HJ3LaNJMwJHmtiEfPNEMZtan/Pr0vluRlL1GQ
-X-ME-Proxy: <xmx:r7AZa53qxyR4G1PttsprKlB0iqIIn2G2yhjt0XnjsbHt1Sxj7X8t3A>
-    <xmx:r7AZa-vmUyXvWCNBeuB5aSeNvEO9fVJqNseZ7aqT_M1sJ_ceVfM__g>
-    <xmx:r7AZa5gDjzVYpqxaqneiiXQYXv6KrGfsy9DaQfTHQfXmt0oPoa6c6Q>
-    <xmx:r7AZa9B4yOsrgNAQ7o38M_2eGxWo7wnzuDGKjzeb52UWKvIYXOTqHg>
-    <xmx:r7AZaxXoTHB9xl_XNhbyBi7OmPbBRc9rR2nTD3ljT6eawrOVug7qONCH>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E4611F60088; Wed,  9 Dec 2026 14:49:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1Jv2dET
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1208646f8f.3
+        for <loongarch@lists.linux.dev>; Wed, 09 Dec 2026 14:20:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796854806; x=1797459606; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oAmlijqIzLeBBhGuHUP0vuRlBAns1u8GQVgFisGzP/I=;
+        b=E1Jv2dETYfNuvYFGmlWhAI3zQqSE9TU7rB0CHRVkjrignoOAIuNNq1zHOPBFuflTUr
+         94DdiyphfDknww8PHypqBVo4CMLc4PhSK5mYaNqivpKLlKztd/a3p7K1Z7P53MSHbWMa
+         Bi7FoHK2GlHdJwOsicboLBr8n1/vmf4qgMyhngIRQkEcZImUx1xJezxqlEKtrwjllG2t
+         N+S810hvw/RdbWLIhGgfvZwMMm7pUb6vqGIwzPpwdxYBoYXVRLzS1PybG5vsWSPkhnp0
+         F6Mmt9P6TuBt/IP55Z9jMyO7DkIobqgRbMCIKWwj4Fhr7BzD8uGZGsM4JZ19GWqo5KAC
+         9bYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796854806; x=1797459606;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oAmlijqIzLeBBhGuHUP0vuRlBAns1u8GQVgFisGzP/I=;
+        b=uWh/NDjZXqa3dpWx7fcZynfa92m4z6joPesdrMs4GszSSUh39/b9xfdUYeyCpuVMZV
+         z3lYOaAsIbvz/gJwu4rpThSxw3ZhgQSMjA1fBQx1etaYBXUJ1KfV0J9vG6bXokPsNhhe
+         SWRlapDDvhC9EnnguN3/n+Jtb0ziYljv0cBGVoGEo5c8sbLzmrxzmRw5jQshh9XeR/UG
+         pMrW3KiasoO07yISAdFBJkn08T9Y622gTbs4HrrvwosATxhlCb2zVv/ZndcbYtxNqetv
+         CmbJSDEimB1cAMBcGz9ZowxawvJa/QeZRvYebU+UO+xvOmfAuGY+eH0Y9rBtQ4mY1XFq
+         lcdA==
+X-Forwarded-Encrypted: i=1; AL+hErElNtIPecVhks1dzLoNxJzkg837M8Z6X+dsTBq9604VyNqaJYDLTkNF6Fb5Rhb3NVAUyCRlaOe1Q2A=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHS5BNPm0VvI3cK53sUaRv2mwxT3G3lFXU6ctti3Ars26OUj/9d
+	ZfPsliD5bK+SgoJTQXEktKg7CMLDl5ZlzWx221QGFeHCqDHPcA+DbdLp
+X-Gm-Gg: AZFdTZfv0qGpynUmInYgsg59zCRjLUVeP0fFp2NCGAWIXj99XIir0NZ71lrz5pPC/fY
+	bPyi7svIvBlsb0/lfKHmSWJBSMiO/0erU7hR7gpp+8TNckfeu1DB7aHPI0zdXBqig3eFB+qEYRo
+	hUs34E0IAwc1MbvylPrUs1bLk9VPrzoeypW/Mm7t1ep7Opb90S3vOtu7k6BtGSQfrHQSnVrqxRQ
+	MvYfYz1vNwn+MAjKat+xJ9sSa9TrcE3mZuvcfwHTvD4HlJYmdcrY3sE0KayLTsaDu7CJIjTX0LG
+	Q8MjJNEZWErcWbOF7q2Nh6GQqCYw6OoQvU9q4lQdZamGcSl6VU7h6CG/TxH7QcSy1AciwKqJppg
+	U+9P58QOgCcK5JbYedk32IYPhTO0N0zOYNCGiFZ5ZyXBR8+f/4B9iUf5Ww7/r1HPYmUlpo7pZdK
+	bjHpZrZgTkvlrnloclTVytVvGF+7VZQWkdjn6keiwVDNMpxMotu6Kb1YNNPK3oyc7GKu1tE44CK
+	xdQ1+TsovknaUfYthzaui5SDWneb9nFZ7DLGpEfIO/LIYvKUisaglAa3aNSa6b8piEhjzX35zfr
+	qeWoH2YuR4Ya5/8=
+X-Received: by 2002:a5d:5d0f:0:b0:4d3:82e4:74b9 with SMTP id ffacd0b85a97d-4e04940be3dmr7144730f8f.39.1796854806134;
+        Wed, 09 Dec 2026 14:20:06 -0800 (PST)
+Received: from krava ([176.74.159.170])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm9583218f8f.46.2026.12.09.14.20.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:20:05 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Wed, 9 Dec 2026 23:20:02 +0100
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 1/4] uprobes/x86: Leave sealed trampolines in place on
+ optimisation failure
+Message-ID: <axnUEjw0j4mLts1a@krava>
+References: <cover.1796692823.git.chris@chrisdown.name>
+ <8b06a1f7db311994acb1e3836b5bee066bfa8db0.1796692823.git.chris@chrisdown.name>
+ <axgFRnzdMGVST4G4@redhat.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -77,186 +138,39 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARGbHQpDctHN
-Date: Wed, 09 Dec 2026 14:48:41 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: rostedt@goodmis.org, mhiramat@kernel.org,
- linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, jolsa@kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
- mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
- pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, arnd@arndb.de, linux-arm-kernel@lists.infradead.org,
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-arch@vger.kernel.org
-Message-Id: <20261208213303.15984-3-mason@kernel.org>
-In-Reply-To: <20261208213303.15984-1-mason@kernel.org>
-References: <20261208213303.15984-1-mason@kernel.org>
-Subject: [PATCH v3 2/2] fprobe: Remove asm/fprobe.h
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgFRnzdMGVST4G4@redhat.com>
 
-These headers encode fprobe pointers for the shadow stack, and nothing
-uses them now that it has IDs instead.
+On Tue, Dec 08, 2026 at 02:25:26PM +0100, Oleg Nesterov wrote:
+> On 12/07, Chris Down wrote:
+> >
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> 
+> Well, lets remove the 2nd WARN_ON() then? Rather than add a
+> not-immediately-clear VMA_SEALED_BIT check.
 
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- arch/arm64/include/asm/Kbuild       |  1 -
- arch/loongarch/include/asm/fprobe.h | 12 --------
- arch/powerpc/include/asm/fprobe.h   | 12 --------
- arch/riscv/include/asm/Kbuild       |  1 -
- arch/s390/include/asm/fprobe.h      | 10 -------
- arch/x86/include/asm/Kbuild         |  1 -
- include/asm-generic/fprobe.h        | 46 -----------------------------
- 7 files changed, 83 deletions(-)
- delete mode 100644 arch/loongarch/include/asm/fprobe.h
- delete mode 100644 arch/powerpc/include/asm/fprobe.h
- delete mode 100644 arch/s390/include/asm/fprobe.h
- delete mode 100644 include/asm-generic/fprobe.h
++1 the 2nd warn seems useless anyway
 
-diff --git a/arch/arm64/include/asm/Kbuild b/arch/arm64/include/asm/Kbuild
-index 31441790b8082..5af30d772a8d0 100644
---- a/arch/arm64/include/asm/Kbuild
-+++ b/arch/arm64/include/asm/Kbuild
-@@ -8,7 +8,6 @@ syscall-y += unistd_32.h
- syscall-y += unistd_compat_32.h
- 
- generic-y += early_ioremap.h
--generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
- generic-y += qrwlock.h
-diff --git a/arch/loongarch/include/asm/fprobe.h b/arch/loongarch/include/asm/fprobe.h
-deleted file mode 100644
-index 7af3b3126caf1..0000000000000
---- a/arch/loongarch/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_LOONGARCH_FPROBE_H
--#define _ASM_LOONGARCH_FPROBE_H
--
--/*
-- * Explicitly undef ARCH_DEFINE_ENCODE_FPROBE_HEADER, because loongarch does not
-- * have enough number of fixed MSBs of the address of kernel objects for
-- * encoding the size of data in fprobe_header. Use 2-entries encoding instead.
-- */
--#undef ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--#endif /* _ASM_LOONGARCH_FPROBE_H */
-diff --git a/arch/powerpc/include/asm/fprobe.h b/arch/powerpc/include/asm/fprobe.h
-deleted file mode 100644
-index d64bc28fb3d3c..0000000000000
---- a/arch/powerpc/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_PPC_FPROBE_H
--#define _ASM_PPC_FPROBE_H
--
--#include <asm-generic/fprobe.h>
--
--#ifdef CONFIG_64BIT
--#undef FPROBE_HEADER_MSB_PATTERN
--#define FPROBE_HEADER_MSB_PATTERN	(PAGE_OFFSET & ~FPROBE_HEADER_MSB_MASK)
--#endif
--
--#endif /* _ASM_PPC_FPROBE_H */
-diff --git a/arch/riscv/include/asm/Kbuild b/arch/riscv/include/asm/Kbuild
-index 7721b63642f41..38d204ad0e1a5 100644
---- a/arch/riscv/include/asm/Kbuild
-+++ b/arch/riscv/include/asm/Kbuild
-@@ -4,7 +4,6 @@ syscall-y += syscall_table_64.h
- 
- generic-y += early_ioremap.h
- generic-y += flat.h
--generic-y += fprobe.h
- generic-y += kvm_para.h
- generic-y += mmzone.h
- generic-y += mcs_spinlock.h
-diff --git a/arch/s390/include/asm/fprobe.h b/arch/s390/include/asm/fprobe.h
-deleted file mode 100644
-index 5ef600b372f4b..0000000000000
---- a/arch/s390/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,10 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_S390_FPROBE_H
--#define _ASM_S390_FPROBE_H
--
--#include <asm-generic/fprobe.h>
--
--#undef FPROBE_HEADER_MSB_PATTERN
--#define FPROBE_HEADER_MSB_PATTERN 0
--
--#endif /* _ASM_S390_FPROBE_H */
-diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-index 47ef8cb482e3b..8414d0124381c 100644
---- a/arch/x86/include/asm/Kbuild
-+++ b/arch/x86/include/asm/Kbuild
-@@ -11,7 +11,6 @@ generated-y += xen-hypercalls.h
- generated-y += cpufeaturemasks.h
- 
- generic-y += early_ioremap.h
--generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
- generic-y += ring_buffer.h
-diff --git a/include/asm-generic/fprobe.h b/include/asm-generic/fprobe.h
-deleted file mode 100644
-index 8659a4dc6eb6c..0000000000000
---- a/include/asm-generic/fprobe.h
-+++ /dev/null
-@@ -1,46 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- * Generic arch dependent fprobe macros.
-- */
--#ifndef __ASM_GENERIC_FPROBE_H__
--#define __ASM_GENERIC_FPROBE_H__
--
--#include <linux/bits.h>
--
--#ifdef CONFIG_64BIT
--/*
-- * Encoding the size and the address of fprobe into one 64bit entry.
-- * The 32bit architectures should use 2 entries to store those info.
-- */
--
--#define ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--#define FPROBE_HEADER_MSB_SIZE_SHIFT (BITS_PER_LONG - FPROBE_DATA_SIZE_BITS)
--#define FPROBE_HEADER_MSB_MASK					\
--	GENMASK(FPROBE_HEADER_MSB_SIZE_SHIFT - 1, 0)
--
--/*
-- * By default, this expects the MSBs in the address of kprobe is 0xf.
-- * If any arch needs another fixed pattern (e.g. s390 is zero filled),
-- * override this.
-- */
--#define FPROBE_HEADER_MSB_PATTERN				\
--	GENMASK(BITS_PER_LONG - 1, FPROBE_HEADER_MSB_SIZE_SHIFT)
--
--#define arch_fprobe_header_encodable(fp)			\
--	(((unsigned long)(fp) & ~FPROBE_HEADER_MSB_MASK) ==	\
--	 FPROBE_HEADER_MSB_PATTERN)
--
--#define arch_encode_fprobe_header(fp, size)			\
--	(((unsigned long)(fp) & FPROBE_HEADER_MSB_MASK) |	\
--	 ((unsigned long)(size) << FPROBE_HEADER_MSB_SIZE_SHIFT))
--
--#define arch_decode_fprobe_header_size(val)			\
--	((unsigned long)(val) >> FPROBE_HEADER_MSB_SIZE_SHIFT)
--
--#define arch_decode_fprobe_header_fp(val)					\
--	((struct fprobe *)(((unsigned long)(val) & FPROBE_HEADER_MSB_MASK) |	\
--			   FPROBE_HEADER_MSB_PATTERN))
--#endif /* CONFIG_64BIT */
--
--#endif /* __ASM_GENERIC_FPROBE_H__ */
+thanks,
+jirka
+
+> 
+> Oleg.
+> 
+> --- x/arch/x86/kernel/uprobes.c
+> +++ x/arch/x86/kernel/uprobes.c
+> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct
+> 		return PTR_ERR(tramp);
+> 	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> 	if (WARN_ON_ONCE(ret) && new_mapping)
+> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> 	return ret;
+>  }
+> 
+> 
