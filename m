@@ -1,71 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764957;
-	b=sxobjTdMI0awgygS1nq15j+3jSGLyyAlLYXtQ5MiFOHnyI4/ntbk+Cjx4dZ/rY9yTzjj
-	 eWeQZiuikezAbbkvg8RxQCv3qu8DIcYSNK23KGsWGL0Yj9ttCae4K4t4cGy3J6o2hQ72a
-	 a3NfgbIDqRRMQBfpOmo/W07H9PjVSHwkTQqcoQjd9ufkBVN/S5MsWuBFH7+7vcfFytOOA
-	 2pIYKMomd5ntPMWC9zEI533mV1buSz7UCpucFqwP2GMnE6kTHMYS9TFsUf2di3Wqzeiay
-	 jtLuj15nQZJdkveOWELC9FV0VTgnlhFSIOJ/PkV2vCrjbPqEIsiHTdlTVkv9WqziKfQ==
+	t=1796783743;
+	b=jS1M3zPoJzKtqXR89mXQWxDPmp538zJyKnaGJPbj5NeNb1IMdpPwCEOa37Tkim6SM6/I
+	 wc5xhS1BJLb2XCXynqUsQXUmGi+0NA5UkGhxrtozxxl5AurdBsdKYkXQpJcHp/fJiNoN3
+	 EoO8SmFZ2E4XGUXs1DdDzRvH6tJWgxUAJWnz3MgI00fmyqDophYObDKU2nxd6fiasVMnl
+	 enCpr+31jrbgHMcRgP8QvfhBPIM9fm71xB+CuNtPtnNvzDHF7bqDs+T7DxuLKk5kBmASV
+	 e9PzLicy0AsltZ53D2Agd3y+P5bfJlnWn7R0ezbD2beJXz8/e6FDR7vPO7w+4uTVEhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764957;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hsl54qJ2mdLxqZLuuqJgBnAV2M7Khb4Zinxc4MGIovM=;
-	b=F+8TySSrG1yK+8XWGa9ZGXqFVNvTrKo8bJc1/2IZxshVk845jAieLxfhrnTRu1/IV7Kt
-	 UgS1vkXWU1t/QJdGk0eznW1IfE9FhYh1rlQmBtZ2UF4CrHChvBSyOW+n93hBlKJ1+gRxG
-	 s7ZJjObf6nCClxLfk76iep/mIPCKJ7Nzk/uaiMCRKEAzKPjPGyrDyrctOq4nbZpUQ7x5e
-	 aJdKzQ5GsSq2B9sPeXR/tYQPFzPJniUBbN8bkyYUwf6l//Po+zhkyY/P3KOLQSe7XvBAO
-	 x9rYFAIa0vVEAGmJquCNFlQRajB+fmisR7DZQdsAUUU2FfOZ9JTL/WrP6Aelt+H1TJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783743;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8kTy+ba59/2vxB6pLTZJkCG6HSJgFhBxUM6/fdnv42g=;
+	b=DWhcR07r/BeUNMOyusyPFt8usbUQ5Nq3dRrpZOspiQ3E75k5kONzM2HwA1oixcYbzfqm
+	 RDfWMgY3ELwwRU2o8kz5lvkb18D9nU0w/nlk7g2fFfQZPHzbTa2xZQ5NZS2wr3qZ6zD2e
+	 rxOKIHBnJXlpC4NLSeF89KDQDKZU0NX5LtgtWsx+hpG30uagR8PlCi8XdsoZhVPIBddHT
+	 iUoh5reWpc8zLaGdE91E7fYz+OZ6ZH9ZOfkjfxv4dka1/14hdQCxKPgzeDZehZAwK5AGI
+	 9V6f02hTvzeydKBLe8P0rrIGMML650xgZAgl4quR5i4XJqn1IG2wZR40dHyswCMb7tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NaDSIyd/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LTXYD1aB;
+	arc=none smtp.remote-ip=91.218.175.77
+Received: from mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED47606A335;
-	Tue,  8 Dec 2026 21:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96721606A333
+	for <loongarch@lists.linux.dev>; Wed,  9 Dec 2026 02:35:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96721606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaDSIyd/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED021F0092B;
-	Tue,  8 Dec 2026 21:22:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764956;
-	bh=hsl54qJ2mdLxqZLuuqJgBnAV2M7Khb4Zinxc4MGIovM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NaDSIyd/KyKYp0ZBLrr46ghzlMsmx21/NTtWutiv4YWWXx0sRhfh/fP+DfwBwBzLO
-	 aN/NbzupdBsv1Kp7ZFauu76R7WHa11QixTFonPU3qG8lOojWHOOGdOpcYAYHvGBZgR
-	 RvXDAOEn03cwFNJm3ZcB/tTmcMFK0idBNXlyK4uB3LnmAj0RltWFIy8PjRgpYBMq+Q
-	 /22oAx/DJ9U0AnE/f6NvrECmVgKuCEuCItQPlPB47PwKm2tYfY4mOoIdkjP45Z8hti
-	 zEvLX7nfUt1JaJU+XK4R0yv+lq7tb4GuekymyuMD8rtLWrUWvL/9iyTvg3EthfQy/e
-	 d2LE4mFK0PjMg==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	loongarch@lists.linux.dev
-Subject: [PATCH v4 21/31] powerpc, loongarch: Make the livepatch IP setters __always_inline
-Date: Tue,  8 Dec 2026 13:20:13 -0800
-Message-ID: <20261208212023.2149318-22-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LTXYD1aB
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Wymelf4Q7YH9OHUB/4jUKXCeS78sL6P8Gyp9OAOwoXc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796783740; v=1; x=1797388540;
+ b=LTXYD1aBElBse7D1qpCZ1SsyfDOaet+/w/NUT4hHk1J7eqRR0rvxNNvvdgznERP3k5xSImoC
+ F++aDCpR/Xhj9eL08/cABSW8S6x0WF2WCwslXszroAFyQehNnm525YaFQilPqCKkpz4xXZ9Ydkc
+ I8Ni7QacC0lrnobOHEptTyZ8=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 99f660a5ba86d253;
+	Wed, 09 Dec 2026 02:35:40 +0000
+X-Mizu-Trace-ID: 99f660a5ba86d253
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	yangtiezhu@loongson.cn
+Cc: hengqi.chen@gmail.com,
+	guodongtai@kylinos.cn,
+	bpf@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] LoongArch: BPF: Support unwind_goto and unwind_exit
+Date: Tue,  8 Dec 2026 18:35:19 -0800
+Message-ID: <20261209023520.17347-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -77,68 +69,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-klp_ftrace_handler() is the notrace ftrace callback that redirects a
-livepatched function to its new version. It calls
-ftrace_regs_set_instruction_pointer(), which uses regs_set_return_ip()
-on powerpc and instruction_pointer_set() on loongarch. These are plain
-inline functions, as is set_return_regs_changed(), which
-regs_set_return_ip() calls. An out-of-line copy of any of them is
-untraced only because inline implies notrace.
+From: George Guo <guodongtai@kylinos.cn>
 
-Make them __always_inline, which implies notrace. On the other
-architectures with livepatch, ftrace_regs_set_instruction_pointer() sets
-the register directly. No functional change.
+In order to implement JIT support for the instructions unwind_goto
+(BPF_JMP | BPF_JCOND, src_reg BPF_UNWIND_GOTO) and unwind_exit
+(BPF_JMP | BPF_EXIT, src_reg BPF_UNWIND_EXIT), add them as below.
 
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>
-Cc: loongarch@lists.linux.dev
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
+unwind_goto follows the call of a subprog. It emits no code, only an
+extable entry with the key at ret_addr - 1, where ret_addr is the
+return address of the call, and the fixup that is the offset of the
+pad from ret_addr. No instruction starts at the key, so a fault never
+hits the entry.
+
+unwind_exit of a subprog loads the return address from the ra slot of
+the frame at fp - 8, calls bpf_unwind_target() to look up the pad from
+it, writes the pad back into the slot and goes to the epilogue, which
+returns to the pad. r0 and r2 are returned, so a5 and a1 are saved
+around the call. When the kernel called the frame, there is no entry,
+and the frame returns like exit.
+
+This is similar to commit fc85015a5e86 ("bpf, arm64: Support
+unwind_goto and unwind_exit") and commit cff94a3d78d8 ("bpf, x86:
+Support unwind_goto and unwind_exit").
+
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- arch/loongarch/include/asm/ptrace.h | 2 +-
- arch/powerpc/include/asm/ptrace.h   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Not tested yet, just RFC.
 
-diff --git a/arch/loongarch/include/asm/ptrace.h b/arch/loongarch/include/asm/ptrace.h
-index 2a7ed442d905..ed9def8a003d 100644
---- a/arch/loongarch/include/asm/ptrace.h
-+++ b/arch/loongarch/include/asm/ptrace.h
-@@ -48,7 +48,7 @@ static inline unsigned long kernel_stack_pointer(struct pt_regs *regs)
-  * sense on LoongArch.  We rather want an error if they get invoked.
+This is based on loongarch-next, which has the first version of
+unwind_goto and unwind_exit. bpf-next has extended them since then
+(cancel_goto and cancel_exit, landings after helper calls, faults in
+arena going to a landing pad), and bpf_throw() is built on them after
+commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()").
+I will post the LoongArch support for those on top of this once the
+trees converge.
+
+The patch also applies on top of the v4 series "LoongArch: BPF: Add
+private stack, exceptions, large stack and arena support":
+https://lore.kernel.org/loongarch/20261201095106.468000-1-dongtai.guo@linux.dev/
+
+ arch/loongarch/net/bpf_jit.c | 98 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+
+diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
+index 906f34f420f1..331c24cf050f 100644
+--- a/arch/loongarch/net/bpf_jit.c
++++ b/arch/loongarch/net/bpf_jit.c
+@@ -4,6 +4,7 @@
+  *
+  * Copyright (C) 2022 Loongson Technology Corporation Limited
   */
- 
--static inline void instruction_pointer_set(struct pt_regs *regs, unsigned long val)
-+static __always_inline void instruction_pointer_set(struct pt_regs *regs, unsigned long val)
- {
- 	regs->csr_era = val;
- }
-diff --git a/arch/powerpc/include/asm/ptrace.h b/arch/powerpc/include/asm/ptrace.h
-index d53c4dd4d8b6..43c633a8f289 100644
---- a/arch/powerpc/include/asm/ptrace.h
-+++ b/arch/powerpc/include/asm/ptrace.h
-@@ -174,7 +174,7 @@ extern unsigned long profile_pc(struct pt_regs *regs);
- #define profile_pc(regs) instruction_pointer(regs)
- #endif
- 
--static inline void set_return_regs_changed(void)
-+static __always_inline void set_return_regs_changed(void)
- {
- #ifdef CONFIG_PPC_BOOK3S_64
- 	WRITE_ONCE(local_paca->hsrr_valid, 0);
-@@ -182,7 +182,7 @@ static inline void set_return_regs_changed(void)
- #endif
++#include <linux/extable.h>
+ #include <linux/memory.h>
+ #include <asm/asm-offsets.h>
+ #include "bpf_jit.h"
+@@ -270,6 +271,11 @@ bool bpf_jit_supports_far_kfunc_call(void)
+ 	return true;
  }
  
--static inline void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
-+static __always_inline void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
++bool bpf_jit_supports_unwind(void)
++{
++	return true;
++}
++
+ static int emit_bpf_tail_call(struct jit_ctx *ctx, int insn)
  {
- 	regs->nip = ip;
- 	set_return_regs_changed();
+ 	int off, jmp_offset;
+@@ -683,6 +689,85 @@ static int add_exception_handler(const struct bpf_insn *insn,
+ 	return 0;
+ }
+ 
++/*
++ * There is no branch for unwind_goto, only an extable entry
++ *   { .insn = ret_addr - 1, .fixup = pad - ret_addr }
++ * where ret_addr is the return address of the call in front of it, and
++ * unwind_exit returns to ret_addr + fixup.
++ * ret_addr - 1, because what follows the call can have an entry of its own.
++ * No instruction starts there, so a fault cannot hit the entry.
++ * The call of a subprog is in front of unwind_goto, and nothing follows its
++ * jirl: r0 is a5 in the subprog too, and its epilogue leaves a5 as it is.
++ */
++static int add_unwind_exentry(struct jit_ctx *ctx, int pad)
++{
++	int ret_addr = ctx->idx;
++	struct exception_table_entry *ex;
++	off_t ins_offset;
++
++	if (!ctx->image || !ctx->ro_image)
++		return 0;
++
++	if (!ctx->prog->aux->extable ||
++	    WARN_ON_ONCE(ctx->num_exentries >= ctx->prog->aux->num_exentries))
++		return -EINVAL;
++
++	ex = &ctx->prog->aux->extable[ctx->num_exentries];
++	ins_offset = (long)&ctx->ro_image[ret_addr] - 1 - (long)&ex->insn;
++	if (WARN_ON_ONCE(ins_offset >= 0 || ins_offset < INT_MIN))
++		return -ERANGE;
++
++	/* Switch ex to rw buffer for writing */
++	ex = (void *)ctx->image + ((void *)ex - (void *)ctx->ro_image);
++	ex->insn = ins_offset;
++	ex->fixup = (ctx->offset[pad] - ret_addr) * LOONGARCH_INSN_SIZE;
++	ex->type = EX_TYPE_BPF;
++
++	ctx->num_exentries++;
++
++	return 0;
++}
++
++static u64 bpf_unwind_target(u64 ret_addr)
++{
++	const struct exception_table_entry *e = search_bpf_extables(ret_addr - 1);
++
++	/*
++	 * The verifier made sure that unwind_goto follows a call in a prog. When
++	 * the kernel called an async callback, it's exit.
++	 */
++	return e ? ret_addr + e->fixup : ret_addr;
++}
++
++/*
++ * unwind_exit: return to the pad. The return address is in the ra slot of
++ * the frame at fp - 8. Replace it with what bpf_unwind_target() returns, and
++ * the epilogue returns to the pad. r0 and r2 are returned, so a5 and a1 are
++ * saved around the call.
++ */
++static int emit_unwind_exit(struct jit_ctx *ctx, bool is_last)
++{
++	const u8 r0 = regmap[BPF_REG_0];
++	const u8 r2 = regmap[BPF_REG_2];
++
++	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -16);
++	emit_insn(ctx, std, r0, LOONGARCH_GPR_SP, 0);
++	emit_insn(ctx, std, r2, LOONGARCH_GPR_SP, 8);
++	emit_insn(ctx, ldd, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -8);
++	move_addr(ctx, LOONGARCH_GPR_T1, (u64)bpf_unwind_target);
++	emit_insn(ctx, jirl, LOONGARCH_GPR_RA, LOONGARCH_GPR_T1, 0);
++	emit_insn(ctx, std, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -8);
++	emit_insn(ctx, ldd, r0, LOONGARCH_GPR_SP, 0);
++	emit_insn(ctx, ldd, r2, LOONGARCH_GPR_SP, 8);
++	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, 16);
++
++	/* The epilogue follows the last insn */
++	if (is_last)
++		return 0;
++
++	return emit_uncond_jmp(ctx, epilogue_offset(ctx));
++}
++
+ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool extra_pass)
+ {
+ 	u8 tm = -1;
+@@ -1257,8 +1342,21 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 			return -EINVAL;
+ 		break;
+ 
++	/* unwind_goto, the verifier expanded may_goto */
++	case BPF_JMP | BPF_JCOND:
++		ret = add_unwind_exentry(ctx, i + 1 + off);
++		if (ret)
++			return ret;
++		break;
++
+ 	/* function return */
+ 	case BPF_JMP | BPF_EXIT:
++		if (bpf_is_unwind_exit(insn) && bpf_prog_can_unwind(ctx->prog)) {
++			if (emit_unwind_exit(ctx, i == ctx->prog->len - 1) < 0)
++				goto toofar;
++			break;
++		}
++
+ 		if (i == ctx->prog->len - 1)
+ 			break;
+ 
+
+base-commit: 79ec987b8ef1316970d9d9938b35beaf6f4e1cd8
 -- 
-2.53.1-Meta
+2.53.0
 
