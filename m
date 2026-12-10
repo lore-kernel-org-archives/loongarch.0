@@ -1,55 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879243;
-	b=DOZJVoYChnX2c20BEwsu+ajU9krMv7bdc2dkKGiP+tlVVS6A0ykmUfxh2TOlZCagxHmc
-	 XWsd1yvhHohYX5qOR3AoHe48uNzJwhlfJTqiQndp5RSA5XG+CLK9VuuXa02EhZ4rL3l0N
-	 xO3zPhLxHhTdFl4Srh7maoijHcmqh6HozsTte//PrLaomxmO8quuqJbJcGeS3u+7lLwYk
-	 godUYxdKfbXz0oAskc49vCJVeX6vP377d6Fy90tQ3L8AwMNO+7g1yja4LvgDPbvaUT0gR
-	 Zq9qTkmNN1lPTnB2WJzsx5DgIulFudy99KwItblK9aiqpZV/p1DW3X9T/0yNSrG8vBg==
+	t=1796886500;
+	b=A72UNK9w8WE/K+1rKP1I8dSaCKW+9xBiF6lMhRI2bA1z6fXtZOFFhZY9zy/NnwnwONkL
+	 9HJxtK/MutMN4TWEUpiIzo7KNruXYPcMo4ywUjONQ/N0TmtufWNW2C/EcDJ2WOw+iL99R
+	 CLxCvP+RlK9glhOiPEzvpE9GwYjtBZzQOQmtjBUofGt77eEXae22C7hpk1lRWzGr03IhQ
+	 FYzyjHUvyRTsH6QIvX0IMngq7ODJpyzpW2NFqcPEJLq5Y3n5IefLIlqWJEyQFMuDkGw/o
+	 lC3gap2AglHL0++q4zWBLGzmNK/mwoZpzsdyzETBqA9KcR0r1nyaRT0b52IWeiNfPjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879243;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TjPuPfJxcUuwwPPAuRFVKCHBiZUhVrxYn0M3Y3NQm5I=;
-	b=1is+08NdzM6bX0HuCiXxhHIIN8Tz6OQan3yl7qn1vEMSEUb2M3ITa23mGpajVRC1X0/I
-	 YA3vkIDZkbv5uPCaJPyNexIQp+owyhAqY/keZh7CYwW1aeX8+iVP3I36WxKg/vH5Lc/IJ
-	 dW0jOHfunOCC3Jn0BqQRVgxX8BbgShxdTTWAMssCInGQW4OnRCRVJT4j0pekBzQFr8T46
-	 7xJL8qkog1U8uc9aMTx7FKLx3ILwK1YYHla4Rqb9KQwtTt73XXAuwxRnCvtCxgAW07o0R
-	 QwaWQT9ADxn70/DXnfbiS8QlbR/bR3kTw1GzbHwpSkCuUWPafFfD3k24Q97lDYmWUEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796886500;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=2VbG2cr5M5aU3Gx5u6Bl5HDCcGdSwxFpgLtnQjC9T4k=;
+	b=jUXWXsnxcnM00dnZCRB/w631Lm7nrG2qu9wbEFLfi9g6m/Q0rCHHVBT8mEdDMr4ORF8c
+	 QfoLDLGAYTPNUq4PuKnMUlRMlJoAhj6oUrDfuSW9m1EfDjdO2pTvTaZLppJAYF/RXsEgX
+	 JNZpAx9RChp20zFtDNIo8FvWX5pULOSMyGafCp/FkhzRAY45QwgA6F1R9NVh6DbjkloyT
+	 P105uq18D0KyiXegu3S5vRHTk80hQCOUZQnakBzF6hBl2gtCq9jYy5w2YdNcCCd6Ms7ky
+	 fF7PjeqHTB0HOpcCx+ph2x9d9bsdDwrUUFO5M/uw2yds5H3d1mF5CgXgTILXPNdifhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEytLfl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B82606A323
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 05:07:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEytLfl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273B11F00936
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 05:07:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796879243;
-	bh=TjPuPfJxcUuwwPPAuRFVKCHBiZUhVrxYn0M3Y3NQm5I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PyEytLflUNle3WeEgjG1rO6q3GYWH/xLwZ//lnzLX2+t4jQYk1q8KcvqukXMqnL6y
-	 8fW9PvygSozrfeUsDzSXZkm9RwIUIMWqLaDW53VEN9zRqBwtsyTJfnd+N0sMK8zkHO
-	 yXAxqtPNaYs6gHxjRMSaoL/bzfc+jQxj2XdEf469wcYxDr0oIKFGi4frRSlSKWCphm
-	 ZUSHio8/3rO7OW+jNMtKryVZQzyTrB7uiGRi5PNVoByby39GXMCIjPG4q0mskC2G15
-	 tuQocuu2BOFND5qrWjDLlIhsGfJ686SDlcvASB0LMqing9npwXWfzj1lrzw47bAC8+
-	 OO851WUGFQVpQ==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559e9bf774so34189166b.2
-        for <loongarch@lists.linux.dev>; Wed, 09 Dec 2026 21:07:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHGnTcVf25k3eK8HJHQqxD6Z3hKQRdB6lAFLNFHtSd4pTmHfsCNt8AEJvMrmmEQUM7B/wlcWrC65RY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHDNR5V537lry2bVL5hSHcO+f5ozWOl3w0xHfkF6XIfqDBUQmNk
-	kFOyPv/6tKFPtJ+kz8Mq239pVY+P5LzztFzVfii0fmUCmNeMVc/pOjbrvJWw9rfZ4UVbjWMwW+d
-	eyZ5Up2snSHHHqvWzhXbs9f2N/M++zQA=
-X-Received: by 2002:a17:906:1710:b0:c55:4ffb:cd9c with SMTP id
- a640c23a62f3a-c55961e4f52mr327922866b.29.1796879241846; Wed, 09 Dec 2026
- 21:07:21 -0800 (PST)
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1701E606A31A
+	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 07:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1701E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8CxPtPgTxpr+k0nAA--.43606S3;
+	Thu, 10 Dec 2026 15:08:16 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAx3c7fTxprMHU7AA--.50412S2;
+	Thu, 10 Dec 2026 15:08:15 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] LoongArch: Only send SIGTRAP signal for ptrace single-step in do_watch()
+Date: Thu, 10 Dec 2026 15:08:14 +0800
+Message-ID: <20261210070814.7447-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,98 +51,197 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207102129.29681-1-yangtiezhu@loongson.cn>
-In-Reply-To: <20261207102129.29681-1-yangtiezhu@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 10 Dec 2026 13:07:13 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com>
-X-Gm-Features: Aa3M54rIgSm-rr5MK6SiIwerhEzRcfTCckNX9s4dh2eksBkbOVwdyUXoTvlTffo
-Message-ID: <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com>
-Subject: Re: [PATCH v1] LoongArch: Make ARCH_STRICT_ALIGN configurable without EXPERT
-To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: Xi Ruoyao <xry111@xry111.site>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAx3c7fTxprMHU7AA--.50412S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW3AF1xJrykWw17AF43Ar4DWrX_yoW7ZF4kpF
+	ZxZrn7KrWkGr1DW3W3Gw1UAa1ayr9Y9w47W3y0y34YvwsIgryFqrn2ywnFqFW5K3s5Xa4S
+	qr1Fv3WS9F45J3XCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
+	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1EksDUUUUU==
 
-Hi, all,
+This partially reverts commit f087903018e3 ("LoongArch: Only send
+SIGTRAP signal if necessary in do_watch()"), removing the redundant
+need_sigtrap variable and moving the ptrace SIGTRAP delivery into
+the TIF_SINGLESTEP branch where it is actually needed to notify the
+debugger after a single-step exception.
 
-First of all, as I said again and again, don't mix kernel default
-config and distribution configs. Distributions are free to remove
-strict align if it is supposed to run on UAL-capable platforms only,
-but kernel default config should keep single kernel image rules. As a
-kernel developer, you may meet any kinds of machines, a bootable
-kernel is very important.
+Previously, the main aim of adding attr.sigtrap checks was to avoid
+forcing a SIGTRAP signal when attr.sigtrap is 0 so that normal perf
+tests could run properly.
 
+However, it mistakenly assumed that perf_bp_event() would not send
+a signal when attr.sigtrap is 1, which led to adding the redundant
+checks in breakpoint_handler() and watchpoint_handler().
 
-On Mon, Dec 7, 2026 at 6:21=E2=80=AFPM Tiezhu Yang <yangtiezhu@loongson.cn>=
- wrote:
->
-> Currently, the prompt of CONFIG_ARCH_STRICT_ALIGN depends on
-> CONFIG_EXPERT, which implies that ARCH_STRICT_ALIGN is only
-> for expert users.
->
-> However, most modern mainstream Loongson processors natively
-> support unaligned memory accesses in hardware, making this
-> strict alignment requirement unnecessary on these platforms.
+The signals are already properly delivered through the functions
+{breakpoint,watchpoint}_handler() -> perf_bp_event() in the else
+branch (which handles hardware breakpoints and watchpoints):
 
-Even if 99.99% processors are UAL-capable, a single bootable kernel
-binary is still the most important thing.
+(1) For ptrace breakpoints and watchpoints, ptrace_hbptriggered()
+calls force_sig_ptrace_errno_trap() to send SIGTRAP with si_code
+TRAP_HWBKPT.
+(2) For perf events with attr.sigtrap set, send_sig_perf() sends
+SIGTRAP with si_code TRAP_PERF.
 
->
-> Removing the CONFIG_EXPERT condition makes ARCH_STRICT_ALIGN
-> a regular configurable option, which will always be visible
-> when running "make menuconfig" even if CONFIG_EXPERT is not
-> set, allowing normal users to disable it for smaller kernel
-> size and better performance.
-As Arnd said before, CONFIG_EXPERT means "you should really know what
-you are doing", which implies that if a user build a unbootable
-kernel, that is his/her own responsibility. But if you remove the
-EXPERT dependency, then an unbootable kernel is the kernel
-developer/maintainer's responsibility.
+Sending an extra SIGTRAP with si_code SI_KERNEL in do_watch() for
+the else branch is redundant, and breaks perf_event semantics by
+delivering unexpected si_code SI_KERNEL instead of TRAP_PERF,
+causing the BPF selftest "perf_skip" to fail.
 
-Performance is a goal of distribution configs, but not a goal of
-kernel default config.
+Remove the redundant attr.sigtrap handling, and only send SIGTRAP
+for ptrace single-step in do_watch().
 
+Before:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
+  ...
+  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
 
-Huacai
+After:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
 
->
-> For example, disabling CONFIG_ARCH_STRICT_ALIGN with 64-bit
-> defconfig reduces the vmlinux text size by ~583 KB (-2.35%)
-> and total size by ~602 KB (-1.17%):
->
->   $ size -G vmlinux.before vmlinux.after
->         text       data        bss      total filename
->     25396168   25552384    1788916   52737468 vmlinux.before
->     24799352   25542121    1779700   52121173 vmlinux.after
->
-> Suggested-by: Xi Ruoyao <xry111@xry111.site>
-> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-> ---
-> Previous RFC discussion:
-> https://lore.kernel.org/loongarch/20261205100121.3605-1-yangtiezhu@loongs=
-on.cn/
->
->  arch/loongarch/Kconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-> index b5ed4881d3c0..0ef660594022 100644
-> --- a/arch/loongarch/Kconfig
-> +++ b/arch/loongarch/Kconfig
-> @@ -603,7 +603,7 @@ config ARCH_WRITECOMBINE
->           You can override this setting via writecombine=3Don/off boot pa=
-rameter.
->
->  config ARCH_STRICT_ALIGN
-> -       bool "Enable -mstrict-align to prevent unaligned accesses" if EXP=
-ERT
-> +       bool "Enable -mstrict-align to prevent unaligned accesses"
->         default y
->         help
->           Not all LoongArch cores support h/w unaligned access, we can us=
-e
-> --
-> 2.42.0
->
+Cc: stable@vger.kernel.org
+Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+---
+v3:
+  - Based on the latest loongarch-next tree.
+  - Move SIGTRAP delivery into the TIF_SINGLESTEP branch.
+  - Update the subject and commit message accordingly.
+
+ arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
+ arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
+ arch/loongarch/kernel/traps.c              | 12 +++++-------
+ 3 files changed, 9 insertions(+), 25 deletions(-)
+
+diff --git a/arch/loongarch/include/asm/hw_breakpoint.h b/arch/loongarch/include/asm/hw_breakpoint.h
+index f4478936787d..c8a9aa264080 100644
+--- a/arch/loongarch/include/asm/hw_breakpoint.h
++++ b/arch/loongarch/include/asm/hw_breakpoint.h
+@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint(struct perf_event *bp);
+ extern int hw_breakpoint_slots(int type);
+ extern void hw_breakpoint_pmu_read(struct perf_event *bp);
+ 
+-bool breakpoint_handler(struct pt_regs *regs);
+-bool watchpoint_handler(struct pt_regs *regs);
++void breakpoint_handler(struct pt_regs *regs);
++void watchpoint_handler(struct pt_regs *regs);
+ 
+ #ifdef CONFIG_HAVE_HW_BREAKPOINT
+ extern void ptrace_hw_copy_thread(struct task_struct *task);
+diff --git a/arch/loongarch/kernel/hw_breakpoint.c b/arch/loongarch/kernel/hw_breakpoint.c
+index df149ff06dd5..ad677c985a38 100644
+--- a/arch/loongarch/kernel/hw_breakpoint.c
++++ b/arch/loongarch/kernel/hw_breakpoint.c
+@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
+ /*
+  * Debug exception handlers.
+  */
+-bool breakpoint_handler(struct pt_regs *regs)
++void breakpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *bp, **slots;
+ 
+ 	slots = this_cpu_ptr(bp_on_reg);
+@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *regs)
+ 			bp = slots[i];
+ 			if (bp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(bp, regs);
+-			if (bp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(breakpoint_handler);
+ 
+-bool watchpoint_handler(struct pt_regs *regs)
++void watchpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *wp, **slots;
+ 
+ 	slots = this_cpu_ptr(wp_on_reg);
+@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *regs)
+ 			wp = slots[i];
+ 			if (wp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(wp, regs);
+-			if (wp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(watchpoint_handler);
+ 
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 790db6c1926e..6e32f338d6cf 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -821,8 +821,6 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ #ifndef CONFIG_HAVE_HW_BREAKPOINT
+ 	pr_warn("Hardware watch point handler not implemented!\n");
+ #else
+-	bool need_sigtrap = !!current->ptrace;
+-
+ 	if (kgdb_breakpoint_handler(regs))
+ 		goto out;
+ 
+@@ -858,13 +856,13 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ 				goto out;
+ 			}
+ 		}
++
++		if (current->ptrace)
++			force_sig(SIGTRAP);
+ 	} else {
+-		need_sigtrap |= breakpoint_handler(regs);
+-		need_sigtrap |= watchpoint_handler(regs);
++		breakpoint_handler(regs);
++		watchpoint_handler(regs);
+ 	}
+-
+-	if (need_sigtrap)
+-		force_sig(SIGTRAP);
+ out:
+ #endif
+ 	irqentry_exit(regs, state);
+-- 
+2.42.0
+
