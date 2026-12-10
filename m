@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879194;
-	b=yHFOmeZO4T8xWJOeMM3Rt46jDS27m+ZV2r3HGmPmNZhrgMbJllAQ0Tzp3xjpv2M1EBVz
-	 BPeEL27wyjvizSUgh29SKLJu8XKeXdvPFl52kjSkimuQdrihTrJXJMVPJSvJE06rhx30M
-	 Ksucp4XYzVT7X0KjDkIbT1BjvXoFf28VEG6O69bPN/zUD9gVf5UWjI1jj+4i0KsSY6Nns
-	 LVAGNBx920vmv5ZqeqX80YF0/3X3ZF8ohkGWERkDmzoHIuFrQxwkSJvU0Ph8JA4gWoiod
-	 pTi8m+0DMhY+eIlyyqXxD6j/j2fLYNf68+G417vhvQjgW5CYZiKJFry2pqN5NaT01DA==
+	t=1796879243;
+	b=DOZJVoYChnX2c20BEwsu+ajU9krMv7bdc2dkKGiP+tlVVS6A0ykmUfxh2TOlZCagxHmc
+	 XWsd1yvhHohYX5qOR3AoHe48uNzJwhlfJTqiQndp5RSA5XG+CLK9VuuXa02EhZ4rL3l0N
+	 xO3zPhLxHhTdFl4Srh7maoijHcmqh6HozsTte//PrLaomxmO8quuqJbJcGeS3u+7lLwYk
+	 godUYxdKfbXz0oAskc49vCJVeX6vP377d6Fy90tQ3L8AwMNO+7g1yja4LvgDPbvaUT0gR
+	 Zq9qTkmNN1lPTnB2WJzsx5DgIulFudy99KwItblK9aiqpZV/p1DW3X9T/0yNSrG8vBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879194;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gaAx7X2cinVz3fhlyJdccA/Px7Dp+BMBfAGCm4AYS0k=;
-	b=iqmJLMgOYA/3UmBbELybw4fFpaAh0yjRUJSMESHuawOh63JRkZuxk2uGjZ7F9pkxQc/p
-	 cUBriP8DasSKyowRlBwQuGpuPnzX7L1BP7yqzZFp/sW8m6Y+EyAjjzF2PXeRJ+pNqi5zl
-	 I8UA3UKVekyw7DwxrXzQC8LkCqC935haMeSWX5unx5sfLI4j5bWhsYfor3ENbqPA8Khi3
-	 qFlYifq512iJrcUxos1+tjQNRFRyaaS0jDjlqN+pzyIBOTcchhdyspVeugfS8Pyikue8W
-	 Z5nPzQyPQTF3kf1N2WPsQEznzhz25sEslvLV42rkaxNNXXK2rMOWqJ105KaNoxc80UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796879243;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TjPuPfJxcUuwwPPAuRFVKCHBiZUhVrxYn0M3Y3NQm5I=;
+	b=1is+08NdzM6bX0HuCiXxhHIIN8Tz6OQan3yl7qn1vEMSEUb2M3ITa23mGpajVRC1X0/I
+	 YA3vkIDZkbv5uPCaJPyNexIQp+owyhAqY/keZh7CYwW1aeX8+iVP3I36WxKg/vH5Lc/IJ
+	 dW0jOHfunOCC3Jn0BqQRVgxX8BbgShxdTTWAMssCInGQW4OnRCRVJT4j0pekBzQFr8T46
+	 7xJL8qkog1U8uc9aMTx7FKLx3ILwK1YYHla4Rqb9KQwtTt73XXAuwxRnCvtCxgAW07o0R
+	 QwaWQT9ADxn70/DXnfbiS8QlbR/bR3kTw1GzbHwpSkCuUWPafFfD3k24Q97lDYmWUEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaxgc5vN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEytLfl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A3C606A330
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 05:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B82606A323
+	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 05:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaxgc5vN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4FE1F0092B
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 05:06:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEytLfl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273B11F00936
+	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 05:07:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796879194;
-	bh=gaAx7X2cinVz3fhlyJdccA/Px7Dp+BMBfAGCm4AYS0k=;
+	s=k20260515; t=1796879243;
+	bh=TjPuPfJxcUuwwPPAuRFVKCHBiZUhVrxYn0M3Y3NQm5I=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=oaxgc5vNRAqsOu2hSjwd1erTKtafBCXeKE6VGgHVKCRxtWvvq8rjVM3MP5GTIIUqX
-	 CKjPW/qzDYDWjv+4XpSMJyPDrkZhIs+fZ3zmI/RYSZYMe3+Pim0PaaN7tzvXp4xwSM
-	 5sQqOtFYeM/sDUbbr1Qf8fukyd0OTYjD3aile/SwC34eXhTjXtfV0kEW9qe2bZWWvV
-	 DOJ7OW9uHEzyyOSraoy4Jr1nZY8AyB4Llz76wHKWkCvX4jJ77Ev96ijKv7Hzr0Y9cj
-	 F0T44Ue4XqOjUTOMFry0kUwNAET8Yz7l51VZXcUZRS4Wzdg2dUa+8PGuf9aL70LY+c
-	 qKTddLd0nEt7g==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so1985161a12.0
-        for <loongarch@lists.linux.dev>; Wed, 09 Dec 2026 21:06:33 -0800 (PST)
-X-Gm-Message-State: AB4q+uHB9IyVUizo0CKlAw3RIj2BlM8+X9xUS913gf1Lee/Zy4Mr2OTp
-	1LGT4nXPH2r6pLKxe0gm/OEHU+aaIYEPAL41nmzsF5rSZlb8iXj9NafMYMwL4GexNgQsvzUix19
-	BRyR1klIBmpOASkrATyfLlf/mUv8yCg4=
-X-Received: by 2002:a05:6402:2115:b0:6bb:579a:c53f with SMTP id
- 4fb4d7f45d1cf-6be65f9e094mr2724734a12.18.1796879192637; Wed, 09 Dec 2026
- 21:06:32 -0800 (PST)
+	b=PyEytLflUNle3WeEgjG1rO6q3GYWH/xLwZ//lnzLX2+t4jQYk1q8KcvqukXMqnL6y
+	 8fW9PvygSozrfeUsDzSXZkm9RwIUIMWqLaDW53VEN9zRqBwtsyTJfnd+N0sMK8zkHO
+	 yXAxqtPNaYs6gHxjRMSaoL/bzfc+jQxj2XdEf469wcYxDr0oIKFGi4frRSlSKWCphm
+	 ZUSHio8/3rO7OW+jNMtKryVZQzyTrB7uiGRi5PNVoByby39GXMCIjPG4q0mskC2G15
+	 tuQocuu2BOFND5qrWjDLlIhsGfJ686SDlcvASB0LMqing9npwXWfzj1lrzw47bAC8+
+	 OO851WUGFQVpQ==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559e9bf774so34189166b.2
+        for <loongarch@lists.linux.dev>; Wed, 09 Dec 2026 21:07:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHGnTcVf25k3eK8HJHQqxD6Z3hKQRdB6lAFLNFHtSd4pTmHfsCNt8AEJvMrmmEQUM7B/wlcWrC65RY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHDNR5V537lry2bVL5hSHcO+f5ozWOl3w0xHfkF6XIfqDBUQmNk
+	kFOyPv/6tKFPtJ+kz8Mq239pVY+P5LzztFzVfii0fmUCmNeMVc/pOjbrvJWw9rfZ4UVbjWMwW+d
+	eyZ5Up2snSHHHqvWzhXbs9f2N/M++zQA=
+X-Received: by 2002:a17:906:1710:b0:c55:4ffb:cd9c with SMTP id
+ a640c23a62f3a-c55961e4f52mr327922866b.29.1796879241846; Wed, 09 Dec 2026
+ 21:07:21 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -58,129 +59,98 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202013328.23122-1-yangtiezhu@loongson.cn>
-In-Reply-To: <20261202013328.23122-1-yangtiezhu@loongson.cn>
+References: <20261207102129.29681-1-yangtiezhu@loongson.cn>
+In-Reply-To: <20261207102129.29681-1-yangtiezhu@loongson.cn>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 10 Dec 2026 13:06:25 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H5TGDH=nnt5gGv_UTcJ7BvOG_xnxngr9mF=GOcR9si0Ag@mail.gmail.com>
-X-Gm-Features: Aa3M54opacZ8URUgCyOX-0ylQVTlfvDrxRQjh0TpCWptDupKHzQAbN4eieuMRHM
-Message-ID: <CAAhV-H5TGDH=nnt5gGv_UTcJ7BvOG_xnxngr9mF=GOcR9si0Ag@mail.gmail.com>
-Subject: Re: [PATCH v2] LoongArch: Show AVEC interrupts in /proc/interrupts
+Date: Thu, 10 Dec 2026 13:07:13 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com>
+X-Gm-Features: Aa3M54rIgSm-rr5MK6SiIwerhEzRcfTCckNX9s4dh2eksBkbOVwdyUXoTvlTffo
+Message-ID: <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com>
+Subject: Re: [PATCH v1] LoongArch: Make ARCH_STRICT_ALIGN configurable without EXPERT
 To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Xi Ruoyao <xry111@xry111.site>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi, Tiezhu,
+Hi, all,
 
-On Wed, Dec 2, 2026 at 9:33=E2=80=AFAM Tiezhu Yang <yangtiezhu@loongson.cn>=
+First of all, as I said again and again, don't mix kernel default
+config and distribution configs. Distributions are free to remove
+strict align if it is supposed to run on UAL-capable platforms only,
+but kernel default config should keep single kernel image rules. As a
+kernel developer, you may meet any kinds of machines, a bootable
+kernel is very important.
+
+
+On Mon, Dec 7, 2026 at 6:21=E2=80=AFPM Tiezhu Yang <yangtiezhu@loongson.cn>=
  wrote:
 >
-> Currently, AVEC (Advanced Vector Interrupt) shares the "PCH-" MSI
-> parent domain prefix with legacy PCH-MSI controllers, making it
-> difficult for userspace to tell whether AVEC is actually enabled
-> by firmware and active on the system, or to observe per-CPU AVEC
-> interrupt distribution.
+> Currently, the prompt of CONFIG_ARCH_STRICT_ALIGN depends on
+> CONFIG_EXPERT, which implies that ARCH_STRICT_ALIGN is only
+> for expert users.
 >
-> Add CSR_ESTAT_MSGINT, track per-CPU avec_irqs in do_vint(), and
-> display the AVEC line in /proc/interrupts if cpu_has_avecint is
-> enabled.
-Entries listed in /proc/interrupts are "interrupt sources", in other
-word, "interrupts for end users (devices)", not "interrupts for a
-specific irqchip".
+> However, most modern mainstream Loongson processors natively
+> support unaligned memory accesses in hardware, making this
+> strict alignment requirement unnecessary on these platforms.
 
-Your real goal is to distinguish AVEC platform and non-AVEC platform,
-I think you can simply check the number of "IPI3:   ....  Clear vector
-interrupts" on your machine.
+Even if 99.99% processors are UAL-capable, a single bootable kernel
+binary is still the most important thing.
+
+>
+> Removing the CONFIG_EXPERT condition makes ARCH_STRICT_ALIGN
+> a regular configurable option, which will always be visible
+> when running "make menuconfig" even if CONFIG_EXPERT is not
+> set, allowing normal users to disable it for smaller kernel
+> size and better performance.
+As Arnd said before, CONFIG_EXPERT means "you should really know what
+you are doing", which implies that if a user build a unbootable
+kernel, that is his/her own responsibility. But if you remove the
+EXPERT dependency, then an unbootable kernel is the kernel
+developer/maintainer's responsibility.
+
+Performance is a goal of distribution configs, but not a goal of
+kernel default config.
+
 
 Huacai
 
 >
+> For example, disabling CONFIG_ARCH_STRICT_ALIGN with 64-bit
+> defconfig reduces the vmlinux text size by ~583 KB (-2.35%)
+> and total size by ~602 KB (-1.17%):
+>
+>   $ size -G vmlinux.before vmlinux.after
+>         text       data        bss      total filename
+>     25396168   25552384    1788916   52737468 vmlinux.before
+>     24799352   25542121    1779700   52121173 vmlinux.after
+>
+> Suggested-by: Xi Ruoyao <xry111@xry111.site>
 > Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 > ---
-> Using ECFGF(INT_AVEC) to check regs->csr_estat is a bit confusing,
-> since ECFGF_* macros are defined for CSR_ECFG (where bits 15:13
-> are reserved), whereas bit 14 in CSR_ESTAT is the MsgInt status
-> bit according to the LoongArch architecture manual. Thus, define
-> and use CSR_ESTAT_MSGINT instead of ECFGF(INT_AVEC).
+> Previous RFC discussion:
+> https://lore.kernel.org/loongarch/20261205100121.3605-1-yangtiezhu@loongs=
+on.cn/
 >
->  arch/loongarch/include/asm/hardirq.h   | 1 +
->  arch/loongarch/include/asm/loongarch.h | 2 ++
->  arch/loongarch/kernel/irq.c            | 8 ++++++++
->  arch/loongarch/kernel/traps.c          | 3 +++
->  4 files changed, 14 insertions(+)
+>  arch/loongarch/Kconfig | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> diff --git a/arch/loongarch/include/asm/hardirq.h b/arch/loongarch/includ=
-e/asm/hardirq.h
-> index 10da8d6961cb..e6152d2044e7 100644
-> --- a/arch/loongarch/include/asm/hardirq.h
-> +++ b/arch/loongarch/include/asm/hardirq.h
-> @@ -24,6 +24,7 @@ enum ipi_msg_type {
->  typedef struct {
->         unsigned int ipi_irqs[NR_IPI];
->         unsigned int __softirq_pending;
-> +       unsigned int avec_irqs;
->         atomic_t message ____cacheline_aligned_in_smp;
->  } ____cacheline_aligned irq_cpustat_t;
+> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+> index b5ed4881d3c0..0ef660594022 100644
+> --- a/arch/loongarch/Kconfig
+> +++ b/arch/loongarch/Kconfig
+> @@ -603,7 +603,7 @@ config ARCH_WRITECOMBINE
+>           You can override this setting via writecombine=3Don/off boot pa=
+rameter.
 >
-> diff --git a/arch/loongarch/include/asm/loongarch.h b/arch/loongarch/incl=
-ude/asm/loongarch.h
-> index b26d0e1b2634..8e227fbbf0f8 100644
-> --- a/arch/loongarch/include/asm/loongarch.h
-> +++ b/arch/loongarch/include/asm/loongarch.h
-> @@ -273,6 +273,8 @@
->  #define  CSR_ESTAT_EXC_SHIFT           16
->  #define  CSR_ESTAT_EXC_WIDTH           6
->  #define  CSR_ESTAT_EXC                 (_ULCAST_(0x3f) << CSR_ESTAT_EXC_=
-SHIFT)
-> +#define  CSR_ESTAT_MSGINT_SHIFT                14
-> +#define  CSR_ESTAT_MSGINT              (_ULCAST_(1) << CSR_ESTAT_MSGINT_=
-SHIFT)
->  #define  CSR_ESTAT_IS_SHIFT            0
->  #define  CSR_ESTAT_IS_WIDTH            15
->  #define  CSR_ESTAT_IS                  (_ULCAST_(0x7fff) << CSR_ESTAT_IS=
-_SHIFT)
-> diff --git a/arch/loongarch/kernel/irq.c b/arch/loongarch/kernel/irq.c
-> index 29e0f2baaa8c..c250d1601e75 100644
-> --- a/arch/loongarch/kernel/irq.c
-> +++ b/arch/loongarch/kernel/irq.c
-> @@ -47,9 +47,17 @@ asmlinkage void spurious_interrupt(void)
->
->  int arch_show_interrupts(struct seq_file *p, int prec)
->  {
-> +       unsigned int cpu;
-> +
->  #ifdef CONFIG_SMP
->         show_ipi_list(p, prec);
->  #endif
-> +       if (cpu_has_avecint) {
-> +               seq_printf(p, "%*s:", prec, "AVEC");
-> +               for_each_online_cpu(cpu)
-> +                       seq_put_decimal_ull_width(p, " ", per_cpu(irq_sta=
-t, cpu).avec_irqs, 10);
-> +               seq_puts(p, " LoongArch  Advanced Vector Interrupts\n");
-> +       }
->         seq_printf(p, "%*s: %10u\n", prec, "ERR", atomic_read(&irq_err_co=
-unt));
->         return 0;
->  }
-> diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.=
-c
-> index 20ce2c8d77a1..6cdf7ae5cc5e 100644
-> --- a/arch/loongarch/kernel/traps.c
-> +++ b/arch/loongarch/kernel/traps.c
-> @@ -1113,6 +1113,9 @@ asmlinkage void noinstr do_vint(struct pt_regs *reg=
-s, unsigned long sp)
->         register unsigned long stack;
->         irqentry_state_t state =3D irqentry_enter(regs);
->
-> +       if (regs->csr_estat & CSR_ESTAT_MSGINT)
-> +               __this_cpu_inc(irq_stat.avec_irqs);
-> +
->         cpu =3D smp_processor_id();
->
->         if (on_irq_stack(cpu, sp))
+>  config ARCH_STRICT_ALIGN
+> -       bool "Enable -mstrict-align to prevent unaligned accesses" if EXP=
+ERT
+> +       bool "Enable -mstrict-align to prevent unaligned accesses"
+>         default y
+>         help
+>           Not all LoongArch cores support h/w unaligned access, we can us=
+e
 > --
 > 2.42.0
->
 >
