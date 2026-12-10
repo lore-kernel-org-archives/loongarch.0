@@ -1,122 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933500;
-	b=HVuXKP/DvJNP68Kxu6TyZod8KbvjxJyEIuAJ6leQMgeu/RJj/RmdHqRWSoYWoCpb3u5z
-	 vws5PClZw9lBY1pzrJMqbTBxzabgUqag9WQm7vzU7KjCCCxOoapJ1derbXkrDTukLuj7L
-	 NqcY8WVsLm7JfnU9a9SPcH+ru7oeHb4127WTspGjyrLhfLGYKmWWOy/qdEW4f6smSoSav
-	 T9wS1vwBgIfivnXlYmbRqDIWHUL580qe1Q+yUHBolOqbNFJLEyvKwf8Tnb/aylDaya3WR
-	 WB5ny5OKNLMW8ljDiso/thIDwdukpFogKf9YaFhWF6EKxr3eGrIjjv1lnhD4hukjiqA==
+	t=1796935280;
+	b=Hly5/EDavnNAi6YV1/8qwbdpx691GnuYzd5/gf0rUKiv4BIO5vY2eoZDcnBn5RLH9jbc
+	 kl6zVC0S8UYXBCFg7ZdcrnMq3Csh4qEp/PPk+tF8Bo9fpJ/Arbqz/g8Z+oThlm0+C5DKV
+	 S6mI64J09v5NydVb87Rx78DFVZRvTpuiIbTcm0wYnTn1XoZDSuVGaYPz+Jubr66Ta0LKF
+	 Elt2gtmFAtPNm7PW5tdhSm/CfVoOf0Dt86IMdd9pG15/yl0xasAXazPEQHagWXboBgFAs
+	 okWfDCHbrtftQ/PTL6/yTHNzgjL3CJGc0dukAkeLcFafKPcw02TkqiVuvi4D0TgPV9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933500;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0MNW1PTU3eu6HqJtprI/qdJcK/i7M+HEgkV+FonGUG0=;
-	b=Ke2yZL1SVpg0vRHW8wmzqKN6iBMyCr6ViBWpPHuoK7k0GxJO5aSfzMrUa3mnj6TCzJdx
-	 CdGAsZ7MSl8JOPdNW2HS87SaUN79k0hKmlBqo2EQOlgkgwlB6Xm3pHq19UjtOYTrkEqVq
-	 DZeCyGpBmBseSiCdXeJLp3P/ndKIxA933RtVzB5RXaPPdezcB8EccUl0pRzLsERtbP47X
-	 LO9zckbWJMVlMmkeEb/Il1vUh/vzN1J+8C3FWrYGwVwE9zeCjU4EUarA7qg0OAebq5JNr
-	 hnL9Iwml9Eq3X81743TLgwRxAOvkw0us87jHu7Nm0Ii8RrGDQqTNZ4fzWzRoypgTC0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935280;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
+	b=y1Of3nfB11eVNuRry5b5s9zUqbkJxGHkRztltYg0D8og848gsIm5AgNUpaqD2SjqBYqt
+	 dSoNAC5LCakCwALJs19lNf38i+oHWYeudC4boXhMUTVP18drmScBjDNVjE8W7l6pSQDAy
+	 8Nf9fMq1phw+mT4aS1YJUIAfxBN6Da2urMMH2Flh6yImpnb4dMQ43mWFuhEN4fRjboyR5
+	 ApckqWt54i0ecJnChNK3zCy+7idglIHB1WUUKiB3diBNCFbcWdCBeRkqSTqWwXfYIHN5X
+	 Flym5yuIftqs8qs5FAZPsjyttUIkYyz5NSLhuq4F6RIL5sFCOjyuUk5WijsPzOxNVxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bcNPE8vp;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C5D606A68B
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 20:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C5D606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BE606A31A;
+	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bcNPE8vp
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3643540E0277;
-	Thu, 10 Dec 2026 20:11:37 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id LKOBAIDS8KpO; Thu, 10 Dec 2026 20:11:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796933494; bh=0MNW1PTU3eu6HqJtprI/qdJcK/i7M+HEgkV+FonGUG0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bcNPE8vprUqicvlU4qsAOzHfxFplXJTRb/GBe4dA4AzYmqP8oRrBxxUy+448OKr1B
-	 ZCer9qUFiQffC7hKeNEnC9++3fk8vABuwR3McZGBj5pg+NXQsKj4CAo1dmAN2nL1Rb
-	 IxfignI6drmuq/x0850hnjEKJw+6/xszU9iQg+F+jlkWA8FZYjQqHNGn2eUIDveeuJ
-	 GubxeqBgKR+VtitfDwX+KBhRnUbgZInSyjR2qGP/EWc9tTggISamfkaduhNp6n8UIM
-	 REXRVYn/hB7hNA1yHnZ57J3UyDDqkTfsAA0WRJxsOzCjshN2Mq+h1JgJ/JGCHUcl4l
-	 oqVMLXxLiGYbR1rWHWCede2Q3OUXDKOcxi7kYq1mmILWB0Amr3mJZqoq4AVguTvVJ0
-	 5nX/ms9PUWrKA5dMMi52gqa7rYdP/odbAtvWtCTtjnlCuT6yicVyAzkwuw1TAWACS3
-	 kETOQR3TvKci6RwLx3Hz9tz/ts4UwSCWTpDMjxzmOmO0tCdFZETiIS6VYucuZT4PIO
-	 2zvJKO2zxVwddkobwDQHGv2QP7cZ0iosP7R2Yt+GwM2Nja2I/+J9jyGT287kHlrJ17
-	 uKamPCbu+8BL0dTSUYCO4TGHQEDvVGmQNPTBZIXUN/lQTyoL9WdtJ9r4+4rbHnSKFx
-	 IYb/10AZQNcwQOUWgZt4J2KI=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id E2D2F40E0222;
-	Thu, 10 Dec 2026 20:10:31 +0000 (UTC)
-Date: Thu, 10 Dec 2026 12:10:28 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
- <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
- <axrr8RUUPC7VEBL6@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB0F1F0092B;
+	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935280;
+	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d1KNumPyGJIHGGTE0XxhjuWubhDuR8dCI4I8QIXISl3ujCbLscTLFVNZYBkbwIEBn
+	 z+53uOJ0naQXXFKyO3NxmPtg87yJ7MDE8TLdanVhVOLSl8O9JJ8LZp9hmqpccXHUbc
+	 N3cHNsDExtC35Zm5+gkF5XvCsJaioXdTeZTNeKmIueRHXv+VZxUvXKceD5VBp06wRM
+	 oARP3GpAePMdT1avgbVEoJIeeVomVPMlDcHlROibsGdIDWuWyKYbJvW8+VwQQqrQiR
+	 uS8VC8KaiSWG4Y0lnAw0yLNysGsNL31h4/lGaJVT8ecMm/w/A8hbgpdCye7iUAwGRf
+	 iB0SxlMn5cr/A==
+Date: Thu, 10 Dec 2026 14:41:18 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Wandun Chen <chenwandun1@gmail.com>
+Cc: linux-kernel@vger.kernel.org, chenhuacai@kernel.org, pjw@kernel.org,
+	saravanak@kernel.org, will@kernel.org, devicetree@vger.kernel.org,
+	dave.hansen@linux.intel.com, bp@alien8.de, pratyush@kernel.org,
+	ruirui.yang@linux.dev, alex@ghiti.fr, kexec@lists.infradead.org,
+	baoquan.he@linux.dev, x86@kernel.org, aou@eecs.berkeley.edu,
+	akpm@linux-foundation.org, linux-mm@kvack.org,
+	linux-arm-kernel@lists.infradead.org, hpa@zytor.com,
+	tglx@kernel.org, loongarch@lists.linux.dev, robin.murphy@arm.com,
+	ruanjinjie@huawei.com, iommu@lists.linux.dev, rppt@kernel.org,
+	mark.rutland@arm.com, palmer@dabbelt.com, pasha.tatashin@soleen.com,
+	m.szyprowski@samsung.com, mingo@redhat.com, catalin.marinas@arm.com,
+	kernel@xen0n.name, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
+ with MEMBLOCK_NODUMP
+Message-ID: <179693527817.1877894.12938326880078839236.robh@kernel.org>
+References: <20261208024932.2843062-1-chenwandun1@gmail.com>
+ <20261208024932.2843062-8-chenwandun1@gmail.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -126,45 +68,38 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axrr8RUUPC7VEBL6@gremlin>
+In-Reply-To: <20261208024932.2843062-8-chenwandun1@gmail.com>
 
-On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
-> I agree with you wholeheartedly, as somebody who does
-> disproportionately-more-review-than-most in mm, and who has been burned badly by
-> the AI slop wave, I'd like to see more of a balance.
 
-Agreed 100%.
- 
-> But sloppers in general are not going to do that. They're not going to do
-> anything you want. They just need to be ignored, long-term, it's the only
-> solution.
-
-Yap, doing it already. IDGF if someone is pinging. People need to understand
-that this cannot work this way.
-
-> 'Write-only' developers need to step up though, especially now.
-
-Absolutely.
-
-> I already dropped my reviewerships because I simply don't have the bandwidth for
-> this any more,
-
-Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
-
-> I know many people who've stepped back from review who used to it
-> more, it's really a time that people need to step up.
+On Tue, 08 Dec 2026 10:49:31 +0800, Wandun Chen wrote:
+> From: Wandun Chen <chenwandun@lixiang.com>
 > 
-> The silently relying on the 'usual suspects' to do the work thanklessly is just
-> not working any more.
+> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
+> kdump can omit them from the vmcore.
+> 
+> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
+> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
+> ELF headers do not pay the cost of splitting memblock.memory entries
+> at NODUMP boundaries.
+> 
+> Mark the regions from an early initcall, after iomem resource
+> registration, KASAN initialization, and arm64 pKVM setup have
+> completed. This addresses the boot-time issues reported in [1].
+> 
+> The main reason to use early_initcall() instead of any other initcalls
+> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
+> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
+> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
+> as early as possible in the initcall sequence.
+> 
+> Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
+> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
+> ---
+>  drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
+> 
 
-The networking people are doing something like a scoring system: whoever does
-review, gets her patches reviewed first. I really like that approach. I am
-trying it in a poorman's way, on a piece of paper.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
