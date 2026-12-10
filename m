@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886500;
-	b=A72UNK9w8WE/K+1rKP1I8dSaCKW+9xBiF6lMhRI2bA1z6fXtZOFFhZY9zy/NnwnwONkL
-	 9HJxtK/MutMN4TWEUpiIzo7KNruXYPcMo4ywUjONQ/N0TmtufWNW2C/EcDJ2WOw+iL99R
-	 CLxCvP+RlK9glhOiPEzvpE9GwYjtBZzQOQmtjBUofGt77eEXae22C7hpk1lRWzGr03IhQ
-	 FYzyjHUvyRTsH6QIvX0IMngq7ODJpyzpW2NFqcPEJLq5Y3n5IefLIlqWJEyQFMuDkGw/o
-	 lC3gap2AglHL0++q4zWBLGzmNK/mwoZpzsdyzETBqA9KcR0r1nyaRT0b52IWeiNfPjw==
+	t=1796893445;
+	b=pv1izEnSTVGXUCnBFp/LvnNcSUc0YLfOizxB7GxUSXV4Tft/o23BTdW1Hil5h4aS4z6P
+	 8HIQ+9HPXQXxiL5KYpWVHQtpOJXftw9E3dnEm+fwIa4PpeDEIXEMQcZu34yDbYpaoMNgN
+	 bQapxKfxmBFI7MHaQuNx8Wc7A+dvFNetAz7bQX/M73Zc305JFqxqmasqCF5JE5c5NpD1e
+	 lUmBxOqrQTmfpLt72bINrcYgi2Q/4urYYEjmj0cSjDvnEgUki3atIfm6kuGYFdA1r6n54
+	 vGjf7FHBs034MtSk6LVQ3cJwF55HsjnzPzpn4biCM0YrbUArPWy12dL+BujctYWgWwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886500;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=2VbG2cr5M5aU3Gx5u6Bl5HDCcGdSwxFpgLtnQjC9T4k=;
-	b=jUXWXsnxcnM00dnZCRB/w631Lm7nrG2qu9wbEFLfi9g6m/Q0rCHHVBT8mEdDMr4ORF8c
-	 QfoLDLGAYTPNUq4PuKnMUlRMlJoAhj6oUrDfuSW9m1EfDjdO2pTvTaZLppJAYF/RXsEgX
-	 JNZpAx9RChp20zFtDNIo8FvWX5pULOSMyGafCp/FkhzRAY45QwgA6F1R9NVh6DbjkloyT
-	 P105uq18D0KyiXegu3S5vRHTk80hQCOUZQnakBzF6hBl2gtCq9jYy5w2YdNcCCd6Ms7ky
-	 fF7PjeqHTB0HOpcCx+ph2x9d9bsdDwrUUFO5M/uw2yds5H3d1mF5CgXgTILXPNdifhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893445;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
+	b=S7H/FJJEATi2v0+0YrD1GqEx0LJNqID85CP/7iDdHx7WXGEvqTXSP8vO3whfpzT9sIWK
+	 zn6RjIeCwXRTP/uRaVjsrKf/EW/4eP4PvgFzW1SLWERBovvHDv9nMYvN2MGoPofFRX/1R
+	 m233sGaP0nq3dHCP7I/sW1yC4URHV2ik40d94GUSne+RRPSW1WfO3lWQlFzyKPGzb6IY6
+	 BsTk3O7gpg+1XnP603R8v/kgTrRDu3EasyAnBdNZ9x0+xBDrEY+8vngj4nRHpWg5poeSd
+	 rDssz1RlnZ418ftaLSIEtr2bz5hHzgpbW3yGMEhgWVwy0lFvhrwXrPSupzGzfLdR9pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1701E606A31A
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 07:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1701E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxPtPgTxpr+k0nAA--.43606S3;
-	Thu, 10 Dec 2026 15:08:16 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx3c7fTxprMHU7AA--.50412S2;
-	Thu, 10 Dec 2026 15:08:15 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: George Guo <guodongtai@kylinos.cn>,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] LoongArch: Only send SIGTRAP signal for ptrace single-step in do_watch()
-Date: Thu, 10 Dec 2026 15:08:14 +0800
-Message-ID: <20261210070814.7447-1-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b="z7Vj/fzc";
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=jyyMqLRa;
+	arc=none smtp.remote-ip=23.251.234.2
+Received: from e234-2.smtp-out.ap-northeast-1.amazonses.com (e234-2.smtp-out.ap-northeast-1.amazonses.com [23.251.234.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877BD606A32E
+	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 09:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 877BD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=z7Vj/fzc;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=jyyMqLRa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796893443;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
+	b=z7Vj/fzcU2VKA3cO1ijPsAjp3s4ufjGjeFXGntBe6/qbixDXoQqHf+xBTrcfx3mj
+	P+OkMV1IG+7anAmcTW999sMVuCiCxoPGyJBC4eao0CPr6NF/vjIBsUeG0loKHIfiATx
+	DqrhjpWMYg7sVJzJbYK/tCHLu4xYubHuxS8vQwB+5Csd54K/ZN6Wv/7SyGNgQ9mTQ2V
+	Jk863DhMLcHchFP7q8gtETsn2LMt01DaSqbBX+b5Cx0c71s+goScDgakjLfB/sQX4hj
+	FHQyUOh600zLevTmmMsjGlJezYI515h5ew2lqU083k/dBTXH4jCsGHOxEbeSNBMSpr3
+	2TCjOvFHVA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893443;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
+	b=jyyMqLRaBAHOohbvCnXlAhh+Rv7W7AoX0SND704JvMmE4uVeYbSjHtshDObLx6cl
+	9V8bG9j4djIoJZjWUAg4faQuHoKSyr4rq1aeueFJV02DFlmzedoxjXnqhdjY717lQZr
+	L9oS/VMB2Xz7ddxpxW4nPVnJXz/XEhUSXx6atnII=
+From: Customer Care <care@chinamailservice.com>
+To: loongarch@lists.linux.dev
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8C?=
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -51,197 +65,24 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAx3c7fTxprMHU7AA--.50412S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW3AF1xJrykWw17AF43Ar4DWrX_yoW7ZF4kpF
-	ZxZrn7KrWkGr1DW3W3Gw1UAa1ayr9Y9w47W3y0y34YvwsIgryFqrn2ywnFqFW5K3s5Xa4S
-	qr1Fv3WS9F45J3XCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1EksDUUUUU==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f3204a9-c94e02df-34d9-48b1-a498-6cdccade9c1b-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 09:04:03 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.2
 
-This partially reverts commit f087903018e3 ("LoongArch: Only send
-SIGTRAP signal if necessary in do_watch()"), removing the redundant
-need_sigtrap variable and moving the ptrace SIGTRAP delivery into
-the TIF_SINGLESTEP branch where it is actually needed to notify the
-debugger after a single-step exception.
+Hello,
 
-Previously, the main aim of adding attr.sigtrap checks was to avoid
-forcing a SIGTRAP signal when attr.sigtrap is 0 so that normal perf
-tests could run properly.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-However, it mistakenly assumed that perf_bp_event() would not send
-a signal when attr.sigtrap is 1, which led to adding the redundant
-checks in breakpoint_handler() and watchpoint_handler().
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-The signals are already properly delivered through the functions
-{breakpoint,watchpoint}_handler() -> perf_bp_event() in the else
-branch (which handles hardware breakpoints and watchpoints):
+Kind regards,
+Customer Care
 
-(1) For ptrace breakpoints and watchpoints, ptrace_hbptriggered()
-calls force_sig_ptrace_errno_trap() to send SIGTRAP with si_code
-TRAP_HWBKPT.
-(2) For perf events with attr.sigtrap set, send_sig_perf() sends
-SIGTRAP with si_code TRAP_PERF.
-
-Sending an extra SIGTRAP with si_code SI_KERNEL in do_watch() for
-the else branch is redundant, and breaks perf_event semantics by
-delivering unexpected si_code SI_KERNEL instead of TRAP_PERF,
-causing the BPF selftest "perf_skip" to fail.
-
-Remove the redundant attr.sigtrap handling, and only send SIGTRAP
-for ptrace single-step in do_watch().
-
-Before:
-  $ sudo ./test_progs -t perf_skip
-  ...
-  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
-  ...
-  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
-
-After:
-  $ sudo ./test_progs -t perf_skip
-  ...
-  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
-
-Cc: stable@vger.kernel.org
-Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
-v3:
-  - Based on the latest loongarch-next tree.
-  - Move SIGTRAP delivery into the TIF_SINGLESTEP branch.
-  - Update the subject and commit message accordingly.
-
- arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
- arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
- arch/loongarch/kernel/traps.c              | 12 +++++-------
- 3 files changed, 9 insertions(+), 25 deletions(-)
-
-diff --git a/arch/loongarch/include/asm/hw_breakpoint.h b/arch/loongarch/include/asm/hw_breakpoint.h
-index f4478936787d..c8a9aa264080 100644
---- a/arch/loongarch/include/asm/hw_breakpoint.h
-+++ b/arch/loongarch/include/asm/hw_breakpoint.h
-@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint(struct perf_event *bp);
- extern int hw_breakpoint_slots(int type);
- extern void hw_breakpoint_pmu_read(struct perf_event *bp);
- 
--bool breakpoint_handler(struct pt_regs *regs);
--bool watchpoint_handler(struct pt_regs *regs);
-+void breakpoint_handler(struct pt_regs *regs);
-+void watchpoint_handler(struct pt_regs *regs);
- 
- #ifdef CONFIG_HAVE_HW_BREAKPOINT
- extern void ptrace_hw_copy_thread(struct task_struct *task);
-diff --git a/arch/loongarch/kernel/hw_breakpoint.c b/arch/loongarch/kernel/hw_breakpoint.c
-index df149ff06dd5..ad677c985a38 100644
---- a/arch/loongarch/kernel/hw_breakpoint.c
-+++ b/arch/loongarch/kernel/hw_breakpoint.c
-@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
- /*
-  * Debug exception handlers.
-  */
--bool breakpoint_handler(struct pt_regs *regs)
-+void breakpoint_handler(struct pt_regs *regs)
- {
- 	int i;
- 	unsigned int clear_mask = 0;
--	bool need_sigtrap = false;
- 	struct perf_event *bp, **slots;
- 
- 	slots = this_cpu_ptr(bp_on_reg);
-@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *regs)
- 			bp = slots[i];
- 			if (bp == NULL)
- 				continue;
--
- 			perf_bp_event(bp, regs);
--			if (bp->attr.sigtrap)
--				need_sigtrap = true;
--
- 			clear_mask |= (0x1 << i);
- 		}
- 	}
- 
- 	if (clear_mask)
- 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
--
--	return need_sigtrap;
- }
- NOKPROBE_SYMBOL(breakpoint_handler);
- 
--bool watchpoint_handler(struct pt_regs *regs)
-+void watchpoint_handler(struct pt_regs *regs)
- {
- 	int i;
- 	unsigned int clear_mask = 0;
--	bool need_sigtrap = false;
- 	struct perf_event *wp, **slots;
- 
- 	slots = this_cpu_ptr(wp_on_reg);
-@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *regs)
- 			wp = slots[i];
- 			if (wp == NULL)
- 				continue;
--
- 			perf_bp_event(wp, regs);
--			if (wp->attr.sigtrap)
--				need_sigtrap = true;
--
- 			clear_mask |= (0x1 << i);
- 		}
- 	}
- 
- 	if (clear_mask)
- 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
--
--	return need_sigtrap;
- }
- NOKPROBE_SYMBOL(watchpoint_handler);
- 
-diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
-index 790db6c1926e..6e32f338d6cf 100644
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -821,8 +821,6 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
- #ifndef CONFIG_HAVE_HW_BREAKPOINT
- 	pr_warn("Hardware watch point handler not implemented!\n");
- #else
--	bool need_sigtrap = !!current->ptrace;
--
- 	if (kgdb_breakpoint_handler(regs))
- 		goto out;
- 
-@@ -858,13 +856,13 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
- 				goto out;
- 			}
- 		}
-+
-+		if (current->ptrace)
-+			force_sig(SIGTRAP);
- 	} else {
--		need_sigtrap |= breakpoint_handler(regs);
--		need_sigtrap |= watchpoint_handler(regs);
-+		breakpoint_handler(regs);
-+		watchpoint_handler(regs);
- 	}
--
--	if (need_sigtrap)
--		force_sig(SIGTRAP);
- out:
- #endif
- 	irqentry_exit(regs, state);
--- 
-2.42.0
-
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8B=E2=80=8C
