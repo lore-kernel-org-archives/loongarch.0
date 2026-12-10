@@ -1,63 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916951;
-	b=4kzUE9IxIwsfRZRJhD5vPIe2vgTESUjZ11DsyqwuyrHyXMZ1sF2MvESm29S50UI/RBkU
-	 Jt8eTfnG7ODju6zKqXSQdK0LLyVDJUOgSaIsWLElLDgvWw64C1ykLo7jtn2DBRvi7UT4D
-	 yUHVZ1AGRSIeQKAZniOxXLzWBIou5m2RwqJgUnO2F112u+tOkZSihKfFVuuwVzNmGhoRA
-	 jS9F3rvm981HyhCuqYAUELo8lhX49Le9eUpVFYKAmxCgiuWQltWXcHDygmDwpeEfLoaKf
-	 oye8H3N1cc4aZXvjvhy58Kv6XBVdJi6wH5IRVI1MFyMNHNxYvzUvWEF5UNvIyd90BrA==
+	t=1796920365;
+	b=blrPlESDYn5A0DRv3a7zLb4v0eLu2B7np5VmLz0pwLz8pvGo+4iSg7MiUQhG8TpnTbVY
+	 ZPWZPd7hB7e4duu6zRbFy8ZtnqMSOQ10dNIGsL1ek5x1e7rg/dNBTvEoO6XVh5yiNr7lg
+	 EAA2WtUrXujLJkdUyW9YySOb0Pzl76kOew2NsA5IUCdX1/ozZ9tqWSrSY4fgvwR+c5xJ9
+	 hU0ZFyV5uuntbcFGVpu3ZT/jGmZe++dh6FiUJ31PSNnyW6gNRedfzSwb9dsHt0P1BKYk4
+	 fL7s+lkdCUiGU1hXih5/TeRrgcPiNkEFwUXuHPFp97YLDX2hgfN/+yszlXMhsd+NAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916951;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CVpsXyHxQibrlBv4aqCE2y2/VsvUoXq+emvZpCM+5q4=;
-	b=deCJQZ6kcH04+XsbCXDmMzkDaarFlJdErxluXn2tM0Zvt5QhkQCMxTlVlquL63gpr6WJ
-	 3Xg6XoT2Nw7IG+vp6RMKN0MOq6H28YwTQ8OXyFOJ0YPZ3Nioh7C2epFsVWnl8W1RTX6I1
-	 Yob7AeAG1xcV8/jg/a85Q4B90PzpRfNR0MJkTecKHvq8cHIbDepmeGwbiDEBeTZzXCP3e
-	 728X6GL7bgvovNG2oDBxiVi6J4w7kOTnIQlUVzHVLOXmTS8p1SpRc8Um+2Jzjd+WEdTnd
-	 c+rkOfOGiyIhfwj/6gP+AsYvRRxuKmU1DUTJK9EiIO6erm6IeCvp+J3n+CFqREy82Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920365;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition;
+	bh=SPtih1ujodEJBRFWdFtYleTnP0Uxf6AvsHcUReYsCag=;
+	b=kI0IlcL/4K+kQOzuMpfUhBxG3VZQ+OVJcTile6Qq1Ok33GSVOweJ929JzCYLvgRC8m5a
+	 SnnCZfHpXHkm+oKvgFcc45TLi17MUM/1/LW/IWmxXX1xv4olq3FVUZDrMf8k4qaWl0xOT
+	 cnbpmPCY7ULyH797VIahRy2WwQ5P+XusTKJaFM1+JHyaS7UrN6eR/QM5mdwGBzV/INh9m
+	 7U/WRDgz1o30mdVZ5fJEwzdHH/9ia43m+rXKIgycuHoCmzYKuuFhxy7CCoVG/3Yjkp+Db
+	 /40u2mozDj6wM8fAL94yiuonQbft1KSg75uXCUf+EA9cj5xPUBq1niIRFcBWOg/H+lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="snkB/Tez";
-	arc=none smtp.remote-ip=95.215.58.161
-Received: from mta1.migadu.com (out-161.mta1.migadu.com [95.215.58.161])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hK13sE3E;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699C8606A32D
-	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 15:35:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699C8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05814606A32D
+	for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 16:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05814606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=snkB/Tez
-X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=+jkNuSqTPGHZ6cgvZWS5+yylrb0tkGs66B/Bw+VUHWk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796916948; v=1; x=1797521748;
- b=snkB/TezXX/iUp0+qyBzdCVSbGD/k+LTRCzKTRKYxRjvwhHJpWJpmW1Wu8q8Yw3RfEfdSdIW
- 77w693azv36dS4d9TJKvMMln3W69WrXEd0lubQ9BTBBESqtBjNAJCwLDEylEPptMvFDV+i1tCgi
- 0LR6gYwUI0QaYpEgBOooyS3w=
-X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id bea257af1a84397b;
-	Thu, 10 Dec 2026 15:35:48 +0000
-X-Mizu-Trace-ID: bea257af1a84397b
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org
-Cc: kernel@xen0n.name,
-	xry111@xry111.site,
-	guodongtai@kylinos.cn,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] LoongArch: Fix PCALA64 relocations that cross a page in modules
-Date: Thu, 10 Dec 2026 07:35:35 -0800
-Message-ID: <20261210153535.45227-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hK13sE3E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796920363;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SPtih1ujodEJBRFWdFtYleTnP0Uxf6AvsHcUReYsCag=;
+	b=hK13sE3EyA4ShnC0L8og+aB10av3eZfHBX0fNkc9kWsOQo9XBz4EHDYthJ57PSCQn1G35z
+	dCSGxYZVfPgxT2+dRw6CSaNML36vGEES7aa+qgAVVExG7LofdYaQM/wwYqGBl0UzKm0mgp
+	9msqJukcSnOmrLwvIxC5LTmNAZWOXUU=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-286-2YhlB_3jOgCkKGWwB_IkUg-1; Thu,
+ 10 Dec 2026 16:32:40 +0000
+X-MC-Unique: 2YhlB_3jOgCkKGWwB_IkUg-1
+X-Mimecast-MFC-AGG-ID: 2YhlB_3jOgCkKGWwB_IkUg_1796920354
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id ED64019679BB;
+	Thu, 10 Dec 2026 16:32:31 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 56AD3C07;
+	Thu, 10 Dec 2026 16:32:17 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu, 10 Dec 2026 17:32:31 +0100 (CET)
+Date: Thu, 10 Dec 2026 17:32:16 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <axrThqUilwoaKoJu@redhat.com>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -67,331 +120,26 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: JFbnP-6foYbhaR8-cs0W4eSReVyPgQNNGaX-G00ORwU_1796920354
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: George Guo <guodongtai@kylinos.cn>
+On 12/09, Chris Down wrote:
+>
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+>  		return PTR_ERR(tramp);
+>  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+>  	if (WARN_ON_ONCE(ret) && new_mapping)
+> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+>  	return ret;
+>  }
 
-The extreme code model builds an address with
-
-  pcalau12i  rd, %pc_hi20(sym)
-  addi.d     rt, $zero, %pc_lo12(sym)
-  lu32i.d    rt, %pc64_lo20(sym)
-  lu52i.d    rt, rt, %pc64_hi12(sym)
-
-Modules use it for per-CPU variables.
-
-The psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
-relative to the page of the pcalau12i, as lld and BFD do, but
-apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
-When the sequence crosses a page boundary and the 32-bit offset to the
-symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
-that are off by one, and the sequence silently addresses the wrong
-memory.
-
-The psABI requires the four instructions to be adjacent, so the
-pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
-Use its address for these two relocations.
-
-Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
-Cc: stable@vger.kernel.org
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
-Tested on a LoongArch machine with the module below. Each case puts the
-sequence at an offset in its own page, so that the page boundary falls
-after the lu32i.d (4084), the addi.d (4088) or the pcalau12i (4092);
-at 4076 nothing crosses. The lo20 and hi12 cases target their own page
-plus an addend that makes the 32-bit page offset wrap, so an unfixed
-loader always gets them wrong. The sym cases target jiffies in the
-kernel image. The module fails to load if any case is wrong.
-
-Without this patch:
-
-  pcala64_lo20_4076  at page+4076: got ffff8000827a8100 expect ffff8000827a8100  PASS
-  pcala64_lo20_4084  at page+4084: got ffff8000827aa100 expect ffff8000827aa100  PASS
-  pcala64_lo20_4088  at page+4088: got ffff7fff827ac100 expect ffff8000827ac100  FAIL (loader not fixed?)
-  pcala64_lo20_4092  at page+4092: got ffff7fff827ae100 expect ffff8000827ae100  FAIL (loader not fixed?)
-  pcala64_hi12_4076  at page+4076: got 000f7fff827b0100 expect 000f7fff827b0100  PASS
-  pcala64_hi12_4084  at page+4084: got ffff7fff827b2100 expect 000f7fff827b2100  FAIL (loader not fixed?)
-  pcala64_hi12_4088  at page+4088: got 000f7ffe827b4100 expect 000f7fff827b4100  FAIL (loader not fixed?)
-  pcala64_hi12_4092  at page+4092: got 000f7ffe827b6100 expect 000f7fff827b6100  FAIL (loader not fixed?)
-  pcala64_sym_4076   at page+4076: got 90000000032e19c0 expect 90000000032e19c0  PASS
-  pcala64_sym_4084   at page+4084: got 90000000032e19c0 expect 90000000032e19c0  PASS
-  pcala64_sym_4088   at page+4088: got 90000000032e19c0 expect 90000000032e19c0  PASS
-  pcala64_sym_4092   at page+4092: got 90000000032e19c0 expect 90000000032e19c0  PASS
-  7/12 passed
-
-With this patch:
-
-  pcala64_lo20_4076  at page+4076: got ffff800082798100 expect ffff800082798100  PASS
-  pcala64_lo20_4084  at page+4084: got ffff80008279a100 expect ffff80008279a100  PASS
-  pcala64_lo20_4088  at page+4088: got ffff80008279c100 expect ffff80008279c100  PASS
-  pcala64_lo20_4092  at page+4092: got ffff80008279e100 expect ffff80008279e100  PASS
-  pcala64_hi12_4076  at page+4076: got 000f7fff827a0100 expect 000f7fff827a0100  PASS
-  pcala64_hi12_4084  at page+4084: got 000f7fff827a2100 expect 000f7fff827a2100  PASS
-  pcala64_hi12_4088  at page+4088: got 000f7fff827a4100 expect 000f7fff827a4100  PASS
-  pcala64_hi12_4092  at page+4092: got 000f7fff827a6100 expect 000f7fff827a6100  PASS
-  pcala64_sym_4076   at page+4076: got 90000000036e19c0 expect 90000000036e19c0  PASS
-  pcala64_sym_4084   at page+4084: got 90000000036e19c0 expect 90000000036e19c0  PASS
-  pcala64_sym_4088   at page+4088: got 90000000036e19c0 expect 90000000036e19c0  PASS
-  pcala64_sym_4092   at page+4092: got 90000000036e19c0 expect 90000000036e19c0  PASS
-  12/12 passed
-
-The test module:
-
-==> Makefile <==
-# SPDX-License-Identifier: GPL-2.0
-obj-m := pcala64_test.o
-pcala64_test-y := pcala64_main.o pcala64_cases.o
-
-# Hand-placed sequences with nop padding, not real functions: keep objtool out.
-OBJECT_FILES_NON_STANDARD_pcala64_cases.o := y
-
-KDIR ?= /lib/modules/$(shell uname -r)/build
-
-all:
-	$(MAKE) -C $(KDIR) M=$(CURDIR) modules
-
-clean:
-	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
-
-==> pcala64.h <==
-/* SPDX-License-Identifier: GPL-2.0 */
-#ifndef PCALA64_H
-#define PCALA64_H
-
-/*
- * Addends for the CASE_SELF targets, relative to the case's own page.
- * Both put the target page exactly 2 GiB (mod 4 GiB) from the pcalau12i's
- * page, where the 32-bit page offset wraps.  A_LO20 makes the wrong anchor
- * show in lu32i.d, A_HI12 in lu52i.d.  Shared by the .S and the .c file.
- */
-#define A_LO20	0x0000000080000100
-#define A_HI12	0x000fffff80000100
-
-#endif
-
-==> pcala64_cases.S <==
-/* SPDX-License-Identifier: GPL-2.0 */
-/*
- * Each case is one 4-instruction PC-relative sequence
- *
- *	pcalau12i  $t0, %pc_hi20(target)
- *	addi.d     $t1, $zero, %pc_lo12(target)
- *	lu32i.d    $t1, %pc64_lo20(target)
- *	lu52i.d    $t1, $t1, %pc64_hi12(target)
- *	add.d      $a0, $t0, $t1
- *
- * placed at a chosen offset in its own 4 KiB page, so that the page
- * boundary falls between chosen instructions:
- *
- *	pos 4076  nothing crosses
- *	pos 4084  only lu52i.d is on the next page   (HI12 crosses)
- *	pos 4088  lu32i.d and lu52i.d are            (LO20 + HI12 cross)
- *	pos 4092  everything after pcalau12i is      (LO20 + HI12 cross)
- *
- * The function returns the address the sequence computes.
- *
- * CASE_SELF targets <its own page> + addend.  The addend is picked so the
- * page offset from the pcalau12i to the target is exactly -2 GiB in 32 bits,
- * so a loader that takes PCALA64_LO20/HI12 from the wrong page gets them
- * wrong every time, wherever the module lands.  The target is never
- * dereferenced, only computed.
- *
- * CASE_SYM targets a real kernel symbol (module -> DMW, the livepatch case).
- */
-#include "pcala64.h"
-
-	.section .text.pcala64_cases, "ax"
-	.balign 4096
-
-.macro PCALA64_SEQ target
-	pcalau12i	$t0, %pc_hi20(\target)
-	addi.d		$t1, $zero, %pc_lo12(\target)
-	lu32i.d		$t1, %pc64_lo20(\target)
-	lu52i.d		$t1, $t1, %pc64_hi12(\target)
-	add.d		$a0, $t0, $t1
-	jr		$ra
-.endm
-
-.macro PAD_TO pos
-	.rept (\pos) / 4
-	nop
-	.endr
-.endm
-
-.macro CASE_SELF name, pos, addend
-	.balign 4096
-	.globl \name\()_page
-\name\()_page:
-	PAD_TO \pos
-	.globl \name
-\name:
-	PCALA64_SEQ "\name\()_page + \addend"
-	.balign 4096
-.endm
-
-.macro CASE_SYM name, pos, sym
-	.balign 4096
-	.globl \name\()_page
-\name\()_page:
-	PAD_TO \pos
-	.globl \name
-\name:
-	PCALA64_SEQ \sym
-	.balign 4096
-.endm
-
-	CASE_SELF pcala64_lo20_4076, 4076, A_LO20
-	CASE_SELF pcala64_lo20_4084, 4084, A_LO20
-	CASE_SELF pcala64_lo20_4088, 4088, A_LO20
-	CASE_SELF pcala64_lo20_4092, 4092, A_LO20
-
-	CASE_SELF pcala64_hi12_4076, 4076, A_HI12
-	CASE_SELF pcala64_hi12_4084, 4084, A_HI12
-	CASE_SELF pcala64_hi12_4088, 4088, A_HI12
-	CASE_SELF pcala64_hi12_4092, 4092, A_HI12
-
-	CASE_SYM  pcala64_sym_4076, 4076, jiffies
-	CASE_SYM  pcala64_sym_4084, 4084, jiffies
-	CASE_SYM  pcala64_sym_4088, 4088, jiffies
-	CASE_SYM  pcala64_sym_4092, 4092, jiffies
-
-==> pcala64_main.c <==
-// SPDX-License-Identifier: GPL-2.0
-/*
- * Check the LoongArch module loader's handling of R_LARCH_PCALA64_LO20 and
- * R_LARCH_PCALA64_HI12 when the 4-instruction sequence crosses a page.
- * The sequences are in pcala64_cases.S.
- *
- * Loading fails with -EINVAL if any case computes the wrong address, so
- *
- *	insmod pcala64_test.ko && rmmod pcala64_test
- *
- * succeeds only on a fixed kernel.  dmesg has a line per case.
- */
-#include <linux/jiffies.h>
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include "pcala64.h"
-
-#define CASE(name)							\
-	extern unsigned long name(void);				\
-	extern char name##_page[]
-
-CASE(pcala64_lo20_4076); CASE(pcala64_lo20_4084);
-CASE(pcala64_lo20_4088); CASE(pcala64_lo20_4092);
-CASE(pcala64_hi12_4076); CASE(pcala64_hi12_4084);
-CASE(pcala64_hi12_4088); CASE(pcala64_hi12_4092);
-CASE(pcala64_sym_4076);  CASE(pcala64_sym_4084);
-CASE(pcala64_sym_4088);  CASE(pcala64_sym_4092);
-
-struct pcala64_case {
-	const char *name;
-	unsigned long (*fn)(void);
-	unsigned long expect;
-	bool fails_unfixed;	/* expected to fail without the loader fix */
-};
-
-#define SELF(name, addend, bad)						\
-	{ #name, name, (unsigned long)name##_page + (addend), bad }
-#define SYM(name)							\
-	{ #name, name, (unsigned long)&jiffies, false }
-
-static int __init pcala64_test_init(void)
-{
-	const struct pcala64_case cases[] = {
-		SELF(pcala64_lo20_4076, A_LO20, false),
-		SELF(pcala64_lo20_4084, A_LO20, false),
-		SELF(pcala64_lo20_4088, A_LO20, true),
-		SELF(pcala64_lo20_4092, A_LO20, true),
-		SELF(pcala64_hi12_4076, A_HI12, false),
-		SELF(pcala64_hi12_4084, A_HI12, true),
-		SELF(pcala64_hi12_4088, A_HI12, true),
-		SELF(pcala64_hi12_4092, A_HI12, true),
-		SYM(pcala64_sym_4076),
-		SYM(pcala64_sym_4084),
-		SYM(pcala64_sym_4088),
-		SYM(pcala64_sym_4092),
-	};
-	int i, failed = 0;
-
-	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-		const struct pcala64_case *c = &cases[i];
-		unsigned long got = c->fn();
-		bool ok = got == c->expect;
-
-		pr_info("%-18s at page+%4lu: got %016lx expect %016lx  %s%s\n",
-			c->name, (unsigned long)c->fn & 0xfff, got, c->expect,
-			ok ? "PASS" : "FAIL",
-			!ok && c->fails_unfixed ? " (loader not fixed?)" : "");
-		if (!ok)
-			failed++;
-	}
-
-	pr_info("%d/%zu passed\n", (int)ARRAY_SIZE(cases) - failed,
-		ARRAY_SIZE(cases));
-
-	return failed ? -EINVAL : 0;
-}
-
-static void __exit pcala64_test_exit(void)
-{
-}
-
-module_init(pcala64_test_init);
-module_exit(pcala64_test_exit);
-MODULE_DESCRIPTION("LoongArch PCALA64 module relocation test");
-MODULE_LICENSE("GPL");
-
- arch/loongarch/kernel/module.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
-
-diff --git a/arch/loongarch/kernel/module.c b/arch/loongarch/kernel/module.c
-index 7d4d571ee55e..e2fad6611e0a 100644
---- a/arch/loongarch/kernel/module.c
-+++ b/arch/loongarch/kernel/module.c
-@@ -356,12 +356,35 @@ static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
- 			long *rela_stack, size_t *rela_stack_top, unsigned int type)
- {
- 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
-+	Elf_Addr pc = (Elf_Addr)location;
-+	s32 offset_hi20;
-+#ifdef CONFIG_64BIT
-+	Elf_Addr anchor;
-+	ptrdiff_t offset_rem;
-+
-+	/*
-+	 * In the 64-bit sequence
-+	 *
-+	 *	pcalau12i  rd, %pc_hi20(sym)
-+	 *	addi.d     rt, $zero, %pc_lo12(sym)
-+	 *	lu32i.d    rt, %pc64_lo20(sym)
-+	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
-+	 *
-+	 * the upper bits are relative to the page of the pcalau12i, not of
-+	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
-+	 * boundary, so compute them from the pcalau12i.
-+	 */
-+	if (type == R_LARCH_PCALA64_LO20)
-+		pc -= 8;
-+	else if (type == R_LARCH_PCALA64_HI12)
-+		pc -= 12;
-+#endif
-+
- 	/* Use s32 for a sign-extension deliberately. */
--	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
--			  (void *)((Elf_Addr)location & ~0xfff);
-+	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
- #ifdef CONFIG_64BIT
--	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
--	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
-+	anchor = (pc & ~0xfff) + offset_hi20;
-+	offset_rem = (void *)v - (void *)anchor;
- #endif
- 
- 	switch (type) {
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
--- 
-2.53.0
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 
