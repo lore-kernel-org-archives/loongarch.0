@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981313;
-	b=D/YWZeqIQL7EL2zCCSJzWtT2xrLzh6efFqQp++dSQpQ+J6RuzD9embpLpbQew+truOQV
-	 3BOeyF57eCnb/8mN9zX8ooS1JrzDKi7YKjIYafZA0NWkWhQvDXETtDcjDNUvDpBAZBaw6
-	 EYVWsPtSZu59149BDnA437N3n0DvcvVPF0xmIBTl2lov4QruIFg5i8m9M9Xl2X4OcQixR
-	 E3RG086xxIlCEdHZW1zyk532f3aV2aXdlT9ySvWHY7ZZUFLyvjFeRr0fD+f7w9wbgVE0W
-	 L1suqoJxl2FwuSVJ3l6ib6b3LjbdSLUnBjZnw2u8znx3MA4l0TacXTQZBAbyWITxxtA==
+	t=1796981637;
+	b=1hqihWPlOGMZXRF6EDC4Lc4uTvLQu1cFruR+Sfw0gBb3j0CzMpbQzQBjER4m+nTrYoLt
+	 6ZDWnifPY/ww0+hN+bHMFldTlp7mfKGMRGd4SFUsA39IpbzNs/Y8bhtkqiOVX9xYIS/vP
+	 Xbqo1M0AAucGWXl53/XJlVqLVogP/Fw2+uiQQwhknsoyieGI+3u7bmrwEC7hApSPt+lwU
+	 BE+vn//S/yL4T7dr6Za1vrF9dTamM1sTY9mNCo1OswwSsX2ijJmQcs54fyeI0T6n3iPUR
+	 gtqJvsfI51t8PH0RgBwix+i3zuJRvcDpv92lrI9ajnvJkc2qQmkEfdhGZDkSZFt10tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981637;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
-	b=BBVqwtkEjqiRrrgYMAZqx/zQez5UOjG+NHsBoHQhgsye9fRGAGoRlPDM+jyi1gM4LP22
-	 qfiZPVLjp1JAz0mrceuVQLJ4hXodCCVP2ACuNkhG8Wqmm+8T6ui3UkYPEiqo0/cVa6sld
-	 o4vkPxKiO7k3QPziM+fMR4k6BTcb3Sn+wdXVSXFxreMTnuD87aH5c3jKqD64ap/jjOvZ5
-	 FiB44jrftDCeJfrgGtyovk73Wqgrq85eORwB1wVOtnGAsZu+eS5ZoA81WN+hiGzuyY+9J
-	 JgLd1+BNrXKB0q2n7EqtzZ6VB+zbTNBlY/dvgE8hSZN8Au9i+dIOjMmTlyylzUZ8nYA==
+	bh=C3T01RW1YgdqmX/94c8Lvrle+NJ+9dJRt2g3j0JUswg=;
+	b=Mflrolql+JtKo2gN9qYtJb/eOgZQNpdpcsHUu/zbkpnr3xe3yp5Y+dokQ0VIU0F+gieY
+	 R6s1XsInoONkP1LC9q9gaHOZrkaMliRCyCqvUkonHQ6RtnxqKi4xnR/CLazRsKI9BOtyM
+	 yax0dq29KpVVk7YzYfFDxjOec9LgTzf+hZjPCutTBw4GA+7jEMQxcbylJIN+SdeCvl4Ut
+	 QhtQrRhM1EB8txF3ojpP8OcZ9c7rM0lOcudgRyL+ZpuwPOw4/poXlVrI2mxJbfOytcj62
+	 v7W+QylnfA3N/Xf/F2dkM7FOhIoyPIxto2C8SPR3SQ5Ub/KJqjF9soETgqyw0z/YTPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSVHhlv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E45F606A31D
-	for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1F0606A329
+	for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 09:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346711F00A10
-	for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSVHhlv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 820FF1F00A17
+	for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 09:33:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981313;
-	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
+	s=k20260515; t=1796981637;
+	bh=C3T01RW1YgdqmX/94c8Lvrle+NJ+9dJRt2g3j0JUswg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mSrkxZNNxpJqa9Fe5mHbx2JieJFFo3AvFULZTqor7OgApOZe3DwazoNHyauHNi7rA
-	 emJohFNCCB0q5CcGDBbOpJcqNm1XuARGI/myDA5n/LCAKMO7ipWst7EFsav2ZFLIoc
-	 S9amYuZxplF5um3/E1UMogwBg3B847tT+iJhIS+dkgiE54xYIC3vpG2OdK/QHI60Tf
-	 +8DwYmofbHW8vJtpOnmRUL+YeI+6lGmIvxxVJXgynmt8VQgWkAGRVUn2ooTSuAMa8O
-	 bdQ7ZLlHxXXQQzBNDefhvOA37KJ/aLbeHvjUTZhvAws9eT++w0gRmJY1aJoccJoviQ
-	 p1Z656QAU9vyw==
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so809758a12.0
-        for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 01:28:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGUvKAqEyHBkZP/+kSnHQXqIz6C/udNRoGpdGCNJ/zuEp1CX+ITRGX8bVum/5X3Xm/L8LJe42kDl9Y=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE8XQDWoE5V6CIMlk68DBGKYApHJOt/nj5IM4UCjdPblbMCjlO9
-	Xb1ARngxSHnSTHlh3B+DFu6vJknXpSx61ik/qNLbxJZV4CYRn7lWIzdJCIWcRcseoAtK/y4LVBX
-	pI2ld4eW6YEpoNAkf7hRNW0tTFL8Kb8U=
-X-Received: by 2002:a05:6402:13cb:b0:6bc:4863:5704 with SMTP id
- 4fb4d7f45d1cf-6c16d360ec2mr1315974a12.31.1796981311761; Fri, 11 Dec 2026
- 01:28:31 -0800 (PST)
+	b=baSVHhlvgU7VwVj7z0w8Modg5nnVJc05G93c7vaRTLnL5HY+cZSLtIkGgIsw2BKRk
+	 +Rotn9lCyJ9bgwNxce2ga02cgzyGkX24jta/YTZ0lmwpeUqKkBzxrk8oZD/x3j4nG0
+	 lj89TQjAmIkLOiDUCtcGDvEPRZoQG1cRn+/ZHaCFMppkSQHPMfv5XWcaqArxkr6Y3X
+	 xkEOUXXY6BZE4tQohH9YvRXvUbi1hR9gNURn6EkSidPC8IhBXyRkf5o3VrikdB0k3o
+	 uvNWCVAi1aU/axOH+EBHnJ6h8qVfr5horVSX5diDqmukvTQ2NeBWjOSFqiWNsApmRN
+	 Hd/nU0HOdZiYQ==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c553eed3da8so102791166b.1
+        for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 01:33:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHYDorQn6XaPNPweujHwp+1/D6r0W8oyI8QjT/m3l1R/7IZMxwzJKERRrloaIBB9km4s1CvJFltVUo=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9go/EWz5VgJZG1wePgkaJbwC3g0mKEZV6g+unIdSUb/wsujwCx
+	QlvuOu5kMgr6pN8oPyRg1m5mS539Iu3LeapZBDWqrd+C+k48UJGc5fwRrGJ7eGU1mKmbOySLAh7
+	0caI7vc3tEGg3p4Bb7ES/LxRSHs0MWRg=
+X-Received: by 2002:a17:906:478d:b0:c51:9abe:f3b4 with SMTP id
+ a640c23a62f3a-c55d0cc2dd5mr132056966b.6.1796981635886; Fri, 11 Dec 2026
+ 01:33:55 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,158 +59,196 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
- <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
- <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
- <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn> <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
-In-Reply-To: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
+References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com> <20261204-ari_no_bus_dev-v6-2-855e75237600@linux.ibm.com>
+In-Reply-To: <20261204-ari_no_bus_dev-v6-2-855e75237600@linux.ibm.com>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 11 Dec 2026 17:28:18 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
-X-Gm-Features: Aa3M54q4DPRodeB83cwstB6l2-8ISvHY_iDsMb-SkbjzKQ76qUFj6J4aWW6gqGU
-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-To: Xi Ruoyao <xry111@xry111.site>
-Cc: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen <chenhuacai@loongson.cn>, 
-	loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, 
-	Guo Ren <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+Date: Fri, 11 Dec 2026 17:33:44 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5mx+d=+hz=wsTAvf0X00Ggi1QmXCDLkBS5L1PsSdCrSQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qcmHTqRTqce64917rG37lmg6Av2luDgpLOfn7joo_7havnWab5nAVB_7U
+Message-ID: <CAAhV-H5mx+d=+hz=wsTAvf0X00Ggi1QmXCDLkBS5L1PsSdCrSQ@mail.gmail.com>
+Subject: Re: [PATCH v6 2/4] PCI: loongson: Handle missing function 0
+ explicitly not via isolated functions
+To: Niklas Schnelle <schnelle@linux.ibm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
+	Rob Herring <robh@kernel.org>, Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>, 
+	Alexey Makhalov <alexey.makhalov@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Bibo Mao <maobibo@loongson.cn>, 
+	linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev, 
+	Farhan Ali <alifm@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
+	Tianrui Zhao <zhaotianrui@loongson.cn>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
+	Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Gerd Bayer <gbayer@linux.ibm.com>, 
+	linux-pci@vger.kernel.org, virtualization@lists.linux.dev, x86@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi, Ruoyao,
+Hi, Niklas,
 
-On Sun, Dec 6, 2026 at 1:49=E2=80=AFPM Xi Ruoyao <xry111@xry111.site> wrote=
-:
->
-> On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
-> > HI, Ruoyao
-> >
-> > =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=
-=81=93:
-> > > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site=
-> wrote:
-> > > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> > > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revisi=
-ons
-> > > > > of LS7A2000 supports WriteCombine (WUC) now.
-> > > > We've accidentally enabled WriteCombine in AOSC OS kernel configura=
-tion
-> > > > and we still observed display artifacts with AMD GPUs and crashes w=
-ith
-> > > > Intel GPUs on 3B6000/3C6000.  I don't think this is real.
-> > Thanks for the report. The symptoms you observed with WriteCombine enab=
-led
-> > are real =E2=80=94 but they are not evidence that WC is broken on Loong=
-Arch. We have
-> > root-caused this class of issues on 3C/D6000.
-> >
-> > x86 write-combining (PAT WC type) comes with architecturally documented
-> > drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instruction=
-s, reads/
-> > writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flus=
-h the core's
-> > WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xa=
-dd/
-> > cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked ato=
-mic RMW on
-> > x86 at all. So every mutex/atomic handoff in userspace incidentally dra=
-ins
-> > WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
-> > submitting core before ringing. Mesa therefore never needed explicit fe=
-nces
-> > except in tight same-function windows (e.g. the mfence in the amdgpu
-> > user-queue submit path).
-> >
-> > LoongArch expresses WC via the page-table MAT field as WUC (weakly-orde=
-red
-> > uncached). Now, the hardware implements the fine-grained dbar
-> > hints, so ordering-class barriers do what they say =E2=80=94 and nothin=
-g more:
-> >
-> >    - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
-> >    - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x700" (LL/S=
-C
-> >      same-address barrier);
-> >    - none of these drain the WUC write-merge buffers;
-> >    - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb()=
- =3D
-> >      dbar 0x0a) guarantee the buffered writes are pushed out.
-> >
-> > For the issue you observed, the cause is that CPU writes to WC-mapped
-> > VRAM/GTT (command buffers, shader code, batch buffers) may still be sit=
-ting
-> > in the core's WUC merge buffer when the GPU is signalled =E2=80=94 eith=
-er by a
-> > doorbell/userq ring, or by another CPU whose release/acquire handoff do=
-es
-> > not drain the writer's buffer. The GPU then reads stale data: exactly t=
-he
-> > display corruption you saw on AMD, and the same structural failure appl=
-ies
-> > to the Intel driver stack. (Kernel-side LoongArch is mostly fine becaus=
-e
-> > device-facing wmb()/mb() are completion-class on LoongArch; the risk
-> > concentrates in userspace UMDs.)
-> >
-> > We prepared Mesa patches that add a completion barrier ("dbar 0", guard=
-ed
-> > by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundar=
-y.
-> >
-> > This kernel change is a forerunner and does not force WC on. The platfo=
-rm
-> > will carry one firmware bit indicating whether WC is supported/validate=
-d on
-> > that machine; actual enablement is deferred until the ecosystem
-> > (userspace fixes
-> > like the above, validation on 3B6000/3C6000) is mature; and it remains
-> > user-tunable
-> > =E2=80=94 LoongArch already supports the "writecombine=3D" kernel comma=
-nd-line option
-> > and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
-> >
-> > So there is no forced behaviour change: default stays conservative, the
-> > firmware bit only opens the door when the platform is ready, and anyone=
- can
-> > override it locally.
-> >
-> > We believe WC is worth having on LoongArch =E2=80=94 the GPU performanc=
-e gap
-> > between cached-UC and WC mappings is significant =E2=80=94 and the righ=
-t path is
-> > to fix userspace, not to keep WC off forever. Other feedback and testin=
-g
-> > is very welcome.
->
-> I agree but the general policy of kernel is not to break the userspace
-> (even if the userspace only "happens to work").  IMO it's better to
-> change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
-> and explicit state "auto" can be only used if the userspace is fixed,
-> and "on" can be used if the userspace is fixed and the hardware is new
-> enough.
-Three kconfig values with three cmdline values produce nine
-combinations, I think this is too complex and unnecessary, so I remove
-the kconfig options and keep the cmdline.
+Sorry for the long delay and thank you for your patch. It works
+generally but can still be improved.
 
-For "not break the userspace",  as far as I know, the IOCSR bit is
-written by BIOS, it will keep as 0 for a very long time even if
-userspace is fixed.
+On Fri, Dec 4, 2026 at 10:14=E2=80=AFPM Niklas Schnelle <schnelle@linux.ibm=
+.com> wrote:
+>
+> Since commit a02fd05661d7 ("PCI: Extend isolated function probing to
+> LoongArch") LoongArch indicates support for isolated PCI functions. In
+> later patch proposals it turned out however that the real use case for
+> LoongArch is actually a hardware quirk where a PCI device has function
+> 0 disabled. At the same time some Loongson systems can't handle
+> probing for PCI functions blind as seen at the link. This is however
+> required to handle arbitrary topologies of isolated PCI functions. Thus
+> interfering with the primary use case of isolated PCI function probing
+> on hypervisors that pass-through individual functions.
+>
+> Detangle this mess by introducing an explicit PCI bus flag for the bare
+> metal use case of missing PCI function 0 which triggers the same
+> behavior as current isolated function probing. With the bare metal case
+> handled stop claiming isolated PCI function pass-through for LoongArch.
+>
+> Cc: stable@vger.kernel.org
+> Fixes: a02fd05661d7 ("PCI: Extend isolated function probing to LoongArch"=
+)
+> Link: https://lore.kernel.org/lkml/CAAhV-H6qqppoX_G5KrWmPor16bXfvNTE2x8Xx=
+6yajAYPqxpigw@mail.gmail.com/
+> Link: https://lore.kernel.org/linux-pci/20251014074100.2149737-1-chenhuac=
+ai@loongson.cn/
+> Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
+> ---
+>  drivers/pci/controller/pci-loongson.c | 16 ++++++++++++++++
+>  drivers/pci/probe.c                   | 22 ++++++++++++++--------
+>  include/linux/hypervisor.h            |  3 ---
+>  include/linux/pci.h                   |  1 +
+>  4 files changed, 31 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/pci/controller/pci-loongson.c b/drivers/pci/controll=
+er/pci-loongson.c
+> index 6c0b7a3f4ba0..6241b8038fe1 100644
+> --- a/drivers/pci/controller/pci-loongson.c
+> +++ b/drivers/pci/controller/pci-loongson.c
+> @@ -252,6 +252,19 @@ static void __iomem *cfg1_map(struct loongson_pci *p=
+riv, struct pci_bus *bus,
+>         return priv->cfg1_base + addroff;
+>  }
+>
+> +static int pci_loongson_add_bus(struct pci_bus *bus)
+> +{
+> +       /*
+> +        * Some Loongson systems rely on PCI devices with
+> +        * a disabled function 0. Tell common code to keep looking
+> +        * for PCI functions even if function 0 is missing.
+> +        * This does not drop the checks for ARI and multifunction.
+> +        */
+> +       bus->bus_flags |=3D PCI_BUS_FLAGS_MAYBE_NO_FN0;
+We can only set this flag for the root bus.
+
+> +
+> +       return 0;
+> +}
+> +
+>  static bool pdev_may_exist(struct pci_bus *bus, unsigned int device,
+>                            unsigned int function)
+>  {
+> @@ -317,6 +330,7 @@ static struct pci_ops loongson_pci_ops =3D {
+>         .map_bus =3D pci_loongson_map_bus,
+>         .read   =3D pci_generic_config_read,
+>         .write  =3D pci_generic_config_write,
+> +       .add_bus =3D pci_loongson_add_bus,
+Put .add_bus before .map_bus is a little better.
 
 Huacai
 
+>  };
 >
-> There's also a possible subtle issue even with the barriers fixed: in
-> Mesa we have:
+>  /* RS780/SR5690 only accept 32-bit PCI config operations */
+> @@ -324,6 +338,7 @@ static struct pci_ops loongson_pci_ops32 =3D {
+>         .map_bus =3D pci_loongson_map_bus,
+>         .read   =3D pci_generic_config_read32,
+>         .write  =3D pci_generic_config_write32,
+> +       .add_bus =3D pci_loongson_add_bus,
+>  };
 >
-> #define p_atomic_cmpxchg(v, old, _new) \
->    __sync_val_compare_and_swap((v), (old), (_new))
+>  static const struct loongson_pci_data ls2k_pci_data =3D {
+> @@ -441,6 +456,7 @@ const struct pci_ecam_ops loongson_pci_ecam_ops =3D {
+>                 .map_bus =3D pci_loongson_map_bus,
+>                 .read    =3D pci_generic_config_read,
+>                 .write   =3D pci_generic_config_write,
+> +               .add_bus =3D pci_loongson_add_bus,
+>         }
+>  };
 >
-> This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
-> use p_atomic_cmpxchg on device memory because our LL instruction has
-> unpredictable result with WUC (anything other than CC per the manual).
+> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> index 9a178e0e5f7f..bbce3756f8f8 100644
+> --- a/drivers/pci/probe.c
+> +++ b/drivers/pci/probe.c
+> @@ -2861,6 +2861,18 @@ static int only_one_child(struct pci_bus *bus)
+>         return 0;
+>  }
 >
+> +static bool pci_stop_at_missing_fn0(struct pci_bus *bus)
+> +{
+> +       /*
+> +        * Function 0 is required unless we are running on
+> +        * a hypervisor that passes through individual PCI
+> +        * functions or the bus indicates that function 0
+> +        * may be missing.
+> +        */
+> +       return !hypervisor_isolated_pci_functions() &&
+> +               !(bus->bus_flags & PCI_BUS_FLAGS_MAYBE_NO_FN0);
+> +}
+> +
+>  /**
+>   * pci_scan_slot - Scan a PCI slot on a bus for devices
+>   * @bus: PCI bus to scan
+> @@ -2887,14 +2899,8 @@ int pci_scan_slot(struct pci_bus *bus, int devfn)
+>                                 nr++;
+>                         if (fn > 0)
+>                                 dev->multifunction =3D 1;
+> -               } else if (fn =3D=3D 0) {
+> -                       /*
+> -                        * Function 0 is required unless we are running o=
+n
+> -                        * a hypervisor that passes through individual PC=
+I
+> -                        * functions.
+> -                        */
+> -                       if (!hypervisor_isolated_pci_functions())
+> -                               break;
+> +               } else if (fn =3D=3D 0 && pci_stop_at_missing_fn0(bus)) {
+> +                       break;
+>                 }
+>                 fn =3D next_fn(bus, dev, fn);
+>         } while (fn >=3D 0);
+> diff --git a/include/linux/hypervisor.h b/include/linux/hypervisor.h
+> index ce5a173bdefb..d94cb3e020b3 100644
+> --- a/include/linux/hypervisor.h
+> +++ b/include/linux/hypervisor.h
+> @@ -39,9 +39,6 @@ static inline bool hypervisor_isolated_pci_functions(vo=
+id)
+>         if (IS_ENABLED(CONFIG_S390))
+>                 return true;
+>
+> -       if (IS_ENABLED(CONFIG_LOONGARCH))
+> -               return true;
+> -
+>         return jailhouse_paravirt();
+>  }
+>
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index aa3765a20a96..5cac6b6d4094 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+> @@ -279,6 +279,7 @@ enum pci_bus_flags {
+>         PCI_BUS_FLAGS_NO_MMRBC  =3D (__force pci_bus_flags_t) 2,
+>         PCI_BUS_FLAGS_NO_AERSID =3D (__force pci_bus_flags_t) 4,
+>         PCI_BUS_FLAGS_NO_EXTCFG =3D (__force pci_bus_flags_t) 8,
+> +       PCI_BUS_FLAGS_MAYBE_NO_FN0 =3D (__force pci_bus_flags_t) 16,
+>  };
+>
+>  /* Values from Link Status register, PCIe r3.1, sec 7.8.8 */
 >
 > --
-> Xi Ruoyao <xry111@xry111.site>
+> 2.53.0
+>
