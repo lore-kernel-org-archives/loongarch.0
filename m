@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016053;
-	b=rGAosU6OUomKERXTfDFb5lCGL6+8NKpDpEJh3Kj1RwqR4tKWuAUTIz3fHwRSI4a6BAVR
-	 2ql0sA0JFKqIWE9hzN/kYGQm5tnAKY4p27n5zm7AzdmNJttuyOObNRUxdx52qGNQNBu6o
-	 OeM6FX+GiwWhounQRZos33EdkoYQm65P4XfWxz/3IHvRm2NIZPl6TViIj3zuGdzv1MGw4
-	 KGZvPwnBrVsVJHchYrxYb176setqdBIlFl0hACOd6wMBHVc2MLblYAOW3ctlKJWFPMYrW
-	 r/5UuCbzJPq8xRzx4wiKq9dC6Vc/WpIoB4Ize2cbvldZmdCFiWEBMjjpGwrsMBnU/8A==
+	t=1797029383;
+	b=nG66hLY7GGldBxt+PeJwW3RLCydID0pulRS4uQ3leljNdtJ4FyLQSqo5BTZcEIciod63
+	 5OvDKi3LMHQlz519lqeKvTtW7Y+StddxISfzllzMwtey4hmonXEGY6fwFLacV89ZEdqoK
+	 ibQN3PjsQXrR/Qu51SC01z2biAxjDsh+jZxVwtHqzjztHfc1Z5tHsgUMxyXJcWkkSHS5B
+	 g1yDkp4CpO8YNB6faMrxwQ+wvgkj8WxsK7rbCWG29uhyLS0St72Is/v/FjuHYFPqYscz4
+	 qqKO0EWlbf7K1WG9Pe4oNTentjTL4gQd8dxW+bbGbwV3QKw/SXdeNTX7hclXEAMD60Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016053;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=;
-	b=DJPX3C6qkMqSvQ1pA4gZ6muRzvAE5L1sdHihhVATKPpj3qJgf7Am/YEVD4SFncdFMmHF
-	 09QiJfUV37hGUdkXlVjLZaOt/xnGvLU5o7CK+PY1HTBd1LZY/KgdgTotMb49lhZQGa62E
-	 VKw7rXe2epzmq/G6fmMJqaECsozulnE01W6NvflkwAkyMJl8QCs68mJo7A59hxiZjvIuf
-	 lp5OjpPH4x/8GlNPui6S77E3P/H1wZTdGaucDfppXXu59jA239D7fXHr8CVOS+2MalfLd
-	 AvO3zg579MgDjoz27+PKSB8AC0gjr1cSAtVJ285X3zzoUpuIxsMaPpOOq4JZoTjfsVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	b=c9BTisc51ANDz+MkrzrYLhHfyiK0+3R5HNaXX6sY0a956rSff+Bb3rdW7zwAWRO60V7W
+	 ocuE0E9KEJ1p5p7+XkiHDVQpKNqmeprZO4XOpxGDgm4RFqGZ9m9E7hn+U2e1yOU0C7vx6
+	 F+SyQUEtWob1x2e/P06gIyZ1E4zstFrP/C/BzcgK3X67JRXNpIAY0v1mlZSYmUc9D7JiN
+	 0zQZd7dTlnUvDpKJZrSwJKV1/fFfT5Wvy++553CZ0wugnsonREpZskndjwewhS+5eaaCL
+	 rJZajEhVX2eliT0bY2O1nHZK4LpRNmPYFffJmrcmpsCYZr8qAmdG63TBydWr72JePVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F06606A331
-	for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 19:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F06606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EC5606A31A;
+	Fri, 11 Dec 2026 22:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9249A160B40;
-	Fri, 11 Dec 2026 19:07:26 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 5D9F718;
-	Fri, 11 Dec 2026 19:07:06 +0000 (UTC)
-Date: Fri, 11 Dec 2026 14:07:04 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett"
- <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand
- <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
- <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
- <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
- Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
- <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
- <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
- <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
- <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211140704.755b7980@gandalf.local.home>
-In-Reply-To: <axw2Y8yWLYpODdz-@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635791F01562;
+	Fri, 11 Dec 2026 22:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797029383;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SLlqhto8cbOyJl7GeNbHxVRWwVViqfDbWfMc/GO7+6h5eLOMH/YWnev5KkqfmErsJ
+	 Ys8uEc7aUhOZ3Z5vZZ5H/mmvdaaPseN9jWTscSOUnLg3Pgj3edrs8iGctNZ2AOjGIp
+	 ubt/j7DaZVEziUpnkrVS39c/cMm9T5yeBKomJeROT+oW/jtMsAQVsIEtn3ZstzUiRL
+	 R1GpmGcUSwMoMq84OzxzzdlpNxnBeJ3WTEXqGqBnhWOiYIlx97oncFrDeepmypmSVy
+	 gHHZMuDEviWT4g2/nKfDWLP33wk3h98z+vqAAniBDcElHP4/WXJXh7FrKuJf75hdpP
+	 MZOvYBqe8S/SA==
+Date: Fri, 11 Dec 2026 22:49:28 +0000
+From: Will Deacon <will@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 3/4] mm/mseal: remove VM_SEALED_SYSMAP
+Message-ID: <axx9-G3OGqIwTPWk@willie-the-truck>
 References: <cover.1796862702.git.chris@chrisdown.name>
-	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-	<20261209203133.6942f991@robin>
-	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-	<20261210092313.78d1a4a0@gandalf.local.home>
-	<axq_lF4hftlq50IK@gremlin>
-	<20261211114524.5ce24fe2@gandalf.local.home>
-	<axw2Y8yWLYpODdz-@gremlin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -96,55 +95,67 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 5D9F718
-X-Stat-Signature: squz6719pzgj1u3pqa4xjkam5j91bzcf
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+0fGlMXllk5FM2E1NuNzdbQ2Nn2uxi9Ec=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=; b=Jwl4BPB7tey2/9tEPttqPN5yWyiBepJvtdpgwctqaYQ7vSWGvhYgWyoUHKcBM+xh4P0YDWgvUo63IShpH3skMTmkwScGlH5svl2qChjpBWNkyDLkUoZdCkMo3kn0QfKjDOIAhd1628f0MuGmqO/sZyIM/2c52J8toTbpDBwwzZQ=
-X-HE-Tag: 1797016026-25317
-X-HE-Meta: U2FsdGVkX19gg7caFpWiDwEH1V8yn1RU7vHh6umHvunRRRVh5tQJC+r0BKBlhge6rq4kxErsg3aaI8uKnPzC6Cug2H92m57J0C9aa91j8rDjGoG0I0Gua8VDI423yDPfdV/gZ/nuxaRQ2izLpfjvblharhJ5/Agh1oT2E4EtVe1ilM7sfQ1E4rbRBdIukhdxSNR++V/KBZfkH6FzF/Xd3ocsmfFqrgbX0NoAI7a1ulSXmFEbjcNyZ3nHklUGLdH+GLoVXAHLxdTuJxJ5e5ULQW9nMEyH3y/acsHLl5GV9zd+zo619h7BcFAOa/VxCEU0qN0ESzRy7eqNI5hDQnL+TetR2QGm8qYd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 
-On Fri, 11 Dec 2026 18:19:26 +0000
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-
-> > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> > been a very good reviewer on those. Because what happens is that the bug
-> > fix being sent to me can cause another bug, and Sashiko usually catches
-> > that.  
+On Wed, Dec 09, 2026 at 07:32:57PM -0500, Chris Down wrote:
+> __install_special_mapping() now seals system mappings itself, so
+> passing VM_SEALED_SYSMAP to _install_special_mapping() no longer does
+> anything. Let's remove it from the callers, and remove its definition.
 > 
-> Yeah that might explain some of the difference in experience
-> here. Obviously get plenty of those too in mm, but also feature series as
-> well.
-
-mm is also a much bigger subsystem than tracing is so I can imagine you see
-a lot more crap than I do. I've been very lucky as it's basically 3 to 1
-signal to noise for me with the AI patches. The bugs they find are
-legitimate bugs. That's probably because there's a lot of rarely used
-tracing features that have a lot of bugs in them when used excessively.
-Specifically the histogram and synthetic events (which really need a full
-rewrite, and I may even use AI to do that! ;-)
-
-I usually send Linus fixes in two or maybe three release candidates. Now I'm
-sending a list of fixes *every* rc release! That has never been the case
-before.
-
-It does make my workload higher, but I actually like the fact that bugs are
-being fixed. Even if they are for rarely used features. I'm working on making
-them more known and using them more.
-
-
-> > Please take some time off and relax. You deserve it. It really sounds like
-> > this is taking a toll on you and I do care about how *you* feel.  
+> No functional change.
 > 
-> Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-> irate, but at the schloppers more than anything/anybody else...
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  arch/arm64/kernel/vdso.c     | 9 +++------
+>  arch/loongarch/kernel/vdso.c | 3 +--
+>  arch/riscv/kernel/vdso.c     | 2 +-
+>  arch/s390/kernel/vdso.c      | 2 +-
+>  arch/x86/entry/vdso/vma.c    | 5 ++---
+>  include/linux/mm.h           | 6 ------
+>  kernel/events/uprobes.c      | 2 +-
+>  lib/vdso/datastore.c         | 2 +-
+>  8 files changed, 10 insertions(+), 21 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+> index 50596dab23f9..542adc47cd02 100644
+> --- a/arch/arm64/kernel/vdso.c
+> +++ b/arch/arm64/kernel/vdso.c
+> @@ -127,8 +127,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
+>  	mm->context.vdso = (void *)vdso_base;
+>  	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
+>  				       VM_READ|VM_EXEC|gp_flags|
+> -				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+>  				       vdso_info[abi].cm);
+>  	if (IS_ERR(ret))
+>  		goto up_fail;
+> @@ -254,8 +253,7 @@ static int aarch32_kuser_helpers_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, AARCH32_VECTORS_BASE, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC |
+> -				       VM_MAYREAD | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_VECTORS]);
+>  
+>  	return PTR_ERR_OR_ZERO(ret);
+> @@ -278,8 +276,7 @@ static int aarch32_sigreturn_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, addr, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC | VM_MAYREAD |
+> -				       VM_MAYWRITE | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYWRITE | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_SIGPAGE]);
+>  	if (IS_ERR(ret))
+>  		goto out;
 
-Hey no problem, I fully understand your frustration.
+arm64 part is fine, thanks:
 
-BTW, completely off topic, but I did order your book and received the
-digital copy of it, but when am I supposed to get the hard copy?
+Acked-by: Will Deacon <will@kernel.org> # arm64
 
--- Steve
+Will
