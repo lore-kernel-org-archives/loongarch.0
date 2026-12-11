@@ -1,64 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935280;
-	b=Hly5/EDavnNAi6YV1/8qwbdpx691GnuYzd5/gf0rUKiv4BIO5vY2eoZDcnBn5RLH9jbc
-	 kl6zVC0S8UYXBCFg7ZdcrnMq3Csh4qEp/PPk+tF8Bo9fpJ/Arbqz/g8Z+oThlm0+C5DKV
-	 S6mI64J09v5NydVb87Rx78DFVZRvTpuiIbTcm0wYnTn1XoZDSuVGaYPz+Jubr66Ta0LKF
-	 Elt2gtmFAtPNm7PW5tdhSm/CfVoOf0Dt86IMdd9pG15/yl0xasAXazPEQHagWXboBgFAs
-	 okWfDCHbrtftQ/PTL6/yTHNzgjL3CJGc0dukAkeLcFafKPcw02TkqiVuvi4D0TgPV9w==
+	t=1796954110;
+	b=iVZgVQ8xR5kvAe0oaZG9K2gFef3lzsm8WBw17ISZOtC2gPBpn2jWMtRJpa9ZCMeStHIT
+	 UFrPQ9sx23JbYm2i0NWlK+nWMy9y5AiZdJovrmvaIWbDv7NPWYQ6mjye5iprMblBF0HDx
+	 NqLklpeYYkIjeI9y713+fPpz8yvbqvDtYeItpI14R463n4IxbE9r39VpMWDWOViOxUn/4
+	 z5yNncQU1gEaaivYAcKy15BGylf4Yde631IkrDUWNe8Lwh3BkfyGtrHT1tC+iC9z7OWkG
+	 wiHqabANkSxNsHxDO8XYdfuK/aW+OtSkslU6evKr28cmiCJ3zDnqWI1Qs4VicKQBrOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935280;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
-	b=y1Of3nfB11eVNuRry5b5s9zUqbkJxGHkRztltYg0D8og848gsIm5AgNUpaqD2SjqBYqt
-	 dSoNAC5LCakCwALJs19lNf38i+oHWYeudC4boXhMUTVP18drmScBjDNVjE8W7l6pSQDAy
-	 8Nf9fMq1phw+mT4aS1YJUIAfxBN6Da2urMMH2Flh6yImpnb4dMQ43mWFuhEN4fRjboyR5
-	 ApckqWt54i0ecJnChNK3zCy+7idglIHB1WUUKiB3diBNCFbcWdCBeRkqSTqWwXfYIHN5X
-	 Flym5yuIftqs8qs5FAZPsjyttUIkYyz5NSLhuq4F6RIL5sFCOjyuUk5WijsPzOxNVxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954110;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+	b=MAf5ODdjtqt3AQYOZ1Q1ZIHexXjGN11eI1UgwQ5CTrqY8eNppCE/Eeu478urcXNjiKg/
+	 48XeY0lv3yXw6huAy4bny4ig8lFFeNeYvXlZ2xpH/68sEe3bg2RuE2SDRbGdtdX+pF32G
+	 KSPtumidQsyklK3c40EjdkZcsyDszJDXNkP/PTs0rTFjrqrcyR3jayN2aumw7sGwcdIUu
+	 zT4tVkY6wpkl23M4UfryVKCZj2QlxkafZOQ+xz+fAC3Kdo+5N78n66Ni0A+MJRnMDA7Y/
+	 30EvJ/RyqC8PVPHalX0mrY+nWJISDqSfjEHc72xtrXEAQUxFp1zIS00XhYvy6X9AhaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xlE3E4o8;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BE606A31A;
-	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DED7606A327
+	for <loongarch@lists.linux.dev>; Fri, 11 Dec 2026 01:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DED7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB0F1F0092B;
-	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935280;
-	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1KNumPyGJIHGGTE0XxhjuWubhDuR8dCI4I8QIXISl3ujCbLscTLFVNZYBkbwIEBn
-	 z+53uOJ0naQXXFKyO3NxmPtg87yJ7MDE8TLdanVhVOLSl8O9JJ8LZp9hmqpccXHUbc
-	 N3cHNsDExtC35Zm5+gkF5XvCsJaioXdTeZTNeKmIueRHXv+VZxUvXKceD5VBp06wRM
-	 oARP3GpAePMdT1avgbVEoJIeeVomVPMlDcHlROibsGdIDWuWyKYbJvW8+VwQQqrQiR
-	 uS8VC8KaiSWG4Y0lnAw0yLNysGsNL31h4/lGaJVT8ecMm/w/A8hbgpdCye7iUAwGRf
-	 iB0SxlMn5cr/A==
-Date: Thu, 10 Dec 2026 14:41:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Wandun Chen <chenwandun1@gmail.com>
-Cc: linux-kernel@vger.kernel.org, chenhuacai@kernel.org, pjw@kernel.org,
-	saravanak@kernel.org, will@kernel.org, devicetree@vger.kernel.org,
-	dave.hansen@linux.intel.com, bp@alien8.de, pratyush@kernel.org,
-	ruirui.yang@linux.dev, alex@ghiti.fr, kexec@lists.infradead.org,
-	baoquan.he@linux.dev, x86@kernel.org, aou@eecs.berkeley.edu,
-	akpm@linux-foundation.org, linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org, hpa@zytor.com,
-	tglx@kernel.org, loongarch@lists.linux.dev, robin.murphy@arm.com,
-	ruanjinjie@huawei.com, iommu@lists.linux.dev, rppt@kernel.org,
-	mark.rutland@arm.com, palmer@dabbelt.com, pasha.tatashin@soleen.com,
-	m.szyprowski@samsung.com, mingo@redhat.com, catalin.marinas@arm.com,
-	kernel@xen0n.name, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-Message-ID: <179693527817.1877894.12938326880078839236.robh@kernel.org>
-References: <20261208024932.2843062-1-chenwandun1@gmail.com>
- <20261208024932.2843062-8-chenwandun1@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xlE3E4o8
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55d846e884eso2365091cf.2
+        for <loongarch@lists.linux.dev>; Thu, 10 Dec 2026 17:55:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796954109; x=1797558909; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+        b=xlE3E4o8If3dmFBXbloQShzqY6LcegZZR8S1ZDWtG4WiI2pA7oTVfoEIpj0Tg/mAbr
+         m0g5uSBz/l7Hvs4o+blyD70YlT5zCeY/Amx837I3T/5dl0aXZSWR2aZqQhax4bT3ZNci
+         6W/ONq67e9hT0PnMNRWk5UHX5OwKHVA6cBcJ6x+VfRlYb5kxdka1jDBfbL25x5+4KYVd
+         vkCJ/B1+/cpefTOpMyXL+2f05SwEeIGtUJaecenviZql1Pr3sGdwOApqFJQE5my/bxBm
+         Ayu1p9J4SsGUGnV7nQ3XdzPr9zZd2Uq+3gpDWFoneJzE12sgULG+r1fPTWGjFsKJoshN
+         YO6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796954109; x=1797558909;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+        b=m3h8Z9AMJawPE0Xaapu0jBsMUW2el83rKFAsorG9rWUg2Wmbvy0KEyXKJpDsrE/E2c
+         Yi516/Gc0hon6IjsP8IMQklKZIT6YxJSh365zdiqjpSZYP8Gv/nM7mNuuMqaA3Rml3kN
+         PKxQ1jJNlSDLwjiiS+azIJl+Zy5CnJpLVsbjFgacWKDPvA1TdIRCqhAeYOIlpB2+og9X
+         GQsz4k5bJlvfhZtT8RyLa3kgji7sLiJtSTh4tb2uO7Bkr0gJjF/iOnKva/6rl6Fo/pak
+         tbfVlx0cx2RfAUVn3RDWs2lTnQvekLj6JOQzFnh5ZIOWYzD3tORp8W6EORFvsdk/i0Th
+         v2Og==
+X-Forwarded-Encrypted: i=1; AL+hErGcUshyKL+SGwZoJd4LHTrua3hVvUnA3Ku5CtixKCPW3XA1YIgKWYZwsWK3eewR1/j6bpOE4VqOzDM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+81TyTUrRk3Y2CRV2IHyYTo31IEgJBBWXOup2FaogG1220TCuS
+	inQXrsfVuOWPviuufsGefcdfTCaxRr/ocg+PUK19k/A/vGVlE/hHc1Qw
+X-Gm-Gg: AZFdTZc71AVgN1Shsr8347vp+o/uJJ6t+GI+lnIMR5ZyLwmAQm0Q0Kponj65qDekNye
+	LGVY+vJrozTilpjGBslo5HxU8LQ3e2+lO+q/NegVBCYGXGtlfDpksF+UT8en7ZFpzY4N503QYXw
+	ACHUDDillpOufAbHH8tjZJ6RmaN+PmWXOvxOonIgI/cZL+hvO9u1oe/gGhb+sXj6ovexoHdvFTC
+	jncyqUB/LtY1yT5UyUUhYwA/jUEw5xI5mxu+r91zVQQdzVHMb4qUmofz/dtq2Tf4v4owGlpwxAc
+	hEyoWRMGgKiuEkn80airOXtjn6kFSJEuIswmyAVcGLNxdfyFMdoUE8dcgNKTr5Qc7+ft7lQIqly
+	mGnxyIip7bEJwGd/VRo8PU0CKjfdSoHq+QQ+JpGoTP0KFpdEp9cZZ5umUBB/b/2rQv24pDuUNkn
+	VjQHiURj0qOBCLYdp18g/5dKF0R3mVOcBZ3RzTkMqOa63ir0fKggjtEmVjimmtuMttEHlvwH5dC
+	lmNT7unNV/z6ANIMrXNCAXnzZNIt4ev9/kyyP2ajDQW36FaQzieQGSNIiI1DbxXAIx2AO3KMvCq
+	KBiJu2Qi+VX2m32nRKvS56/uHQJIU1DOS67Saq4men7I2Ml1fskJQ93tIMMprCt2QriP9NQ39GY
+	8QhUXTKQkznQN38izehVkIFiJUy3L6cEHbz1bmOiTyVIlTcQOMs9g+Xk=
+X-Received: by 2002:a05:620a:7084:b0:947:90cc:f151 with SMTP id af79cd13be357-94ae6b0c64emr156422785a.7.1796954109158;
+        Thu, 10 Dec 2026 17:55:09 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 17:55:08 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	x86@kernel.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v3 0/2] rethook: link the node before replacing the return address
+Date: Thu, 10 Dec 2026 17:55:00 -0800
+Message-Id: <20261211015502.55084-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -68,38 +112,77 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208024932.2843062-8-chenwandun1@gmail.com>
+Content-Transfer-Encoding: 8bit
+
+rethook_hook() replaces the return address of the probed function with
+arch_rethook_trampoline before the node that holds the real address is
+on current->rethooks.  A stack unwinder that runs in between, from an
+interrupt or an NMI, finds the trampoline address but no node for it,
+and the stack trace ends at the probed function.
+
+The fix follows the order that Masami Hiramatsu asked for [1]: save the
+real return address in the node, link the node with ordered stores, and
+only then replace the return address.
+
+  Patch 1 adds __llist_add_local() to llist.h.
+  Patch 2 is the fix.  It moves the store of the trampoline address out
+          of arch_rethook_prepare() into a new arch_rethook_set_return(),
+          on the five architectures that have rethook, and links the
+          node between the two calls.
+
+Testing, on v7.4-rc5 without and with the series:
+
+x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+by a cycles perf event for 60 seconds.  Chains cut short in
+rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
+The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
+give the same results without and with the series.  A KASAN and lockdep
+kernel with the series reports nothing under the same load.
+
+riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+(TCG).  The kprobes KUnit test passes without and with the series.
+riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
+kprobes.o and the arch rethook.o compile to the same code with v3
+there.
+
+loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+QEMU that I have.
+
+Changes in v3:
+- Patch 1: the helper is renamed to __llist_add_local(), has a
+  kernel-doc comment that states its rules, and returns bool like
+  __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
+- Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
+- __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
+  which the comment of the helper asks of a reader.
+
+Changes in v2:
+- New approach, as suggested by Masami Hiramatsu.  The placeholder
+  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
+  and barrier(), which the Sashiko review of v1 had asked for.
+
+v2: https://lore.kernel.org/r/20261207195038.15302-1-evanfengff@gmail.com
+v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
+[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
+
+Found and written with the help of an AI coding assistant.
+
+Yifan Feng (2):
+  llist: add __llist_add_local()
+  rethook: link the node before replacing the return address
+
+ arch/loongarch/kernel/rethook.c    |  8 ++++++--
+ arch/powerpc/kernel/rethook.c      |  8 ++++++--
+ arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+ arch/s390/kernel/rethook.c         |  8 ++++++--
+ arch/x86/kernel/rethook.c          | 10 ++++++++--
+ include/linux/llist.h              | 22 ++++++++++++++++++++++
+ include/linux/rethook.h            |  1 +
+ kernel/trace/rethook.c             |  9 +++++----
+ 8 files changed, 61 insertions(+), 14 deletions(-)
 
 
-On Tue, 08 Dec 2026 10:49:31 +0800, Wandun Chen wrote:
-> From: Wandun Chen <chenwandun@lixiang.com>
-> 
-> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
-> kdump can omit them from the vmcore.
-> 
-> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
-> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
-> ELF headers do not pay the cost of splitting memblock.memory entries
-> at NODUMP boundaries.
-> 
-> Mark the regions from an early initcall, after iomem resource
-> registration, KASAN initialization, and arm64 pKVM setup have
-> completed. This addresses the boot-time issues reported in [1].
-> 
-> The main reason to use early_initcall() instead of any other initcalls
-> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
-> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
-> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
-> as early as possible in the initcall sequence.
-> 
-> Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
-> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-> ---
->  drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.3 (Apple Git-146)
 
