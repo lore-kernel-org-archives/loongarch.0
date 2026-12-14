@@ -1,58 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235765;
-	b=YH+xaOQc49joG4xbWZOWUECCs7C+ZfNxN5nluK37g6D6fzucCE60HENg9LExpuFihOHB
-	 +W3/kwLNJ8vDVfdL6VMRqdqQuc4/A3gOxNpcwmZlVse/Br8dj5pN3fKQD3Zu7BXSa3QP0
-	 Uug8sneflu6Oo7ItiG0NARSXXEnBzBUelNuSRXVUuwtjTX31CDJDPUn6rJ2bpVJAqsLps
-	 AzFvvZvEhN5bNg6ZIdOf7hRxjkXmAlr5Lfyle8w0ajTiyvMUlXHIwLTpCcmq6g6iTE+Sl
-	 ejbfZgT2U+vzBqOzkosnts2L3t9Im/WBexIJxiZjIi8Vc9YrV6/pe7ISCEhHVBMiZhQ==
+	t=1797241217;
+	b=BAHgFaFoUUeSbnZGN0wkXMlGfD3pZ54YGU2iuLiyjJ9nbkTYtxUmOO92GeyB2HmKpqDW
+	 WlemWCwj6mZwf6oTVnCUMK1uhm1lIIasp/moZ5GmiuVibYH8FmMGYpazRa6xxYN3GKosN
+	 sDglYEGJBPklX/Ns/hJpBzaffrgsDQXazB+XxmHakq8QxDLio2G2EOvj0PuYpTaKIj863
+	 zPnQm60oO8oCxMt/A5TXXPycJ1rC/xy53MtfDYq9yTmaDA7uiLbWLuRAO6eAJdSRr7CvI
+	 MmL/rhzG6V+sc7l1Z35PvO9dMQXfUVlckXwi3fUfC+25g8zeP4S9JWNNIHpGbLqkXmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235765;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
-	b=Y5w/ufqTwstqoXQ2trKOt/gRuKOW8Ps8QfyrEmqxC29cuXw8n7nrpd0Lff+Ugp+cLBwl
-	 2MTk+38pxGjFp2P4SYQy+/fj1E99XUB20PwFgNekz6oABO3cXccxAIUS7tYWezXfTm4R4
-	 UMK1YG/VmTWJ5ZFlApa5buWASghb3k0IAT9x/m697X22U0D0K7p2mgV4Zf0oF7gdt1ney
-	 UxaenQnmPZJbR9bs77i07RoBCgtbAYjKf/eVPxE8nhs6fjbRsP9/05G+rJszeWIQmjEGo
-	 L++RwFIlrxwgo3VmDncGtq9Zw6tXJ30y2RQMhGA6IS3UuhccP58PRqWFWqxtESKZuVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+	b=ARfCgE1nNRyvWs7mglacponqWjfJw1du1ltDpetjpqUJ9uq2EmNv5ZPv7FJtXYq5pYOl
+	 oTw8SXFJEq3YncDi/6mKOU1YNWLIq5mD1giLlCrEJ6q4DJmqU2JHE4tlXgnxeyetL4jw2
+	 KU0cq/dtD7qa3d2HtUx5byhjPEL4+PkMDMZ0OF6902LmkXsGebSjELueb9IhyQYRIf6cO
+	 DYGFxu3zotHSWfLaNgL57V3ijVG2Gjd45nAf/6Q/QEKq64GyqxNQIQVAh2TL8Q9H6GVgc
+	 mBOZlONsvxSJ7t0xP2ULe+oVh83shSS6MOGf2MXx5yJS/5UHlNJnlkbyEXqKw3h2ojQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PCxNHhiY;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137B6606A327
-	for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 08:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137B6606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F02F606A330
+	for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F02F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
-	b=M8s1TdFggjMZc193ORUDplgcN656YRk3/tPUc7eBELdf5sk9QNdr20SgXQ+fWf7aDxcDRH/cG
-	r76QEYvB6bkBadD4g0+mtRXC+FTfMOwdApFDPgIvpvE1LgvskzoJvRl84kjvyauR9giOx9UKOSO
-	ld2o9PXcyRvHdG/tLfzIyXw=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnt8D1KNMzcb1P;
-	Mon, 14 Dec 2026 16:07:40 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 88EC840561;
-	Mon, 14 Dec 2026 16:09:20 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 16:09:18 +0800
-Message-ID: <64e70439-d79b-4105-8bb2-2d1d909c302c@huawei.com>
-Date: Mon, 14 Dec 2026 16:09:17 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PCxNHhiY
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so1863414f8f.0
+        for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=PCxNHhiY3G+nXwHqdu7fdLgiRBdUe0ZXH4N82U4eP332vNobUBDtZzgmtImXIPtjyX
+         NcsT+2uGlNWvIAdRCaiPlIC2Vn1uI0rHb8S0hrT9agky+PprGPByITyllropnZKZvF52
+         R0WygHrLMV3pfXjJSYI503ri8VnMayXU90V/XX3x67T3TIhgUT4sWh1sIJWxUCe20Vao
+         RlySZIAok3bouovsb/qqKLLXIdzzY/LyGkkyU6iBO5ZjkB8R2BtuCGQhVr2lYmOGC+xe
+         Ht6Ciya0kPllZUjQYC/nxIlrPTGtW5dazoCZgBGWpjHbdU2w3k/QAFJyRh/vccIYQwB7
+         pFdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=tduMuhcPftZNFKYo/4/JLROMkm5j+rIb1Tqp6SVcSDxMeXJrEvgeWhtI1bNxkPMj0W
+         1VgcslRCrcPB3EClTYKb2XIB9CwDCoihEtyKsad5UQx9t+VMtwQQAXlakcjV69SAA/ou
+         qUnjJ88KO7zd88XlH0X10LV3N7uaL2qrLlMYK9pQhN0T5kTQ1RnAJLSlB5pSONeY5pdR
+         /ajTieqB+ztGzKNmJfAKpcWY5IRA6YwXmbYbu4nzb3Vxr+ropH7QuM1deD1e0WDCaYHE
+         GHqoi/7cJTQV9ZLF6hOuN//rG2i4OcOatWgXqV0v2PfzGWnXy3N9KYSPPvJv5dWDbHJQ
+         ipBg==
+X-Forwarded-Encrypted: i=1; AL+hErHBKiK292H6mz0PIDapKLncLBSQMtL5HzwYEMscpPpdL+QPRe9cHgKZhKVRQm3kDhYAB85VpQux/YI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEAJEjdvFJ65PDGTXI+gY/9ThKN9h8z+0Sbkwo3T++bpkK3vhs9
+	MExmo3XKC3NOWS3AzLgsehGkEfJmlN/dzYqsEUUdUFLoZL8ucTnUQ+9M
+X-Gm-Gg: AZFdTZcvZBSp23nKn/r7kMV0AHgT2yifswubNi6N3UNszZD+PGcSmvNDXXlPf4lG+WC
+	ID2sqVIl9S9nOvOgYDuJMtfvPQbHAJ/GVBp2WHqaO0/vVXkahetbFhwQ1WROU6yMFDqsLuh9Xzm
+	PDspFjzu1WsrpOcEt6XmCwz5TIDK3wwXs2IRvUzdPWraf7+JpmfCwybqX2sGYuE/O3p0N95JPip
+	SH9aduEfiuOHCe5GH8PRWUPAGN7N3g9AFmrTPgFqtwUGWqBldF36VGLU5lx92PoVBb8Y2z7FD53
+	wRO42HJ3uveIkZ2i9xe/xMfpIYzBY26P5ELEcBTnoUqpheuRjNwP43Umizzik6NjQzfbixybjzN
+	joRee0DvvU3nzpFu4WkH9KbtsIiZd6WwC60vAePgIb6cHO5mHLsgn4BcQ6it0yh3QWt99cU1Kk/
+	1Bg7GrdVl/PeA/Ldr4hUXaSY9UF8ujFuP/J+yWiou7nmpUPMDLzU8OUkJoe1ufd2hbJM6Bzo6sb
+	j7t6RAri7eENfsA7ypxWaWDCFhNU0yGeaYaz3F//dvOLaQzWU/bCQ9N3ONi37Yzx31IrNw8U5S6
+	lQ==
+X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Mon, 14 Dec 2026 10:40:11 +0100
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <ax-5e60hEViZVZSn@krava>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+ <axrwVvcMM0ROzTFG@gremlin>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -62,135 +138,74 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
- helpers
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
-	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
-	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
-	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-8-ruanjinjie@huawei.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-8-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
 
-Hi Madhavan, Michael, Sourabh,
-
-Do you agree with this rework? As Mike pointed out, your acked-by and
-reviewed-by are very much needed.
-
-Thanks,
-Jinjie
-
-在 2026/11/27 18:09, Jinjie Ruan 写道:
-> load_elfcorehdr_segment() builds the elf core header from the powerpc
-> crash memory ranges and places it as a segment.  The header needs
-> powerpc specific post processing, so keep building it here, but use
-> kexec_add_elf_core_header() to place it.
+On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> >
+> > Nothing is really leaked if the trampoline stays mapped, since
 > 
-> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
-> for it.
+> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+> whose whole raison d'etre was to eliminate a leak.
 > 
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Christophe Leroy <chleroy@kernel.org>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  arch/powerpc/kexec/elf_64.c       |  9 ++-------
->  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
->  2 files changed, 6 insertions(+), 17 deletions(-)
+> And this seems contradictory to the documented requirement of mseal sysmap (even
+> though it's already incorrect in practice) that you're not allowed to remap or
+> unmap special mappings over their lifetime, but here you now are in fact doing
+> that and just hiding the error?
 > 
-> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
-> index d9a466cd602e..1ef444494641 100644
-> --- a/arch/powerpc/kexec/elf_64.c
-> +++ b/arch/powerpc/kexec/elf_64.c
-> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
->  
->  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
->  
-> -	if (initrd != NULL) {
-> -		kbuf.buffer = initrd;
-> -		kbuf.bufsz = kbuf.memsz = initrd_len;
-> +	if (initrd) {
->  		kbuf.buf_align = PAGE_SIZE;
->  		kbuf.top_down = false;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		ret = kexec_add_buffer(&kbuf);
-> +		ret = kexec_add_initrd(image, &kbuf);
->  		if (ret)
->  			goto out;
->  		initrd_load_addr = kbuf.mem;
-> -
-> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
->  	}
->  
->  	ret = get_reserved_memory_ranges(&rmem);
-> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
-> index 0cf03cee35a7..77652db7d1ca 100644
-> --- a/arch/powerpc/kexec/file_load_64.c
-> +++ b/arch/powerpc/kexec/file_load_64.c
-> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	/* Fix the offset for backup region in the ELF header */
->  	sync_backup_region_phdr(image, headers, false);
->  
-> -	kbuf->buffer = headers;
-> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> -	kbuf->bufsz = headers_sz;
-> +	image->elf_headers = headers;
-> +	image->elf_headers_sz = headers_sz;
->  
->  	/*
->  	 * Account for extra space required to accommodate additional memory
-> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
->  	kbuf->top_down = false;
->  
-> -	ret = kexec_add_buffer(kbuf);
-> -	if (ret) {
-> -		vfree(headers);
-> +	ret = kexec_add_elf_core_header(image, kbuf);
-> +	if (ret)
->  		goto out;
-> -	}
-> -
-> -	image->elf_load_addr = kbuf->mem;
->  
->  	/*
->  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
-> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	 * memory in the FDT prepared for kdump.
->  	 */
->  	image->elf_headers_sz = kbuf->memsz;
-> -	image->elf_headers = headers;
->  out:
->  	kfree(cmem);
->  	return ret;
+> That seems broken?
+> 
+> > get_uprobe_trampoline() reuses any existing trampoline which is in
+> > reach of the probe. The failed optimisation has already warned as
+> > well, so let's just drop the warning on do_munmap().
+> 
+> But the warning is now a direct product of this not being sealed?
+> 
+> This feels like a lazy fix - honestly I think the series must actually establish
+> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+> to unmap if you really want something sealed, or if it's sensible to unmap, then
+> don't seal.
 
+ok, I think it's better to keep unmapping the trampoline when the
+optimization fails.. is there a way we could seal the mapping only
+after the optimization succeeds? from that point on it needs to
+stay mapped anyway
+
+jirka
+
+
+> 
+> >
+> > Reviewed-by: Jeff Xu <jeffxu@google.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> > ---
+> >  arch/x86/kernel/uprobes.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> > index fc07bcd0f462..f3e99ec2c635 100644
+> > --- a/arch/x86/kernel/uprobes.c
+> > +++ b/arch/x86/kernel/uprobes.c
+> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+> >  		return PTR_ERR(tramp);
+> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> >  	if (WARN_ON_ONCE(ret) && new_mapping)
+> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> >  	return ret;
+> >  }
+> >
+> > --
+> > 2.56.1
+> >
+> 
+> --
+> Cheers, Lorenzo
