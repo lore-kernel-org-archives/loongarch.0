@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235661;
-	b=enUqTg2fnznWSXBia0JdWF16d4NSncxC1qe06eJ8oBwV+lVZjZYA9rA4SF9VuVON35Ny
-	 tczLX0ai2xcjb+V3qxi8u2VtNUP3oZg1JOD1FI+SiGSD35ZmzcMdQNUXTACdhrGipxMG3
-	 +/C9owoIjEemDhSu2obsltHZd41btx+7c6uo3JNxNGxO5QEismo2kjhOP8pqHo9gqzgq/
-	 UWHswZfiO4EK+AR/MO3DwI1677Jb7Yw6vMXMSB8OYAjuUgaDNq02HsQsxJ21jDSTHffPB
-	 NBjQUO/tXyzuxEcVNh8UXrsiSJQIVZvPmUrl3VOPb2alvGsdkX67kIReTEWNXMeJjiQ==
+	t=1797235765;
+	b=YH+xaOQc49joG4xbWZOWUECCs7C+ZfNxN5nluK37g6D6fzucCE60HENg9LExpuFihOHB
+	 +W3/kwLNJ8vDVfdL6VMRqdqQuc4/A3gOxNpcwmZlVse/Br8dj5pN3fKQD3Zu7BXSa3QP0
+	 Uug8sneflu6Oo7ItiG0NARSXXEnBzBUelNuSRXVUuwtjTX31CDJDPUn6rJ2bpVJAqsLps
+	 AzFvvZvEhN5bNg6ZIdOf7hRxjkXmAlr5Lfyle8w0ajTiyvMUlXHIwLTpCcmq6g6iTE+Sl
+	 ejbfZgT2U+vzBqOzkosnts2L3t9Im/WBexIJxiZjIi8Vc9YrV6/pe7ISCEhHVBMiZhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235765;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=b9sXD0S/dYTqlCKlf44fx+beh6jbC8RRMEvL7+GmQWk=;
-	b=5RNW50ENuiTxBpuf77+Gndx1ZQgWRm95CCgOPP9o7t6aVn2S9gwp7kiuy2Ws5xl0rKPl
-	 XKNKGGAU9YZYjyX7vGeDDHUuGo6C+9wzp98IdzCjXAA/tQiiGkflOqblTK8K8uwtHeTXs
-	 C/txi8xQc3hcj0THF340ANMt5ZVDoo83XwpDzZkp7VJjRVYIGdsyx5pSsDCf9g9EK89sg
-	 Fx34HzG8Sa0HS3C+7KU1ejTCvvUeNS6Ipsk/U4FoPJQl0OlXUn1QPo8bqjZefyllpHeNu
-	 bl8M9Uf2TUen1aH+r9Wm1wev05gG75SWR92nefqouqn/Q3qR6jwRwilBQeImJua5EQA==
+	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
+	b=Y5w/ufqTwstqoXQ2trKOt/gRuKOW8Ps8QfyrEmqxC29cuXw8n7nrpd0Lff+Ugp+cLBwl
+	 2MTk+38pxGjFp2P4SYQy+/fj1E99XUB20PwFgNekz6oABO3cXccxAIUS7tYWezXfTm4R4
+	 UMK1YG/VmTWJ5ZFlApa5buWASghb3k0IAT9x/m697X22U0D0K7p2mgV4Zf0oF7gdt1ney
+	 UxaenQnmPZJbR9bs77i07RoBCgtbAYjKf/eVPxE8nhs6fjbRsP9/05G+rJszeWIQmjEGo
+	 L++RwFIlrxwgo3VmDncGtq9Zw6tXJ30y2RQMhGA6IS3UuhccP58PRqWFWqxtESKZuVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YPI6vfpA;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2228A606A327
-	for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 08:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2228A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137B6606A327
+	for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 08:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137B6606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YPI6vfpA
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=b9sXD0S/dYTqlCKlf44fx+beh6jbC8RRMEvL7+GmQWk=;
-	b=YPI6vfpAcW9BC4E97yL7UxcsK/0N8X+ZoiZfc5DS9tYWKHbKgU1GEm0i5BO/kkU1aF/4O8RNC
-	aRqbrlS/CU7HKhLwt5dtpMYLEX8Ayuh0v0CDmrylE3H+uJeND3rtymBp8nwaPUtENxvQ3tkwoio
-	CSWXqLsbCYmOcxco8ivCliI=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jnt6C3xBjzpSvl;
-	Mon, 14 Dec 2026 16:05:55 +0800 (CST)
+	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
+	b=M8s1TdFggjMZc193ORUDplgcN656YRk3/tPUc7eBELdf5sk9QNdr20SgXQ+fWf7aDxcDRH/cG
+	r76QEYvB6bkBadD4g0+mtRXC+FTfMOwdApFDPgIvpvE1LgvskzoJvRl84kjvyauR9giOx9UKOSO
+	ld2o9PXcyRvHdG/tLfzIyXw=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnt8D1KNMzcb1P;
+	Mon, 14 Dec 2026 16:07:40 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9EF1F4057F;
-	Mon, 14 Dec 2026 16:07:31 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 88EC840561;
+	Mon, 14 Dec 2026 16:09:20 +0800 (CST)
 Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 16:07:29 +0800
-Message-ID: <e46a1558-b0e0-4002-8186-cdb7f1d27d19@huawei.com>
-Date: Mon, 14 Dec 2026 16:07:28 +0800
+ 2026 16:09:18 +0800
+Message-ID: <64e70439-d79b-4105-8bb2-2d1d909c302c@huawei.com>
+Date: Mon, 14 Dec 2026 16:09:17 +0800
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -63,7 +63,8 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 06/11] x86: kexec_file: Use the common segment helpers
+Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
+ helpers
 To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
 	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
@@ -90,15 +91,15 @@ To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<kexec@lists.infradead.org>
 References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-7-ruanjinjie@huawei.com>
+ <20261127100925.3019877-8-ruanjinjie@huawei.com>
 From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-7-ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-8-ruanjinjie@huawei.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi Borislav, Ingo,
+Hi Madhavan, Michael, Sourabh,
 
 Do you agree with this rework? As Mike pointed out, your acked-by and
 reviewed-by are very much needed.
@@ -107,123 +108,89 @@ Thanks,
 Jinjie
 
 在 2026/11/27 18:09, Jinjie Ruan 写道:
-> crash_load_segments() open codes the elf core header loading: it builds
-> the header, accounts for crash hotplug and places the segment.
+> load_elfcorehdr_segment() builds the elf core header from the powerpc
+> crash memory ranges and places it as a segment.  The header needs
+> powerpc specific post processing, so keep building it here, but use
+> kexec_add_elf_core_header() to place it.
 > 
-> Use kexec_prepare_elf_core_header() and kexec_add_elf_core_header()
-> instead.  The crash hotplug reserved size is still computed and recorded
-> here, as the VMCOREINFO, kernel map, CPU and memory range accounting is
-> x86 specific.
-> 
-> bzImage64_load() also loads the initrd by hand, use kexec_add_initrd()
+> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
 > for it.
 > 
-> Cc: Thomas Gleixner <tglx@linutronix.de>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: H. Peter Anvin <hpa@zytor.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: Christophe Leroy <chleroy@kernel.org>
 > Cc: Andrew Morton <akpm@linux-foundation.org>
 > Cc: Baoquan He <baoquan.he@linux.dev>
 > Cc: Mike Rapoport <rppt@kernel.org>
 > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 > ---
->  arch/x86/kernel/crash.c           | 34 ++++++++++++++-----------------
->  arch/x86/kernel/kexec-bzimage64.c |  8 +-------
->  2 files changed, 16 insertions(+), 26 deletions(-)
+>  arch/powerpc/kexec/elf_64.c       |  9 ++-------
+>  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
+>  2 files changed, 6 insertions(+), 17 deletions(-)
 > 
-> diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
-> index e6f23933a6df..94c0dde6070a 100644
-> --- a/arch/x86/kernel/crash.c
-> +++ b/arch/x86/kernel/crash.c
-> @@ -348,20 +348,20 @@ int crash_setup_memmap_entries(struct kimage *image, struct boot_params *params)
+> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
+> index d9a466cd602e..1ef444494641 100644
+> --- a/arch/powerpc/kexec/elf_64.c
+> +++ b/arch/powerpc/kexec/elf_64.c
+> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
 >  
->  int crash_load_segments(struct kimage *image)
->  {
-> -	int ret;
-> -	unsigned long pnum = 0;
->  	struct kexec_buf kbuf = { .image = image, .buf_min = 0,
->  				  .buf_max = ULONG_MAX, .top_down = false };
-> +	unsigned long hotplug_sz;
-> +	unsigned long pnum = 0;
-> +	int ret;
+>  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
 >  
->  	/* Prepare elf headers and add a segment */
-> -	ret = crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &kbuf.buffer,
-> -				    &kbuf.bufsz, &pnum);
-> +	ret = kexec_prepare_elf_core_header(image, IS_ENABLED(CONFIG_X86_64),
-> +					    &pnum);
->  	if (ret)
->  		return ret;
->  
-> -	image->elf_headers	= kbuf.buffer;
-> -	image->elf_headers_sz	= kbuf.bufsz;
-> -	kbuf.memsz		= kbuf.bufsz;
-> +	hotplug_sz = image->elf_headers_sz;
-> +	kbuf.memsz = hotplug_sz;
->  
->  #ifdef CONFIG_CRASH_HOTPLUG
->  	/*
-> @@ -374,28 +374,24 @@ int crash_load_segments(struct kimage *image)
->  		pnum += 2 + CONFIG_NR_CPUS;
->  
->  	if (pnum < (unsigned long)PN_XNUM) {
-> -		kbuf.memsz = pnum * sizeof(Elf64_Phdr);
-> -		kbuf.memsz += sizeof(Elf64_Ehdr);
-> -
-> +		hotplug_sz = pnum * sizeof(Elf64_Phdr) + sizeof(Elf64_Ehdr);
-> +		kbuf.memsz = hotplug_sz;
->  		image->elfcorehdr_index = image->nr_segments;
-> -
-> -		/* Mark as usable to crash kernel, else crash kernel fails on boot */
-> -		image->elf_headers_sz = kbuf.memsz;
->  	} else {
->  		pr_err("number of Phdrs %lu exceeds max\n", pnum);
->  	}
->  #endif
->  
->  	kbuf.buf_align = ELF_CORE_HEADER_ALIGN;
-> -	kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -	ret = kexec_add_buffer(&kbuf);
-> +
-> +	ret = kexec_add_elf_core_header(image, &kbuf);
->  	if (ret)
->  		return ret;
-> -	image->elf_load_addr = kbuf.mem;
-> -	kexec_dprintk("Loaded ELF headers at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> -		      image->elf_load_addr, kbuf.bufsz, kbuf.memsz);
->  
-> -	return ret;
-> +	/* Mark as usable to crash kernel, else crash kernel fails on boot. */
-> +	image->elf_headers_sz = hotplug_sz;
-> +
-> +	return 0;
->  }
->  #endif /* CONFIG_KEXEC_FILE */
->  
-> diff --git a/arch/x86/kernel/kexec-bzimage64.c b/arch/x86/kernel/kexec-bzimage64.c
-> index 3aa77006adab..c8e285c9a4c6 100644
-> --- a/arch/x86/kernel/kexec-bzimage64.c
-> +++ b/arch/x86/kernel/kexec-bzimage64.c
-> @@ -626,19 +626,13 @@ static void *bzImage64_load(struct kimage *image, char *kernel,
->  
->  	/* Load initrd high */
->  	if (initrd) {
+> -	if (initrd != NULL) {
 > -		kbuf.buffer = initrd;
 > -		kbuf.bufsz = kbuf.memsz = initrd_len;
+> +	if (initrd) {
 >  		kbuf.buf_align = PAGE_SIZE;
->  		kbuf.buf_min = MIN_INITRD_LOAD_ADDR;
+>  		kbuf.top_down = false;
 > -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
 > -		ret = kexec_add_buffer(&kbuf);
 > +		ret = kexec_add_initrd(image, &kbuf);
 >  		if (ret)
->  			goto out_free_params;
+>  			goto out;
 >  		initrd_load_addr = kbuf.mem;
->  
-> -		kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> -			      initrd_load_addr, initrd_len, initrd_len);
 > -
->  		setup_initrd(params, initrd_load_addr, initrd_len);
+> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
 >  	}
 >  
+>  	ret = get_reserved_memory_ranges(&rmem);
+> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
+> index 0cf03cee35a7..77652db7d1ca 100644
+> --- a/arch/powerpc/kexec/file_load_64.c
+> +++ b/arch/powerpc/kexec/file_load_64.c
+> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	/* Fix the offset for backup region in the ELF header */
+>  	sync_backup_region_phdr(image, headers, false);
+>  
+> -	kbuf->buffer = headers;
+> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+> -	kbuf->bufsz = headers_sz;
+> +	image->elf_headers = headers;
+> +	image->elf_headers_sz = headers_sz;
+>  
+>  	/*
+>  	 * Account for extra space required to accommodate additional memory
+> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
+>  	kbuf->top_down = false;
+>  
+> -	ret = kexec_add_buffer(kbuf);
+> -	if (ret) {
+> -		vfree(headers);
+> +	ret = kexec_add_elf_core_header(image, kbuf);
+> +	if (ret)
+>  		goto out;
+> -	}
+> -
+> -	image->elf_load_addr = kbuf->mem;
+>  
+>  	/*
+>  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
+> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	 * memory in the FDT prepared for kdump.
+>  	 */
+>  	image->elf_headers_sz = kbuf->memsz;
+> -	image->elf_headers = headers;
+>  out:
+>  	kfree(cmem);
+>  	return ret;
 
