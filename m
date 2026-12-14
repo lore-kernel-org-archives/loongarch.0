@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213672;
-	b=jz16OP3qrgAu+xq/Ku1cQ7bCkeCI3Oi+ygFIaqWG1MIjQFejf3UJtMhC5Fd2iYR0F/mh
-	 hIF1c8bNhYb4qYZlq8/xxX9QDihUdWUIq+nkVdp+4h7WR5ALfmqB4GtVyi/dcNDCQIpnp
-	 bxYNooNNVuB2djxhmnJWi0h30SXOSJET4EKVVUqEaGZOK6/ohawgLWzPJuK03mJUSwFsS
-	 5EJmiUy5Q0N73XVBxFsbcbtb3gCBgW76qwNlFO2UAEgaTq0UgDXQWI1uh+34tcAzFLXWL
-	 P7a61NWKMT0PSyI7wy0x/7plXEp1vKBNtL9RzH3RO4NoBjoJ/iZYZnQUrCYIxSK37BA==
+	t=1797213802;
+	b=5PtyH7CHDeBLddJiipS8+Rra8zoyrsaGbM+oyI8aYOg2q64p/JKGU40DJysJ7FC01bdp
+	 IRWsQypZI6O3Lw85wum/cAslNdfyvgPCylT6uOLTHxEivnnVjg8Av6IRmtaQ9f7+i2CJO
+	 kZ4cUJA+9x9iiG7mdGPRxU8iIC6S1gksH1bIIK+lwDev/tWnNpsqNLsJy4fsa/8u1DcXQ
+	 m6pQXiwyOnMrjt00m2erPhP/ZwB48HQNbU7D9YchKSBd7ycVD6e/Hdot8o0LXNF+mmm2Z
+	 jp8HLAl5ZWRW++qi97PhIFks60hZKbg1EkRerw0/BRlO1BNFCgWQYWF8x7rSVVjPf8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213802;
 	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
 	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
 	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=Bl5RAkun2ycDdT/XkPxl+ETS2CdkXu39Ebj8Ek9csPQ=;
-	b=L7kJsaNS578qMWfQnz9wA9Ah6U8EtIW+GLYr0KjOvl9z0WaLazR0+PdRt3LUin25Sqpy
-	 NqYWDqm0I3n+uQQ5mb3kpxGa7DrUknOm55s/LGWY4qJR6K0semJx/eUPi2/9KwETxewyJ
-	 pLaW9Irq291OKRMCrhaKsNHvzpuF9lSW85e+JO9XQuv12WisgNuBHX4VKFEsUtqpDAkkl
-	 5KUHGB5ZnDqTjkmu++MGv6Mv1LEvlLOadyfTDuNwnOGFg5FYnSuIzVWlceGlPHf6u0E3p
-	 edC8OauwslRLzYvc+17+evLfD3Sm/u0yB+4cll5XXFLwcfkNMwDzCGbJlkZtYYRbhxA==
+	bh=FbchK//tuZlY04QDi7eERm2dP1MZrnM4qOMiYHJpLjQ=;
+	b=efmgRdOjJ1mHNiJnEIliI+Z3VgMEXGuJLrQ/3ZfSbFFFNH7RzpR0U3S0mXoupaT5WzLe
+	 q6oRtojd5YFSaBWBsgBNmGmoFKqXIDNVRTziTTg2YhJvSucY6okLGUx/18zxB5iyO7lWg
+	 Jxihkr4RVo+wgw7y0rYmeXrKhcUzZoAYY+TrTxt9iZpKpoKg8xkGU4+hJugjeQM9kAD6q
+	 MODFzst2BBP7src7UvOaoWofqo8Gb+ZuY7JA/eZb0cn0GxtFR01PGDM2WOHb67i2m+qDN
+	 fMSjlIPzSSdztF9Sk3BN2fPiH/zgbGE7pOqJuwUSA76TbUnXSHzsa5KUsy+WrPRKc6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9483A606A31D
-	for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 02:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9483A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A874606A31D
+	for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 02:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A874606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8CxyLXeTR9rd0QoAA--.5377S3;
-	Mon, 14 Dec 2026 10:01:02 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8AxHNJnTh9rtkQoAA--.6168S3;
+	Mon, 14 Dec 2026 10:03:19 +0800 (CST)
 Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAxFs3bTR9reoo8AA--.60830S2;
-	Mon, 14 Dec 2026 10:01:02 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Delete the `kvm_is_ifetch_fault` function
+	by front1 (Coremail) with SMTP id qMiowJAx2c1lTh9rvYo8AA--.52933S2;
+	Mon, 14 Dec 2026 10:03:19 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Add a vCPU check block condition
 To: Xianglai Li <lixianglai@loongson.cn>, loongarch@lists.linux.dev,
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org
 Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>
 References: <20261210090206.3696467-1-lixianglai@loongson.cn>
+ <20261210090206.3696467-2-lixianglai@loongson.cn>
 From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <66f730d6-ed2d-4e8b-e87d-1f0142f50a6b@loongson.cn>
-Date: Mon, 14 Dec 2026 10:02:05 +0800
+Message-ID: <27380d63-96a8-7500-545b-c75ec191ca3f@loongson.cn>
+Date: Mon, 14 Dec 2026 10:04:22 +0800
 User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
  Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
@@ -54,38 +55,38 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261210090206.3696467-1-lixianglai@loongson.cn>
+In-Reply-To: <20261210090206.3696467-2-lixianglai@loongson.cn>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxFs3bTR9reoo8AA--.60830S2
+X-CM-TRANSID:qMiowJAx2c1lTh9rvYo8AA--.52933S2
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7tw15uw1fXF4fWry5Xr45twc_yoW8KFy8pa
-	43Ca1kGr48Kr95tr9rtw4DurWYvr4kKr1Iga4UK395ZrsIv3s5tr4rK3s2vFZ8tay0qF4I
-	gF4rKFnYva1jy3cCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoW7ZrW3Gr4fJFyrCry5Aw17XFc_yoW8WFy7pF
+	WkC3Wq9w48Kry7Gw12qa4j9rs8Z3ykGr1xuFZ2y34FkF1qqr1Fqr48K39FyFy5G34rta1I
+	vF4Yk3WY9a1UA3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
 	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
 	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
 	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AK
 	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
 	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
 	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
 	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
 	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUU
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8wNVDUU
 	UUU==
 
 
 
 On 2026/12/10 下午5:02, Xianglai Li wrote:
-> The exit occurs during the second MMU, at which point badv is a GPA while
-> pc is a GVA. In the host model, it is difficult to obtain whether page
-> table mappings exist for the GVA and GPA, and thus we cannot determine
-> whether the current problem is caused by instruction prefetch. Therefore,
-> the original invalid flow needs to be removed.
+> When a vCPU still has unhandled interrupts, it should not enter the block
+> state. The following describes an abnormal case fixed by this patch:
+> 
+> When an IPI interrupt is asserted, the vCPU should not enter the idle state
+> otherwise, the secondary core will fail to start.
 > 
 > Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
 > ---
@@ -94,52 +95,34 @@ On 2026/12/10 下午5:02, Xianglai Li wrote:
 > Cc: Huacai Chen <chenhuacai@kernel.org>
 > Cc: WANG Xuerui <kernel@xen0n.name>
 > 
->   arch/loongarch/include/asm/kvm_host.h | 12 ------------
->   arch/loongarch/kvm/exit.c             |  6 ------
->   2 files changed, 18 deletions(-)
+>   arch/loongarch/kvm/vcpu.c | 12 ++++++++++--
+>   1 file changed, 10 insertions(+), 2 deletions(-)
 > 
-> diff --git a/arch/loongarch/include/asm/kvm_host.h b/arch/loongarch/include/asm/kvm_host.h
-> index b0692f89b243..957f50a6f186 100644
-> --- a/arch/loongarch/include/asm/kvm_host.h
-> +++ b/arch/loongarch/include/asm/kvm_host.h
-> @@ -339,18 +339,6 @@ static inline void update_pc(struct kvm_vcpu_arch *arch)
->   	arch->pc += 4;
+> diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
+> index 76afd386abd2..ab48ec22b3af 100644
+> --- a/arch/loongarch/kvm/vcpu.c
+> +++ b/arch/loongarch/kvm/vcpu.c
+> @@ -373,10 +373,18 @@ static int kvm_handle_exit(struct kvm_run *run, struct kvm_vcpu *vcpu)
+>   	return RESUME_GUEST;
 >   }
 >   
-> -/*
-> - * kvm_is_ifetch_fault() - Find whether a TLBL exception is due to ifetch fault.
-> - * @vcpu:	Virtual CPU.
-> - *
-> - * Returns:	Whether the TLBL exception was likely due to an instruction
-> - *		fetch fault rather than a data load fault.
-> - */
-> -static inline bool kvm_is_ifetch_fault(struct kvm_vcpu_arch *arch)
-> -{
-> -	return arch->pc == arch->badv;
-> -}
-> -
->   /* Misc */
->   static inline void kvm_arch_hardware_unsetup(void) {}
->   static inline void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen) {}
-> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
-> index 3b6daa946c76..d661593abefe 100644
-> --- a/arch/loongarch/kvm/exit.c
-> +++ b/arch/loongarch/kvm/exit.c
-> @@ -684,12 +684,6 @@ static int kvm_handle_rdwr_fault(struct kvm_vcpu *vcpu, bool write, int ecode)
->   		if (write) {
->   			er = kvm_emu_mmio_write(vcpu, inst);
->   		} else {
-> -			/* A code fetch fault doesn't count as an MMIO */
-> -			if (kvm_is_ifetch_fault(&vcpu->arch)) {
-> -				kvm_queue_exception(vcpu, EXCCODE_ADE, EXSUBCODE_ADEF);
-> -				return RESUME_GUEST;
-> -			}
-> -
->   			er = kvm_emu_mmio_read(vcpu, inst);
->   		}
->   	}
-> 
-> base-commit: 2076c0591c1f232f3c1e6ce047f189bcf59610b4
+> +static inline bool kvm_vcpu_has_pending_interrupts(struct kvm_vcpu *vcpu)
+> +{
+> +	unsigned long estat = kvm_read_hw_gcsr(LOONGARCH_CSR_ESTAT);
+> +
+> +	estat &= CSR_ESTAT_IS;
+> +	return !!vcpu->arch.irq_pending || !!estat;
+> +}
+> +
+>   int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
+>   {
+> -	return !!(vcpu->arch.irq_pending) &&
+> -		vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE;
+> +	return kvm_vcpu_has_pending_interrupts(vcpu) &&
+> +		(vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE);
+>   }
+>   
+>   bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
 > 
 Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
