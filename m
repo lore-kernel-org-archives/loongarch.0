@@ -1,50 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318387;
-	b=Xm+Henv2vwxN3Z0aLdAZ4XvVEvBnoxEUZOX4TLaJOAJyeNLbTRRPvJcUn4MKhqPmnuP7
-	 yFt06bXymatNuPOMJGcePXmNLq5OcGSuTouLftscvsMA7iTGRuqHn53ZQn9I8y9TrkmJn
-	 GFfVAJjQvHZ9srwhrRHj65cH7bq1gbcsLZhGy1bwdySRhs0hAzxjmvPoZnkm1+miW8Ja/
-	 8Pt5I9/a8CDOpD7/2m4azg+MMp7e0hoo4pD1zA8gsFSp0DDnhKhV9PyM2xsPhaYfYQ4FJ
-	 Wi+RdLGnpfavBPWVrYgFGne9P5YvQKD3LBUqWNe3uz8HqMVmJBF3OkhsE29FfCVn5dw==
+	t=1797323204;
+	b=s5ec3Jz2AUUIxwh7xVEzeR612O7E1iRGiIYUycOBjuW1gVM4sz47oXt6v/7AQOpTUbCe
+	 XPj7868sxpItUgRcSfLzsSqMFHyxc63M0PpCXszgkwb/O+XV411gcKUloU+dMIY6Pzr/K
+	 sl0/eNLkFD1lRGm2MS/dgHNTZN4buq4NEVUgwGwjCiuQ3whr7MB2c2tT/E8CDFBLpswMq
+	 492LJmT3eplYmagE9xD5gLFkdf4ZLc9wtBVdEnn+X8aFBoX+ZRfHU5C2PawTIqW93RbBC
+	 +KKrTnCq08HCski29luAv3yeUm5Q6uodu43ZXRbAn6Yi70IGqWVR9fqsPGld5/jTxNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318387;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=gVNbjzgfDMwjqULavpvoCSzXUgz90BuEfIfAr/5i1G0=;
-	b=iC8kmNMFGvqRpLeoxHtn2mL/knfoWC1IU3NhpntkQ1lQYFMztJkU+eRtgBbztrEItxw2
-	 5zAeGmzwLUn8SQIYAonnxbJvzVC00AJ596xTcdSWkYqrCrsfAVknCZEPi0A+5lsVYoHey
-	 Z/WocWqvLTe3ZR1pRYVjcZuegM2xXYrCYEiLRkCubUe1eD0iwhhlp1AKYNBNNFZI57qnj
-	 duW0cWd28Sr+QI6r8TIYTiD7cfFIdt1sCZrYhVRI57EOdEuim1yo7EtsrjKqi7Z+oCTFd
-	 1HQ8yKGGFMXGeYiLXUHa91gqV1MZqKFwtT1hDNEp/oeDgwTzoaTHUqsPkArglpzhx0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323204;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LpuMkzBxCMlkpyC86aBIXfLpn4lb1y01xfEk/LvMfMM=;
+	b=R+6bxybDgwn/65GkM6eJ9PaTaRjAuFKNcqhh9IqMDuWsxcH0BkxNYqACikXVVwMfUEN9
+	 jBxK+P1RpOB0sz+ZCUkSk2q9gE+Cclv9QfBXz1E0G3cbZx3GIMfH89IQHCtoo3l1lIwj4
+	 MH/FRe7jrxVjzb/Rq3V1VhkFTM9j3Is40Cdx9ordZ4thFQrXD8sgRu7LbCWHip+E2AVyG
+	 Juw0u1LfW1p3+Xic5NsCHoSqHLkH6PZ99VXNtd6zgRjeMWqtsTaaYIPbSn+g/H4tseAap
+	 xUcYYCd+kR4Ct/h919MRnlb8CsUO53hxNAQ5Eh+2lXAdJ6gQx5xzw2j5S/hdtdo6hZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4BCA606A338
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 07:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BCA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxTNLo5iBr46QoAA--.6052S3;
-	Tue, 15 Dec 2026 15:06:16 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxg8zg5iBr0yA9AA--.26215S3;
-	Tue, 15 Dec 2026 15:06:11 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: George Guo <guodongtai@kylinos.cn>,
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iWgJX0Bo;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2257606A31D;
+	Tue, 15 Dec 2026 08:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2257606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iWgJX0Bo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Lp
+	uMkzBxCMlkpyC86aBIXfLpn4lb1y01xfEk/LvMfMM=; b=iWgJX0BoEv5s4nzn4l
+	6pxrOoHk0yF/Lgb186fRUawU1rkN2NRYKX89h0vVxBcFaoldLq5N7bTGW3Ewdu6w
+	jb8XhMyN3t2ubUukubxTuMYdFY1LeP5wRSunNoIoxXVXxvZXEddL7ZwZJAvdvAdy
+	XosXIKxUC50drsyEQR+HS7CBQ=
+Received: from zengchi (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnT46v+SBrtJNTOg--.56069S2;
+	Tue, 15 Dec 2026 16:26:23 +0800 (CST)
+From: Zeng Chi <zeng_chi911@163.com>
+To: jgross@suse.com,
+	ajay.kaher@broadcom.com,
+	alexey.makhalov@broadcom.com,
+	chenhuacai@kernel.org,
+	kernel@xen0n.name,
+	maobibo@loongson.cn
+Cc: virtualization@lists.linux.dev,
+	x86@kernel.org,
 	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 1/2] LoongArch: ptrace: Fix breakpoint slot reusing between step and hbp
-Date: Tue, 15 Dec 2026 15:06:06 +0800
-Message-ID: <20261215070607.28522-2-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261215070607.28522-1-yangtiezhu@loongson.cn>
-References: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+	zengchi@kylinos.cn
+Subject: [PATCH] LoongArch: KVM: Fix off-by-one in pv_enable_steal_time()
+Date: Tue, 15 Dec 2026 16:26:15 +0800
+Message-Id: <20261215082615.3477299-1-zeng_chi911@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -55,81 +67,49 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxg8zg5iBr0yA9AA--.26215S3
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7ury7Aw45Ar4xXr15ury7twc_yoW8tF48pr
-	W2kw1DKr4kJr4xKanxZa1UAa47A392grW3GanIy3yFk390qFn5uFy7G3s0qF4fG34kWa4I
-	9rn5Z3yYvFyUXagCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8wNVDUUUUU==
+X-CM-TRANSID:_____wDnT46v+SBrtJNTOg--.56069S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFW5Wr1kuFy8CFyUGFy8Xwb_yoW8Xr1kpa
+	yqkF4rtrW8G3W7Ja9Fgrs5urW3J39rua12qF9rCFWYkrs7XF1jgFy8CFWrXF1Yvrn5Cw4F
+	9Fna93srt3Wqqa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDxhJUUUUU=
+X-CM-SenderInfo: 52hqws5fklmiqr6rljoofrz/xtbC6A+MSGsg+a9QVwAA35
 
-On LoongArch, ptrace single-step and user hardware breakpoint slot 0
-share the same perf_event slot (thread->hbp_break[0]).
+From: Zeng Chi <zengchi@kylinos.cn>
 
-If a debugger single-steps first, set_single_step() creates the event
-with ptrace_triggered() as its overflow handler and sets the address
-mask to TASK_SIZE - 1.
+pv_enable_steal_time() checks that struct kvm_steal_time is in one page
+by comparing PFN_DOWN(addr) with PFN_DOWN(addr + sizeof(*st)). However
+addr + sizeof(*st) is the first byte after the structure, so the check
+fails when the structure is located at the end of a page. In that case
+"Illegal PV steal time addr" is printed and steal time is not enabled.
 
-When the debugger subsequently sets a hardware breakpoint in slot 0
-via PTRACE_SETREGSET (NT_LOONGARCH_HW_BREAK), the existing event is
-reused without updating overflow_handler to ptrace_hbptriggered() or
-resetting the mask. As a result, hitting the breakpoint later will
-not deliver SIGTRAP with TRAP_HWBKPT, and the address match range is
-broken. Reset overflow_handler to ptrace_hbptriggered() and clear the
-address mask to 0 when reusing the slot for a hardware breakpoint.
+The structure is 64 bytes and aligned to 64 bytes, it never crosses a
+page boundary, so this is the only case where the check can fail.
 
-When switching back from a hardware breakpoint to single-step, only
-restore overflow_handler to ptrace_triggered() in set_single_step()
-(the address mask is already set to TASK_SIZE - 1 after calling
-modify_user_hw_breakpoint()).
+Use addr + sizeof(*st) - 1 to get the last byte of the structure.
 
-Cc: stable@vger.kernel.org
-Fixes: 424421a7f34c ("LoongArch: ptrace: Add hardware single step support")
-Suggested-by: George Guo <guodongtai@kylinos.cn>
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Fixes: 03779999ac30 ("LoongArch: KVM: Add PV steal time support in guest side")
+Signed-off-by: Zeng Chi <zengchi@kylinos.cn>
 ---
- arch/loongarch/kernel/ptrace.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ arch/loongarch/kernel/paravirt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/loongarch/kernel/ptrace.c b/arch/loongarch/kernel/ptrace.c
-index be38430f7e28..4970fa04395e 100644
---- a/arch/loongarch/kernel/ptrace.c
-+++ b/arch/loongarch/kernel/ptrace.c
-@@ -533,8 +533,14 @@ static struct perf_event *ptrace_hbp_get_initialised_bp(unsigned int note_type,
- {
- 	struct perf_event *bp = ptrace_hbp_get_event(note_type, tsk, idx);
+diff --git a/arch/loongarch/kernel/paravirt.c b/arch/loongarch/kernel/paravirt.c
+index e8965a3f8082..91a8ecfd8ba9 100644
+--- a/arch/loongarch/kernel/paravirt.c
++++ b/arch/loongarch/kernel/paravirt.c
+@@ -221,7 +221,7 @@ static int pv_enable_steal_time(void)
+ 	addr = per_cpu_ptr_to_phys(st);
  
--	if (!bp)
-+	if (!bp) {
- 		bp = ptrace_hbp_create(note_type, tsk, idx);
-+	} else {
-+		if (!IS_ERR(bp) && bp->overflow_handler != ptrace_hbptriggered) {
-+			bp->overflow_handler = ptrace_hbptriggered;
-+			counter_arch_bp(bp)->mask = 0;
-+		}
-+	}
- 
- 	return bp;
- }
-@@ -1061,6 +1067,7 @@ static int set_single_step(struct task_struct *tsk, unsigned long addr)
- 	} else {
- 		int err;
- 
-+		bp->overflow_handler = ptrace_triggered;
- 		attr = bp->attr;
- 		attr.bp_addr = addr;
- 
+ 	/* The whole structure kvm_steal_time should be in one page */
+-	if (PFN_DOWN(addr) != PFN_DOWN(addr + sizeof(*st))) {
++	if (PFN_DOWN(addr) != PFN_DOWN(addr + sizeof(*st) - 1)) {
+ 		pr_warn("Illegal PV steal time addr %lx\n", addr);
+ 		return -EFAULT;
+ 	}
 -- 
-2.42.0
+2.25.1
+
+
+No virus found
+		Checked by Hillstone Network AntiVirus
 
