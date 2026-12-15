@@ -1,59 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338272;
-	b=sjL+w05pypOurpXqFSfwVBvewFyXhzxiVtauNaYkSYi2BiGpo2IAxgAOaKbLYEsYBYu6
-	 XRcLTjBM+hDFsolbHfo7RfI6mFt+Ip+IRN0c6Yni7Dm1e6lu74cikEP4dUuwvzBXWRTHo
-	 AV1SFQXBYV6OIUhfFGc73SL4Y5pVZNYj2nvs1YtD18VBKeJDvjNSXhLC4b3D+Ev6Bu2oR
-	 jqCsvljxKdysDh/6MXSKliwEKNB0ICOwwSq1YjxietbMRK1TZn47Ptt20aCD6CJtIWuDN
-	 A9ZsSRuGGRiJeN1RlDvF44Z5/b1sAqCHz682AmgMTDK0hoJFjVmt1B8wAjNXg29mGHA==
+	t=1797342163;
+	b=dZ7VIObutyx7MkVjXXaolOyQBNeNdg9OUiOJ+6Zq9CmT5UwxJyIz1UArEtm16yiZyra0
+	 l+s8BKFO8inxI1RTBGbIaYqupArk8wBQGj0pU+zKKqqZ+PNNQNhGcq6Sae/EuuBGLOIoa
+	 4M9lE23zsvQzBlmmKsQggnEqOyACcNwAwuTaplDdkD+M3FfH/G3UhbzmjDtxu37cebOcG
+	 YJVk1KgRlvW3hfR/0dqhDkDZ4h3588bf0eZt3Bpr1IScAyu6Nb4SB/xqTdHX4EGOY2mv8
+	 aWfJsl7/rBfezKQSCjuTHAz9JQvBI0yMqruGsi9kUKGYTDMu7gtWrgXR5FAVxPGVMTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338272;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
-	b=OY7zmZejZqj9YJyI1OKvUbvDVdeLXxqH4gG4SRAf4tG4c/4hpa1n1hB0hlwWbGArLTxu
-	 aFrBq+h8u7OCUeetjqcZB642KYFhUHJUJnd2k+yXHCloZdCwiumXOStzp3pm2TH5cElod
-	 lrsSZbnSrqJ8UaT9wh1K8cKsOpbuUqw6Z7fW7TWwU4Tnv7L+jCi+pmZwKaJZYiIkUP+Pp
-	 dKVcl0fisbXoqLRSQiD+nwIHNWEqt+daDNYcvZ6bkwdsq4apcn+1IDaRIGMxuyrCq5bQb
-	 RxkHholTHj7TcffqzwAaeDhiPz6gegUuAEsaFScWYsaYtP5F0ijwie9oj1QqB7lWHIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342163;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
+	b=s03w/BPUXZY6EPOO6XpyD8fMJDFruff907WLaexHUR8DNx8rwFbr2aRmmQTdJt6NIR9Z
+	 UuSgGqwSel2Ers94GiQR0CYvDdsG73+mfktMbNmSvCPcSAMWWLIJlPLg+UTIWEB614XeS
+	 jzK8yFz4DxrrI/6hJYu6NwXYu5BxPg3CRNDpjz9e758mRdwewjbZ6iwnXV4x/fT73Jtim
+	 3QmXcOYIUugHf5A+An+WL/dOtHtPPPdr9kMUY4UYkUM7JQSeRTMJFSIuuUayM2ANVY5w4
+	 ZMBLyj5ENrkyZSt0mZLEGggNM8pJJLa8bLwulFk8w6Am42mlltwbPmKv53ybiN88pFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00367606A31D;
-	Tue, 15 Dec 2026 12:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04180606A31D;
+	Tue, 15 Dec 2026 13:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36671F01566;
-	Tue, 15 Dec 2026 12:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE85E1F00936;
+	Tue, 15 Dec 2026 13:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338271;
-	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PIBQpFTo3aEZ6UxcuhQSzSGTLEZXfH3WgjIKz5Ctu69S7/eWjvF4nvHu8To4PLGfK
-	 A7w5sWEgwq6jZ5re3CMe3W3BOgObmCcutHEu5dgm6fsfx67Otku30q18k7PMRPdkb3
-	 8SYBbPUCMbpBMMlWvqO5NrYYNQxTMyfUYLZ8vSiXHt1Uw5XbNaY8TwamKLXbzKtibi
-	 KhvYt8BzqzvM7sWXF7IyVNGybqpebsTtGJqMZ4dgMumtfDlW1yMR077GMAA3qYqijm
-	 NRfwDHxz0WqxRozstoNzz1uGIsmXMtU9ggJ+I/5itu9ie016O/GS4a68X2ev15BVYJ
-	 dSEihhEsdQqDA==
-From: Vinod Koul <vkoul@kernel.org>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- dmaengine@vger.kernel.org, Huacai Chen <chenhuacai@kernel.org>, 
- Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
- loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
- Keguang Zhang <keguang.zhang@gmail.com>
-In-Reply-To: <cover.1792986696.git.zhoubinbin@loongson.cn>
-References: <cover.1792986696.git.zhoubinbin@loongson.cn>
-Subject: Re: [PATCH v3 0/2] Add Loongson-2K0300 APB DMA mux support
-Message-Id: <179733826749.276377.6540028360975865599.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:47 +0530
+	s=k20260515; t=1797342162;
+	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GnhtiKSF2rrh5cXaoY2/TujefuWGr31+vAJbFXX4Z9xvQsVVgDITegrYD4O2b5uDa
+	 N51WChf4EqkOf92CYsbKtuA4HPM5NMXycEylPoa82+qi/5Urw1BA2b1wJRwhTIzz0h
+	 0TvrQtOhNn9GB3METpVOqYwzRWc2cK12Ycu76WqhTUzuPinok+9D2+6PCcNXo9/DPM
+	 S184jtN12x+D+OgobOWkRGv3Vst+CSpyb7NmlF15hgCzvZkSh6QbSkhAquBOvUqQiA
+	 gLb3zmEUEiiOU+tMf58qF7krlnFKhKJhgQtAiQxk20jvtMlM1OWhRhj75I3j1Snwlp
+	 WIGEJ+bqmY/qQ==
+Date: Tue, 15 Dec 2026 07:42:36 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: chleroy@kernel.org, catalin.marinas@arm.com, sshegde@linux.ibm.com,
+	akpm@linux-foundation.org, shradhagupta@linux.microsoft.com,
+	sohammetha01@gmail.com, yeoreum.yun@arm.com, arnd@arndb.de,
+	tzimmermann@suse.de, seanjc@google.com, bp@alien8.de,
+	piliu@redhat.com, mpilaniy@redhat.com, pjw@kernel.org,
+	me@linux.beauty, linuxppc-dev@lists.ozlabs.org, kas@kernel.org,
+	linux-kernel@vger.kernel.org, npiggin@gmail.com, tglx@kernel.org,
+	dave.hansen@linux.intel.com, gaohan@iscas.ac.cn, alex@ghiti.fr,
+	thuth@redhat.com, rppt@kernel.org, kernel@xen0n.name,
+	palmer@dabbelt.com, leitao@debian.org, guoren@kernel.org,
+	sourabhjain@linux.ibm.com, maddy@linux.ibm.com,
+	mclapinski@google.com, will@kernel.org, tangyouling@kylinos.cn,
+	graf@amazon.com, devicetree@vger.kernel.org, Yeking@red54.com,
+	blum@kernel.org, pasha.tatashin@soleen.com, mhklinux@outlook.com,
+	x86@kernel.org, ben@cressey.dev, loongarch@lists.linux.dev,
+	ebiggers@kernel.org, baoquan.he@linux.dev, coiby.xu@gmail.com,
+	chenhuacai@kernel.org, linux-arm-kernel@lists.infradead.org,
+	kexec@lists.infradead.org, bradley.morgan@linux.dev,
+	linux-riscv@lists.infradead.org, prudo@redhat.com,
+	mpe@ellerman.id.au, rick.p.edgecombe@intel.com,
+	ritesh.list@gmail.com, hpa@zytor.com, vishal.l.verma@intel.com,
+	qirui.001@bytedance.com, hbathini@linux.ibm.com, mingo@redhat.com,
+	saravanak@kernel.org, mark.rutland@arm.com, aou@eecs.berkeley.edu,
+	pratyush@kernel.org, hui.wang@canonical.com,
+	ionut.nechita@windriver.com, ardb@kernel.org
+Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
+ initrd and FDT
+Message-ID: <179734215526.129132.92345955034163302.robh@kernel.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-3-ruanjinjie@huawei.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -63,33 +81,44 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127100925.3019877-3-ruanjinjie@huawei.com>
 
 
-On Mon, 26 Oct 2026 12:33:04 +0800, Binbin Zhou wrote:
-> Loongson-2K0300 integrates a CMC DMA controller with 8 physical
-> channels. Peripheral DMA requests are not hard-wired to these channels;
-> they are routed through the CHIP_CTRL13/14/15 DMA_MAP fields.
+On Fri, 27 Nov 2026 18:09:16 +0800, Jinjie Ruan wrote:
+> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
+> initrd by hand, and arm64 and RISC-V also build the device tree for the
+> kexec kernel and place it as a segment.  Add helpers for them so that
+> every architecture keeps its own placement policy, which the caller
+> puts into the kexec_buf:
 > 
-> This series adds support for that DMA request router.
+> - kexec_prepare_elf_core_header() builds the header once per image and
+>   returns the number of memory ranges, which x86 needs to size its
+>   crash hotplug reservation.
 > 
-> Patch 1 adds the DT binding constants for the peripheral request IDs
-> and yaml file for the DMA mux.
-> Patch 2 adds the driver, Kconfig symbol and Makefile entry.
+> - kexec_add_elf_core_header() places the prepared header as a segment.
+>   The caller provides the kexec_buf with its placement policy and the
+>   size to reserve: x86 and powerpc put their crash hotplug reservation
+>   there, the other architectures the header size.
 > 
-> [...]
+> - kexec_add_initrd() places the initrd from the image.
+> 
+> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
+>   it and places it.
+> 
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Suggested-by: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
+>  include/linux/kexec.h |  6 +++++
+>  include/linux/of.h    |  4 +++
+>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 105 insertions(+)
+> 
 
-Applied, thanks!
-
-[1/2] dt-bindings: dma: Document DMA mux support for Loongson-2K0300
-      commit: 05ccef110a722deeca7ec9196daaec68c57ca9a2
-[2/2] dmaengine: loongson: Add Loongson-2K0300 APB DMA mux driver
-      commit: 1fd90981c779cbaaa53fb330efcda4f423a2f97d
-
-Best regards,
--- 
-~Vinod
-
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
