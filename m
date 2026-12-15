@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342163;
-	b=dZ7VIObutyx7MkVjXXaolOyQBNeNdg9OUiOJ+6Zq9CmT5UwxJyIz1UArEtm16yiZyra0
-	 l+s8BKFO8inxI1RTBGbIaYqupArk8wBQGj0pU+zKKqqZ+PNNQNhGcq6Sae/EuuBGLOIoa
-	 4M9lE23zsvQzBlmmKsQggnEqOyACcNwAwuTaplDdkD+M3FfH/G3UhbzmjDtxu37cebOcG
-	 YJVk1KgRlvW3hfR/0dqhDkDZ4h3588bf0eZt3Bpr1IScAyu6Nb4SB/xqTdHX4EGOY2mv8
-	 aWfJsl7/rBfezKQSCjuTHAz9JQvBI0yMqruGsi9kUKGYTDMu7gtWrgXR5FAVxPGVMTQ==
+	t=1797342432;
+	b=jEijjtzB3elyB12Tt8Ej38YOwjCquHYBICUejHPONhQ/xNVC5KqcLwvTwCaWCeAphrU8
+	 hOvCl+pUoiCbl6z+d5n7QILRBc7Wz+Je4ON03/1aTHestEKIK4LGeQ5R6HZDj7qq9qsgF
+	 Kah+D+jNjxLYoKN2gK/mnXlCBC1wJL+F+0BINllF9fjzMR/N0A9D9ZhyhCoBvjCDBaiWD
+	 pWWH+y/rg5t57qJTn/Kt+fRKN1quYdwH2neU5M7Tw6QAxiELQbnsc7E8aoOf4+gnWb6OO
+	 f9kqEUM0ozTWSk2+o6xPFP3HwWINEQuAasepYpsijfaP6fSEkZkrEGkdKbBClE81TGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
-	b=s03w/BPUXZY6EPOO6XpyD8fMJDFruff907WLaexHUR8DNx8rwFbr2aRmmQTdJt6NIR9Z
-	 UuSgGqwSel2Ers94GiQR0CYvDdsG73+mfktMbNmSvCPcSAMWWLIJlPLg+UTIWEB614XeS
-	 jzK8yFz4DxrrI/6hJYu6NwXYu5BxPg3CRNDpjz9e758mRdwewjbZ6iwnXV4x/fT73Jtim
-	 3QmXcOYIUugHf5A+An+WL/dOtHtPPPdr9kMUY4UYkUM7JQSeRTMJFSIuuUayM2ANVY5w4
-	 ZMBLyj5ENrkyZSt0mZLEGggNM8pJJLa8bLwulFk8w6Am42mlltwbPmKv53ybiN88pFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342432;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=;
+	b=qcGFj46sTaOCCMGSY/EGmwsfVEU3ro7z9f0MSs8LC1TdLimx8JMqWZSgGNr4MssdZBF1
+	 IEznKTVixrV+3OBEBhmc5twTme9VCQXcO6DHf+tTC/sijULMcRQWqds9925pd3GXi0/lV
+	 6Xru+oTwq9IuhsWa5fOnoQEqYIYXZRBzGb/xALLDbiy4EiISa0mn2Cb6/EpO1G8BmfuAf
+	 6BxvBOZVVeBIMWrGRmu+8lfE43v4nEZvuUhgHfp9A1FU4GwvDr8t3wE9kpAynWAlvDHSd
+	 PvCbOrFSVu3sRIIfFlwcGi17bEnKW+v5FWN1KYeOSIaB+uB8D/SiyPGUu80M6Qer37A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04180606A31D;
-	Tue, 15 Dec 2026 13:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982C6606A31F
+	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 13:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 982C6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE85E1F00936;
-	Tue, 15 Dec 2026 13:42:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342162;
-	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GnhtiKSF2rrh5cXaoY2/TujefuWGr31+vAJbFXX4Z9xvQsVVgDITegrYD4O2b5uDa
-	 N51WChf4EqkOf92CYsbKtuA4HPM5NMXycEylPoa82+qi/5Urw1BA2b1wJRwhTIzz0h
-	 0TvrQtOhNn9GB3METpVOqYwzRWc2cK12Ycu76WqhTUzuPinok+9D2+6PCcNXo9/DPM
-	 S184jtN12x+D+OgobOWkRGv3Vst+CSpyb7NmlF15hgCzvZkSh6QbSkhAquBOvUqQiA
-	 gLb3zmEUEiiOU+tMf58qF7krlnFKhKJhgQtAiQxk20jvtMlM1OWhRhj75I3j1Snwlp
-	 WIGEJ+bqmY/qQ==
-Date: Tue, 15 Dec 2026 07:42:36 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: chleroy@kernel.org, catalin.marinas@arm.com, sshegde@linux.ibm.com,
-	akpm@linux-foundation.org, shradhagupta@linux.microsoft.com,
-	sohammetha01@gmail.com, yeoreum.yun@arm.com, arnd@arndb.de,
-	tzimmermann@suse.de, seanjc@google.com, bp@alien8.de,
-	piliu@redhat.com, mpilaniy@redhat.com, pjw@kernel.org,
-	me@linux.beauty, linuxppc-dev@lists.ozlabs.org, kas@kernel.org,
-	linux-kernel@vger.kernel.org, npiggin@gmail.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, gaohan@iscas.ac.cn, alex@ghiti.fr,
-	thuth@redhat.com, rppt@kernel.org, kernel@xen0n.name,
-	palmer@dabbelt.com, leitao@debian.org, guoren@kernel.org,
-	sourabhjain@linux.ibm.com, maddy@linux.ibm.com,
-	mclapinski@google.com, will@kernel.org, tangyouling@kylinos.cn,
-	graf@amazon.com, devicetree@vger.kernel.org, Yeking@red54.com,
-	blum@kernel.org, pasha.tatashin@soleen.com, mhklinux@outlook.com,
-	x86@kernel.org, ben@cressey.dev, loongarch@lists.linux.dev,
-	ebiggers@kernel.org, baoquan.he@linux.dev, coiby.xu@gmail.com,
-	chenhuacai@kernel.org, linux-arm-kernel@lists.infradead.org,
-	kexec@lists.infradead.org, bradley.morgan@linux.dev,
-	linux-riscv@lists.infradead.org, prudo@redhat.com,
-	mpe@ellerman.id.au, rick.p.edgecombe@intel.com,
-	ritesh.list@gmail.com, hpa@zytor.com, vishal.l.verma@intel.com,
-	qirui.001@bytedance.com, hbathini@linux.ibm.com, mingo@redhat.com,
-	saravanak@kernel.org, mark.rutland@arm.com, aou@eecs.berkeley.edu,
-	pratyush@kernel.org, hui.wang@canonical.com,
-	ionut.nechita@windriver.com, ardb@kernel.org
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-Message-ID: <179734215526.129132.92345955034163302.robh@kernel.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW
+Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0F8CEA0509;
+	Tue, 15 Dec 2026 13:47:06 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id 182612002C;
+	Tue, 15 Dec 2026 13:46:44 +0000 (UTC)
+Date: Tue, 15 Dec 2026 08:46:34 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, x86@kernel.org, Juergen Gross <jgross@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, Tejun Heo
+ <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon
+ <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, linux-arm-kernel@lists.infradead.org, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Huacai Chen <chenhuacai@kernel.org>, WANG
+ Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, Russell King
+ <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz
+ <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, Arnd Bergmann
+ <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org,
+ Michal Simek <monstr@monstr.eu>, "James E.J. Bottomley"
+ <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>,
+ linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, Chris Zankel
+ <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, David Hildenbrand
+ <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, Anup
+ Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+Message-ID: <20261215084634.72e03a5d@gandalf.local.home>
+In-Reply-To: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+	<CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+	<CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+	<20261214152708.56270e66@gandalf.local.home>
+	<CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -81,44 +92,25 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-3-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 182612002C
+X-Stat-Signature: hr4z4ggww7iwm1gk7abgkbs9f53djetg
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+dD8LtTf6w544TSj60CmBDMBOPis8nvI0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=; b=hn32VENWBm/pzGoCbuY6PL9OOcH4fgMwqWkEd619wNSUEVg3020PCykOekICiaRRGxjhCKr6a9JhmzzcEVA7RxJNzTPoj/RjSivA5ZrxLwFvGBKfahpsSRYVWXtLuVKXS7jE652qsrNLSMGzaxGDzAkLv65tkYXkb4jzU1BmywY=
+X-HE-Tag: 1797342403-460724
+X-HE-Meta: U2FsdGVkX19lPUTV0hT2Hap/LXNavZ+oFeCjHrNW9XratZTy9luN24Cziywxt+CgE3gRijOmwhy6WwO9pDbhTm+k6FrBEiF7d22E+ihqUbuNKZ7+rogjUoJI+Du21hXUbsWHJkK8vu6uVNKIUxqxH60kW5va7sGVZzI4fHKQD+LTPV8qgS/PF4oKuj3qGG4pw2SRw1UxaAG2nKiUXHoQjgbNHKD1CpOaDETjkydbwo4i7an+uIw2Y1BY1wMvPUzhl1cJUfiRBvsHRIVkkRA82NQGz/jW0Z0IaZpArPhy/wRrle4ZMcqv9bKfDohcc0mzx2RuHRLRrH4JtZJho9uzEPOPuYOIOOssrr2tBrMX8IcwngCw13WPDQ==
 
+On Mon, 14 Dec 2026 16:51:24 -0800
+Song Liu <song@kernel.org> wrote:
 
-On Fri, 27 Nov 2026 18:09:16 +0800, Jinjie Ruan wrote:
-> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
-> initrd by hand, and arm64 and RISC-V also build the device tree for the
-> kexec kernel and place it as a segment.  Add helpers for them so that
-> every architecture keeps its own placement policy, which the caller
-> puts into the kexec_buf:
-> 
-> - kexec_prepare_elf_core_header() builds the header once per image and
->   returns the number of memory ranges, which x86 needs to size its
->   crash hotplug reservation.
-> 
-> - kexec_add_elf_core_header() places the prepared header as a segment.
->   The caller provides the kexec_buf with its placement policy and the
->   size to reserve: x86 and powerpc put their crash hotplug reservation
->   there, the other architectures the header size.
-> 
-> - kexec_add_initrd() places the initrd from the image.
-> 
-> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->   it and places it.
-> 
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->  include/linux/kexec.h |  6 +++++
->  include/linux/of.h    |  4 +++
->  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 105 insertions(+)
-> 
+> Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for the
+> tracing subsystem. Shall we apply them to 7.5?
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+I'll take pick them up.
 
+Thanks,
+
+-- Steve
