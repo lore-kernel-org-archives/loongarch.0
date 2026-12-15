@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344403;
-	b=1BzZhg+/RBaPtWE+A6PHbDU0QjFLZDsBBU7fbnXg7JHWoAIT6KxQF2a3k7lgfZJKsDcy
-	 X9vAhdNiNmH8afHwEnrz9UmqGH3w8WqvQNT+9I7cMSQbRNPM8zPFSSICL3Pc7vxKnwxTD
-	 Jk2vKOYNeiquVDYcERAZqVrhoReaPifzr7fpuIeXZazS+CehkYIRANesD5JxZ0rHeNbP2
-	 X13izQ2cx53mlEtajQhxQwyx+W5xF04/GAOzNVp3+RDgdpOYMJHWX/hiwbKCAEBNasntV
-	 8l4IN/KKQuBo3FEUGL5ZlCnWDPtvGIHXw4BPkgC0hu8o+F2p3S4HAWidVseKYYLaIIw==
+	t=1797344415;
+	b=dhg88CDpc7MC4CdA9drcxwJ2ygJSHV0r95n2r0Tz/VCh1F2WwWsr4Fe/qixFCCISL1ZM
+	 1hZ9pydNTzNWK59ogKtUNr7UG4eKSWmwGc+clL02G8bTBbNvnOWsrFRf0LIeKH2Pebykw
+	 X87EOMnRvPrcIEdItiSYa/5OKXPA1mDTZSQPNn5r5WUUkQzAzd3yvc1uo0/Fy6PylT2p7
+	 5TfeyiaTYlCdB0IYX5kyIoDC1pfQfbmaOlyN7qp4v0wlYYcZAHUQQheVXCLnlCqy8wX88
+	 xIMIZaD4bL0wOnsUBQR5RpyaHYw7gymgDvme7xX8TyrP8wSzKDyjJ1dTLHG2vI3f/FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344415;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RdM6Dg9O1CKUELvlgdw11qIALIH5uik6G85J1bgacFs=;
-	b=PlIgdO99s5Kc9tD2XLipNDrLNTZdAbiQENsavShxTOPc7V7aETlEyVkNTD3pNgtQwu/D
-	 e3LopZfvGeYFYDvU+OuaeiWuumHxdvRf4t+qZQiBP/Q98YiyenLpl+yolIL1f5Fi59xxI
-	 RWYtB49qBPs+4U3mukzWW9O0BNGq+ZpWAcilD0n/Ru8z5gg4rGfVEo0gRE2bgy1J4/O8j
-	 bIJMyjBDJj3JhVHEJHVLZDApgE2nOdD76jDcpEAwx/rk5PFUUZYakEQY6pSJYiGUnrvjZ
-	 jMAtfBmZkT0/tJNPZXKKZRzFE0LEVAgUPQBqX7DRe7dvFZMrv7eqeT+H057gBakhv6A==
+	bh=qWPgx2Gf4bgNEigs12GLMj0c05EGYN0t0XGDnrU7gWQ=;
+	b=yrK6HvLQCzaMmO7A5H0k45pXdOaCYd8butjm+NDL4+BG7HqN9XAA0jl2OQg7WN7OdNKE
+	 CViEXl3TkIObThmV9GWkT3cXwJ0L3abdKotlyVO61G44Upj++N78D5mEJFn+K7ElZj1/9
+	 E5uVCn+cEV4YeGUxh4I/Ic7TcbjbaWepVOtkFBAIdHZB36DZPVkbI6jwDE78FBRMOaSgl
+	 4hKynOBuqkUgIYbbxSCTt/GWcEUYNeymN3U+55ho5/qhs8Zbn9Zf9+oNmRiNjXcYN44YW
+	 nrbw2J/ULIwj38v8yAIf85UIxwEDswlbKfaAmWHSwm7vtzAQl4i2nSPm8SJVx109VDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnGkP8Gs;
-	arc=none smtp.remote-ip=95.215.58.15
-Received: from mta1.migadu.com (out-15.mta1.migadu.com [95.215.58.15])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jJ28AR4O;
+	arc=none smtp.remote-ip=95.215.58.31
+Received: from mta1.migadu.com (out-31.mta1.migadu.com [95.215.58.31])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23AF606A31D
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E23AF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70A0606A326
+	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A70A0606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnGkP8Gs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jJ28AR4O
 X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=bJKTtc7/A1UqNllbgMTROUjHKdQPfV/viLCJhz0tIho=;
+DKIM-Signature: a=rsa-sha256; bh=AvDiZ3K2LU6Pet1mCsPzQ1TZsi6SGfywX9zVCpk3ZkA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344401; v=1; x=1797949201;
- b=GnGkP8GsgB/hn5ieBkM9IEqKr7w9+p5Ep1YzC4l9GlYGYukmuLzbHrUsqMC+7NGWDsdPVAKD
- TFkewylqFnZQMA2br35BHQ/NhsxlFRr4UEQ70d4vuDp2EIhL8uQVuSjBDL1zGSHcqScpGeTkUnB
- o4GX6CzWcgx6nqj8tU1vJCjY=
+ t=1797344412; v=1; x=1797949212;
+ b=jJ28AR4OQI0LXSbIoZPviNsmz6pSjQL5QbrpyOTWi7hZy7Nfx7uGscu7imWxtaKf8LwGG4VQ
+ lx3I75dA1F1iwf6ohUpk/s8eGCRTvE67JOVVtkgnlCVvEbp7cn6sICqk4myNUvLLdcBehhklljX
+ rT/8J6pF3xuPsoLxYr3ggx/I=
 X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 177d5e03fedafa1f;
-	Tue, 15 Dec 2026 14:20:00 +0000
-X-Mizu-Trace-ID: 177d5e03fedafa1f
+Received: by smtp.migadu.com with ESMTPS id 09d49f29ef4410eb;
+	Tue, 15 Dec 2026 14:20:08 +0000
+X-Mizu-Trace-ID: 09d49f29ef4410eb
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -73,9 +73,9 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 03/19] objtool/klp: Add LoongArch jump opcode bytes support
-Date: Tue, 15 Dec 2026 06:19:00 -0800
-Message-ID: <20261215141916.16384-4-dongtai.guo@linux.dev>
+Subject: [PATCH v5 04/19] objtool/klp: Fold LoongArch paired ADD/SUB relocations into PCREL
+Date: Tue, 15 Dec 2026 06:19:01 -0800
+Message-ID: <20261215141916.16384-5-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -92,76 +92,173 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-Implement arch_jump_opcode_bytes() for LoongArch so that klp checksums
-for jump/call instructions with non-relocated destination offsets are
-position-independent, mirroring the x86 and arm64 implementations.
+On LoongArch, the "key - ." field of a __jump_table entry can come out
+as two relocations at the same offset, R_LARCH_ADD64 plus
+R_LARCH_SUB64.  clang's integrated assembler emits this pair when the
+key symbol is not defined in the same translation unit (for example
+__tracepoint_netif_rx); GAS, and clang for locally-defined keys,
+produce a single R_LARCH_64_PCREL instead, which is why GCC builds do
+not hit this.  objtool's elf_create_reloc() allows only one relocation
+per offset, so cloning such an entry fails with:
 
-Mask out the embedded branch offset while preserving the opcode and the
-register operands, which differ per instruction format:
+  vmlinux.o: error: objtool: __jump_table_23683+0x8: duplicate reloc
 
-  - B/BL (reg0i26):                  no regs -> 0xfc000000
-  - BEQZ/BNEZ/BCEQZ/BCNEZ (reg1i21): keep rj/cj -> 0xfc0003e0
-  - JIRL/BEQ/BNE/.../BGEU (reg2i16): keep rj/rd -> 0xfc0003ff
+When the SUB half points at the relocation's own position (the
+"sym - ." pattern), the pair means the same thing as one PC-relative
+relocation.  Add arch_normalize_paired_reloc() which rewrites the ADD
+half to R_LARCH_32_PCREL/R_LARCH_64_PCREL and skips the SUB half.  The
+LoongArch module loader supports both forms.
 
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
+Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/arch/loongarch/decode.c | 41 +++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ tools/objtool/arch/loongarch/decode.c         | 62 +++++++++++++++++++
+ .../objtool/arch/loongarch/include/arch/elf.h | 18 ++++++
+ tools/objtool/klp-diff.c                      | 13 ++++
+ 3 files changed, 93 insertions(+)
 
 diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/loongarch/decode.c
-index 6cd288150f49..bde8c7f54a2f 100644
+index bde8c7f54a2f..e2cdc6f2637d 100644
 --- a/tools/objtool/arch/loongarch/decode.c
 +++ b/tools/objtool/arch/loongarch/decode.c
-@@ -427,6 +427,47 @@ unsigned long arch_jump_table_sym_offset(struct reloc *reloc, struct reloc *tabl
- 	}
+@@ -34,6 +34,68 @@ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
+ 	return reloc_addend(reloc);
  }
  
-+size_t arch_jump_opcode_bytes(struct objtool_file *file, struct instruction *insn,
-+			      unsigned char *buf)
++/*
++ * A cross-section difference like the "key - ." field of a __jump_table
++ * entry may come out as a paired R_LARCH_ADD plus R_LARCH_SUB relocation
++ * at the same offset: clang's integrated assembler does this when the
++ * symbol is not defined in the same translation unit (GAS, and clang for
++ * locally-defined symbols, emit a single PCREL instead).  objtool allows
++ * only one relocation per offset, so the pair breaks cloning.
++ *
++ * When the SUB half points at the reloc's own position ("sym - ."), the
++ * pair means the same as a single PC-relative relocation, which the
++ * module loader also supports: rewrite the ADD half to R_LARCH_*_PCREL
++ * and tell the caller to skip the SUB half.
++ *
++ * Return 1 to skip the reloc, 0 to proceed, -1 on error.
++ */
++int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc)
 +{
-+	union loongarch_instruction *code;
-+	u32 insn_word;
++	struct section *rsec = reloc->sec;
++	unsigned int sub_type, pcrel_type;
++	struct reloc *sub, *add;
 +
-+	insn_word = le32toh(*(u32 *)(insn->sec->data->d_buf + insn->offset));
-+	code = (union loongarch_instruction *)&insn_word;
-+
-+	switch (code->reg0i26_format.opcode) {
-+	case b_op:
-+	case bl_op:
-+		/* reg0i26: 26-bit offset, no register operands */
-+		insn_word &= 0xfc000000;
++	switch (reloc_type(reloc)) {
++	case R_LARCH_ADD32:
++		sub_type = R_LARCH_SUB32;
++		pcrel_type = R_LARCH_32_PCREL;
 +		break;
-+	case beqz_op:
-+	case bnez_op:
-+	case bceqz_op:		/* == bcnez_op */
-+		/* reg1i21: keep opcode + rj/cj at bits[9:5] */
-+		insn_word &= 0xfc0003e0;
++	case R_LARCH_ADD64:
++		sub_type = R_LARCH_SUB64;
++		pcrel_type = R_LARCH_64_PCREL;
 +		break;
-+	case jirl_op:
-+	case beq_op:
-+	case bne_op:
-+	case blt_op:
-+	case bge_op:
-+	case bltu_op:
-+	case bgeu_op:
-+		/* reg2i16: keep opcode + rj/rd at bits[9:0] */
-+		insn_word &= 0xfc0003ff;
-+		break;
++	case R_LARCH_SUB32:
++	case R_LARCH_SUB64:
++		/*
++		 * Skip only if the paired ADD (the preceding reloc) has
++		 * been rewritten to PCREL; otherwise leave the pair
++		 * intact so a failed conversion stays loud.
++		 */
++		add = reloc_idx(reloc) ? reloc - 1 : NULL;
++		if (add && reloc_offset(add) == reloc_offset(reloc) &&
++		    (reloc_type(add) == R_LARCH_32_PCREL ||
++		     reloc_type(add) == R_LARCH_64_PCREL))
++			return 1;
++		return 0;
 +	default:
-+		break;
++		return 0;
 +	}
 +
-+	insn_word = htole32(insn_word);
-+	memcpy(buf, &insn_word, sizeof(insn_word));
++	/* The paired SUB reloc immediately follows the ADD */
++	sub = rsec_next_reloc(rsec, reloc);
++	if (!sub || reloc_offset(sub) != reloc_offset(reloc) ||
++	    reloc_type(sub) != sub_type)
++		return 0;
 +
-+	return LOONGARCH_INSN_SIZE;
++	/* Only a "sym - ." difference is PC-relative */
++	if (sub->sym->sec != rsec->base ||
++	    sub->sym->offset + reloc_addend(sub) != reloc_offset(sub))
++		return 0;
++
++	set_reloc_type(elf, reloc, pcrel_type);
++	return 0;
 +}
 +
- #ifdef DISAS
+ bool arch_pc_relative_reloc(struct reloc *reloc)
+ {
+ 	return false;
+diff --git a/tools/objtool/arch/loongarch/include/arch/elf.h b/tools/objtool/arch/loongarch/include/arch/elf.h
+index ec79062c9554..0103f27fccfc 100644
+--- a/tools/objtool/arch/loongarch/include/arch/elf.h
++++ b/tools/objtool/arch/loongarch/include/arch/elf.h
+@@ -15,6 +15,18 @@
+ #ifndef R_LARCH_64
+ #define R_LARCH_64		2
+ #endif
++#ifndef R_LARCH_ADD32
++#define R_LARCH_ADD32		50
++#endif
++#ifndef R_LARCH_ADD64
++#define R_LARCH_ADD64		51
++#endif
++#ifndef R_LARCH_SUB32
++#define R_LARCH_SUB32		55
++#endif
++#ifndef R_LARCH_SUB64
++#define R_LARCH_SUB64		56
++#endif
+ #ifndef R_LARCH_32_PCREL
+ #define R_LARCH_32_PCREL	99
+ #endif
+@@ -34,4 +46,10 @@
+ #define R_TEXT32		R_LARCH_32_PCREL
+ #define R_TEXT64		R_LARCH_32_PCREL
  
- int arch_disas_info_init(struct disassemble_info *dinfo)
++#define ARCH_HAS_PAIRED_RELOCS	1
++
++struct elf;
++struct reloc;
++int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc);
++
+ #endif /* _OBJTOOL_ARCH_ELF_H */
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index c8efe4128fd5..38beb2ff47fe 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1563,6 +1563,13 @@ static bool is_uncorrelated_section(struct section *sec)
+ 	       strstarts(sec->name, ".data..Lanon.");		/* Clang */
+ }
+ 
++#ifndef ARCH_HAS_PAIRED_RELOCS
++static inline int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc)
++{
++	return 0;
++}
++#endif
++
+ /*
+  * Convert a relocation symbol reference to the needed format: either a section
+  * symbol or the underlying symbol itself.  Return -1 error, 0 success, 1 skip.
+@@ -1570,10 +1577,16 @@ static bool is_uncorrelated_section(struct section *sec)
+ static int convert_reloc_sym(struct elf *elf, struct reloc *reloc)
+ {
+ 	struct section *sec = reloc->sym->sec;
++	int ret;
+ 
+ 	if (reloc_type(reloc) == R_NONE)
+ 		return 1;
+ 
++	/* Fold paired ADD/SUB relocs (LoongArch) into a single PCREL */
++	ret = arch_normalize_paired_reloc(elf, reloc);
++	if (ret)
++		return ret;
++
+ 	if (is_uncorrelated_section(sec))
+ 		return convert_reloc_sym_to_secsym(elf, reloc);
+ 
 -- 
 2.53.0
 
