@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344381;
-	b=TSV5kMsBSS+yJo+zdBrhQ52DzwOCG5V3EGvnGQwpX8aWf978pLhmguVwD5odo5nC7qHz
-	 tCCUokxr0XMzXFL8POH5e4+XCw6rJoJFig8URuH+B7nW/HnqIPTro3/ZxRwKHAdir4d8n
-	 uoTgegln2nXXjmiTwFlQSpn9EgeQdZ51tfTtBzgCfzuf6c6e5bCJ6oVfJeMMiq3XdZR1H
-	 H1KR9SFJHIqzxbQtVDyqPatMgEH0i7bOuafBXZObB3u3wruE/uqIU0PbV426iyNS1CrOU
-	 75+cZoBqGLskBNne4jSbZhAQE3xquNG0EXgi7p3LccROZ9ikXrE6X5o9Te8CtDvHFQQ==
+	t=1797344388;
+	b=mgh1PU+YYnJOBtYvl85CvKbT7wTwMhqE7aaREp2YmxDTPxwWyPb0TQVfC/BGols90dsY
+	 RXfrsrnmpcG1LLoFfH73Wpat2ojna2OXsURllI+D4eEqZJ2yAIFb3Ey9uA3P/+DM089qU
+	 0lVyFIVZU/IUDT4F08EPOtFFo1I7biAn8XZVAqym3s4BcjcjhrDhunCZdn6hpCSPXzsgY
+	 xSR0skAnr26+ujqDVbenieuZjVlsyJ6tHgX2YcmeA/AKXP+y0Bo+z1+I+Qq3xDSX7utpZ
+	 NvLlqjchOnuXJiA9A/dKE2BIfcuglJz9+PGc7jVb7Bdlhh6xMR/P19DFIJwTWm9KXiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344388;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6aOFztIPVHZHIFOAKJcqNm/DPnfp31Oy2/DqFjeHIBg=;
-	b=r8VHGBm8iSKazd3DuIMeqgxVUel//TcWqWExjqyfw28k8+aoVKOLGJyoRtjNtc6Hop8j
-	 BBcVvaewU3e5W/idNFb/F12RGTX7Jyq5Vfybn3kcIw7sKV4XpTqxEFYU61fhAd658hQ5c
-	 AwM4Nsp/WgqIsU2w3mhokrKryL02feu80ND3zKb2m4XNH9g60q0/gatMAFkNcx3NvrmZg
-	 Nht9xeSszNCkI2P5ZBhd4uFN3KBt17vgfPVGG12p+JFPR5bWTT8ExmQ3xonMO3YgPZNsv
-	 pxM0ZvRsMTYWGEtiZ1EXNPe8l24gD9ZngCD+qLMtMbkHe5sJdxfsafdEgt+X8tYbfzA==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yTOItNwwVhnzG5VnP4jBDpBD5pe8kI01nHwVAUo0Y7g=;
+	b=rZft0o1zsDNJ+iF2qZkVr239prEX8W87psk4TD7puAkWQn/ChQ2zYFC21GduZPjhTl9N
+	 SbNC8MLWcxKGVdVdYWjq6nfNmK/WiHkbVGOnFpU02M0hOeBN1GxgNuESo42aCVkBKdWrl
+	 4W85B7XItBQgiG/MEO6pwAnyx3IrVSStbB1d1Xutdo/g+hOhEB8ZkocHMZ8p+LonFcfst
+	 Q0s1ZU4MNEPXzql6e170rV9z+5wh7XAJpkeVS1LNaMksoi6qwHUrd1BhbXL6wF/7swb1o
+	 Pm3ORUyHJWcjt+7dzPvM2QCyMsrzCDvtPB3DTcgOcgRYw+ICUCpvcDFctR3wVnnYI4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujPdZ244;
-	arc=none smtp.remote-ip=91.218.175.145
-Received: from mta0.migadu.com (out-145.mta0.migadu.com [91.218.175.145])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFSQitHI;
+	arc=none smtp.remote-ip=91.218.175.155
+Received: from mta0.migadu.com (out-155.mta0.migadu.com [91.218.175.155])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D47606A322
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D47606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DB1606A327
+	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5DB1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujPdZ244
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFSQitHI
 X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=0RhJrCx0/v+yhcenqd4pKYyaOT84veQJL6vIp8zjtEw=;
+DKIM-Signature: a=rsa-sha256; bh=ARQBEcJr5qXxdUdc3G5wc+mBdU/eeMFJFdbU63J1a8Q=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344377; v=1; x=1797949177;
- b=ujPdZ2449M/uKrcheV58kbuj6/XZKE5hL0p9HW86e3MBLpN3smU2tUX/jJkLFgmB/CKR60dl
- HQGR/UUmS3/PTwvP9q+h5NO6/F1fMp2h6+QPMwvFhtF30TWTJWhRkT8ADb/2POLt6SOLw8e/q3l
- R5xLYg6vkNLm8NFKmwOI+9G4=
+ t=1797344385; v=1; x=1797949185;
+ b=LFSQitHIYAclI7NmkUoAj1tRmFGiREk2nIwPWU0KaSUO5ns876h8GuP1X3TULC/+Nq72ybLu
+ gBRx58PXRbHNtE8nTBS7lcong5dYoGRvgAPHCFcrW03rSapKlS3xiNBae2rY7HFSmT1l3a8IaYM
+ 4vpefzxYN5lYWV0eV0Rio2pg=
 X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 5aa22e9a9bfaa521;
-	Tue, 15 Dec 2026 14:19:35 +0000
-X-Mizu-Trace-ID: 5aa22e9a9bfaa521
+Received: by smtp.migadu.com with ESMTPS id 5deb113ccb081afc;
+	Tue, 15 Dec 2026 14:19:44 +0000
+X-Mizu-Trace-ID: 5deb113ccb081afc
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -72,10 +73,12 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 00/19] LoongArch: Add livepatch build (KLP) support
-Date: Tue, 15 Dec 2026 06:18:57 -0800
-Message-ID: <20261215141916.16384-1-dongtai.guo@linux.dev>
+Subject: [PATCH v5 01/19] objtool/klp: Convert local label references
+Date: Tue, 15 Dec 2026 06:18:58 -0800
+Message-ID: <20261215141916.16384-2-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
+References: <20261215141916.16384-1-dongtai.guo@linux.dev>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -89,168 +92,119 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-This series adds LoongArch support for the klp-build livepatch tooling,
-enabling automated livepatch module generation using objtool on
-LoongArch.
+Some toolchains reference an object through a local assembler label (.L*)
+rather than a section symbol plus offset.  The assembler keeps the label
+because a "section + constant offset" reference would go stale under
+linker relaxation, while a symbol reference can be recomputed afterwards.
+Such labels are assembler-local, absent from kallsyms, and are never
+cloned into the livepatch object.
 
-It is based on Josh Poimboeuf's klp-build series [1] (see base-commit
-below) and extends it with the LoongArch-specific objtool and build
-pieces, plus the toolchain and relocation fixes required to make
-livepatch modules load, generate, and run correctly under both GCC and
-Clang.
+Two toolchains hit this:
 
-Prerequisites
-=============
+  - GCC/GAS on LoongArch references special section entries (__ex_table,
+    __bug_table, __jump_table, .altinstructions) through local text
+    labels instead of a section symbol.
 
-Two fixes were sent on their own and are listed as prerequisite patches
-below:
+  - Clang emits a switch jump table through a local label (.LJTI*) in a
+    SHF_MERGE|SHF_STRINGS .rodata section, where the table shares the
+    section with the livepatch's klp_func name strings.
 
- - "LoongArch: Fix PCALA64 relocations that cross a page in modules" [3]
-   fixes the module loader for mainline and is marked for stable. The
-   livepatch modules this series builds reach vmlinux static data with
-   these relocations.
- - "objtool/klp: Find ftrace call sites in __patchable_function_entries"
-   [4] fixes klp-build-arm64. Without it klp diff rejects every changed
-   function on LoongArch, as on arm64.
+convert_reloc_secsym_to_sym() only handled the section symbol form and
+returned early for a label reference, so the label was never converted
+and the reference resolved incorrectly, with no error at build or load
+time:
 
-Overview
-========
+  - GCC: should_keep_special_sym() cannot correlate the entry with an
+    included function and silently drops it, so the livepatch module is
+    missing the patched function's __ex_table / __bug_table /
+    __jump_table entries.
 
- - Patches 1-7: objtool/klp-diff support and fixes found by running the
-   full klp-build flow under GCC and Clang.
- - Patches 8-10: the LoongArch objtool hooks.
- - Patches 11-13: klp-build: the build flags, the syscall patching macro,
-   and the data code model plugins.
- - Patches 14-17: special-section marking (including the inline
-   ALTERNATIVE() replacement), EFI linking, and wiring up LoongArch
-   klp-build.
- - Patches 18-19: run the objtool klp self-tests on LoongArch.
+  - Clang: the jump table is not cloned, and its base label resolves into
+    the name strings that occupy the same offset; the switch's indirect
+    jump then lands on a wild address and the patched function oopses at
+    runtime.
 
-Static data
-===========
+Redirect a local label reference off the label, mirroring the section
+symbol case:
 
-A livepatch module is loaded too far from vmlinux for the normal code
-model to reach vmlinux data. v4 turned address references
-(pcalau12i + addi.d) into GOT loads, but a direct load or store of a
-static variable cannot be converted in place. The special-static test
-livepatch found this: it changes copy_signal(), which GCC inlines into
-copy_process(), and klp diff rejected it at the load of
-task_struct_cachep.
+  - In a text section, to the containing function symbol.  A label with
+    no containing function symbol (e.g. hand-written asm in a plain .text
+    section) can't be correlated; skip it rather than failing, since such
+    entries belong to unchanged code and are dropped anyway.
 
-v5 gives static data the extreme (64-bit PC-relative) code model in
-klp-build's two builds, using a GCC plugin and an LLVM pass plugin that
-klp-build builds and loads itself (patch 13). objtool keeps the
-resulting sequences (patch 7), and the module loader relocates them
-correctly when they cross a page [3]. The running kernel is built as
-before and needs no new option.
+  - In a non-text section (e.g. the .rodata jump table), to the section
+    symbol plus the full offset.
 
-Neither compiler has an option to use the extreme code model for data
-only (-mcmodel=extreme changes calls too). Such an option would replace
-the plugins.
+Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
+Suggested-by: Joe Lawrence <joe.lawrence@redhat.com>
+Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
+Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
+---
+ tools/objtool/klp-diff.c | 49 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 48 insertions(+), 1 deletion(-)
 
-special-static now builds on LoongArch with GCC 16 and with Clang 21,
-and both modules load, and disable and unload cleanly. Cross-built on
-x86_64 with GCC 15 and Clang 22, the modules reach task_struct_cachep
-and signal_cachep with PCALA64 relocations.
-
-Clang often puts the result of the last instruction of the sequence in
-another register, which patch 7 also accepts. A livepatch that changes
-proc_taint(), which reads tainted_mask that way, builds with Clang 22
-too.
-
-Testing
-=======
-
-The klp-build integration tests cmdline-string, proc-version, data-new,
-gcc-static-local-var-6, syscall, new-globals, new-function and
-shadow-newpid pass on LoongArch with GCC 16 and with Clang 21: each
-module builds, loads, shows the patched behaviour, and disables and
-unloads cleanly.
-
-The objtool klp self-tests pass on LoongArch, cross-built with GCC 15
-(41 pass) and with Clang 22 (43 pass), and the x86 results do not
-change.
-
-Changes since v4 [2]
-====================
-
- - Rebased onto the current klp-build-arm64 branch [1].
- - Reordered the series by subsystem: objtool/klp, objtool/LoongArch,
-   klp-build, LoongArch. (Huacai Chen)
- - Patch 6 (GOT rewrite): accept pcalau12i/addi.d pairs that the
-   compiler scheduled apart. Each %pc_lo12 is matched to the nearest
-   preceding pcalau12i that writes the register it reads, and all
-   references to the same target are converted together or rejected
-   together. copy_process() needs this for the address of the static
-   function mmdrop_async_fn(). Errors now point at the instruction that
-   cannot be converted.
- - Patch 2: reworded the changelog and a comment; no functional change.
- - New patch 10: add arch_alt_ignore_new_reloc(), which klp-diff in the
-   new base calls. Without it objtool does not link with klp support.
- - New patches 7 and 13, and the loader fix [3]: reach vmlinux static
-   data (see above).
- - New patches 18-19: LoongArch support in the objtool klp self-tests.
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/jpoimboe/linux.git/log/?h=klp-build-arm64
-[2] https://lore.kernel.org/all/20260724114128.31451-1-dongtai.guo@linux.dev/
-[3] https://lore.kernel.org/all/20261210153535.45227-1-dongtai.guo@linux.dev/
-[4] https://lore.kernel.org/all/20261215025438.40243-1-dongtai.guo@linux.dev/
-
-George Guo (19):
-  objtool/klp: Convert local label references
-  objtool/klp: Fix ANNOTATE_DATA_SPECIAL parsing for local label
-    references
-  objtool/klp: Add LoongArch jump opcode bytes support
-  objtool/klp: Fold LoongArch paired ADD/SUB relocations into PCREL
-  objtool/klp: Keep LoongArch tablejump annotation table entries
-  objtool/klp: Rewrite PC-relative data references to GOT on LoongArch
-  objtool/klp: Leave LoongArch 64-bit PC-relative sequences alone
-  objtool/LoongArch: Add arch_adjusted_addend() for KLP support
-  objtool/LoongArch: Enable inline alternative cloning for KLP
-  objtool/LoongArch: Add arch_alt_ignore_new_reloc()
-  livepatch/klp-build: use -fPIC and drop direct-extern-access on
-    LoongArch
-  klp-build: Add LoongArch syscall patching macro
-  livepatch/klp-build: Use extreme code model for LoongArch static data
-  LoongArch: Mark special sections for KLP support
-  LoongArch: Fix EFI linking with -fdata-sections
-  LoongArch: Add livepatch build (KLP) support
-  LoongArch: Select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY
-  objtool/klp: Match LoongArch test fixtures to the kernel build
-  objtool/klp: Adapt the klp test fixtures for LoongArch
-
- arch/loongarch/Kconfig                        |   2 +
- arch/loongarch/include/asm/alternative-asm.h  |  10 +-
- arch/loongarch/include/asm/alternative.h      |  11 +-
- arch/loongarch/include/asm/asm-extable.h      |  10 +-
- arch/loongarch/include/asm/bug.h              |   1 +
- arch/loongarch/include/asm/jump_label.h       |   2 +
- arch/loongarch/kernel/asm-offsets.c           |  18 +
- arch/loongarch/kernel/vmlinux.lds.S           |   2 +-
- include/linux/livepatch_helpers.h             |  22 +
- scripts/livepatch/klp-build                   | 138 ++++++-
- .../loongarch_model_extreme_pass.cpp          |  80 ++++
- .../loongarch_model_extreme_plugin.c          |  75 ++++
- tools/arch/loongarch/include/asm/inst.h       |  13 +
- tools/objtool/Makefile                        |   3 +-
- tools/objtool/arch/loongarch/decode.c         | 390 ++++++++++++++++++
- .../objtool/arch/loongarch/include/arch/elf.h |  37 ++
- tools/objtool/arch/loongarch/special.c        |  28 ++
- tools/objtool/klp-diff.c                      | 109 ++++-
- .../tests/generic/fixtures/jump_label.c       |  13 +-
- .../tests/generic/fixtures/static_call.c      |  13 +-
- .../tests/generic/test-thinlto-ambiguity.sh   |   3 +-
- .../tests/generic/test-thinlto-local.sh       |   6 +-
- tools/objtool/tests/lib.sh                    | 134 +++++-
- tools/objtool/tests/run-tests.sh              |   3 +
- 24 files changed, 1095 insertions(+), 28 deletions(-)
- create mode 100644 scripts/livepatch/loongarch_model_extreme_pass.cpp
- create mode 100644 scripts/livepatch/loongarch_model_extreme_plugin.c
-
-
-base-commit: be0790732a9e9c69f465b0543b91cc69c5ad02f5
-prerequisite-patch-id: cdb7dcfed3a7450ca073bfaf63db585442e9a6cd
-prerequisite-patch-id: 612329e0dcdb9d90461ee8444f1bed6c6e77bf8f
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index e92ad3e45561..8334d45f0d63 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1468,8 +1468,55 @@ static int convert_reloc_secsym_to_sym(struct elf *elf, struct reloc *reloc)
+ 	if (!strcmp(reloc->sec->name, ".rela__patchable_function_entries"))
+ 		return convert_pfe_reloc(elf, reloc);
+ 
+-	if (!is_sec_sym(sym))
++	if (!is_sec_sym(sym)) {
++		/*
++		 * Most toolchains reference special-section entries via the
++		 * section symbol plus an offset.  GCC/GAS on LoongArch instead
++		 * references a local text label (.L*): LoongArch linker
++		 * relaxation is the reason GAS keeps the label rather than
++		 * reducing it to a section symbol reference.  Such a label is
++		 * never cloned into the livepatch object, so the entry would be
++		 * silently dropped.  Redirect the relocation to the containing
++		 * function, mirroring the section-symbol case below.
++		 */
++		if (is_local_label(sym)) {
++			unsigned long offset = sym->offset + reloc_addend(reloc);
++
++			if (is_text_sec(sec)) {
++				sym = find_symbol_containing_inclusive(sec, offset);
++				if (!sym) {
++					/*
++					 * A local label with no containing function
++					 * symbol (e.g. hand-written asm in a plain .text
++					 * section).  It can't be correlated to a function,
++					 * so skip it rather than failing the build; such
++					 * entries belong to unchanged code and are dropped
++					 * anyway.
++					 */
++					return 1;
++				}
++
++				reloc->sym = sym;
++				set_reloc_sym(elf, reloc, sym->idx);
++				set_reloc_addend(elf, reloc, offset - sym->offset);
++			} else {
++				/*
++				 * A local label in a non-text section, e.g. Clang's
++				 * .LJTI* switch jump table in .rodata.  It isn't
++				 * cloned into the livepatch either, so redirect the
++				 * reloc to the section symbol plus the full offset,
++				 * mirroring the section-symbol case below.
++				 */
++				if (!sec->sym && !elf_create_section_symbol(elf, sec))
++					return -1;
++				reloc->sym = sec->sym;
++				set_reloc_sym(elf, reloc, sec->sym->idx);
++				set_reloc_addend(elf, reloc, offset);
++			}
++		}
++
+ 		return 0;
++	}
+ 
+ 	sym = find_symbol_containing_inclusive(sec, arch_adjusted_addend(reloc));
+ 	if (!sym) {
 -- 
 2.53.0
 
