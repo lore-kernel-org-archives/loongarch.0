@@ -1,55 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295896;
-	b=EInGZfr8ZhawotTW8tjQ67qXJmV+duUSLbvJogWlelCx0uAuuCm4QPy6VSQciF77VZuD
-	 Yx5qota80zrwfRNERZHLSWcojTZ15ZT0W6agfptfQCcvA2YEpwBQt0l33xyp86GnQzJyJ
-	 xP+Ls0kNsshs+wvcd0ft35POOLvs1x3NShu9nyh/eJjkAeyyaReNycsjmLF14UtXPXMr5
-	 T5JvVvMnYa+G6sZSXjQ2z3iEfbPfwyUm4T8B/rduQg9CLL2Z9+lOouxiThf7aexym5NSs
-	 CvnprjX6lytaDEPuepObnS6y4ZDP7XBsbedbpeN2bLST0bcV2fglR8kRzo+gnaPW9pw==
+	t=1797318384;
+	b=CbUHHWkBH74EoO6r1fVn/1r7eDhAS1XtT+bxqeBIK1RPUgIw4+G3a23TxXktb2g03UUo
+	 mzl0TDx+gjA3j+ElVV+eA1tAizEsaNAn2CVx3ZXVwrq7E24EO/tunhxq1ay5p0UJc6Quy
+	 FBsGBuH+hh1xJOAbT1moW/efDniZUWFbvFQfcEBSJogMcsOlTAdiddVoLhkx0TygVJRpJ
+	 kYz3EZ81Zvtol6HimY60JhPHL9qbBs9r4dZHlVfevdqePGNvyYgXfSBbAS8NGgFvovBUp
+	 EEuabWGPV78O4ig7lGS97amQ+HSBiJt9tvK5cfUkoeAzZ0owtYujnKWM9+gInG0NG2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295896;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	b=aDWNd5MVyfavTKlhVFDvjVVmWia6bVQC5bntcaRyBAu0OnFbZ2/j2IRe+KBVdgCI4Tfx
-	 XK/ZdwB6wCpGeFwrrp5Gnyoc57Ai3tFphBEC5kG6rCkgCAPOgmdXmAUGykhZry9lMiymT
-	 XO2HpL/SgNGOFhF8g+uA/YbxI7GduM+qMTt66F14b93lK+0pTq5ug2tT3NWZdskCCxMY5
-	 b3moiiqgM034a8J3eQfDq7atjqG9T1HPI4GUi43/5HNchmqxnZjNRKoDWLtdOgDKQIThs
-	 I8mqDMgRBahz6eSGCGfQEU3xFr2zhxQIMI2U1skIW/0bRcqGuibcqLu/HoKpQ+2Jucg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318384;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=InW28QVIVvPu6GaNipjVB6hGJGwmPUfVQLLCa0kuNY4=;
+	b=RiD0VLaaX2ll66zdeh3dRpTuW2M2jFxKtybCJEAYaG2cowby+67DqjgntL4JrGRN68mN
+	 35MnQmih1psCpu7svwhxQbki/el5HYMScFqoz9gM+leicKiyecOBaDedwkrQPGLhde9es
+	 Ha9hQtkqTIWCvl+od2VIeJ9Eol2zYFq8TClNhmWIAT/HYjmKF7nmWVM5gCY0gokzBSKuA
+	 1tRLSK9Mh878axE6wQ5zL4Xi828FVcJ3Wb4dZ+S/9Uu2omxb6Jl6DfOoPmRDF268Y4+HN
+	 ZDJMAb9MmcXF9jWB948W5O1hpTekr6qS44i20/3RJnfmBcmhoLYQaAN9m4HGgpS+GSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JF/iakXs";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F8C606A334
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769D11F01825
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295896;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JF/iakXsNqK5ON0UIl8lUXq7AoAkKE9g7CDs8DudGWZzKctTIUqKsgcrBx2ZU2lt+
-	 RFRRuOWP0MdfZ++QaGrv+jO/X6Te4ijBZ9xOFCeq79D4kJdbtR6so7NdNmdR2ZSU/l
-	 Sy6VpAMKbur3AdGete219XTkQHdUEjMbnTwurhgZ7THobUPT4IOrLujwBEM7j6+hcL
-	 /RDe6rSpaV9QyJU3hMs4C0ew9MrTre3m49G/tjDG+ESC36ggcPVD+HQzmevcThDmMq
-	 B/Wt0RjQNbm0slJT0nFjOBleTu2M8zW1wNj1BWBIJ/Duupriz8+D0G+w4rUMXEI3Hc
-	 DNSgQoNF9LZIg==
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-93f20c3aaa5so18557785a.2
-        for <loongarch@lists.linux.dev>; Mon, 14 Dec 2026 16:51:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEzMOs1WqoHKrfC+82vy4um6oTw3eJx7xunV1afLPSaa9DAOZuQ6vWAqHz1bT6WAq60GqocwII2ABg=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Gf71jJoTGgrf0PPZtV8lm2NtU0uFNGe7fQWojEpdlEZu8MErI
-	uwEnQgr7fsIxbAI8ufrBtJbwQ+d35O1OkiP6dG0xFFznuJcaVWc83CwRjbRNTAkDRKMVIasyX76
-	JeQ8CAzNGG2+ISTkPFsytR9qk3L6yBSE=
-X-Received: by 2002:a05:620a:f04:b0:94a:73ca:671f with SMTP id
- af79cd13be357-94cae950cb8mr106202485a.38.1797295895525; Mon, 14 Dec 2026
- 16:51:35 -0800 (PST)
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5679B606A31F
+	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 07:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5679B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8Bxn9Hj5iBr3aQoAA--.45891S3;
+	Tue, 15 Dec 2026 15:06:11 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxg8zg5iBr0yA9AA--.26215S2;
+	Tue, 15 Dec 2026 15:06:08 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] LoongArch: Fix ptrace single-step and hw breakpoint signal handling
+Date: Tue, 15 Dec 2026 15:06:05 +0800
+Message-ID: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,85 +51,326 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
- <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
-In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:51:24 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rXRvxKqTK49oF27tMHIieTKEgGc6g5_1XsZSw7plf6g0nL-IpKR9xcWAQ
-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
-	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
-	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
-	Michal Simek <monstr@monstr.eu>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
-	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
-	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxg8zg5iBr0yA9AA--.26215S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxuFWDuF17GF4UJry5ZrW7Jrc_yoWxXw1xpF
+	WUurZ5Kr4rAFWUCrsFyw47Arn0kwn7uFyxKryxJ3yaya1jqrWrJryvkrySkF4rG3ykW34Y
+	vF4DCa1S9F43ZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUk0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
+	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAF
+	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7V
+	AKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
+	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6x
+	IIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAI
+	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x
+	0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU70PfDUUUU
 
-Hi Steven,
+Based on 7.4-rc7, but can also apply cleanly to the latest
+loongarch-next tree.
 
-On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Mon, 14 Dec 2026 10:48:15 -0800
-> Song Liu <song@kernel.org> wrote:
->
-> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
-e:
-> > >
-> > > Hi Masami,
-> > >
-> > > Could you please review this version?
-> > >
-> > > Hi Steven,
-> > >
-> > > How should we proceed from here? We are already at 7.4-rc6. Shall
-> > > we add this to linux-next soon?
-> >
-> > Hi Steven and Masami,
-> >
-> > Could you please share your thoughts on the plan for this work? If we
-> > decide to delay the set, maybe we should land some of these
-> > s/inline/__always_inline/ changes soon?
->
-> I would rather have each of the subsystem maintainers pull in their own
-> changes. I could take the ftrace ones now too.
->
-> If they do not and they have no objection, I could get this ready for aft=
-er
-> the merge window and make a release shortly after -rc1 or -rc2 comes out.
-> Then we can give the maintainers the rest of the release cycle to complai=
-n
-> about it.
+Add a new patch #1 to fix the corner case where a debugger
+single-steps first and then sets a hardware breakpoint in
+slot 0 via PTRACE_SETREGSET (NT_LOONGARCH_HW_BREAK).
 
-Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for=
- the
-tracing subsystem. Shall we apply them to 7.5?
+Keep the v3 change in do_watch() as patch #2 to only send
+SIGTRAP for ptrace single-step, fixing the BPF "perf_skip"
+selftest failure.
 
-Thanks,
-Song
+Both patches have been tested on Loongson-3A6000/3C6000:
+
+(1) perf event
+$ sudo ./test_progs -t perf_skip | tail -1
+Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
+
+(2) ptrace hwbp
+$ cat test.c
+  #include <stdio.h>
+
+  int a = 0;
+
+  int main()
+  {
+  	printf("start test\n");
+  	a = 1;
+  	printf("a = %d\n", a);
+  	printf("end test\n");
+  	return 0;
+  }
+$ gcc -g test.c -o test
+$ ./test
+start test
+a = 1
+end test
+$ gdb test
+...
+(gdb) start
+Temporary breakpoint 1 at 0x1200006d8: file test.c, line 7.
+...
+Temporary breakpoint 1, main () at test.c:7
+7		printf("start test\n");
+(gdb) watch a
+Hardware watchpoint 2: a
+(gdb) hbreak 10
+Hardware assisted breakpoint 3 at 0x120000700: file test.c, line 10.
+(gdb) c
+Continuing.
+start test
+
+Hardware watchpoint 2: a
+
+Old value = 0
+New value = 1
+main () at test.c:9
+9		printf("a = %d\n", a);
+(gdb) c
+Continuing.
+a = 1
+
+Breakpoint 3, main () at test.c:10
+10		printf("end test\n");
+(gdb) c
+Continuing.
+end test
+[Inferior 1 (process 58353) exited normally]
+
+(3) ptrace step
+$ cat test_step.c
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <unistd.h>
+  #include <sys/ptrace.h>
+  #include <sys/wait.h>
+  #include <sys/user.h>
+
+  int main(void)
+  {
+  	pid_t child = fork();
+
+  	if (child == 0) {
+  		ptrace(PTRACE_TRACEME, 0, NULL, NULL);
+  		kill(getpid(), SIGSTOP);
+
+  		asm volatile("nop\n\t"
+  			     "nop\n\t"
+  			     "nop\n\t");
+  		return 0;
+  	}
+
+  	int status;
+  	waitpid(child, &status, 0);
+  	if (!WIFSTOPPED(status)) {
+  		printf("Child did not stop initially.\n");
+  		return 1;
+  	}
+
+  	printf("Triggering PTRACE_SINGLESTEP...\n");
+  	if (ptrace(PTRACE_SINGLESTEP, child, NULL, NULL) < 0) {
+  		perror("ptrace PTRACE_SINGLESTEP failed");
+  		return 1;
+  	}
+
+  	waitpid(child, &status, 0);
+  	if (WIFSTOPPED(status) && WSTOPSIG(status) == SIGTRAP) {
+  		printf("SUCCESS: Child stopped on SIGTRAP after single-step!\n");
+  	} else if (WIFEXITED(status)) {
+  		printf("FAIL: Child ran to completion without stopping on SIGTRAP!\n");
+  	} else {
+  		printf("UNEXPECTED: status = 0x%x\n", status);
+  	}
+
+  	ptrace(PTRACE_CONT, child, NULL, NULL);
+  	waitpid(child, &status, 0);
+  	return 0;
+  }
+$ gcc test_step.c -o test_step
+$ ./test_step
+Triggering PTRACE_SINGLESTEP...
+SUCCESS: Child stopped on SIGTRAP after single-step!
+
+(4) ptrace step and hwbp
+$ cat test_step_hwbp.c
+  #define _GNU_SOURCE
+  #include <elf.h>
+  #include <signal.h>
+  #include <stddef.h>
+  #include <stdint.h>
+  #include <stdio.h>
+  #include <string.h>
+  #include <sys/ptrace.h>
+  #include <sys/uio.h>
+  #include <sys/user.h>
+  #include <sys/wait.h>
+  #include <unistd.h>
+
+  struct loongarch_hw_bp {
+  	uint64_t dbg_info;
+  	struct {
+  		uint64_t addr;
+  		uint64_t mask;
+  		uint32_t ctrl;
+  		uint32_t pad;
+  	} dbg_regs[16];
+  };
+
+  extern char target_one[], target_two[];
+
+  static pid_t __attribute__((noinline)) start_child(void)
+  {
+  	int st;
+  	pid_t pid = fork();
+
+  	if (pid == 0) {
+  		ptrace(PTRACE_TRACEME, 0, NULL, NULL);
+  		kill(getpid(), SIGSTOP);
+  		asm volatile("nop\n\t"
+  			     ".globl target_one\n\t"
+  			     "target_one:\n\t"
+  			     "nop\n\t"
+  			     ".globl target_two\n\t"
+  			     "target_two:\n\t"
+  			     "nop\n\t");
+  		_exit(0);
+  	}
+  	waitpid(pid, &st, 0);
+  	return pid;
+  }
+
+  static uint64_t read_pc(pid_t pid)
+  {
+  	struct user_regs_struct regs;
+  	struct iovec io = { .iov_base = &regs, .iov_len = sizeof(regs) };
+
+  	ptrace(PTRACE_GETREGSET, pid, NT_PRSTATUS, &io);
+  	return regs.csr_era;
+  }
+
+  static int install_bp0(pid_t pid, uint64_t addr)
+  {
+  	struct loongarch_hw_bp state = {
+  		.dbg_regs[0] = { .addr = addr, .ctrl = 0x8 }
+  	};
+  	struct iovec io = {
+  		.iov_base = &state,
+  		.iov_len = offsetof(struct loongarch_hw_bp, dbg_regs[1])
+  	};
+  	return ptrace(PTRACE_SETREGSET, pid, NT_LOONGARCH_HW_BREAK, &io);
+  }
+
+  static int single_step(pid_t pid)
+  {
+  	int st;
+  	siginfo_t info;
+  	uint64_t old_pc = read_pc(pid);
+
+  	if (ptrace(PTRACE_SINGLESTEP, pid, NULL, NULL) < 0)
+  		return -1;
+  	waitpid(pid, &st, 0);
+  	if (!WIFSTOPPED(st) || WSTOPSIG(st) != SIGTRAP)
+  		return -1;
+  	if (read_pc(pid) == old_pc)
+  		return -1;
+
+  	ptrace(PTRACE_GETSIGINFO, pid, NULL, &info);
+
+  	if (info.si_code == SI_KERNEL)
+  		return 0;
+  	else
+  		return -1;
+  }
+
+  static int verify_bp(pid_t pid, uint64_t want_pc)
+  {
+  	int st;
+  	siginfo_t info;
+
+  	ptrace(PTRACE_CONT, pid, NULL, NULL);
+  	waitpid(pid, &st, 0);
+  	if (!WIFSTOPPED(st) || WSTOPSIG(st) != SIGTRAP)
+  		return -1;
+
+  	ptrace(PTRACE_GETSIGINFO, pid, NULL, &info);
+
+  	if (read_pc(pid) == want_pc && info.si_code == TRAP_HWBKPT)
+  		return 0;
+  	else
+  		return -1;
+  }
+
+  static int test_seq(int mode)
+  {
+  	int st, ok = -1;
+  	uint64_t pc1 = (uint64_t)(uintptr_t)target_one;
+  	uint64_t pc2 = (uint64_t)(uintptr_t)target_two;
+  	pid_t pid = start_child();
+  	const char *names[] = {
+  		"",
+  		"hwbp -> step -> hwbp",
+  		"step -> hwbp -> step -> hwbp",
+  	};
+
+  	if (mode == 1) {
+  		/* 1. Start with hwbp at pc1 */
+  		if (install_bp0(pid, pc1) || verify_bp(pid, pc1))
+  			goto out;
+  		/* 2. Switch to single-step */
+  		if (single_step(pid))
+  			goto out;
+  		/* 3. Switch back to hwbp at pc2 */
+  		if (install_bp0(pid, pc2) || verify_bp(pid, pc2))
+  			goto out;
+  	} else {
+  		/* 1. Start with single-step */
+  		if (single_step(pid))
+  			goto out;
+  		/* 2. Switch to hwbp at pc1 */
+  		if (install_bp0(pid, pc1) || verify_bp(pid, pc1))
+  			goto out;
+  		/* 3. Switch back to single-step */
+  		if (single_step(pid))
+  			goto out;
+  		/* 4. Switch back to hwbp at pc2 */
+  		if (install_bp0(pid, pc2) || verify_bp(pid, pc2))
+  			goto out;
+  	}
+
+  	ok = 0;
+  out:
+  	printf("[Case %d] %s (%s)\n",
+  		mode, ok == 0 ? "PASS" : "FAIL", names[mode]);
+  	ptrace(PTRACE_KILL, pid, NULL, NULL);
+  	waitpid(pid, &st, 0);
+  	return ok;
+  }
+
+  int main(void)
+  {
+  	int c1 = test_seq(1);
+  	int c2 = test_seq(2);
+
+  	return (c1 || c2) ? 1 : 0;
+  }
+$ gcc test_step_hwbp.c -o test_step_hwbp
+$ ./test_step_hwbp
+[Case 1] PASS (hwbp -> step -> hwbp)
+[Case 2] PASS (step -> hwbp -> step -> hwbp)
+
+Tiezhu Yang (2):
+  LoongArch: ptrace: Fix breakpoint slot reusing between step and hbp
+  LoongArch: Only send SIGTRAP signal for ptrace single-step in
+    do_watch()
+
+ arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
+ arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
+ arch/loongarch/kernel/ptrace.c             |  9 ++++++++-
+ arch/loongarch/kernel/traps.c              | 12 +++++-------
+ 4 files changed, 17 insertions(+), 26 deletions(-)
+
+-- 
+2.42.0
+
