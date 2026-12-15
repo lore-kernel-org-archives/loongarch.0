@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344511;
-	b=roMTd9SCMqQ0ajtuuukaGf+tKWCCK00wgLTy2aqLCUzDWWoAYwf/VwiRnmH4yNPngEHp
-	 w08LicZz2oYxrCKLNIBYn+OarK6SW1Uz9qbaer6ZWNcleWSSO7WA2zdM1zOUBC+nXXEW9
-	 cl02yMLOCm5plhQ5WtxCXaU3GaqYbh+k5VFs2qsuIoZK483fKz71+laz4k0PxKtQvv7zb
-	 jup3uWN05cf26p0ynLVaiKmrs26DMlDLXrg+qPMNOKkxem2lHMeeQkOJXQGrVgTAmkK75
-	 wh9C0VTM7CihRQYsYxhvPvHj6lpQCFJGOuApz75SIWFlFOofauQx0SetNMI4mHHbfAw==
+	t=1797344517;
+	b=zcHOvblQGful2M6Jmsqr0ILVhCXTSsHChOoSDFPxIvXaEqMtiCcoHq6bFJDBkOtycrqr
+	 CGwzXLkt85Yxj8Zx4wE60xJNxqwIKikhx5kYtXGwT2tZm2uuYepCazVY/+LsnVaWPO2gc
+	 9loXYW+FGkLRbYoP3tcSQPdU5IaiKrZG3p5BI4HgwiZnZkbryIoBHK9lskiU69s/+w/qg
+	 67inYDYL9geAPCQwze0XahM8TZ6nEzMYSu/0jw1X4jUzx/WtTpzsvwUwwRMEbqw1QmVFn
+	 2Scquunk1qFZJqsyGmghSNIDYqo/1i1R6yFiIymJleYqIKmGvfuu0Ota5qdaIqWa3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344517;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rvD/XASOqH34NkkbInCl37QNt3Bk12NK7eHN9nK1TsM=;
-	b=EQtEFCaPOGtqOgNlSeTS+vTTG2N/z1Lap4TsAhL51kb9XvfUWCwNnZslOebwPKw27Nvs
-	 foJIgB6THGHqZNWvrJRZA7IJ+BH2XipGiihGL+njqiFswQ5D5NqRE84WCjGSyM529k33X
-	 xrDKTcQBFVpYCh+aKY+apupmOB8t0oo0zNISPYAzUVtGWNdydf7C/HzWNwlgrjT+XPL2K
-	 xp332JgZTn5xS8gVhfkFXcq4+fy5+jOpDzcj7Ey6UmgOiy775cabl4ekS00JzZmldkMWM
-	 JbBTRuhTCFMeL0xCP8olFjI4pAFoLlKZi1ArwNQ90iZYl4paANsSimc95B2Enz36SaA==
+	bh=uQZTiI/H0zZ6jHOaHv197ndM/avExgyXrmDEA9TRPQ0=;
+	b=tuIKsxXpKtXZ5EPyZP8v555us1TdCJe/U8Iao4BQc3LhfLeo6j5BN1S5IOSKztu1bpq5
+	 oZP4fWpOhVOJlpVepu429kWMBEIH1dcg9pYuN65LADq+V9cGtfFq9b+zERhJFui0O1ipl
+	 3/va/+1Gv0app8CZhxo20QxuvwH6Nd8/5OKBvrOfdHPx0b+ijeX3svhhkbEk1cMucR24U
+	 wGbSsX3TYKfn57Q8MiNI6OADufL+Ms3ozgkh+VEhhogCKEpU7KbdAhsos2qLvU4Y8SBw3
+	 bOFH868XO1jJqwNH7dvASMVVwAJwcF1Pv2f3b5NYNcN/wNEgVAxJle2pYhdOTBWqz2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=okhFT7TT;
-	arc=none smtp.remote-ip=95.215.58.156
-Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="T5/dYZ/p";
+	arc=none smtp.remote-ip=91.218.175.64
+Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C58606A329
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C58606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D41A606A31F
+	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D41A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=okhFT7TT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T5/dYZ/p
 X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=5sRl+j+znN/U1JL7EYdYRZrBXxcuMA9dHeVSHTLHvIc=;
+DKIM-Signature: a=rsa-sha256; bh=B7wLLVhFKoxVkaN/aUepcOz0RA7x+SvhVBibnJOOXXk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344508; v=1; x=1797949308;
- b=okhFT7TTFBM95uIYovnQdWQgSRtQGhR7vtIGf8+uU0XYmdUkl9dpCdsN+ZiOz+Q156rh/Ex5
- DskiVNq/LvLxD2Clz8iBpyLUUU+EcnJZPpciZ5o0q7SG3LGhkSF69igXkZZ+5/oFr62H2Zy4CGR
- 0sa6FNqxzy0B2I+TNltesZr0=
+ t=1797344515; v=1; x=1797949315;
+ b=T5/dYZ/pKkjbkJ5h4I+V5ZXUX2odnfUKreUBR916wm0yEi94j9jtVXRSWUoCW70dClIMUbFo
+ xA36E2O2c4tTfWV9LICovt/iMF3y37B5u7AdWM80V0przAGxJ0mjtFJIQZcxI3G+aDWnQrJXYvS
+ tYj28Xdmm/98rpvdTorAfPYU=
 X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b9ec4c689fa410b0;
-	Tue, 15 Dec 2026 14:21:47 +0000
-X-Mizu-Trace-ID: b9ec4c689fa410b0
+Received: by smtp.migadu.com with ESMTPS id 46949177f848eac1;
+	Tue, 15 Dec 2026 14:21:55 +0000
+X-Mizu-Trace-ID: 46949177f848eac1
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -73,9 +73,9 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 14/19] LoongArch: Mark special sections for KLP support
-Date: Tue, 15 Dec 2026 06:19:11 -0800
-Message-ID: <20261215141916.16384-15-dongtai.guo@linux.dev>
+Subject: [PATCH v5 15/19] LoongArch: Fix EFI linking with -fdata-sections
+Date: Tue, 15 Dec 2026 06:19:12 -0800
+Message-ID: <20261215141916.16384-16-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -92,219 +92,30 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-objtool needs to split the kernel's special sections into per-entry
-symbols when generating livepatch modules. Mark them so it can:
-
- - .altinstructions and __ex_table are read-only, so set an explicit
-   entry size via SHF_MERGE (ALT_INSTR_SIZE / EXTABLE_SIZE).
-
- - __bug_table and __jump_table are writable. SHF_MERGE cannot be
-   combined with SHF_WRITE (Clang rejects it), so annotate each entry
-   with ANNOTATE_DATA_SPECIAL instead, mirroring x86/arm64.
+When building with -fdata-sections, the .init.bss section gets split
+up into a bunch of .init.bss.<var> sections.  Make sure they get linked
+into .init.bss.
 
 Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- arch/loongarch/include/asm/alternative-asm.h | 10 ++++++++--
- arch/loongarch/include/asm/alternative.h     | 11 +++++++++--
- arch/loongarch/include/asm/asm-extable.h     | 10 ++++++++--
- arch/loongarch/include/asm/bug.h             |  1 +
- arch/loongarch/include/asm/jump_label.h      |  2 ++
- arch/loongarch/kernel/asm-offsets.c          | 18 ++++++++++++++++++
- 6 files changed, 46 insertions(+), 6 deletions(-)
+ arch/loongarch/kernel/vmlinux.lds.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/loongarch/include/asm/alternative-asm.h b/arch/loongarch/include/asm/alternative-asm.h
-index 7dc29bd9b2f0..92122a258a8e 100644
---- a/arch/loongarch/include/asm/alternative-asm.h
-+++ b/arch/loongarch/include/asm/alternative-asm.h
-@@ -5,6 +5,8 @@
- #ifdef __ASSEMBLER__
+diff --git a/arch/loongarch/kernel/vmlinux.lds.S b/arch/loongarch/kernel/vmlinux.lds.S
+index ce097e25881f..6ce88233e190 100644
+--- a/arch/loongarch/kernel/vmlinux.lds.S
++++ b/arch/loongarch/kernel/vmlinux.lds.S
+@@ -96,7 +96,7 @@ SECTIONS
+ #endif
  
- #include <asm/asm.h>
-+#include <generated/asm-offsets.h>
-+#include <linux/annotate.h>
- 
- /*
-  * Issue one struct alt_instr descriptor entry (need to put it into
-@@ -33,14 +35,16 @@
- 	.fill - (((144f-143f)-(141b-140b)) > 0) * ((144f-143f)-(141b-140b)) / 4, 4, 0x03400000
- 142 :
- 
--	.pushsection .altinstructions, "a"
-+	.pushsection .altinstructions, "aM", @progbits, ALT_INSTR_SIZE
- 	altinstruction_entry 140b, 143f, \feature, 142b-140b, 144f-143f
- 	.popsection
- 
- 	.subsection 1
-+	ANNOTATE_DATA_SPECIAL
- 143 :
- 	\newinstr
- 144 :
-+	ANNOTATE_DATA_SPECIAL_END
- 	.previous
- .endm
- 
-@@ -63,17 +67,19 @@
- 		(alt_max_short(new_len1, new_len2) - (old_len)) / 4, 4, 0x03400000
- 142 :
- 
--	.pushsection .altinstructions, "a"
-+	.pushsection .altinstructions, "aM", @progbits, ALT_INSTR_SIZE
- 	altinstruction_entry 140b, 143f, \feature1, 142b-140b, 144f-143f, 142b-141b
- 	altinstruction_entry 140b, 144f, \feature2, 142b-140b, 145f-144f, 142b-141b
- 	.popsection
- 
- 	.subsection 1
-+	ANNOTATE_DATA_SPECIAL
- 143 :
- 	\newinstr1
- 144 :
- 	\newinstr2
- 145 :
-+	ANNOTATE_DATA_SPECIAL_END
- 	.previous
- .endm
- 
-diff --git a/arch/loongarch/include/asm/alternative.h b/arch/loongarch/include/asm/alternative.h
-index b5bae21fb3c8..1d3ac2f667d1 100644
---- a/arch/loongarch/include/asm/alternative.h
-+++ b/arch/loongarch/include/asm/alternative.h
-@@ -7,6 +7,7 @@
- #include <linux/types.h>
- #include <linux/stddef.h>
- #include <linux/stringify.h>
-+#include <linux/objtool.h>
- #include <asm/asm.h>
- 
- struct alt_instr {
-@@ -70,22 +71,28 @@ extern void apply_alternatives(struct alt_instr *start, struct alt_instr *end);
- /* alternative assembly primitive: */
- #define ALTERNATIVE(oldinstr, newinstr, feature)			\
- 	OLDINSTR(oldinstr, 1)						\
--	".pushsection .altinstructions,\"a\"\n"				\
-+	".pushsection .altinstructions, \"aM\", @progbits, "            \
-+		 __stringify(ALT_INSTR_SIZE) "\n"                       \
- 	ALTINSTR_ENTRY(feature, 1)					\
- 	".popsection\n"							\
- 	".subsection 1\n" \
-+	ANNOTATE_DATA_SPECIAL "\n" \
- 	ALTINSTR_REPLACEMENT(newinstr, feature, 1)			\
-+	ANNOTATE_DATA_SPECIAL_END "\n" \
- 	".previous\n"
- 
- #define ALTERNATIVE_2(oldinstr, newinstr1, feature1, newinstr2, feature2)\
- 	OLDINSTR_2(oldinstr, 1, 2)					\
--	".pushsection .altinstructions,\"a\"\n"				\
-+	".pushsection .altinstructions, \"aM\", @progbits, "            \
-+			__stringify(ALT_INSTR_SIZE) "\n"                \
- 	ALTINSTR_ENTRY(feature1, 1)					\
- 	ALTINSTR_ENTRY(feature2, 2)					\
- 	".popsection\n"							\
- 	".subsection 1\n" \
-+	ANNOTATE_DATA_SPECIAL "\n" \
- 	ALTINSTR_REPLACEMENT(newinstr1, feature1, 1)			\
- 	ALTINSTR_REPLACEMENT(newinstr2, feature2, 2)			\
-+	ANNOTATE_DATA_SPECIAL_END "\n" \
- 	".previous\n"
- 
- /*
-diff --git a/arch/loongarch/include/asm/asm-extable.h b/arch/loongarch/include/asm/asm-extable.h
-index d60bdf2e6377..2d7eef7c0b39 100644
---- a/arch/loongarch/include/asm/asm-extable.h
-+++ b/arch/loongarch/include/asm/asm-extable.h
-@@ -7,10 +7,15 @@
- #define EX_TYPE_UACCESS_ERR_ZERO	2
- #define EX_TYPE_BPF			3
- 
-+#ifndef COMPILE_OFFSETS
-+#include <asm/asm-offsets.h>
-+#endif
-+
- #ifdef __ASSEMBLER__
- 
- #define __ASM_EXTABLE_RAW(insn, fixup, type, data)	\
--	.pushsection	__ex_table, "a";		\
-+	.pushsection    __ex_table, "aM", @progbits,    \
-+			EXTABLE_SIZE;                   \
- 	.balign		4;				\
- 	.long		((insn) - .);			\
- 	.long		((fixup) - .);			\
-@@ -29,7 +34,8 @@
- #include <asm/gpr-num.h>
- 
- #define __ASM_EXTABLE_RAW(insn, fixup, type, data)	\
--	".pushsection	__ex_table, \"a\"\n"		\
-+	".pushsection   __ex_table, \"aM\", @progbits, "\
-+	 __stringify(EXTABLE_SIZE) "\n"                 \
- 	".balign	4\n"				\
- 	".long		((" insn ") - .)\n"		\
- 	".long		((" fixup ") - .)\n"		\
-diff --git a/arch/loongarch/include/asm/bug.h b/arch/loongarch/include/asm/bug.h
-index d090a5bec5eb..14e3acbaad8d 100644
---- a/arch/loongarch/include/asm/bug.h
-+++ b/arch/loongarch/include/asm/bug.h
-@@ -25,6 +25,7 @@
- #define __BUG_ENTRY(cond_str, flags)				\
- 		.pushsection __bug_table, "aw";			\
- 		.align 2;					\
-+		__ANNOTATE_DATA_SPECIAL;				\
- 	10000:	.long 10001f - .;				\
- 		_BUGVERBOSE_LOCATION(WARN_CONDITION_STR(cond_str) __FILE__, __LINE__) \
- 		.short flags;					\
-diff --git a/arch/loongarch/include/asm/jump_label.h b/arch/loongarch/include/asm/jump_label.h
-index 7ef4ae3abf08..d20f0fa24b6b 100644
---- a/arch/loongarch/include/asm/jump_label.h
-+++ b/arch/loongarch/include/asm/jump_label.h
-@@ -12,6 +12,7 @@
- #include <linux/types.h>
- #include <linux/stringify.h>
- #include <asm/asm.h>
-+#include <linux/objtool.h>
- 
- #define HAVE_JUMP_LABEL_BATCH
- 
-@@ -27,6 +28,7 @@
- #define JUMP_TABLE_ENTRY(key, label)			\
- 	 ".pushsection	__jump_table, \"aw\"	\n\t"	\
- 	 ".align	" __stringify(PTRLOG) "	\n\t"	\
-+	 ANNOTATE_DATA_SPECIAL "\n\t"			\
- 	 ".long		1b - ., " label " - .	\n\t"	\
- 	 JUMP_LABEL_TYPE  key " - .		\n\t"	\
- 	 ".popsection				\n\t"
-diff --git a/arch/loongarch/kernel/asm-offsets.c b/arch/loongarch/kernel/asm-offsets.c
-index 7afeff852bfe..15bd59b43935 100644
---- a/arch/loongarch/kernel/asm-offsets.c
-+++ b/arch/loongarch/kernel/asm-offsets.c
-@@ -18,6 +18,8 @@
- #include <asm/ftrace.h>
- #include <asm/sigframe.h>
- #include <vdso/datapage.h>
-+#include <asm/alternative.h>
-+#include <asm/extable.h>
- 
- static void __used output_ptreg_defines(void)
- {
-@@ -324,3 +326,19 @@ static void __used output_vdso_defines(void)
- 	DEFINE(__VDSO_PAGES, VDSO_NR_PAGES);
- 	BLANK();
- }
-+
-+static void __used output_extable_defines(void)
-+{
-+	COMMENT("LoongArch exception table entry offsets.");
-+
-+	DEFINE(EXTABLE_SIZE, sizeof(struct exception_table_entry));
-+	BLANK();
-+}
-+
-+static void __used output_alt_instr_defines(void)
-+{
-+	COMMENT("LoongArch alternative instructions offsets.");
-+
-+	DEFINE(ALT_INSTR_SIZE, sizeof(struct alt_instr));
-+	BLANK();
-+}
+ 	.init.bss : {
+-		*(.init.bss)
++		*(.init.bss .init.bss.*)	/* from the EFI stub */
+ 	}
+ 	. = ALIGN(PECOFF_SEGMENT_ALIGN);
+ 	__initdata_end = .;
 -- 
 2.53.0
 
