@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344485;
-	b=WTnU3JE5vjxvX6sHuhn5TW1Hn59Glgu2u50QhwA4P+0WDj1wBNngB335+NCUV/KYSxaG
-	 d6qa5BD8UI2ygG2zqJm7ZGMhneykUnBGI/tY7Ne6onLBPuLHd7n7+cgeE/75HdNSqGcdl
-	 XUMSW7ydSf6VEQt2iR3e5rrR5c9LEYcjS+l4ZPOzJ/VVHWojtlFUUTlWJC9HkdoGbccc9
-	 AOAXCqEdwZ+QIfFY7XJcUSy/0EziAcz0w2ZDgPaGb7KQMOz9d27jJmgvCuVfzcUiMl884
-	 9ab/ZMmYvcIOvJi7ob4o0C6SJRWqYgTGXMy71cfZ2OCvtXF1XTjFQQegpL7sg7mLkRg==
+	t=1797344493;
+	b=MGl4ex9EvE9hBZSyDLtWxNQh0F/LkZMLb/RiXkHFDcifBhgh46WchKnT3l4xAEKA0LQt
+	 sAE29Pjna4rxcXpua7r3JrpI/uNfLbW0wbBIOojpNTKAVQ2YzhpiQXfLVR/xGmLo4xH6O
+	 m4UiYFZDs0Fr2vh8zoMC/wEBp3GW2U+7dL4ULBu3YnO+jLfbUmss1fqK8Vzc4tP01kGd2
+	 SwPPqDDXP6GwZGJ9rdVI3sKrHlyhYF4m2nQpoPi5obiktPEUTU1RQLZaDuGv47g428l0P
+	 +j/cZ263bHbWNASEcsoWC+Eayvk4cWif88X19uCKKMnSldFrFTYMvp2bP8ErGsd11rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344493;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Qbe3rkM3eWRjpKw3Vmzi2xwwutNI8ZmOTcPPEq8vMrg=;
-	b=VlfnzXH66cH81lRY0vb0MTTZJonb0GiBpubOLvpmJaMWCy7LrhiLKK7PKFnzVq+ZC35I
-	 lO3NySJ43KIo74UKiv77eGE7mMy9IcK0Lpv0spmYcioQLZj0+DrjqqM4FAJl/Ec1tJKCa
-	 JkHnCYuecrImG1mi3osdKlUxIPn9w8Q9kI0Hz1X5XSIFiMJtgiHdlTfb0xNr2BJosK2Fw
-	 phL3BQ+8h1fiMZpTdQv/xt74Sefd7J8K7xhamSpVrDr8PBWP85u1YFGT4K0X/ZKfx0hcy
-	 JIg9Ua7ao4OuxacWtI0+mEzJelEPJcYgKbQO868Jjn2/2JxW0iIvKkq1ZJrfhmA/FCA==
+	bh=6j+zNZVkcSzWbxiLj3+w5Q8eC6nxjCt1UMTSg3QmIDo=;
+	b=demT/tNW8iOgRWSanuW9Kn2rjvVNHc42fAYCPWGly2n1zEup7/mH8gVNg772pqNZ8dzd
+	 nPEUsuPFln1zOp1Ylm3M5WzzDhAyOtKNL/JOOkzReBhidDVNyFM403cf8F+NE8Tybr7f3
+	 FjSzlN57zWFVVTKWPRjiUjzL8McDln+yAHZ+e6KnesfYvOFXsuaJrR5SiZ34A8Og/ETP7
+	 Pr5kBd/IHNwo7zE3zBh1UkdjA4VDy1oLn1TYscOaPGoFv3UaUVbusN/5e4+3D05KofDpC
+	 OyC7JR3mtpTa9r70M0s6co+d4gZdiGfyGnm13tKERBK+YoH5gO5OssQbEkR+0cLIpIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KFuvKS5+;
-	arc=none smtp.remote-ip=91.218.175.21
-Received: from mta0.migadu.com (out-21.mta0.migadu.com [91.218.175.21])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QJ1WBbkm;
+	arc=none smtp.remote-ip=95.215.58.134
+Received: from mta1.migadu.com (out-134.mta1.migadu.com [95.215.58.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79989606A31F
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79989606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AE4606A681
+	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AE4606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KFuvKS5+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QJ1WBbkm
 X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=+rBlRoUuDMrjIDElA4n+bE5ccrqATE7S8vJPJehdNwU=;
+DKIM-Signature: a=rsa-sha256; bh=mENLWEOgPTJ8qR9blmvLlu7ruoT7Zh7Jqwcwj+tFF6o=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344482; v=1; x=1797949282;
- b=KFuvKS5+m39GB/4iL0w0H+o5fS/x1bt5415T6n65hox1vuuynU3AETOnxmMB5RO/sf1LRsPG
- dADReKFKnUEYtRJ/lVGgiRANJRcLBis2qP1Y0Rx3FarmH7eMjJO2BYB2waSbxr5GIszp4ml3eK9
- q5ICC92mFfxXQ4uWau97Q6Jw=
+ t=1797344490; v=1; x=1797949290;
+ b=QJ1WBbkmLwWAZ9WJOFpLZgJp0jfXDP2EL3NKn7t5w4vPsm0V3B8DjYeLw/VSYifpKfJicpbj
+ Xs/NyPJKd/6j3xFNWTwWdLf/HiMUd4I3ATxnwhBxI0O2SDaCQW7o3QZNHSrCl6QO1f/5DV8Cw0W
+ 0WoMxsHBnaEy294huoyOx3No=
 X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 4de0487ec2acfa79;
-	Tue, 15 Dec 2026 14:21:22 +0000
-X-Mizu-Trace-ID: 4de0487ec2acfa79
+Received: by smtp.migadu.com with ESMTPS id 555df50ec27d3a39;
+	Tue, 15 Dec 2026 14:21:30 +0000
+X-Mizu-Trace-ID: 555df50ec27d3a39
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -73,9 +73,9 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 11/19] livepatch/klp-build: use -fPIC and drop direct-extern-access on LoongArch
-Date: Tue, 15 Dec 2026 06:19:08 -0800
-Message-ID: <20261215141916.16384-12-dongtai.guo@linux.dev>
+Subject: [PATCH v5 12/19] klp-build: Add LoongArch syscall patching macro
+Date: Tue, 15 Dec 2026 06:19:09 -0800
+Message-ID: <20261215141916.16384-13-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -92,111 +92,49 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-On LoongArch, the klp relocation machinery redirects a livepatch's
-reference to a core-kernel symbol through a GOT entry. klp-build extracts
-the patched function into a separate module while the referenced symbol
-stays in the core kernel, so the reference must be GOT-indirect for that
-redirect to work. Two default compiler behaviours defeat this and make a
-loaded livepatch module fault.
-
-The first is a same-unit global (the syscall test patches sys_newuname()
-in kernel/sys.c, which reads 'uts_sem', a rw_semaphore defined in the
-same file). With CONFIG_RELOCATABLE=y the kernel is built -fPIE. For
-a global defined in the same unit, -fPIE emits a direct PC-relative
-reference (R_LARCH_PCALA_*) and skips the GOT, while -fPIC routes it
-through the GOT (R_LARCH_GOT_PC_*). Once klp-build moves the patched
-function into the livepatch module, the direct reference has no GOT
-slot to redirect and faults.
-
-The second is an extern global. -mdirect-extern-access replaces GOT-based
-external symbol access with direct addressing. A livepatch reference to
-such a symbol then has no GOT slot to fix up, and the wrong address faults
-the kernel. This optimization was added by commit 38b10b269d04
-("LoongArch: Tweak CFLAGS for Clang compatibility") as a nice-to-have that
-reduces GOT accesses.
-
-For LoongArch KLP builds, keep both forms GOT-indirect:
-
- - Add -fPIC via KCFLAGS. -fPIE is not enough; it optimizes away the very
-   GOT indirection KLP relies on.
- - Disable direct-extern-access: -mno-direct-extern-access for GCC,
-   -fno-direct-access-external-data for Clang.
+Add LoongArch support for KLP_SYSCALL_DEFINEx(), mirroring the generic
+__SYSCALL_DEFINEx() pattern from include/linux/syscalls.h.
 
 Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- scripts/livepatch/klp-build | 43 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 42 insertions(+), 1 deletion(-)
+ include/linux/livepatch_helpers.h | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/scripts/livepatch/klp-build b/scripts/livepatch/klp-build
-index 5c453e683b2c..f7f0cb57b551 100755
---- a/scripts/livepatch/klp-build
-+++ b/scripts/livepatch/klp-build
-@@ -294,6 +294,13 @@ validate_config() {
- 	[[ -x "$OBJTOOL" ]] && "$OBJTOOL" klp 2>&1 | command grep -q "not implemented" && \
- 		die "objtool not built with KLP support; install xxhash-devel/libxxhash-dev (version >= 0.8) and recompile"
+diff --git a/include/linux/livepatch_helpers.h b/include/linux/livepatch_helpers.h
+index fe02c7b2f769..4ceec1f22314 100644
+--- a/include/linux/livepatch_helpers.h
++++ b/include/linux/livepatch_helpers.h
+@@ -92,6 +92,28 @@
+ 	}								\
+ 	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
  
-+	if [[ -v CONFIG_LOONGARCH ]]; then
-+		[[ -v CONFIG_AS_HAS_EXPLICIT_RELOCS ]] ||	\
-+			die "LoongArch klp-build requires CONFIG_AS_HAS_EXPLICIT_RELOCS=y"
-+		[[ -v CONFIG_RELOCATABLE ]] ||			\
-+			die "LoongArch klp-build requires CONFIG_RELOCATABLE=y"
-+	fi
++#elif defined(CONFIG_LOONGARCH)
 +
- 	return 0
- }
++#define __KLP_SYSCALL_DEFINEx(x, name, ...)				\
++	__diag_push();							\
++	__diag_ignore(GCC, 8, "-Wattribute-alias",			\
++		      "Type aliasing is used to sanitize syscall arguments");\
++	asmlinkage long sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))	\
++		__attribute__((alias(__stringify(__se_sys##name))));	\
++	ALLOW_ERROR_INJECTION(sys##name, ERRNO);			\
++	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__));\
++	asmlinkage long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__));	\
++	asmlinkage long __attribute__((optimize("-fno-optimize-sibling-calls")))\
++			__se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))	\
++	{								\
++		long ret = __klp_do_sys##name(__MAP(x,__SC_CAST,__VA_ARGS__));\
++		__MAP(x,__SC_TEST,__VA_ARGS__);				\
++		__PROTECT(x, ret,__MAP(x,__SC_ARGS,__VA_ARGS__));	\
++		return ret;						\
++	}								\
++	__diag_pop();							\
++	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
++
+ #endif
  
-@@ -572,6 +579,31 @@ build_kernel() {
- 	local log="$TMP_DIR/build.log"
- 	local cmd=()
- 
-+	local ARCH_KBUILD_CFLAGS_KERNEL=""
-+	local ARCH_KCFLAGS=""
-+
-+	# For KLP, LoongArch symbol references must stay GOT-indirect so the klp
-+	# relocation machinery can redirect a cross-object reference through a
-+	# GOT entry.  Two default behaviours defeat that (CONFIG_RELOCATABLE and
-+	# CONFIG_AS_HAS_EXPLICIT_RELOCS are checked in validate_config()):
-+	#
-+	#  - -fPIE (added under CONFIG_RELOCATABLE) emits a direct PC-relative
-+	#    reference for a same-unit global and skips the GOT; -fPIC routes it
-+	#    through the GOT.  Add -fPIC via KCFLAGS.
-+	#  - -mdirect-extern-access replaces GOT access for an extern global with
-+	#    direct addressing.  Disable it.
-+	if [[ -v CONFIG_LOONGARCH ]]; then
-+		ARCH_KCFLAGS="-fPIC"
-+
-+		if [[ "${CONFIG_CC_IS_CLANG:-}" == "y" ]]; then
-+			ARCH_KBUILD_CFLAGS_KERNEL="-fno-direct-access-external-data"
-+		else
-+			ARCH_KBUILD_CFLAGS_KERNEL="-mno-direct-extern-access"
-+		fi
-+
-+		status "LoongArch detected: adding $ARCH_KBUILD_CFLAGS_KERNEL to KBUILD_CFLAGS_KERNEL"
-+	fi
-+
- 	cmd=("${MAKE[@]}")
- 
- 	# When a patch to a kernel module references a newly created unexported
-@@ -599,7 +631,16 @@ build_kernel() {
- 		cmd+=("-s")
- 	fi
- 	cmd+=("-j$JOBS")
--	cmd+=("KCFLAGS=-ffunction-sections -fdata-sections")
-+	cmd+=("KCFLAGS=-ffunction-sections -fdata-sections${ARCH_KCFLAGS:+ $ARCH_KCFLAGS}")
-+	# -fPIC is added for KLP via KCFLAGS above; the arch adds -fPIE via
-+	# KBUILD_CFLAGS_KERNEL, which kbuild places after KCFLAGS on the
-+	# built-in compile line.  -fPIC/-fPIE is last-one-wins, so -fPIE would
-+	# win.  Setting KBUILD_CFLAGS_KERNEL on the command line replaces the
-+	# arch value (not append), which drops -fPIE and lets -fPIC win.  Only
-+	# do this when an arch needs it (LoongArch).
-+	if [[ -n "$ARCH_KBUILD_CFLAGS_KERNEL" ]]; then
-+		cmd+=("KBUILD_CFLAGS_KERNEL=$ARCH_KBUILD_CFLAGS_KERNEL")
-+	fi
- 	cmd+=("vmlinux")
- 	cmd+=("modules")
- 
+ #endif /* _LINUX_LIVEPATCH_HELPERS_H */
 -- 
 2.53.0
 
