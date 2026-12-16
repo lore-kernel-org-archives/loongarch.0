@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461557;
-	b=UBvhQPyaC+Z1j7iHx1l1YAnOb4RmmVWt0etjIFhRuTa+UHkP0hE+S9+m6xnnzpxqzGXu
-	 IZPKhlSDByS0uhJ+OhYcDp1QywdB2CXlT5ryczPX1TVOlivf4WCRL6jgkpcFgA+PvW2mr
-	 1gB66U1hHLue2vy+dt3OYL+QPmKNvZ/buTN14eBNTH95BYudQf3fqCenjNKG1WuR3LEBm
-	 T3O3BRnLgzOljoLS+h0YFbMsYNjA9FpPx3LSiHY0BUm8K/WNJOVF/p64TCCbza3URRdhR
-	 parMbE0WGt0c37JQ98ZwzXhP9ssF6ACNfbR09aoW2s9wrxM9mXkrGfuNUJdE6ECyNhg==
+	t=1797461558;
+	b=fQpm95wESEc3XyCfWMNz3PMRZhTzojSW1GThsRrDChBcoWG5H35m6DRIeUHo70q39Epp
+	 hNBcy5RWltnhU88PHQFGNsEg36w//W3hsg4BB3RxDDwtxy+JkUPTzL8CFsP1vWpxgvXn0
+	 17L+fjqzi0uNR5+Kh5IkMR/e9ZNqup2HAkwYIjcg1eZ+WmB22yFR+C1KKtcCqQbgB0L2G
+	 JV0w2Yj6A3KZb8plnO7nN/LDvveHbKEnSmiv6vP6UjEnTPQ1Zkcb2pZEmg7uinAeglzDi
+	 nxlo9dIPwW8jaUVd/PfCDrzLmBDZuUlpWbtvrkzTjED32EK6bzSOTYmAe5JD5w8Cyyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=2ihkxbr4MAx6B2aXYzuyDqISyyoeSX9K5aSM7PjrziQ=;
-	b=v5/W+3yi5/mz5VeiIf1CGKoYwXId/nn1cDk1Ecac/i7P4JzXFBFA5sEXoW5NqkCZCK12
-	 3vJReHCTUtaC+uyXMIumJF0irLhSmH5r10oHbYnTFtpX2dlexwQHn07pYu1JQD6anJqy6
-	 2dXAIpsqXvumFMu+32xY0UVgKAfJYuTxt1Yzelrcd1i/89VaejnzWIJwXhMuzElbntzHF
-	 2+1uCg/2cL52YfWbOhIEPIYJ6jpaneQfX1GFsVWliecPqwAI5PguHnXK9H9bsuZ6f98Jo
-	 emfYV3djmynXspbqYmGCawPG+f2v8CXjkUFwoLxA6GV4gwRqPG3C0Qt/kWZW6WD1vfg==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=m6T33h2zIioMzfEbR4064bujtx7EkUvRLJnvNnkfXpA=;
+	b=Iz9KEjI1Eq7l55lKgxkKYoWA9LN4r04nzr5tubmfJaszuQW6/zrpKgWK7MFDJv+bvrDX
+	 hhRxxytNw2W+TffBqeHLQ+PwMrzJ2QRrBIDcYKuaEwKkCyKmp0Y29c1wiNnR/ZFbfuWa7
+	 /uzuv9GycG99tJTgcpBNQX3Av6npA7naRaZqbnmoMs4WPg7EhXgb2eTuiULsRE8JyXDi7
+	 /Z+cayyR8NXRd2Xm/6y7cq7niXU75JG7adL/HcxH9TimVyYYDSYJvPBDIC/9FaufNlRNX
+	 Dj0UoWPgm+93w6KHDMpgpmNiYzq7nhx8iPUQ2U5yHXdHHDdy5JkH90tlNscwC7gj70Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--avagin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m6s3tyo1;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mq67kBKt;
+	arc=none smtp.remote-ip=209.85.160.70
+Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C681E606A321
-	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 22:52:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C681E606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DC9606A31D
+	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 22:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DC9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m6s3tyo1
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4cf8e45c10fso106776fac.3
-        for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 14:52:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mq67kBKt
+Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-4566537e644so116996fac.0
+        for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 14:52:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797461556; x=1798066356; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2ihkxbr4MAx6B2aXYzuyDqISyyoeSX9K5aSM7PjrziQ=;
-        b=m6s3tyo1Y6QbVirLK/H29sb99X5ut8X5SPpDwRlqFr8l+v+jAXw5x14yulL19x2q8n
-         fphk8PGfufZeK+ItfOrjxktPFGhcU7gSI5BwTQM7PNTimF/HMY0XkYRy/nLINe7On1cM
-         5g2x4WpoSmneSmrXhGVe+Vw0EqTqjdl9+Qbxovw3cl4tjnrM9Kt29Kgos8NVgXjYVGfq
-         IlQC/zgeV/5yC++mQ4qky+RbpHaBdC9qEPS2X5hSGvuWGjpCRillUh0qlFn7JLqDPT6V
-         +8MMFMDS4G4MwPS4uG6EfajjVKRfJdZFdXhsqdwWlgiU/ZibwWtP0z0uWMW63d3dKTKF
-         ATiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797461556; x=1798066356;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797461557; x=1798066357; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2ihkxbr4MAx6B2aXYzuyDqISyyoeSX9K5aSM7PjrziQ=;
-        b=zAZ1cXTDw3ztBaS9A5mJO9KVqoXwpgiU1BrZ7hwH6f7600/mA//SQZ+4zVIQZ+RLfE
-         rxhf0bY7LkJP4i0RI6DpZchI3iuLkHEQ5x36MlExzXF/00igurYmFundFJwiuXn2Z/dX
-         oOysZf4y7DY7gmKbmQpSyZRQ3cHFVEGKetZ4EwXxybpb2ivJPTEDBO1PfIoICLDLcPLb
-         153KAM9UveQwM8gY14N801OAqqjRyn5F5MemgMedxj1kOdKgvpIlS+EpND+Q5y3dfWCC
-         5PTUaNhnyW3bgvXBGukQWZfKLQNC/w2/a3CEcB5NmzBBNjders/9fc01Yuq5trroXFnW
-         SsEQ==
-X-Gm-Message-State: AB4q+uGBxhsvGkx73+qvMDL2RFgjffpchrzD8eHgYvdUrQcg+6TQAlbl
-	o0mQa75O4Z1ZO9I46X9dVC+UeDfx2Ex30zL6+Gw4xOa8iocqQ/X296yosKxZUdLWwA69vtkmUX6
-	giaJXag==
-X-Received: from jaf7.prod.google.com ([2002:a05:6638:c0e7:b0:624:4795:b055])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f4e:b0:57f:4406:a223
- with SMTP id 5614622812f47-58241fcb421mr2873138b6e.0.1797461555506; Wed, 16
- Dec 2026 14:52:35 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:52:13 +0000
+        bh=m6T33h2zIioMzfEbR4064bujtx7EkUvRLJnvNnkfXpA=;
+        b=mq67kBKtSEL9uP/RPsoT0Bqc/Gwn40ihpFeT8VV1czTHDofPqHrn8CC7Grdrd8VCNG
+         QPMkpOR13DOk33My5Y/LbNYfFmVO0rU+iSuCZOZHwiTIh/caeV6Hfx3are9U68k3zI2r
+         XCwgb/7CGFPMb4rhZjMLH9LZonpsqaN4nnKbm3wkeUmcrSjLwvJLUps/zkVpZunx94Vl
+         o+iDoEKrv/p6sjTlDPxCTnn9LA+iGgWhvshlfGNDnJe5DeQaZ7jFIq0tiz7Q77yORv1J
+         yAVX/amX++FgoRmOc/DKzNYj2VLqfIlXS1yTNN5x4gnsqKaNHuFxrkfdv7+bPhdBItcm
+         J2BA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797461557; x=1798066357;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m6T33h2zIioMzfEbR4064bujtx7EkUvRLJnvNnkfXpA=;
+        b=XCmFX5cOYUIGxBdpJcwof4Y81zlzIZ0V/mq2ZsQanNijAUlqAcHe4xvLzzF9+WlVTh
+         shScgsOf0zZYSjcUjv3q+SDQaXg02eILI2Hw6FLYBlJvKqkVKWDeDdEV4cFH51jfVj7J
+         ruyon64TRSiTDhfgT8EFzDJlpiw43lpNTnDI1UHuW1fp484PkDktWA9vrq9vR6pN3lLZ
+         NyxirTF2biZcyGUmqpKDM6m2l5VCPE4/TI3kgJWh37/3dArK/Oz5v9HciccN91N9/DkL
+         YCzpu4gWj/8mIicJqsHFOOsO87pPijX58BdRCzVorFG+D9BU5oNgKdo31ygyHJ1rQhAl
+         VIzQ==
+X-Gm-Message-State: AB4q+uGiag7eDHgUWyH/O2KmRkb54FKQbB/XiO6c5BgCYGbRJXnBsxgP
+	r4EdmXMkJGg07318kWX5hSn/3Qh0NyJQT99budFnNABrpsIKJqkRCTyaX1VymgSXskYO9pTTGW4
+	GaYp2jA==
+X-Received: from ilei8-n2.prod.google.com ([2002:a05:6e02:61c8:20b0:54e:ab26:adde])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:5086:b0:580:2f48:858e
+ with SMTP id 5614622812f47-58242568f6dmr2905508b6e.14.1797461557318; Wed, 16
+ Dec 2026 14:52:37 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:52:15 +0000
+In-Reply-To: <cover.1797456751.git.avagin@google.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -75,9 +77,11 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <cover.1797456751.git.avagin@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <cover.1797456751.git.avagin@google.com>
-Subject: [PATCH 0/3] KVM: Preserve gfn_to_hva_cache on failed init
+Message-ID: <20261216225235.1537849-2-avagin@google.com>
+Subject: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
+ kvm_gfn_to_hva_cache_init() fails
 From: Andrei Vagin <avagin@google.com>
 To: Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>
 Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org, 
@@ -85,39 +89,51 @@ Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosryahmed@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-A failed kvm_gfn_to_hva_cache_init() currently leaves *ghc partially
-overwritten with the new generation, memslot, and error HVA while
-ghc->gpa and ghc->len still describe the previous range. Subsequent
-cached accesses then fail with -EFAULT until the memslot generation
-changes.
+A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
+initialized for the new range (generation, hva, memslot), while ghc->gpa
+and ghc->len still describe the old one. The cache looks like a valid
+cache of the old range, but every access through it fails with -EFAULT
+until the memslot generation changes.
 
-This affects both callers that rely on ghc->gpa to decide whether to
-re-initialize the cache (such as nVMX's shadow_vmcs12_cache) and
-callers that leave their enable/MSR/address state unchanged on error
-and continue using the previously active cache (kvm_lapic_set_pv_eoi(),
-kvm_pv_enable_async_pf(), and kvm_lapic_set_vapic_addr()).
+This breaks callers that use ghc->gpa to decide whether the cache has to
+be re-initialized, e.g. the nVMX VMCS link pointer cache: after a failed
+init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a valid
+VMLAUNCH/VMRESUME with the old GPA. It also breaks callers that keep
+using the old range after a failed init, e.g. the Hyper-V VP assist page
+after a rejected write to MSR_KVM_PV_EOI_EN, which shares the cache.
 
-Cc: Jim Mattson <jmattson@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Sean Christopherson <seanjc@google.com>
+Initialize a local copy of the cache and copy it to *ghc only on
+success, so that a failed init leaves the current cache untouched.
+
+Fixes: 6ad1e29fe0ab ("KVM: Clean up __kvm_gfn_to_hva_cache_init() and its callers")
 Cc: Yosry Ahmed <yosryahmed@google.com>
+Cc: Jim Mattson <jmattson@google.com>
+Signed-off-by: Andrei Vagin <avagin@google.com>
+---
+ virt/kvm/kvm_main.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Andrei Vagin (3):
-  LoongArch: KVM: Disable preemption while updating steal-time cache
-  KVM: Don't corrupt gfn_to_hva_cache if kvm_gfn_to_hva_cache_init()
-    fails
-  KVM: selftests: Add test for failed kvm_gfn_to_hva_cache_init()
-
- arch/loongarch/kvm/vcpu.c                     |  14 +-
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- tools/testing/selftests/kvm/include/x86/vmx.h |   7 +
- .../selftests/kvm/x86/gfn_to_hva_cache_test.c | 217 ++++++++++++++++++
- virt/kvm/kvm_main.c                           |  10 +-
- 5 files changed, 246 insertions(+), 3 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
-
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index be9f4cc6e2ed..a9f4bed8d816 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -3528,7 +3528,15 @@ int kvm_gfn_to_hva_cache_init(struct kvm *kvm, struct gfn_to_hva_cache *ghc,
+ 			      gpa_t gpa, unsigned long len)
+ {
+ 	struct kvm_memslots *slots = kvm_memslots(kvm);
+-	return __kvm_gfn_to_hva_cache_init(slots, ghc, gpa, len);
++	struct gfn_to_hva_cache tmp;
++	int r;
++
++	/* A failed init must not corrupt a cache that may still be in use. */
++	r = __kvm_gfn_to_hva_cache_init(slots, &tmp, gpa, len);
++	if (!r)
++		*ghc = tmp;
++
++	return r;
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_gfn_to_hva_cache_init);
+ 
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
