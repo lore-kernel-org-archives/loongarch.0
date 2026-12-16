@@ -1,84 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344548;
-	b=2/JUvew3mFzv3xp5s/Y6DCceF5V+17si/+mM+KMf41eTpkkVab/LPXXlU1IsFfuiRy6n
-	 zG7hH6hlARVV/6EBCncI9jNGgasopvdUFxF6x7Qvljjt1YSelmGEGo+UjnciDaD1jzPlz
-	 weswXjCQNg/i97ilmjBUqshRNRw5Aze0+m0GgDYoTkQPzQnJlW5n7YcN/HF8+rBiOwdCT
-	 9Ggx3Dy5Bo3gEYoPqiC8O3HIid7NcPRiGJXFZRRc4M3cEHeRtoHps990Pk05QIsKLlDKR
-	 TrlmLgv/K5xuH9sA+Qv+ZDQFo7MKvMR5+EAswdUejEpS7uIup7a05sZobkWZKIhfTcA==
+	t=1797386208;
+	b=Bn6nn4VCWns/mmPrIMVIKqh6xyyOXbs6zANP3r+a88qMnxnSOukbzrjAHn9SVGlPhp7n
+	 SLMDUXuY8KbavahHOo2XSlRvF7xbngAjH3QqOo6DWopW0d18ZIHzpJxpdhVS/7JXr2z/D
+	 PhB71COOPgTXQGYaRn4T8vYzkGacIpdp1i7dqq5bnnzKrxtnS+NUz6nuyhf2eD8d28iD1
+	 X9KVZ8CjdHysNJmUmYnHbrfXG8IIpssWuQYu7yd/34YZXznebhNMzoGGl8DR0Kb6jrORZ
+	 IHliVYMSSmgaIp9LTgetz8Z2sfqnHF093UuoT15aOWn21NwBEUZPXcwcCs/GeXBahqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344548;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WglO8TmZ7llKFkHEAE/2UAHpMXVQHWFyrDoFmb1Iu3c=;
-	b=skPdvfiOYTwQg8PaqylaoQNJoMfV3TAoRg8xALZRrVGYjPczoWU6HaXvPH21tu3gEjcZ
-	 e0rIpcxIXItDf9JtznwCHNuxgzHJ4ElbWTBH8jfilG2NXFE6R3iAWvl5FO7XHSJ0HYtpl
-	 0mN25hYcrr2XCwemhsi4qMRvXuZZemb6Xn1ZqxOFa/swx4OMiTSjz9K8nB2kqf8jxUiA7
-	 OlDztFPm06k1KtTgoeFsjQ4GK9pBUmDYj7bXJWBtAMSm44F9+Sch/f3j1mmvOGpcOl2/j
-	 ipZVSYl7D7reED2PQRG2R0oDXE16VKMh6o3iNwX9DQMMlsiiSuzGudl/jc5vRvJfaCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386208;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
+	bh=J4BEmbgJfmDvvBy2IJx1azAsGH0XsHUDk5Mc9FNqk1s=;
+	b=S3wr4mL/VMMHXRc67YPL/gajEdLBnJ97jpm3xZWoJH5T4SUI+y1MH0/32nRHo0sYLSfM
+	 rmGChGUsPqTibNnWbIASELF1rP7M1ZvIW+u9pceR0pY+lOcCS7CTnmdIQJhRs6dIVP3KV
+	 kp0j8nHEHuojp08HiVf+JlFlfwVcpI6aLUKGBUFRkcZrhddSuilkYU5ZpJuhbDoSF1is+
+	 Ap4xfB/ThB/DVylaMQC1gWia/DBQobaPLoKhmu1vHVzZ0z+qO+M07EHzLQ0i9RK4aSBMK
+	 MguHCvVLLizaBs0PHcL2vQEEmzlbrpKGRPt1r1n7zwB42kbe+RiIXN7jCK67BospagQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY;
-	arc=none smtp.remote-ip=95.215.58.212
-Received: from mta1.migadu.com (out-212.mta1.migadu.com [95.215.58.212])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2crOOeB2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6D2606A321
-	for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 14:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F6D2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C418606A31D
+	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 01:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY
-X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=yWMHaLZPBXwlro0YhtuwdiHH2VScTldPMBp6rMveE+M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344545; v=1; x=1797949345;
- b=jGrEn1tY+F8ZN/XfCiUow4zO+ClccaFhv8Po0SV9MLe2n3MiI6ZCr200Ar3aI/C+1NWUM2wg
- gc9hoMEa1LVevcQYQNLR2Q2woOIUrExCnUm9qKQcxNzdkS09XOIVEtnoFhI6XrzPsc+hNuNbeeI
- DWyX5NgJgi9itx3rTnF9b2SI=
-X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2ce52d5def030333;
-	Tue, 15 Dec 2026 14:22:25 +0000
-X-Mizu-Trace-ID: 2ce52d5def030333
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	jpoimboe@kernel.org,
-	peterz@infradead.org,
-	jikos@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: kernel@xen0n.name,
-	puranjay@kernel.org,
-	rostedt@goodmis.org,
-	ardb@kernel.org,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	yangtiezhu@loongson.cn,
-	jiaxun.yang@flygoat.com,
-	wangrui@loongson.cn,
-	liukexin@kylinos.cn,
-	guodongtai@kylinos.cn,
-	xry111@xry111.site,
-	wangyuli@aosc.io,
-	loongarch@lists.linux.dev,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 19/19] objtool/klp: Adapt the klp test fixtures for LoongArch
-Date: Tue, 15 Dec 2026 06:19:16 -0800
-Message-ID: <20261215141916.16384-20-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
-References: <20261215141916.16384-1-dongtai.guo@linux.dev>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2crOOeB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0D71F00936;
+	Wed, 16 Dec 2026 01:56:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797386208;
+	bh=J4BEmbgJfmDvvBy2IJx1azAsGH0XsHUDk5Mc9FNqk1s=;
+	h=Date:To:Cc:From:Subject;
+	b=2crOOeB2IcZBWTb/zoXL5v33DYPF5Cjuk/bFaonHa+qys/AJhcivm/7WA6RMwFrMR
+	 uTR69jbo+M3NSOVXWGY05U8Ar/Hjxsu3K1wLS39FpcHE4kf/DfXFAAwVnM5vVQEyv6
+	 9NGq+Hn2gAr2TdOSqzehEw619RO9yJ7VJI0UhmL8=
+Date: Tue, 15 Dec 2026 17:56:47 -0800
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ lkp@intel.com, WANG Xuerui <kernel@xen0n.name>,
+ Chenghua Xu <xuchenghua@loongson.cn>, Zhensong Liu <liuzhensong@loongson.cn>
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <91ea80ca73e64519bf037c036390d4e1.1@linux-foundation.org>
+Subject: [PATCH] LoongArch: avoid ELF32 relocation overflow in debug builds
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -87,129 +51,44 @@ List-Subscribe: <mailto:loongarch+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: George Guo <guodongtai@kylinos.cn>
+The LoongArch assembler retains a local symbol for each referenced string
+in .debug_str.  With full debug information, vmlinux.o can end up with
+more symbols than the 24-bit symbol index in an ELF32 relocation can
+address.
 
-jump_label.c and static_call.c print the key's address with "%c0".  x86
-needs the c modifier to drop the '$' of an immediate, but LoongArch GCC
-rejects it on a symbol operand:
+GNU ld can silently truncate the index during the relocatable link. 
+Relocations then refer to unrelated symbols, causing modpost to report
+bogus section mismatches and undefined symbols.
 
-  error: invalid 'asm': unsupported operand for code 'c'
+Disable debug string merging for 32-bit debug builds when the compiler
+supports it.  This lets GCC emit strings directly in the debug information
+instead of referring to them by label.  The resulting debug information is
+larger, but requires far fewer symbols.
 
-LoongArch prints the operand as a bare symbol without it, as its
-<asm/jump_label.h> relies on.  Use "%0" there.
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261216011337.EDzg1tQT-lkp@intel.com/
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>
+Cc: Chenghua Xu <xuchenghua@loongson.cn>
+Cc: Zhensong Liu <liuzhensong@loongson.cn>
 
-The ThinLTO tests build their objects themselves rather than with
-build_one(), so they miss KLP_TEST_ARCH_CFLAGS.  On LoongArch the static
-variable in thinlto_local.c then gets a direct load, which klp diff
-rejects.  Pass the flags there too.
+ arch/loongarch/Makefile |    5 +++++
+ 1 file changed, 5 insertions(+)
 
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- tools/objtool/tests/generic/fixtures/jump_label.c   | 13 ++++++++++++-
- tools/objtool/tests/generic/fixtures/static_call.c  | 13 ++++++++++++-
- .../objtool/tests/generic/test-thinlto-ambiguity.sh |  3 ++-
- tools/objtool/tests/generic/test-thinlto-local.sh   |  6 ++++--
- 4 files changed, 30 insertions(+), 5 deletions(-)
-
-diff --git a/tools/objtool/tests/generic/fixtures/jump_label.c b/tools/objtool/tests/generic/fixtures/jump_label.c
-index ecd3c06912af..18166bc45674 100644
---- a/tools/objtool/tests/generic/fixtures/jump_label.c
-+++ b/tools/objtool/tests/generic/fixtures/jump_label.c
-@@ -28,6 +28,17 @@
- #define MODNAME "vmlinux"
- #endif
- 
-+/*
-+ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
-+ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
-+ * <asm/jump_label.h>.
-+ */
-+#ifdef __loongarch__
-+#define KEY_OPERAND "%0"
-+#else
-+#define KEY_OPERAND "%c0"
-+#endif
+--- a/arch/loongarch/Makefile~loongarch-avoid-elf32-relocation-overflow-in-debug-builds
++++ a/arch/loongarch/Makefile
+@@ -76,6 +76,11 @@ else  # CONFIG_32BIT_REDUCED
+ ld-emul			= $(32bit-emul)
+ cflags-y		+= -march=la32rv1.0 -mabi=ilp32s -mcmodel=normal
+ endif
 +
- #ifndef KEY_NAME
- #define KEY_NAME klp_test_key
- #endif
-@@ -58,7 +69,7 @@ int target(int x)
- 		".long		912b - ., 1\n\t"
- 		".popsection\n\t"
- 		".long		1b - ., %l[l_yes] - .\n\t"
--		".quad		%c0 - .\n\t"
-+		".quad		" KEY_OPERAND " - .\n\t"
- 		".popsection\n\t"
- 		: : "i" (&KEY_NAME) : : l_yes);
++# Keep .debug_str labels from exhausting the 24-bit ELF32 relocation index.
++ifdef CONFIG_DEBUG_INFO
++KBUILD_CFLAGS			+= $(call cc-option,-fno-merge-debug-strings)
++endif
+ endif
  
-diff --git a/tools/objtool/tests/generic/fixtures/static_call.c b/tools/objtool/tests/generic/fixtures/static_call.c
-index 4a0c4c25321e..a31850883ea4 100644
---- a/tools/objtool/tests/generic/fixtures/static_call.c
-+++ b/tools/objtool/tests/generic/fixtures/static_call.c
-@@ -26,6 +26,17 @@
- #define MODNAME "vmlinux"
- #endif
- 
-+/*
-+ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
-+ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
-+ * <asm/jump_label.h>.
-+ */
-+#ifdef __loongarch__
-+#define KEY_OPERAND "%0"
-+#else
-+#define KEY_OPERAND "%c0"
-+#endif
-+
- static const char __modinfo[]
- 	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=" MODNAME;
- 
-@@ -47,7 +58,7 @@ int target(int x)
- 		".long		912b - ., 1\n\t"
- 		".popsection\n\t"
- #endif
--		".long		1b - ., %c0 - .\n\t"
-+		".long		1b - ., " KEY_OPERAND " - .\n\t"
- 		".popsection\n\t"
- 		:: "i" (&__SCK__klp_test_call));
- #endif
-diff --git a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-index 73740c804d54..4c0eed7ac9a5 100755
---- a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-+++ b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-@@ -38,7 +38,8 @@ build_thinlto()		# $1 output object, $2 extra flags
- {
- 	local t
- 	for t in "" -DTU_B -DTU_C; do
--		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS \
-+		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+			$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS \
- 			$2 $t -c "$FIXTURES_DIR/thinlto_ambiguity.c" \
- 			-o "$workdir/tu$t.o" 2>/dev/null || return 1
- 	done
-diff --git a/tools/objtool/tests/generic/test-thinlto-local.sh b/tools/objtool/tests/generic/test-thinlto-local.sh
-index 090c6df75ad6..fcd19d900cce 100755
---- a/tools/objtool/tests/generic/test-thinlto-local.sh
-+++ b/tools/objtool/tests/generic/test-thinlto-local.sh
-@@ -15,9 +15,11 @@ find_thinlto_toolchain ||
- 
- build_thinlto()		# $1 output object, $2 extra flags
- {
--	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 \
-+	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 \
- 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_a.o" 2>/dev/null || return 1
--	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 -DTU_B \
-+	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 -DTU_B \
- 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_b.o" 2>/dev/null || return 1
- 	"$THIN_LD" -r "$workdir/tu_a.o" "$workdir/tu_b.o" -o "$1" 2>/dev/null || return 1
- 	record_mcount "$1"
--- 
-2.53.0
-
+ ifdef CONFIG_64BIT
+_
