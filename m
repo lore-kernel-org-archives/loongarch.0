@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461558;
-	b=fQpm95wESEc3XyCfWMNz3PMRZhTzojSW1GThsRrDChBcoWG5H35m6DRIeUHo70q39Epp
-	 hNBcy5RWltnhU88PHQFGNsEg36w//W3hsg4BB3RxDDwtxy+JkUPTzL8CFsP1vWpxgvXn0
-	 17L+fjqzi0uNR5+Kh5IkMR/e9ZNqup2HAkwYIjcg1eZ+WmB22yFR+C1KKtcCqQbgB0L2G
-	 JV0w2Yj6A3KZb8plnO7nN/LDvveHbKEnSmiv6vP6UjEnTPQ1Zkcb2pZEmg7uinAeglzDi
-	 nxlo9dIPwW8jaUVd/PfCDrzLmBDZuUlpWbtvrkzTjED32EK6bzSOTYmAe5JD5w8Cyyg==
+	t=1797461559;
+	b=pxIXsWdnNWQ+dDGLuEhGnzxiQl2o742GpcoXe54u0lkw5ATMndwlhTiTOr3dShfpMPpQ
+	 bllcdaNNLyYGEk3tzLJDdWRafRmthCvixOFrfFDZWHmnLZKeD/p/zpeTx7cWv4kJukM8b
+	 V2mTqGJZy1ygxPczd2wzhayjfKn6ptGmvBeraJ+Y2lW1zZUE33y6DliEaDP1X6yqslbaG
+	 2xY4cvls5WPwDOBLrY8TfAERF3Yt/eVnAM0DRbBMQqCoFmySxTK5ehcEfnscHcCo26Jwa
+	 LskXPsJPWL6mG8IZ0qvmNJvug7stn221scuSVlOjrPLWC/CwvEJvbsBCW8IFZ4SLsHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461559;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=m6T33h2zIioMzfEbR4064bujtx7EkUvRLJnvNnkfXpA=;
-	b=Iz9KEjI1Eq7l55lKgxkKYoWA9LN4r04nzr5tubmfJaszuQW6/zrpKgWK7MFDJv+bvrDX
-	 hhRxxytNw2W+TffBqeHLQ+PwMrzJ2QRrBIDcYKuaEwKkCyKmp0Y29c1wiNnR/ZFbfuWa7
-	 /uzuv9GycG99tJTgcpBNQX3Av6npA7naRaZqbnmoMs4WPg7EhXgb2eTuiULsRE8JyXDi7
-	 /Z+cayyR8NXRd2Xm/6y7cq7niXU75JG7adL/HcxH9TimVyYYDSYJvPBDIC/9FaufNlRNX
-	 Dj0UoWPgm+93w6KHDMpgpmNiYzq7nhx8iPUQ2U5yHXdHHDdy5JkH90tlNscwC7gj70Q==
+	bh=uhzht3EkbOch2C5w76H4wur3uouXd2sl9TpEYvGLnEo=;
+	b=sG/JWhth6axS3zMFO96uN3kQgT6xxbpC6h02ydFSL7jA31D9qqAw8L9o8vWBwducjcu0
+	 IsbcfIxWlWebYb/fBeA6yPUeKllP4sIMk6Q+FOv6n357iFputVRHKKGIzcNnQN9MSrKkm
+	 bYr4XjQaNV8A1bkzEHlHDeQYEIqpNoD2rSaV/pSI/Ev+Y7vr6YHmiyvKkGldf256pBlOD
+	 nEzWzZWHcnGLZstvMa7AbeintyTBO33Pfon0HCly5e+9g+AOTAkqsXznSBu3rJUwdI8Ni
+	 7WK/t4uUy+UvD09UO30Wlklxh7RBJMtRzgpv1HjBrVweQHUo+FXuJ2RyVzATZNA7uGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--avagin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mq67kBKt;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XaGJjCfW;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DC9606A31D
-	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 22:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DC9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794E2606A696
+	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 22:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794E2606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mq67kBKt
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-4566537e644so116996fac.0
-        for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 14:52:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XaGJjCfW
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4b2d1eb484aso118713b6e.2
+        for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 14:52:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797461557; x=1798066357; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797461558; x=1798066358; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=m6T33h2zIioMzfEbR4064bujtx7EkUvRLJnvNnkfXpA=;
-        b=mq67kBKtSEL9uP/RPsoT0Bqc/Gwn40ihpFeT8VV1czTHDofPqHrn8CC7Grdrd8VCNG
-         QPMkpOR13DOk33My5Y/LbNYfFmVO0rU+iSuCZOZHwiTIh/caeV6Hfx3are9U68k3zI2r
-         XCwgb/7CGFPMb4rhZjMLH9LZonpsqaN4nnKbm3wkeUmcrSjLwvJLUps/zkVpZunx94Vl
-         o+iDoEKrv/p6sjTlDPxCTnn9LA+iGgWhvshlfGNDnJe5DeQaZ7jFIq0tiz7Q77yORv1J
-         yAVX/amX++FgoRmOc/DKzNYj2VLqfIlXS1yTNN5x4gnsqKaNHuFxrkfdv7+bPhdBItcm
-         J2BA==
+        bh=uhzht3EkbOch2C5w76H4wur3uouXd2sl9TpEYvGLnEo=;
+        b=XaGJjCfWRkzliQ/I3t6WdWgaJZpD0NtIX59JlmKRejOsk904z2SMN5Xwh6GxUCeYRH
+         ASEoQbsE+BcSUUtmtam4E7nFljQFbEhasryzkFuHSKZuQUXrGj26Db/lxmpdTD2orXh7
+         CkWPNxH/J9IzFUEFhwhQxn4yxd273GS/HjeIlcv76KbnFhSoyE02Lb1mQTy6ynrI040T
+         Pu10zRpJWQtPuvx4xtqxl7Awjui0GkRZs89rJv/sWVYNMqI2WFZDMgEiB1heKf/2JwIE
+         xPgJ5l6CTKXmQVmSFOPTQWXCeQ56Tl7Zx5tWayGwbWBy6hlw+Bgb3DnyyruDKWeag5jO
+         Ging==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797461557; x=1798066357;
+        d=1e100.net; s=20260707; t=1797461558; x=1798066358;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=m6T33h2zIioMzfEbR4064bujtx7EkUvRLJnvNnkfXpA=;
-        b=XCmFX5cOYUIGxBdpJcwof4Y81zlzIZ0V/mq2ZsQanNijAUlqAcHe4xvLzzF9+WlVTh
-         shScgsOf0zZYSjcUjv3q+SDQaXg02eILI2Hw6FLYBlJvKqkVKWDeDdEV4cFH51jfVj7J
-         ruyon64TRSiTDhfgT8EFzDJlpiw43lpNTnDI1UHuW1fp484PkDktWA9vrq9vR6pN3lLZ
-         NyxirTF2biZcyGUmqpKDM6m2l5VCPE4/TI3kgJWh37/3dArK/Oz5v9HciccN91N9/DkL
-         YCzpu4gWj/8mIicJqsHFOOsO87pPijX58BdRCzVorFG+D9BU5oNgKdo31ygyHJ1rQhAl
-         VIzQ==
-X-Gm-Message-State: AB4q+uGiag7eDHgUWyH/O2KmRkb54FKQbB/XiO6c5BgCYGbRJXnBsxgP
-	r4EdmXMkJGg07318kWX5hSn/3Qh0NyJQT99budFnNABrpsIKJqkRCTyaX1VymgSXskYO9pTTGW4
-	GaYp2jA==
-X-Received: from ilei8-n2.prod.google.com ([2002:a05:6e02:61c8:20b0:54e:ab26:adde])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:5086:b0:580:2f48:858e
- with SMTP id 5614622812f47-58242568f6dmr2905508b6e.14.1797461557318; Wed, 16
- Dec 2026 14:52:37 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:52:15 +0000
+        bh=uhzht3EkbOch2C5w76H4wur3uouXd2sl9TpEYvGLnEo=;
+        b=Mx5zS4sNAA7cFC9duzL3dNmSISEzgNcpwyo0MUNc8wnh2BZmi2CFGzy4h6nBqytY5U
+         5yU2+K7SXq19AsgLRBfMHE01r7eVz5jS785Vv6vqPZYef7oAFnd9KAC4+x/hGXF7XBDT
+         JiLYDxZEoGOSfW2L2FR8/SnchZWWm3vkMNj5j1ypUKEsBObfXyVzmY9oXXK62D5jDh6T
+         JQlhhNf/P/Xhv5dUq5SWO8veZfP9iUdb0648bJw7sbgGrGjdPd1dRH3Vvwcze66/0TyE
+         yOvV0xS1KeKYCWu184WC25VdSBJNdgwp/Pp2kIQsOhMCCIDytsD3eG6K9qXkYt9LGvCo
+         jfDQ==
+X-Gm-Message-State: AB4q+uESezjYf8pN4mR08VhFLXnnkUukaLurWGzF8OAlJoltZb93PVfm
+	MInRzom2QqFKPOrV73MI2KqxrpK+TffUwB7tih5DaZt/I5wYRSW6ddXAe9GDyLaDRiMhoWt0Cql
+	tACrWJQ==
+X-Received: from ilbej12-n2.prod.google.com ([2002:a05:6e02:4e0c:20b0:54f:e34c:ecb])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f4e:b0:55c:856:8216
+ with SMTP id 5614622812f47-582426743e4mr2947871b6e.37.1797461558101; Wed, 16
+ Dec 2026 14:52:38 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:52:16 +0000
 In-Reply-To: <cover.1797456751.git.avagin@google.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
@@ -79,9 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797456751.git.avagin@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216225235.1537849-2-avagin@google.com>
-Subject: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
- kvm_gfn_to_hva_cache_init() fails
+Message-ID: <20261216225235.1537849-3-avagin@google.com>
+Subject: [PATCH 3/3] KVM: selftests: Add test for failed kvm_gfn_to_hva_cache_init()
 From: Andrei Vagin <avagin@google.com>
 To: Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>
 Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org, 
@@ -89,51 +88,281 @@ Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosryahmed@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
-initialized for the new range (generation, hva, memslot), while ghc->gpa
-and ghc->len still describe the old one. The cache looks like a valid
-cache of the old range, but every access through it fails with -EFAULT
-until the memslot generation changes.
+Add a KVM x86 selftest verifying that a failed
+kvm_gfn_to_hva_cache_init() leaves an already-initialized
+gfn_to_hva_cache intact:
 
-This breaks callers that use ghc->gpa to decide whether the cache has to
-be re-initialized, e.g. the nVMX VMCS link pointer cache: after a failed
-init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a valid
-VMLAUNCH/VMRESUME with the old GPA. It also breaks callers that keep
-using the old range after a failed init, e.g. the Hyper-V VP assist page
-after a rejected write to MSR_KVM_PV_EOI_EN, which shares the cache.
+- gfn_to_hva_cache.vapic: verifies that after a valid
+  KVM_SET_VAPIC_ADDR and a subsequent failed KVM_SET_VAPIC_ADDR with an
+  unbacked GPA, both sync_to_vapic() and sync_from_vapic() continue to
+  work against the original VAPIC page.
+- gfn_to_hva_cache.vmx_link_ptr: verifies that after launching L2 with
+  a valid VMCS_LINK_POINTER and failing a resume with an unbacked
+  VMCS_LINK_POINTER (ENTRY_FAIL_VMCS_LINK_PTR), restoring the original
+  VMCS_LINK_POINTER succeeds instead of failing due to a corrupted
+  shadow_vmcs12_cache.
 
-Initialize a local copy of the cache and copy it to *ghc only on
-success, so that a failed init leaves the current cache untouched.
-
-Fixes: 6ad1e29fe0ab ("KVM: Clean up __kvm_gfn_to_hva_cache_init() and its callers")
-Cc: Yosry Ahmed <yosryahmed@google.com>
-Cc: Jim Mattson <jmattson@google.com>
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- virt/kvm/kvm_main.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ tools/testing/selftests/kvm/include/x86/vmx.h |   7 +
+ .../selftests/kvm/x86/gfn_to_hva_cache_test.c | 217 ++++++++++++++++++
+ 3 files changed, 225 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index be9f4cc6e2ed..a9f4bed8d816 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -3528,7 +3528,15 @@ int kvm_gfn_to_hva_cache_init(struct kvm *kvm, struct gfn_to_hva_cache *ghc,
- 			      gpa_t gpa, unsigned long len)
- {
- 	struct kvm_memslots *slots = kvm_memslots(kvm);
--	return __kvm_gfn_to_hva_cache_init(slots, ghc, gpa, len);
-+	struct gfn_to_hva_cache tmp;
-+	int r;
-+
-+	/* A failed init must not corrupt a cache that may still be in use. */
-+	r = __kvm_gfn_to_hva_cache_init(slots, &tmp, gpa, len);
-+	if (!r)
-+		*ghc = tmp;
-+
-+	return r;
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_gfn_to_hva_cache_init);
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d7649c..49c17c3fa618 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -83,6 +83,7 @@ TEST_GEN_PROGS_x86 += x86/evmcs_smm_controls_test
+ TEST_GEN_PROGS_x86 += x86/exit_on_emulation_failure_test
+ TEST_GEN_PROGS_x86 += x86/fastops_test
+ TEST_GEN_PROGS_x86 += x86/fix_hypercall_test
++TEST_GEN_PROGS_x86 += x86/gfn_to_hva_cache_test
+ TEST_GEN_PROGS_x86 += x86/hwcr_msr_test
+ TEST_GEN_PROGS_x86 += x86/hyperv_clock
+ TEST_GEN_PROGS_x86 += x86/hyperv_cpuid
+diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
+index 8fd97434eee5..ff2c7e7312d0 100644
+--- a/tools/testing/selftests/kvm/include/x86/vmx.h
++++ b/tools/testing/selftests/kvm/include/x86/vmx.h
+@@ -101,6 +101,13 @@
  
+ #define EXIT_REASON_FAILED_VMENTRY	0x80000000
+ 
++enum vm_entry_failure_code {
++	ENTRY_FAIL_DEFAULT		= 0,
++	ENTRY_FAIL_PDPTE		= 2,
++	ENTRY_FAIL_NMI			= 3,
++	ENTRY_FAIL_VMCS_LINK_PTR	= 4,
++};
++
+ enum vmcs_field {
+ 	VIRTUAL_PROCESSOR_ID		= 0x00000000,
+ 	POSTED_INTR_NV			= 0x00000002,
+diff --git a/tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c b/tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
+new file mode 100644
+index 000000000000..81aa6477ae55
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
+@@ -0,0 +1,217 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026, Google LLC.
++ *
++ * Verify that a failed kvm_gfn_to_hva_cache_init() leaves the previously
++ * initialized cache intact.
++ */
++#include <errno.h>
++#include <linux/kvm.h>
++
++#include "apic.h"
++#include "kvm_test_harness.h"
++#include "kvm_util.h"
++#include "processor.h"
++#include "test_util.h"
++#include "vmx.h"
++
++#define VAPIC_TPR_INITIAL	0x50
++#define VAPIC_TPR_UPDATED	0x60
++#define VAPIC_TPR_FROM_GUEST	0x80
++
++static void vapic_guest_code(u32 *vapic_gva)
++{
++	cli();
++	xapic_enable();
++	GUEST_SYNC(1);
++
++	/* Verify initial sync_to_vapic() populated the guest VAPIC word. */
++	GUEST_ASSERT_EQ(READ_ONCE(*vapic_gva), VAPIC_TPR_INITIAL);
++	GUEST_SYNC(2);
++
++	/*
++	 * After a failed KVM_SET_VAPIC_ADDR, the old vapic_cache must still
++	 * work in both directions (sync_to_vapic and sync_from_vapic).
++	 */
++	GUEST_ASSERT_EQ(READ_ONCE(*vapic_gva), VAPIC_TPR_UPDATED);
++	WRITE_ONCE(*vapic_gva, VAPIC_TPR_FROM_GUEST);
++	GUEST_DONE();
++}
++
++static void vcpu_set_lapic_tpr(struct kvm_vcpu *vcpu, u32 tpr)
++{
++	struct kvm_lapic_state lapic;
++
++	vcpu_ioctl(vcpu, KVM_GET_LAPIC, &lapic);
++	*((u32 *)&lapic.regs[APIC_TASKPRI]) = tpr;
++	vcpu_ioctl(vcpu, KVM_SET_LAPIC, &lapic);
++}
++
++static u32 vcpu_get_lapic_tpr(struct kvm_vcpu *vcpu)
++{
++	struct kvm_lapic_state lapic;
++
++	vcpu_ioctl(vcpu, KVM_GET_LAPIC, &lapic);
++	return *((u32 *)&lapic.regs[APIC_TASKPRI]);
++}
++
++static void run_until_sync(struct kvm_vcpu *vcpu, uint64_t expected_stage)
++{
++	struct ucall uc;
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++
++	switch (get_ucall(vcpu, &uc)) {
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++	case UCALL_SYNC:
++		TEST_ASSERT_EQ(uc.args[1], expected_stage);
++		return;
++	default:
++		TEST_FAIL("Unexpected ucall %lu (expected UCALL_SYNC %lu)",
++			  uc.cmd, expected_stage);
++	}
++}
++
++static void run_until_done(struct kvm_vcpu *vcpu)
++{
++	struct ucall uc;
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++
++	switch (get_ucall(vcpu, &uc)) {
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++	case UCALL_DONE:
++		return;
++	default:
++		TEST_FAIL("Unexpected ucall %lu (expected UCALL_DONE)", uc.cmd);
++	}
++}
++
++static void l2_vmx_guest_code(void)
++{
++	vmcall();
++	vmcall();
++}
++
++static void l1_vmx_guest_code(struct vmx_pages *vmx_pages, gpa_t unbacked_gpa)
++{
++	prepare_for_vmx_operation(vmx_pages);
++	load_vmcs(vmx_pages);
++	prepare_vmcs(vmx_pages, l2_vmx_guest_code);
++
++	/*
++	 * load_vmcs() marks shadow_vmcs as a shadow VMCS (bit 31), which is
++	 * only accepted when SECONDARY_EXEC_SHADOW_VMCS is enabled. Clear
++	 * bit 31 so shadow_vmcs_gpa is a valid VMCS link pointer on any VMX
++	 * host regardless of shadow VMCS support.
++	 */
++	*(u32 *)vmx_pages->shadow_vmcs = vmcs_revision();
++	vmwrite(VMCS_LINK_POINTER, vmx_pages->shadow_vmcs_gpa);
++
++	/* Populate shadow_vmcs12_cache with the valid VMCS link pointer. */
++	vmlaunch();
++	GUEST_ASSERT_EQ(vmread(VM_EXIT_REASON), EXIT_REASON_VMCALL);
++	vmwrite(GUEST_RIP, vmread(GUEST_RIP) + vmread(VM_EXIT_INSTRUCTION_LEN));
++
++	/*
++	 * Try to resume L2 with an unbacked VMCS link pointer. This fails
++	 * kvm_gfn_to_hva_cache_init() in nested_vmx_check_vmcs_link_ptr().
++	 */
++	vmwrite(VMCS_LINK_POINTER, unbacked_gpa);
++	vmresume();
++	GUEST_ASSERT_EQ(vmread(VM_EXIT_REASON),
++			EXIT_REASON_FAILED_VMENTRY | EXIT_REASON_INVALID_STATE);
++	GUEST_ASSERT_EQ(vmread(EXIT_QUALIFICATION), ENTRY_FAIL_VMCS_LINK_PTR);
++
++	/*
++	 * Restore the original valid VMCS link pointer. Because ghc->gpa
++	 * still equals shadow_vmcs_gpa, nested_vmx_check_vmcs_link_ptr() will
++	 * skip re-init and fail if the failed init corrupted the cache.
++	 */
++	vmwrite(VMCS_LINK_POINTER, vmx_pages->shadow_vmcs_gpa);
++	vmresume();
++	GUEST_ASSERT_EQ(vmread(VM_EXIT_REASON), EXIT_REASON_VMCALL);
++
++	GUEST_DONE();
++}
++
++KVM_ONE_VCPU_TEST_SUITE(gfn_to_hva_cache);
++
++TEST_F(gfn_to_hva_cache, vapic)
++{
++	struct kvm_vcpu *vcpu = self->vcpu;
++	struct kvm_vm *vm = vcpu->vm;
++	struct kvm_vapic_addr va = {};
++	gva_t vapic_gva;
++	gpa_t unbacked_gpa;
++	u32 *vapic_hva;
++	int ret;
++
++	if (!kvm_has_cap(KVM_CAP_VAPIC))
++		SKIP(return, "KVM_CAP_VAPIC not supported");
++
++	vcpu_arch_set_entry_point(vcpu, vapic_guest_code);
++	virt_pg_map(vm, APIC_DEFAULT_GPA, APIC_DEFAULT_GPA);
++
++	vapic_gva = vm_alloc_page(vm);
++	vapic_hva = addr_gva2hva(vm, vapic_gva);
++	*vapic_hva = 0;
++
++	unbacked_gpa = (vm->max_gfn - 1) << vm->page_shift;
++	vcpu_args_set(vcpu, 1, vapic_gva);
++
++	/* Let the guest enable xAPIC so kvm_lapic_enabled() is true. */
++	run_until_sync(vcpu, 1);
++
++	va.vapic_addr = addr_gva2gpa(vm, vapic_gva);
++	vcpu_ioctl(vcpu, KVM_SET_VAPIC_ADDR, &va);
++	vcpu_set_lapic_tpr(vcpu, VAPIC_TPR_INITIAL);
++
++	/* Baseline: verify VAPIC sync works before the failed re-init. */
++	run_until_sync(vcpu, 2);
++
++	/* Attempt to re-init vapic_cache with an unbacked GPA; must fail. */
++	va.vapic_addr = unbacked_gpa;
++	ret = __vcpu_ioctl(vcpu, KVM_SET_VAPIC_ADDR, &va);
++	TEST_ASSERT(ret == -1 && errno == EINVAL,
++		    "KVM_SET_VAPIC_ADDR with unbacked GPA returned %d (errno %d)",
++		    ret, errno);
++
++	/*
++	 * Clear the guest word, change TPR, and re-enter the guest. If the
++	 * failed re-init corrupted vapic_cache, sync_to_vapic() will fail and
++	 * the guest will still observe 0 instead of VAPIC_TPR_UPDATED.
++	 */
++	*vapic_hva = 0;
++	vcpu_set_lapic_tpr(vcpu, VAPIC_TPR_UPDATED);
++	run_until_done(vcpu);
++
++	TEST_ASSERT_EQ(vcpu_get_lapic_tpr(vcpu), VAPIC_TPR_FROM_GUEST);
++}
++
++TEST_F(gfn_to_hva_cache, vmx_link_ptr)
++{
++	struct kvm_vcpu *vcpu = self->vcpu;
++	struct kvm_vm *vm = vcpu->vm;
++	gva_t vmx_pages_gva;
++	gpa_t unbacked_gpa;
++
++	if (!kvm_cpu_has(X86_FEATURE_VMX))
++		SKIP(return, "VMX not supported");
++
++	vcpu_arch_set_entry_point(vcpu, l1_vmx_guest_code);
++	vcpu_alloc_vmx(vm, &vmx_pages_gva);
++	unbacked_gpa = (vm->max_gfn - 1) << vm->page_shift;
++	vcpu_args_set(vcpu, 2, vmx_pages_gva, unbacked_gpa);
++
++	run_until_done(vcpu);
++}
++
++int main(int argc, char *argv[])
++{
++	return test_harness_run(argc, argv);
++}
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
