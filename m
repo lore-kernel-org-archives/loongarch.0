@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390006;
-	b=zkqtSftvjgFWalrdHxva4ZgT24KQ7PsVOgxh46iLLLrWESBBtJa6+DwqZR6GcNYaWyX+
-	 mdP3xs4BmU/eK/RQ957MABUTg/RAFYs6BFtEZBSG3twVpcSJWWOJQK5ro0olEukruyF3z
-	 rXEqAMgJxUbRPZfKIVaYhu73BBKel82XxKgnuNUedjTrWw7YgYPVYEyLc/izPeXVbguKS
-	 e3XXMNMu++yL75sM+qUoVdgmIsk9GoOpKtlrpqJSJ4D1Ce7DDUrMrqxHwuwC3AfUctOm9
-	 XbPBPXA6VLW1IMzC2tYJjeiTbqLDzWUya/U+9djQF1K6mlkaLDTbzJMpN07sM7kYvqg==
+	t=1797401988;
+	b=FF1Bj3+nClP4sTrwSJ/EgQnk5RNbx38++Gaohh/tnqR1ud8S8fAKxVscyYDdd151lhOR
+	 zNb016xHe7VMoGDb3GXJI9s+x7thFBpR7GsLNEqIYznf9DS7h7rngpGIWJMiIrtYDsfov
+	 L3wuQWcqmOzdzMRjjNJhZFpoeQJao70bLeOWuEebwuJT1Det1WyKnVv39/9vE80urnt8r
+	 d4nKR22rV1uuLWl3Tu3321njRSQQlL4svMV5/zyZxp0wTgKMjDeUTVVjJo2GyrlwvaIlS
+	 dLWiBOPHYrnk03HKIPwuqBHDvOTaEp0jEqHFzALp5wz1bAY+ykguHTrp5ogShoqBGag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390006;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:cc:Subject:In-Reply-To:Message-ID:
-	 References:MIME-Version:Content-Type;
-	bh=f5TbIIJcWZjrIlei2TnCtuVvRLOrogXDSOBsrftOjUc=;
-	b=J8uouIQW0uPmN/SI8TeGHH4+yqY5FjtLg5fCN1G9pVqufThISxrdXFIN53j4FU3r6Zo2
-	 cmpumBJP3dpf6D2wEO9MzriZqjNVrS0zIJjN1Q/sripDy99rE897ZRIwYwNQVvXqJaAxD
-	 IOYIoNZjYztoNXlfqLEOUIxEzpkT5Tl/v/ErCDEcxWngNjs8DQM5PvcyujNkXFaHqDebO
-	 rqA3FQ3YALYv/yQGuybiVvg6loqdJwApDp/TWmGonvD8Xcdeiya2xtL8IlRe+Obv2Awie
-	 J47q1g2M53wdox+4vXWaUmYgq4kxMXHULNbP1umTGu2pg1RRMkVqBj0bP8nQL2Xjikg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401988;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FSp1+5a8fvfxYv+fqJKyZvt3643jFW8JJEvYfmMt3hM=;
+	b=T9Ck6WI3+50Yw9lvC7dGif6jGTNXT29XJRCjL3A7BI09Lau8wDQiH039gHze6HEXe+/h
+	 Td5DvTuOwFrWnXUgmxZYDHmqqr967GcW703opFX/YnKRsStiOJlmz6i4dFQSw0xzzaere
+	 Dzsur3U5OphCXYzmyZihgIGntIp6GIciNl9lT0HYS1y3xDIdcHe5vwtkJdbyCFl0+pBL7
+	 zpue+DzrxFtILE4Ir5f8a8vowZV3GVuQ8dOBpO8RNWkvU4v9qu3EnF0JD+owUy/eQOA+u
+	 6KSwj2OMWgNqJwD0dgSYCmymqwphv2YRNrW4BIK6GA6CdtTd+YdKNONcWOjL0C6CWVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzaHXWfz;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQ4v+t5n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D88C606A31D
-	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 03:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D88C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEB5606A31D
+	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 06:19:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzaHXWfz
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a43c0b706so2315379eec.0
-        for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 19:00:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797390005; x=1797994805; darn=lists.linux.dev;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:date:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f5TbIIJcWZjrIlei2TnCtuVvRLOrogXDSOBsrftOjUc=;
-        b=gzaHXWfztJBwOVfIQ0HpvmmTAT7kUkRxqz12QkxYOc73izSJ/FISAZtUI7m/hswcG5
-         6SzJag1sylAoEJHvPXbuIdIBZT1ShDVqwhOUa0F9jE66taH3r1spMqz+WktVd8+kRbX8
-         PUmFUxQdOusOYpOxFmHTk/mBvjKf8mVJdpxGRy75322bjDnTE1290jC47Y3zYXGbnklp
-         8sKCe6v89q2sah7tE7kXpbBkgfGYs0sT3gTMkWa7yrlciv9wL9R76tSNL9PnIuMbWGxu
-         2Z9BnW+9UbbZlDXz/7D7u1+aSVP1WzqiLXeNtrq6Q/VgQMn3Ao1nv6LyjkFdrJVW/2pp
-         X+Gw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797390005; x=1797994805;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f5TbIIJcWZjrIlei2TnCtuVvRLOrogXDSOBsrftOjUc=;
-        b=rUWrnj0whnvdpCQketA0bdUFDCmtqE8PdArW+ClSCGykkET5B0Yl2TmZfEHt4eGeLm
-         B/CWF9DDX2kBMkjhmlqxNEHEZfVGroPkNluV7xABr5Eiwi49hUznsx1AJeVCCUFK/BWY
-         pnw4HisdN4iU/303LlhthyTWUKpYtTAUcNRzyHXCtZzzh+IKBu5A2zWiACIq/fRkE+Pg
-         RbGF9AVBjfttR0Q3M/vy61ijWSYdgGujN0/KM9HXF4/3dROOa1jYLQF1Bb/HuQ65wx6L
-         gW1432FANqugectawDvvkBZa5MQlvwhh5l4MBG5Eelaze2b3BhjRuf6btFF9ZMs5vwPc
-         R54g==
-X-Forwarded-Encrypted: i=1; AL+hErHM7eFgh/MRJRyyQIVdLqTA8Cws5aJT23Dje0xuUkcud+RQEjAGnKMXdiwruvOvVbmql96lLwX9fiE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFY3wX4YbO6yaqF9/08mIqCTgpIQCgmb8tl6CeifusgBMn8fZvO
-	oc4OXQolfDfuSuK65TaGnQ7Ah9tN7eoadIuajLx/SOO9wVpXcdvB+2CP1TCmBQ==
-X-Gm-Gg: AZFdTZctrZPX432bTM//7GUI40px6x2+gVa6r94YmXPTtOQyVTPiivHv2LBBhTPgK1I
-	vhDIJi32nyjcWhHLEj+gMvED5UZ9QZr3y2HInbdFlAHKK1CG5yKHSRJeuQFao/QHRyDZ0lArhVJ
-	gAEgiyWNvpy6BOBf4SUim+xLQF04yxuErRDU1PNfBczIZB6jybj+AHXzbouXBp0B1a/jIS1Pp/y
-	xdpYPygEVGCXT0QjtLvmEk9Pi8mVwkEL9NCS3vnSmaurdWmT9t/wOkXDb7GUZ7qbRdGUmUKDfcr
-	vCh8A9oDc1T2yNt2of+3ycPa/E8icQlnS+XtuKw/+luwq8xyNa3on+jLRZk4CMeiSeRScv40jtU
-	6RBthfEynAGeMPyETAMTuFl2xGNe8h8NpJdVp1sQlBtP5cj+9YNvCmVtEYE5BUgfvDENyZ0Z5e7
-	OHxY+vEfWmyZc9KsozX0LACpGRtv/bmO382yUpCx+nMbz4eLF0eaaN2hAoYNUhO13iy8Z6eOaBK
-	6BEUjrjaIMMd0B9wUiOtGW6EO8k9zWWxgvPR1j0vxE69QQzluZWrvHI8qzhaZ7hAmcxR61Eiyy6
-	C2LNtCGeKe/uNX+FEMIpbbjZ6tHA44gzATkCj7Nrx+Dum6Prjxg=
-X-Received: by 2002:a05:7300:c86:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a57151d86mr960753eec.0.1797390005038;
-        Tue, 15 Dec 2026 19:00:05 -0800 (PST)
-Received: from wg-vpn-sf2 ([138.197.218.192])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm8614775eec.11.2026.12.15.19.00.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:00:04 -0800 (PST)
-From: Vincent Li <vincent.mc.li@gmail.com>
-X-Google-Original-From: Vincent Li <root@gmail.com>
-Date: Wed, 16 Dec 2026 03:00:03 +0000 (UTC)
-To: Vincent Li <vincent.mc.li@gmail.com>
-cc: Huacai Chen <chenhuacai@kernel.org>, Tiezhu Yang <yangtiezhu@loongson.cn>, 
-    Xi Ruoyao <xry111@xry111.site>, loongarch@lists.linux.dev, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1] LoongArch: Make ARCH_STRICT_ALIGN configurable without
- EXPERT
-In-Reply-To: <a65732c6-95fe-4ee-c297-45b4c3551e2@gmail.com>
-Message-ID: <6223a842-594-13a7-ef83-d023be7dc656@gmail.com>
-References: <20261207102129.29681-1-yangtiezhu@loongson.cn> <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com> <a65732c6-95fe-4ee-c297-45b4c3551e2@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQ4v+t5n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F881F00936
+	for <loongarch@lists.linux.dev>; Wed, 16 Dec 2026 06:19:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797401988;
+	bh=FSp1+5a8fvfxYv+fqJKyZvt3643jFW8JJEvYfmMt3hM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eQ4v+t5nsXpHXaSVxZUodl7o0yP7+heSBtKXSzKYq/ltzIJizA9HqvQ7j2q7relzO
+	 +NljreywTe2exkKUPbV1RYBDqNdGpqpf/4SaJoAvKye9GKNzWcybO0zr4Pr+Qgfmch
+	 5lm0SrwPcXeOnsDGcxnwA9r6gwhxmKnDHXzxvGLbXBu03pKoVhn3TcDYaBvySSAjtn
+	 znFX8wURUW0f2v4xyvOsJ5jDqaaVpYc+JEvi0GGcT7qhOfzUekjjBKfwQAb/TPaLF4
+	 LBP9kG0cUPxJ5cQ+nt79q/6Hkz2uj/ZW3EFEiB6XumUMAuGhL2lavodhB645UPVWtw
+	 Z6uP7DDGKhbbg==
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so2558208a12.1
+        for <loongarch@lists.linux.dev>; Tue, 15 Dec 2026 22:19:47 -0800 (PST)
+X-Gm-Message-State: AB4q+uGhErb8TRg7l7peqkKBxolPhp9BT4ljPRVeR8Z6OX84OIN7oZvf
+	b0ayghLgCnO07qdZOQKy3MBw6Xa4W8q5CtALdztZq3SkWIMycOP/cxbIIVBVwYV95WpA++uEOHb
+	wt3v1kKexlXvUVOV+/x1jqOMs6B/SBQM=
+X-Received: by 2002:a05:6402:69a:b0:6bb:f60d:6a50 with SMTP id
+ 4fb4d7f45d1cf-6c96067b948mr483218a12.13.1797401986645; Tue, 15 Dec 2026
+ 22:19:46 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -99,112 +58,73 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-1713394806-1797390004=:8145"
+References: <91ea80ca73e64519bf037c036390d4e1.1@linux-foundation.org>
+In-Reply-To: <91ea80ca73e64519bf037c036390d4e1.1@linux-foundation.org>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Wed, 16 Dec 2026 14:19:30 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H69auzex==858PZVVB8Ca6xC9WXyHbovs4ownmytmHSLg@mail.gmail.com>
+X-Gm-Features: Aa3M54qpFdocgZaFtqcRLwV8bCYfsxeY-EIw9_gObMgQlD_kpU5torjhQQ2CeoA
+Message-ID: <CAAhV-H69auzex==858PZVVB8Ca6xC9WXyHbovs4ownmytmHSLg@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: avoid ELF32 relocation overflow in debug builds
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: loongarch@lists.linux.dev, lkp@intel.com, WANG Xuerui <kernel@xen0n.name>, 
+	Chenghua Xu <xuchenghua@loongson.cn>, Zhensong Liu <liuzhensong@loongson.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi, Andrew,
 
---8323329-1713394806-1797390004=:8145
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8BIT
-
-
-
-On Wed, 16 Dec 2026, Vincent Li wrote:
-
+On Wed, Dec 16, 2026 at 9:56=E2=80=AFAM Andrew Morton <akpm@linux-foundatio=
+n.org> wrote:
 >
+> The LoongArch assembler retains a local symbol for each referenced string
+> in .debug_str.  With full debug information, vmlinux.o can end up with
+> more symbols than the 24-bit symbol index in an ELF32 relocation can
+> address.
 >
-> On Thu, 10 Dec 2026, Huacai Chen wrote:
+> GNU ld can silently truncate the index during the relocatable link.
+> Relocations then refer to unrelated symbols, causing modpost to report
+> bogus section mismatches and undefined symbols.
 >
->> Hi, all,
->> 
->> First of all, as I said again and again, don't mix kernel default
->> config and distribution configs. Distributions are free to remove
->> strict align if it is supposed to run on UAL-capable platforms only,
->> but kernel default config should keep single kernel image rules. As a
->> kernel developer, you may meet any kinds of machines, a bootable
->> kernel is very important.
->> 
->> 
->> On Mon, Dec 7, 2026 at 6:21 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
->>> 
->>> Currently, the prompt of CONFIG_ARCH_STRICT_ALIGN depends on
->>> CONFIG_EXPERT, which implies that ARCH_STRICT_ALIGN is only
->>> for expert users.
->>> 
->>> However, most modern mainstream Loongson processors natively
->>> support unaligned memory accesses in hardware, making this
->>> strict alignment requirement unnecessary on these platforms.
->> 
->> Even if 99.99% processors are UAL-capable, a single bootable kernel
->> binary is still the most important thing.
->> 
->>> 
->>> Removing the CONFIG_EXPERT condition makes ARCH_STRICT_ALIGN
->>> a regular configurable option, which will always be visible
->>> when running "make menuconfig" even if CONFIG_EXPERT is not
->>> set, allowing normal users to disable it for smaller kernel
->>> size and better performance.
->> As Arnd said before, CONFIG_EXPERT means "you should really know what
->> you are doing", which implies that if a user build a unbootable
->> kernel, that is his/her own responsibility. But if you remove the
->> EXPERT dependency, then an unbootable kernel is the kernel
->> developer/maintainer's responsibility.
+> Disable debug string merging for 32-bit debug builds when the compiler
+> supports it.  This lets GCC emit strings directly in the debug informatio=
+n
+> instead of referring to them by label.  The resulting debug information i=
+s
+> larger, but requires far fewer symbols.
 >
-> I recall I need to have CONFIG_ARCH_STRICT_ALIGN on when testing BPF, but I 
-> am not aware that I need to have CONFIG_EXPERT, the config I borrow from 
-> Fedora may just have the CONFIG_EXPERT on. I assume there is already some 
-> kind of message clue to notify user to turn CONFIG_ARCH_STRICT_ALIGN on, user 
-> need to turn on CONFIG_EXPERT?
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261216011337.EDzg1tQT-lkp=
+@intel.com/
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: WANG Xuerui <kernel@xen0n.name>
+> Cc: Chenghua Xu <xuchenghua@loongson.cn>
+> Cc: Zhensong Liu <liuzhensong@loongson.cn>
+>
+>  arch/loongarch/Makefile |    5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> --- a/arch/loongarch/Makefile~loongarch-avoid-elf32-relocation-overflow-i=
+n-debug-builds
+> +++ a/arch/loongarch/Makefile
+> @@ -76,6 +76,11 @@ else  # CONFIG_32BIT_REDUCED
+>  ld-emul                        =3D $(32bit-emul)
+>  cflags-y               +=3D -march=3Dla32rv1.0 -mabi=3Dilp32s -mcmodel=
+=3Dnormal
+>  endif
+> +
+> +# Keep .debug_str labels from exhausting the 24-bit ELF32 relocation ind=
+ex.
+> +ifdef CONFIG_DEBUG_INFO
+> +KBUILD_CFLAGS                  +=3D $(call cc-option,-fno-merge-debug-st=
+rings)
+> +endif
+Can this modification be applied on both 32 and 64 bits?
 
-Never mind, I just asked AI and AI gave the clue.
+Huacai
 
+>  endif
 >
->
->> 
->> Performance is a goal of distribution configs, but not a goal of
->> kernel default config.
->> 
->> 
->> Huacai
->> 
->>> 
->>> For example, disabling CONFIG_ARCH_STRICT_ALIGN with 64-bit
->>> defconfig reduces the vmlinux text size by ~583 KB (-2.35%)
->>> and total size by ~602 KB (-1.17%):
->>>
->>>   $ size -G vmlinux.before vmlinux.after
->>>         text       data        bss      total filename
->>>     25396168   25552384    1788916   52737468 vmlinux.before
->>>     24799352   25542121    1779700   52121173 vmlinux.after
->>> 
->>> Suggested-by: Xi Ruoyao <xry111@xry111.site>
->>> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
->>> ---
->>> Previous RFC discussion:
->>> https://lore.kernel.org/loongarch/20261205100121.3605-1-yangtiezhu@loongson.cn/
->>>
->>>  arch/loongarch/Kconfig | 2 +-
->>>  1 file changed, 1 insertion(+), 1 deletion(-)
->>> 
->>> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
->>> index b5ed4881d3c0..0ef660594022 100644
->>> --- a/arch/loongarch/Kconfig
->>> +++ b/arch/loongarch/Kconfig
->>> @@ -603,7 +603,7 @@ config ARCH_WRITECOMBINE
->>>           You can override this setting via writecombine=on/off boot 
->>> parameter.
->>>
->>>  config ARCH_STRICT_ALIGN
->>> -       bool "Enable -mstrict-align to prevent unaligned accesses" if 
->>> EXPERT
->>> +       bool "Enable -mstrict-align to prevent unaligned accesses"
->>>         default y
->>>         help
->>>           Not all LoongArch cores support h/w unaligned access, we can use
->>> --
->>> 2.42.0
->>> 
->> 
->
---8323329-1713394806-1797390004=:8145--
+>  ifdef CONFIG_64BIT
+> _
