@@ -1,74 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516677;
-	b=2sbo7kkAfuR7mfkxiay4lGJx5OC+TsWdAsg5xL3klwZ2a7W2uVdjamSxq/5sV7U34IMz
-	 S6DzXJ0KBg4u1bBofTxaSn9oZjjuN+cKvcRC2r16/m+1OCocUgRYlGCUmYcG2AOKTBp93
-	 3AepSEh3zLmQbHdmlTuZM6u+fhDJ2suZ++bpfLNQl0KvETXxruvG7gxR6DPHX/+FtoHNn
-	 OCxjiPYix4zWByHukSQoSDikkJyQwR2TAKr4YDVljuqX/t2X+I3QR8dUVqbhsJC783JWy
-	 G4pVn9LxybMp0JLQpLLEoYUdSKh/NMgeScT5leNUtrae63npNd7e9ODwE01ha6Cv/Ig==
+	t=1797519801;
+	b=Z2qvm0jqQA1rj+ftKIPmXERHaItcocy+kWfmBP14cejsUcDn4JzHITgXqFai30SeAgsA
+	 GBX8oCDJ6e8cAybHtXaCa5tg8xj7rN0qTWwb7UymjpYAw+L5Y2tiurvaSYK2+jNYAENWO
+	 Xj+zOwSIi4nWCSBDLIULf7OmAGKj/uxONJdPcnLOXujvoKDr7aW7VhoLwzclcKpDxw1Kn
+	 z/FTZidjeNzdr9tKoSZnznq6OCxOyIkdbr2+pLrgHn98XxX8o7eM/t3lbf7uSnaYNL318
+	 jaUcyabzugBDtT2dA11Z5F27CbvBUHMBLidAXsYN34DU0hU/2dGzy0JMlR5p0etrpOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-	b=xp1K0y9cRzFjVjtADLjAeLjgFeWgF2MEQUmoor+081cvWceGsAI97wdjuhUGw9mPT35E
-	 wiU+0yV2a3NLnSuf5PL2DK4T50cAqPCqui/tATjoZZlef2IgPbkj8jU+HVdpXGgtuo0gn
-	 T63IU5U/i3pxr8m3/PZc7/YDZDZ01wreySO7lWmEKwts/pBttGxHHclyWtOfBJInEQvte
-	 d5bk/0HpQdLJZHM2XWMJEYst+t92znU1isFPt0l9AAbdKa7n9tCBPzm/O4RMfU4Fhj+AT
-	 +rP6AuZnhzeLUfKKjtHiacgkfgR+Gjaiu9ozipSrMh2r7HCm0Ga79aT01Di9p3Woj2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519801;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nR3jETB78626sDVdBtDLGsbgcIO6nlIdiwmYBCrvGkc=;
+	b=DjTL5okpcxLpR+a+fQXkcTqCSO8b0jzA1LyKTx8wkNzAf+9Gm7Oe1v/sQH5WLeX7SENo
+	 fPnKyj0yA7Ysjo1HezplQblhrDQCWZ0RQRiVI2TnFIuVuXY48JrYDT5mSVm9nUEgEkdqj
+	 aH0U/np06XNQ+ujk8GzsX/mjujzxsfU1c8+SW2YUfmw+AcaEMmKs/PJQOhpOANNeCYcAr
+	 uezEDnJF99KwMCZxHGs8jT7SDwZu01lpAi3CYaJpSGYg8BN6ZKa7yio1UakVd3Un5iOFX
+	 M5+KnDhAfRZ6zG7LyQi/XsSruweTNMoU1BLYJZTYBg3+G4oJ1NlzkqK/jok8pQaoiYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EIqqkoDU;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D534B606A329
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 14:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D534B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F40B6606A31D
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 15:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40B6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EIqqkoDU
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f52b177bb7so11302885ad.3
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 06:11:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797516676; x=1798121476; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-        b=EIqqkoDU2wx0yHLEB6BI6GxtZBMHMRbH3L1u94g8DPO3yNFMTVPYxHBP3DY38EYAn4
-         T7iwV0P+VLoD5yUa+KRFU7Ytm6/b9WsFt1VB3OojUXvkibEQu+h+a2A+RJvEBiQnCKKo
-         VPgtdPiuzSm0TMmGDolX/Hwmz5xQOMcQ0orsOpQDLSRQ4JthiDXaiS+L27fIqwEcQpYw
-         9mf29HY6sgTT/SlcQm/w8RlEzYRQMMIHNCgO+QxHN739dTrcvykh+hArkftWiwXApckb
-         1Hm6CTIApTZ7AVFY0+Pix2+YRICdGdSlHHAaO2acF3i5FOSSVH6k9bMwDOGkzlsTYFme
-         R0xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797516676; x=1798121476;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-        b=ZNF9TyVJmnuxY/1mhOHP9BJCRu8sGXb1620dn7e89gBn3bU2YcDAD62MAm8grDXhZv
-         zpE27Z16QswtYudH57eBhDdgunV8/cLsjsX05Y+iXREGSTNT/8AClVgj08MaxQ5CV/0o
-         UdXvqcYbecUmvNkkfPVi1y9EB1TK3Ozrep9w/J274kifE0hP0U5AXJqUP2cILa2jFndB
-         HeNGGyaXaMA6qCT8o+hwyGX/8Nms+Ca+LL3BCs9RUh31XQjJo7jVMhvAz1vLOY+y7wi9
-         yr6TrLpBEvtJ9qq6UdSprUQLzIRm4jg48+eKmf0AwqEfJXvedZrI3uyf2IJmGiuIAFaY
-         iqxA==
-X-Forwarded-Encrypted: i=1; AL+hErEy0xpgh2CsbA4Ne56cs9bAATwVpEmpMK6dvhWNxh1Y7B8BhKhc9/bnmuZmdXMtsvqXl0EZjo5UFJc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG6iCTmNjcNm4FCHMkBb9L2tSBFe3YZNX79olw9s6BvlmY7T9bd
-	uDhMOX//dEIulq2PykuTc0/lQme9j4e3mOvK0oFcvj4b3JJhwGQJJz9yfjz56B5uqmsKOqNg1zL
-	wOcUXtQ==
-X-Received: from plbmg5.prod.google.com ([2002:a17:903:3485:b0:2f0:37ba:7b3a])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:da92:b0:2e9:a16b:c251
- with SMTP id d9443c01a7336-2f5488dc775mr20498445ad.3.1797516675838; Thu, 17
- Dec 2026 06:11:15 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:11:15 -0800
-In-Reply-To: <20261216225235.1537849-2-avagin@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 64A7D1476;
+	Thu, 17 Dec 2026 07:03:16 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C54DF3F632;
+	Thu, 17 Dec 2026 07:03:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797519799; bh=VyKcN3Pxne+6vSJhF/BTdmsM4dbjycGFIR1ZTMDusHs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=VTewGGWaHS7j4zhKAlLWBdkCChnkMBHxsQA+kMkkj+hDnq2yzDwR56MVodgcEKJof
+	 2vIXf1Qydtl1QuQuyxlecdkJKue0s68Z7eamq25WzNBGkhzWcGzBiulK1qHSt4pkl8
+	 dxyshKVtyjvb9SfiBHjca3nJWNLPmMzB255Jw8i4=
+Date: Thu, 17 Dec 2026 15:03:06 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
+	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+	sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
+	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org,
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org,
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev,
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com,
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com,
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com,
+	blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com,
+	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org,
+	gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
+	vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org,
+	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org,
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com,
+	shradhagupta@linux.microsoft.com, thuth@redhat.com,
+	ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com,
+	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH v9 03/11] arm64: kexec_file: Load the other segments with
+ common helpers
+Message-ID: <ayP5qrWsfi8zhCxs@arm.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-4-ruanjinjie@huawei.com>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -77,56 +83,23 @@ List-Subscribe: <mailto:loongarch+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797456751.git.avagin@google.com> <20261216225235.1537849-2-avagin@google.com>
-Message-ID: <ayPtg-4uSI4MMwsi@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
- kvm_gfn_to_hva_cache_init() fails
-From: Sean Christopherson <seanjc@google.com>
-To: Andrei Vagin <avagin@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, Yosry Ahmed <yosryahmed@google.com>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127100925.3019877-4-ruanjinjie@huawei.com>
 
-On Wed, Dec 16, 2026, Andrei Vagin wrote:
-> A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
-> initialized for the new range (generation, hva, memslot), while ghc->gpa
-> and ghc->len still describe the old one. The cache looks like a valid
-> cache of the old range, but every access through it fails with -EFAULT
-> until the memslot generation changes.
+On Fri, Nov 27, 2026 at 06:09:17PM +0800, Jinjie Ruan wrote:
+> Use the common segment helpers to load the elf core header, the initrd
+> and the DTB instead of open coding them.  The initrd and the command line
+> come from the image.
 > 
-> This breaks callers that use ghc->gpa to decide whether the cache has to
-> be re-initialized, e.g. the nVMX VMCS link pointer cache: after a failed
-> init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a valid
-> VMLAUNCH/VMRESUME with the old GPA.
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 
-I would much rather invalidate the GPA and HVA, e.g.
+IIUC with patch 3 there's no function change for arm64.
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 40ad39e8b1c6..3c6f50d89953 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -3557,11 +3557,11 @@ static int __kvm_gfn_to_hva_cache_init(struct kvm_memslots *slots,
-
- 	/* Update ghc->generation before performing any error checks. */
- 	ghc->generation = slots->generation;
-+	ghc->gpa = INVALID_GPA;
-+	ghc->hva = KVM_HVA_ERR_BAD;
-
--	if (start_gfn > end_gfn) {
--		ghc->hva = KVM_HVA_ERR_BAD;
-+	if (start_gfn > end_gfn)
- 		return -EINVAL;
--	}
-
- 	/*
- 	 * If the requested region crosses two memslots, we still
-
-> It also breaks callers that keep using the old range after a failed init,
-> e.g. the Hyper-V VP assist page after a rejected write to MSR_KVM_PV_EOI_EN,
-> which shares the cache.
-
-Do we care?  If we do care, overlaying the VP assist page on the PV EOI struct
-is a horrific hack that shouldn't exist, and kvm_lapic_set_pv_eoi() should be
-responsible for restoring its cache.
+Acked-by: Catalin Marinas <catalin.marinas@arm.com>
