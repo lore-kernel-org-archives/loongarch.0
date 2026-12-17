@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499824;
-	b=fFptHmbF/MG/DtgLoxn045Xm8VW6xEmAAcIwEY0v0ep04PQfRiv/aZu6jaechXthp6ux
-	 //Bjn97M4Rz928SWATTlp1FIKHIM+tmjOZHaMytyyXkS/N3/IOptO8eWO9crKDAlfjyg1
-	 1+pP4MJLYqKMsJDHPNj+6lXHGa43KHjvfzb3TpEuuP4gISvlIRwpkBySaJG3g3sowyrV+
-	 DpRYkh/2zHp0Xs5EokL3Bcd1CH0FCUsj8oVpGM+nnssGz8stbVwqhDOoGijSUKFIIncI1
-	 GXaPLy0MD/dMc181h7SBTKrLjbyACopLcS95m99VTPbZscf0kGYOcRPYZjoXTdoO/6g==
+	t=1797499954;
+	b=WKjzhWwUXC6ZxeRcj8nKydsX1oJvfbXpehV3KqSNZYMBEQ4JfRWc7v/oug7vQsIC/FDu
+	 ATHd5ut02iNJJQ6imMxoJL+xZZAm7Els/q33E6LdTYuIeVSTNnaLAY7t/wfl8Wqb5o/2l
+	 SRCi17uiozNSJNuK9QSY8I7uo/WHNQVVwv6QocZ4Mp+V6FlcfgOaDugK+TQw/iJae/v+Y
+	 baj/RQKSuFv5y2eCZYfAg10Lp/tI5T9AAFtObZ4kuSIwKOW9Oq/6GZ/m8cavgyto34TWn
+	 5ciq6J9ey2fCIzt6TI57NXj45RDw7kw/gPwW+cPujRb0tEZXMtyxGZE8MTbu5KlhMPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499954;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uKLD9iUkycY9gIAijR0gUyFlPvsHuu3cBp/80xcJIpU=;
-	b=fVo8LfgavJi4nKG+sXCVayiOfluuN6Y35+sOWEM2QhSvT2sxieZTiS7jCTiZQnlBg7lh
-	 374YUs5qfBEQtiEDzar7o8gN4KN1syXvPOz+MLsQ+OJ3m+nj3Cn/SeLFnf0cTzY48Z87D
-	 fNUtQww5uwBjt9I4kdSs6JndnqNSyh7M0XVYIedXP7KYIXJVC2puArSACFboGOIVOn0iI
-	 z6SCeydyOqgsgvbMlU0UxlTGWh7NLe2njk705aCX1faU0sXwK7ZZjkOnQMFByqPsUvSYp
-	 nZwu8vnezUwuBirzeIvNVFnXLoO/wqA+9NRWIeFIkxedJO/R7nvAORb06lhgEa5X7mw==
+	bh=U4dGninyDLdoc5+F60e05q55qJQJudh8yBXHmx+RYpE=;
+	b=E907xE2kauqXvYkyCoPp4QoEXmx/MurKTdZbKoNGJkxZXBjt+uF6hRUp1iW3bcdSooTm
+	 PymZx0CmZ2ByImWZmXw4v64YuUhDHp1NFQ10U8g1li43TjlwtETj6XFpLnPBZfJK6V5OD
+	 ACqWhDI+COE+VLHnQiRcnBETY5wBfbk7nkGFHn/Br7T5R2rJ2qoVIKZkxuy5VEyCKn5zh
+	 MBsQWh5Tb9pbN+VWpUsNdC4C2P6H+h3igkyBzzYeBAqOeNPkP+4SPqE35OxzHaGyrEB6q
+	 HUDVf/FH5pJt2SPDv6tRjxiy24cYr0Y5sbxZ65hIDnSTvG+7LORVnqeOmQsSkbD6mIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYTcbSNI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDM4X3F0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64072606A685
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0E606A32C
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYTcbSNI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C2D1F0156C
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:30:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDM4X3F0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B251F0156B
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:32:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499824;
-	bh=uKLD9iUkycY9gIAijR0gUyFlPvsHuu3cBp/80xcJIpU=;
+	s=k20260515; t=1797499953;
+	bh=U4dGninyDLdoc5+F60e05q55qJQJudh8yBXHmx+RYpE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=EYTcbSNIZdxSg/kqGAJT2vtKVBDpWVaoFVvnU70XjhXrpG+EFkSaU7CFHXJVNylnf
-	 ERvnGLskAHXbnQzbmB68Y7mFgUvcxtXcTHp278c89xlU1Ctn7xS9mjxt688gcs22F0
-	 DBJaNDAiuy1ffQQsjW1Tubpq5L7eq2JpSiY5PM0Re85iBHZ/eH2psM7QnbKPw46OFe
-	 1P7uGpN8cWoI40MQTh2pWDUfKdS7gVxDx2XpHdRBA5pKkXzkt582q6wZpYZSPUgAgH
-	 TYV1JQP/KRYujb/jrNTzVTf0P6hkE187vtOpT2P25wV5JBwaiaCADlNMuzcnTy6bOz
-	 xsKOZ6yvghZRw==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so91174666b.0
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:30:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGjsFrcImJXnPkBeqb45suMehjRijcbZHNBKeBY1ZgEFtoVfg7w8SLaebVOtnOwXmsh59ZHSgL0/oo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGJGoyZOGTQk6QPqknQTI90suwzCdDIOZ/gTnx1l70TCJJpUEUy
-	Xm6d/e6Va+uu8/lNJI8ELGjXS0iRrbAXeMlHmp017Ij+OaKy/hsOH3Z8efAnnNDhi5VnGhcgLDU
-	XmQg7EASk/JuB9uuWTdLiJbwD66EQyLM=
-X-Received: by 2002:a17:907:9344:b0:c55:8b4f:6245 with SMTP id
- a640c23a62f3a-c56a3789da0mr79148466b.49.1797499822705; Thu, 17 Dec 2026
- 01:30:22 -0800 (PST)
+	b=TDM4X3F0mT3lvsPxuIy4SBlagO29eOgYWLpbmKFHPvpmUmHvmQ/ZuY0uqxvSWfu3s
+	 f6dQTcfe9LpijK0g0MHmqm8z6F5xy8JOEQFII41LanDlwqRnPcswexg+fQMMl0kJp8
+	 JIcSqnrSHL4Xa7aW1l+M/wlVm9b91gUZInHq2aowItE2W1rGIdlZ3uOF+u5UhMXBH4
+	 PBpg+YNww4ZiIF5gBo7qN8S9fmL8FN+GVdu3sGHX1x/c5Ic7n1LEWXncwGLMAGM5pc
+	 QU/506eWVcWXYa566crJ7gB1JFYTLJZjtj2LBn4UMfON32KGZtnEMeula5ZzbZp2FZ
+	 NYwTPMj3VEsrg==
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so567285a12.3
+        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:32:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGSO5Nq7fzRg/vdh/yG8qhPLsOtW/ftT6Z4+oARn2TdTFF6iYyta8TOywWmXJfoByk+eE+xIhFvqm4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHebSSL80oEZXbKmWGL41fzHaLp70cW6CQ4IDf3bs/ZHm4jTvvk
+	ZzFzgQGOyHcT6CXkXO9g5lgb5Tp1GUKHGubU3r6zH+HE+pghft7lA6iX7/X7K+afU2r8GUKF6qT
+	P+D34V0PaEg2hhMN9UvTki4G3fzXXD9g=
+X-Received: by 2002:a05:6402:254d:b0:6bb:db98:d963 with SMTP id
+ 4fb4d7f45d1cf-6cb349b8505mr747716a12.7.1797499952246; Thu, 17 Dec 2026
+ 01:32:32 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,90 +59,50 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206053133.302153-1-cui.tao@linux.dev>
-In-Reply-To: <20261206053133.302153-1-cui.tao@linux.dev>
+References: <20261118081201.10498-1-yangtiezhu@loongson.cn> <20261204071102.14309-1-dongtai.guo@linux.dev>
+In-Reply-To: <20261204071102.14309-1-dongtai.guo@linux.dev>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:30:10 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H6tfDxLz1As+9VMq+Yg2RhhL8q43vzTSb=C1yBGYMfCjA@mail.gmail.com>
-X-Gm-Features: Aa3M54pB6FNCPzJoS4LPMlq-UleRBADUVTBRCNuFw2Ohlbro84O4qBlsTA7H2Lw
-Message-ID: <CAAhV-H6tfDxLz1As+9VMq+Yg2RhhL8q43vzTSb=C1yBGYMfCjA@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: ftrace: Fix return address offset in graph tracing
-To: Tao Cui <cui.tao@linux.dev>
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, 
-	kernel@xen0n.name, hejinyang@loongson.cn, zhangqing@loongson.cn, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	loongarch@lists.linux.dev, stable@vger.kernel.org, 
-	Tao Cui <cuitao@kylinos.cn>
+Date: Thu, 17 Dec 2026 17:32:19 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5x+TR0f-eh3dL8R3CvbBjEiEAJ+LfBOXGd2ibiSScWbg@mail.gmail.com>
+X-Gm-Features: Aa3M54paJK5qxQjm8R7yV8M8l3V3N_YUV3IIWjiO6iLoO9sDOh4riKKQMNp5_Gk
+Message-ID: <CAAhV-H5x+TR0f-eh3dL8R3CvbBjEiEAJ+LfBOXGd2ibiSScWbg@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
+To: George Guo <dongtai.guo@linux.dev>
+Cc: yangtiezhu@loongson.cn, hengqi.chen@gmail.com, loongarch@lists.linux.dev, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	George Guo <guodongtai@kylinos.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 4, 2026 at 3:11=E2=80=AFPM George Guo <dongtai.guo@linux.dev> w=
+rote:
+>
+> On 2026/11/18 16:12, Tiezhu Yang wrote:
+> > Optimize these loads by emitting ld.d for signed 12-bit offsets and
+> > ldptr.d for 4-byte aligned signed 16-bit offsets, or falling back to
+> > move_imm() + ldx.d when necessary.
+>
+> Tested on Loongson-3C6000, together with "LoongArch: BPF: Fix the offset
+> of stptr.w and stptr.d stores". The jit_insns tests passed, including
+> the ldst_offsets subtests:
+>
+>   $ sudo ./test_progs -t jit_insns,jit_insns_blinded
+>   ...
+>   #196/26  jit_insns/ldst_offsets:OK
+>   ...
+>   #196     jit_insns:OK
+>   ...
+>   #197/11  jit_insns_blinded/ldst_offsets:OK
+>   ...
+>   #197     jit_insns_blinded:OK
+>   Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> Reviewed-by: George Guo <guodongtai@kylinos.cn>
+> Tested-by: George Guo <guodongtai@kylinos.cn>
 Applied, thanks.
 
 Huacai
 
-On Sun, Dec 6, 2026 at 1:31=E2=80=AFPM Tao Cui <cui.tao@linux.dev> wrote:
 >
-> From: Tao Cui <cuitao@kylinos.cn>
->
-> Enabling the function graph tracer on LoongArch breaks tracing: the
-> recorded call tree does not match what the traced function actually
-> calls, and set_graph_function cannot scope the trace to the requested
-> function.  With set_graph_function set to vfs_write, the tracer
-> records a bogus vfs_write frame whose children are unrelated IRQ
-> handlers:
->
->   0)               |  vfs_write() {
->   0)               |    irq_enter_rcu() {
->   0) ! 130.380 us  |      irqtime_account_irq();
->   0)               |    handle_cpu_irq() {
->   0)               |          hrtimer_interrupt() { ...
->
-> Worse, for shallow frames the tracer writes 8 bytes below the thread
-> stack, and LoongArch has no VMAP_STACK, so neighbouring kernel
-> allocations get corrupted.
->
-> The offset of the saved return address is computed by
-> ftrace_get_parent_ra_addr(), which scans the function prologue for the
-> "st.d ra, sp, imm" instruction.  is_ra_save_ins() only accepts a
-> non-negative imm, so the slot is sp + imm, but the offset is evaluated
-> as -((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent
-> address from, and stores its return hook 4096 bytes below, the real
-> slot.
->
-> Compute the offset directly from the encoded immediate.  The graph
-> tracer then records the scoped subtree:
->
->   1)               |  vfs_write() {
->   1)               |    rw_verify_area() {
->   1) ! 125.050 us  |      security_file_permission();
->   1)              |    }
->
-> This path is reached only through the function graph tracer; plain
-> function tracing passes the parent address in registers.
->
-> Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
->  arch/loongarch/kernel/ftrace.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrac=
-e.c
-> index 8c3ec1bc7aad..acdd5f1f8426 100644
-> --- a/arch/loongarch/kernel/ftrace.c
-> +++ b/arch/loongarch/kernel/ftrace.c
-> @@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(unsigned long insn=
-_addr, int *ra_off)
->                 limit--;
->
->                 if (is_ra_save_ins(insn))
-> -                       *ra_off =3D -((1 << 12) - insn->reg2i12_format.im=
-mediate);
-> +                       *ra_off =3D insn->reg2i12_format.immediate;
->
->         } while (!is_stack_alloc_ins(insn) && limit);
->
-> --
-> 2.43.0
->
+> Thanks,
+> George
