@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499954;
-	b=WKjzhWwUXC6ZxeRcj8nKydsX1oJvfbXpehV3KqSNZYMBEQ4JfRWc7v/oug7vQsIC/FDu
-	 ATHd5ut02iNJJQ6imMxoJL+xZZAm7Els/q33E6LdTYuIeVSTNnaLAY7t/wfl8Wqb5o/2l
-	 SRCi17uiozNSJNuK9QSY8I7uo/WHNQVVwv6QocZ4Mp+V6FlcfgOaDugK+TQw/iJae/v+Y
-	 baj/RQKSuFv5y2eCZYfAg10Lp/tI5T9AAFtObZ4kuSIwKOW9Oq/6GZ/m8cavgyto34TWn
-	 5ciq6J9ey2fCIzt6TI57NXj45RDw7kw/gPwW+cPujRb0tEZXMtyxGZE8MTbu5KlhMPA==
+	t=1797500000;
+	b=J+zcvDGyKIJZdag2/+ZW+0L8bYyYu78kR9PFra8kSlWOtdalPw7+eYP1yFmPGZHi8pRN
+	 6ysFt7wxGD/OnhxaxGRlkysfPabOBLwY6JQBLRERDEEIgOkeNrQFbDbS9C2kNADNJsTt1
+	 ppKLfJTZCA7sG9LFIJyfnn0TfoXxX3xCSSASqOnYBZjiVocUDBwDFnp8/8t0hsUhQe2k+
+	 WzR7bvCCYzmNu+wgpz+B7CIVGRd/jDg/Ke2fSQDKXsIAFxRHT0DOHHoCIu8kR74VsMwpv
+	 nx+0Juff3NjHXdKVbgy16fS5WUoriAnMAfoQbRKSAglQOxkPtvJWBN38Yeh8H+LEYGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500000;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=U4dGninyDLdoc5+F60e05q55qJQJudh8yBXHmx+RYpE=;
-	b=E907xE2kauqXvYkyCoPp4QoEXmx/MurKTdZbKoNGJkxZXBjt+uF6hRUp1iW3bcdSooTm
-	 PymZx0CmZ2ByImWZmXw4v64YuUhDHp1NFQ10U8g1li43TjlwtETj6XFpLnPBZfJK6V5OD
-	 ACqWhDI+COE+VLHnQiRcnBETY5wBfbk7nkGFHn/Br7T5R2rJ2qoVIKZkxuy5VEyCKn5zh
-	 MBsQWh5Tb9pbN+VWpUsNdC4C2P6H+h3igkyBzzYeBAqOeNPkP+4SPqE35OxzHaGyrEB6q
-	 HUDVf/FH5pJt2SPDv6tRjxiy24cYr0Y5sbxZ65hIDnSTvG+7LORVnqeOmQsSkbD6mIQ==
+	bh=V0t3TOjS2ku8VEe4sQsrA9tmhX/fnz9d4exX2tqOWKw=;
+	b=1OVw9cuYmQ2jfjEv8WjBTZl1aPfJs0GV6QLmcUSZsJGz96wNCpVrlt+sYBsJv5y/UHCM
+	 sAqDQSVRGZiTHPjVxmNqRaR9Prh7mCKxgJAd/3DrOkF6YADeEDej1GE5e6VAHEYObDHhk
+	 UftIj6LpCg6rQizR/BhL/X6Cdjo5xlUcBZyRKObQof3rfqSem+CLjCujZM+tBceXvm7I5
+	 9GeK9Yth3PhyIhHvg0DQUMcErCQ1gYZWyxU4YYyewKY3P5QLcx9Kj2+iRj1ZBri6LPk8B
+	 OpBWFbPGPjMfMvzvX87U5jKMARf+tDER3z8iH/ZQ548ozHmoiPJLPpaPPBMDdufTijA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDM4X3F0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUDPVDtG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0E606A32C
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DBB606A33C
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDM4X3F0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B251F0156B
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:32:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUDPVDtG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540BE1F0156F
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:33:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499953;
-	bh=U4dGninyDLdoc5+F60e05q55qJQJudh8yBXHmx+RYpE=;
+	s=k20260515; t=1797500000;
+	bh=V0t3TOjS2ku8VEe4sQsrA9tmhX/fnz9d4exX2tqOWKw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TDM4X3F0mT3lvsPxuIy4SBlagO29eOgYWLpbmKFHPvpmUmHvmQ/ZuY0uqxvSWfu3s
-	 f6dQTcfe9LpijK0g0MHmqm8z6F5xy8JOEQFII41LanDlwqRnPcswexg+fQMMl0kJp8
-	 JIcSqnrSHL4Xa7aW1l+M/wlVm9b91gUZInHq2aowItE2W1rGIdlZ3uOF+u5UhMXBH4
-	 PBpg+YNww4ZiIF5gBo7qN8S9fmL8FN+GVdu3sGHX1x/c5Ic7n1LEWXncwGLMAGM5pc
-	 QU/506eWVcWXYa566crJ7gB1JFYTLJZjtj2LBn4UMfON32KGZtnEMeula5ZzbZp2FZ
-	 NYwTPMj3VEsrg==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so567285a12.3
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:32:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGSO5Nq7fzRg/vdh/yG8qhPLsOtW/ftT6Z4+oARn2TdTFF6iYyta8TOywWmXJfoByk+eE+xIhFvqm4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHebSSL80oEZXbKmWGL41fzHaLp70cW6CQ4IDf3bs/ZHm4jTvvk
-	ZzFzgQGOyHcT6CXkXO9g5lgb5Tp1GUKHGubU3r6zH+HE+pghft7lA6iX7/X7K+afU2r8GUKF6qT
-	P+D34V0PaEg2hhMN9UvTki4G3fzXXD9g=
-X-Received: by 2002:a05:6402:254d:b0:6bb:db98:d963 with SMTP id
- 4fb4d7f45d1cf-6cb349b8505mr747716a12.7.1797499952246; Thu, 17 Dec 2026
- 01:32:32 -0800 (PST)
+	b=fUDPVDtGe3gUHzn/mfN3DHIwSbISE/Dcd4vZFzvI9Nseu873K7V4WBm1ApS8XHR7U
+	 j+7nyGJjTtAlRvAsaeHxPZVBDtvuCIq9KdZwUFLNXJf9h/qUyvRmMbaJWpN9Ug8gEv
+	 9LWQhaU9iNbYeUAld0gwe4BKrAhoaOr5UqWtbj8ztwRj+mvFBxNjry8JYP0+odypJ2
+	 WzQ32r9LtGHHDrdsd3ZDS0ADW7qWSdQhg0MIo2NXTWu+ZVritKzVNiJRkF+diu0Ekf
+	 PBbJvhdZpinVMSaZFrxfmSI/O26myAMnwFfWgAobAtKwVG7iIpRSM9GsrwDX0CYsbq
+	 8ldtNaTJDc+3g==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5688a6079fso137719466b.1
+        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:33:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGo7CmpzW6JDAshvUMyzTAkPa3OThgzQPfuitUzbbSczGJGyoM0c5P6rbor2akbglLYDChbkQ/tPzw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH2vqu+rnsTx+ee+VNmZ5YOeQHeqtGbTw7IfirjfKdKxMLFfMrx
+	u84hz4DmdhaXJct5kmTfhC7abq19S9sc00+MNcqHUFWiNCd9C2kgtuOUhXYxcey1S2ERt1NHJJQ
+	tVrknXL0N1ZrLfm/XBedpt/Jmg6isWUo=
+X-Received: by 2002:a17:907:2dab:b0:c51:9b3f:454 with SMTP id
+ a640c23a62f3a-c56a36fbfabmr89979066b.18.1797499999024; Thu, 17 Dec 2026
+ 01:33:19 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,14 +59,15 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118081201.10498-1-yangtiezhu@loongson.cn> <20261204071102.14309-1-dongtai.guo@linux.dev>
-In-Reply-To: <20261204071102.14309-1-dongtai.guo@linux.dev>
+References: <20261123043907.20225-1-yangtiezhu@loongson.cn> <20261204065654.13835-1-dongtai.guo@linux.dev>
+In-Reply-To: <20261204065654.13835-1-dongtai.guo@linux.dev>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:32:19 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H5x+TR0f-eh3dL8R3CvbBjEiEAJ+LfBOXGd2ibiSScWbg@mail.gmail.com>
-X-Gm-Features: Aa3M54paJK5qxQjm8R7yV8M8l3V3N_YUV3IIWjiO6iLoO9sDOh4riKKQMNp5_Gk
-Message-ID: <CAAhV-H5x+TR0f-eh3dL8R3CvbBjEiEAJ+LfBOXGd2ibiSScWbg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
+Date: Thu, 17 Dec 2026 17:33:06 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H57F_yULLYvVLcogQJ3jk6cSO9L_h6B=E7Ze1c_1=BuKg@mail.gmail.com>
+X-Gm-Features: Aa3M54pxM7DLplgC1n4ifTWdKb1nNPzF7b109osvtWBSsQIXr-g3jPgYyzOfIyc
+Message-ID: <CAAhV-H57F_yULLYvVLcogQJ3jk6cSO9L_h6B=E7Ze1c_1=BuKg@mail.gmail.com>
+Subject: Re: [PATCH v1 0/4] LoongArch: BPF: Support instructions array,
+ indirect jumps and calls
 To: George Guo <dongtai.guo@linux.dev>
 Cc: yangtiezhu@loongson.cn, hengqi.chen@gmail.com, loongarch@lists.linux.dev, 
 	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -74,28 +75,56 @@ Cc: yangtiezhu@loongson.cn, hengqi.chen@gmail.com, loongarch@lists.linux.dev,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 3:11=E2=80=AFPM George Guo <dongtai.guo@linux.dev> w=
+On Fri, Dec 4, 2026 at 2:57=E2=80=AFPM George Guo <dongtai.guo@linux.dev> w=
 rote:
 >
-> On 2026/11/18 16:12, Tiezhu Yang wrote:
-> > Optimize these loads by emitting ld.d for signed 12-bit offsets and
-> > ldptr.d for 4-byte aligned signed 16-bit offsets, or falling back to
-> > move_imm() + ldx.d when necessary.
+> On 2026/11/23 12:39, Tiezhu Yang wrote:
+> > Tested with the series of BPF selftests, here are the test results:
+> >
+> > $ sudo ./test_progs -t bpf_insn_array | tail -1
+> > Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+> >
+> > $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+> > Summary: 2/14 PASSED, 0 SKIPPED, 0/0 FAILED
+> >
+> > $ sudo ./test_progs -t callx | tail -1
+> > Summary: 6/89 PASSED, 6 SKIPPED, 0/0 FAILED
 >
-> Tested on Loongson-3C6000, together with "LoongArch: BPF: Fix the offset
-> of stptr.w and stptr.d stores". The jit_insns tests passed, including
-> the ldst_offsets subtests:
+> Tested the whole series on Loongson-3C6000. These tests are skipped on
+> LoongArch upstream, so I added LoongArch to the arch checks in
+> bpf_insn_array.c, callx_func_ptr_map.c, callx_rodata_lskel.c,
+> verifier_callx.c, verifier_callx_rodata.c and verifier_gotox.c locally:
 >
->   $ sudo ./test_progs -t jit_insns,jit_insns_blinded
->   ...
->   #196/26  jit_insns/ldst_offsets:OK
->   ...
->   #196     jit_insns:OK
->   ...
->   #197/11  jit_insns_blinded/ldst_offsets:OK
->   ...
->   #197     jit_insns_blinded:OK
+>   $ sudo ./test_progs -t bpf_insn_array | tail -1
+>   Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+>   $ sudo ./test_progs-cpuv4 -t gotox | tail -1
 >   Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+>   $ sudo ./test_progs -t jit_insns,jit_insns_blinded | tail -1
+>   Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> With CONFIG_ARCH_STRICT_ALIGN=3Dn:
+>
+>   $ sudo ./test_progs -t callx | tail -1
+>   Summary: 4/77 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> With CONFIG_ARCH_STRICT_ALIGN=3Dy:
+>
+>   $ sudo ./test_progs -t callx | tail -1
+>   Summary: 3/76 PASSED, 0 SKIPPED, 1/1 FAILED
+>
+> The only failure with CONFIG_ARCH_STRICT_ALIGN=3Dy is
+> verifier_callx_rodata/callx_rodata_misaligned_read, and it is not
+> related to this series. HAVE_EFFICIENT_UNALIGNED_ACCESS is not set
+> then, so the verifier checks alignment strictly. The program is still
+> rejected as expected, but by the alignment check first:
+>
+>   misaligned value access off 352+4 size 8
+>
+> instead of the message the test looks for:
+>
+>   read of 8 bytes at offset
 >
 > Reviewed-by: George Guo <guodongtai@kylinos.cn>
 > Tested-by: George Guo <guodongtai@kylinos.cn>
