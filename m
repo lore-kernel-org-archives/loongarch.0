@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529811;
-	b=sEKAFH7Qoy++JLglWQp9Vya0G6780Pe04LjjLWMQGiyzt1ddjjbbTzsSLWXV5y8NbXNk
-	 DOqitBOowOb+qmheDPlb3hvbD+JwHsOIWO8Vxe2u2PPsfg0xqw+rqxebhxMwb8WZGhWod
-	 NxGfJJNOGadzYkOZvteyqBwGHKEWTBYcGMkS0dpf6vJujJfKhiaL50u4j4gs6+0SgMsv5
-	 Fj31QEcN8PQYhCMmVn49Kh1m6/DWABQlVBjEsnT4EVZiVXs2ugDuSx9elNRnaHrkicW4o
-	 yrfFhMl60uBQByDBmCuvEFbVgxNBNReVkSS6Fw/mDvVv8HYB7nneBjxt9aTt4o/EDeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529811;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ye7NELJqLVHeC/zAD3H00wKlATmqRplHP/YM9n+f4OM=;
-	b=RcDbp5oyRB4p1XVjuwSfIVgXpUo/GxRN2z7Dg5AdIpzkrFCyQd3it78c3Qq7gxJ5mE9w
-	 9yXpODp2EQbN/hFlnUTroG4PJPPEYpEvcVKSURdG3NgSEgUvTYL53nwuLkmmgzD4F/QYj
-	 U2rbAiKqxAvERqS7pPJVgroQqNVXLutS+Z3nvxCfcMlM93djd1IdcQFAvcj8jvw49kiom
-	 jl/HCAvtM5oTWdFGksgo6nsDBrYmPv/nrsja/So7qphPCsB9Zca97E2pirqxeVqgU0gjX
-	 QQ5QGzzQUgWOvS2/7a15014ulx/4xlPLCLzZSHu6D8riqHKj9/XEvkSK8gbFbZBETDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OVPjHguC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797534087;
+	b=S6Ighzkl6LfsLXCW9dzOy7g1fwWp0+VVwAmXD3VKH1cbIR/NKbmoRuTo6/Pg54Vyv0Jd
+	 awD1jPxI0f+0WQQnx3NJm6sVFz5Nyql50r5puVlh+wfzoBRQZWG00a9eMosWofmsGGo72
+	 hvolNGPDEKmoNWsG8TdiBwMH4z6ZoHdy9sMaaeTlzpRrrgikW01HRqnPBzDBklrcCT1iJ
+	 TJmCeYgW7/cNlckVZAOG0wx6dZNAPsDg78lx6rFbNUk5TQdXNRxLpJ+7thBnZJ6PGAGnI
+	 a0xr8VmknafcSiKSvQ4tlgwY3hWgp9VpDWPn3GQzWSXFfF83n3ubfGdyRLMe3oHwfpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534087;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QPFOmEGGV1IaoMa471D149bsVlSsiN9yJDMCUiRvhF0=;
+	b=uXIJ0tBNjXS9EB6/G1KgdhzrxCqxlYopVG1/L2DfD0utxoA0uFhxcFF/Ofoo860OS5kj
+	 DmtBQyuvmV32hNptX5iWa22gn7EqOpqqf4gBo87LX/h/M0kDmoaR2nY186zTlFLwOfupZ
+	 zs6jaj/qRJfqKMIZoAv33UX8deGOLZJJQUwBnZslq4oPOBZi38MfGfAhQ9IQHYQcUbdKr
+	 YH5KtRLFHqURvWpa2054AtvvoMiaZ/RsFbuUc2oGqtbzP//PhFqvP27f7dQZ0nrS395Fi
+	 xfJzOBM1wPqEEQLpMvA9sF6ZdwR11h04Cglnm4GPsLxU71/iygHqvjvdO2kixnEaHPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXcegLCh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D3C606A32F
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 17:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D3C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1BD606A33D;
+	Thu, 17 Dec 2026 19:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OVPjHguC
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5605ae666fcso35381cf.1
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:50:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797529810; cv=none;
-        d=google.com; s=arc-20260327;
-        b=F4t/HDMSuOPMKG86iC//0hbrFmWShLTdMDX9RuU+H062grtVKQ1YK6avzkbWsz9Y4y
-         bpOge5rUdaPxccoLjtvWBedDnvmL9Qe7/U844/SqCZNsZ+AFnPwW+G+5RhWCGkIxJmmo
-         Oc9qftj2/t2Gg26H0K7oWrzV0ZUbaHtHmA/tQ+Rd+Mk7bXqY138vHT9GstWJ9IRnxuhT
-         vor3jirG6ZpaiRHITbBQL/XyEWT1OGgio22ZdklU7m2woL4IwsUuxQTJURh58tS3sIZ5
-         Epbu3UigmS6CcTy9n9EAVkttInOwckOiEsMSOTYHycw+GJQeqRs5G5PCe+lVaoJpV6IZ
-         5+xQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Ye7NELJqLVHeC/zAD3H00wKlATmqRplHP/YM9n+f4OM=;
-        fh=bVwsZtF9yeAg7afeuzqTpoz9LN+YHpLRJrNAIy6qAwY=;
-        b=c0IT33apyfSnU+Xy4m2UC11lITVRa3tJ7UsfJkKgPASsSnubbJRcwjSnVEVjoyAlns
-         Msc7QiTjpGlbYb1bInV4n4fAi9cv4cgt0G7Wy4KgmpMuQA6ANeqI2q2cNll/kUhLWB58
-         1vzsRW2k2LrmO5zz53xGScCsb/lTELJTPZ8hN5sXaMLT8i5sf854xhUkGKhRmg0Lr8Q7
-         0RacOErsVcYmWM5GebHSBIMk0k4glh502HCSssH8bDMLXHMOlp38A0yEp8Q2qCE0vKCT
-         FsJyaLxpwXtK3BMOJKXh/pu/Iw2ielvs0W8wKCxFqJ25E5c4QgfAxLYDoJmdnOIq+68l
-         F2Ug==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797529810; x=1798134610; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ye7NELJqLVHeC/zAD3H00wKlATmqRplHP/YM9n+f4OM=;
-        b=OVPjHguCWXyi8OKuexX1CGC9SDkemq4DWRb/tNDO7HYHGVT0EbwtrHQIqP02KRaZz8
-         /FrIF3y583tnOBHn3ZVT5yXgZvW+pFt7FYKuDCVtOYIfkIwoVHffXD24sl4EAU2UWWON
-         gi5/w4ORiMnwJbJhWwTnm24/zqW70M5g3eQ8cFkcjQUnj4eSRusPDiRnJWXk3D9Rc/rj
-         Jk8Kx9RLrah6pbV11K5KvQUe1cAIi1lF7NOmkc4CWUfCHuhZqfUf0E85vCw5XxGZ3U35
-         m+z3cC0Fk3nBy7Xg+qTb3KrKknW52s2iVRrtCmzcfwhTkyaCvi8+P/0E6zpgEq4W1uLS
-         viQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529810; x=1798134610;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ye7NELJqLVHeC/zAD3H00wKlATmqRplHP/YM9n+f4OM=;
-        b=LFEpnMacfdWKGKx7DSKMPFD91iS3lVyvV8AEgYf14rXAFdiFhy8JxkFrGok6zkB9sT
-         MlwIhrnPXbx0WcBeAvcFKwET3DpM7Np0M47OwFibY317SLJNQuhcrHN+nULHg2wd7YOa
-         QMdY0XLLcSjzitWAgfr+TfgXGcfZK5KCTN5c36aptPS9yt2KPM4oJX65MduKPdQnHp51
-         XTfhsig24kTb+YNIA2zmu7O3weIaQX/k8V9+aYtvV3nSxo4ndMb6tfAdQx3fPxcBTwtk
-         lnPx7ZlCEkkOrlEX+0V7dJwX5g2QYEEuYF3NZ6+BxGj7C+1sAP4tLit72N17ON3JrNik
-         D2gw==
-X-Forwarded-Encrypted: i=1; AL+hErGNQ++/Y7U3atzVKg2U/hkE6z4U+Q4m9y6AtN3OatUUNU0czOkRMaG96Swlat2VKGIpaGatwWCmkLE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFfmcCWrzz4HUsWw2RTE/mLBWCIiMjqcIdBBEojO/ks6ZAoh3pq
-	rUOwnjcnOINeDhNCHZZneNTDKTy7JBGP56bEbVlGeV6pxz/sjRkBZ4qCTF3qRdKW7oCbJKVKWBR
-	7xvb2tFwpHjAFKCZOjZ4/+vxMc4Macs61fzBaE2p3
-X-Gm-Gg: AZFdTZdO5blprTn5EOh43JXIIhlyZoiEmn8AGy42GIDLMoH0LQRhL042hlBG4f4TIpE
-	UM4Bp7CZKjK+l75NjzL7MbMMWsOUI8DzFDzllFN6EaU5HFzTIw4zjR6md68AWW5C/ECTB+elqsd
-	wW9B+tUkA0ZArp17b1af+hsAkO6H13PhDNuuYmSYFKADIi0hTiBfuNOSdR03Au1cwj2G6QR1RoW
-	KtrXM78fFO2BDCovdnf3p4Fa0WjQ4w14bcx3RBPkxZWXfMmj9NVL3MIq35ujBJ+oY13ijgsde1t
-	pdkUoQOkUreJmKLXfL3gagiw+yHebZY/ZFnU7dgAfquzRlhPcHn/47kP/2Xya4qSHo1bG/Hsl87
-	6GMizmaIfsCiUu6Zm4P4fnStIjgh3xBm33DSEfe8eAs2xyUAYHUQJGg7BRkr8RFo1weZvNn6yio
-	3XDA==
-X-Received: by 2002:ac8:6f16:0:b0:560:2717:ea68 with SMTP id
- d75a77b69052e-5605ab8d8bcmr1093921cf.9.1797529809338; Thu, 17 Dec 2026
- 09:50:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXcegLCh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D081F000D9;
+	Thu, 17 Dec 2026 19:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797534087;
+	bh=QPFOmEGGV1IaoMa471D149bsVlSsiN9yJDMCUiRvhF0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WXcegLChSVToQ7reLyFmdMbD3M6ml6qFJuOq9ptmG4mo9ebd1yUyBWCzT0Yze9U1r
+	 /8nCbf/AID9cz3GjS26CRFmA8FiFMAczFAnfZO/EDPLPsSg4vTv3/D8XoTyW/e09Gp
+	 c/QFsQrIxkEu6KSWLQxP7A+gPzJlRciCrQ1GAGsZWOE77SumcbgXlmJiVt8UGJKTlW
+	 DpGcUuUKrYyDPIXmN+bza+qRb5ywdW3RNowxeit1ECBBAFEJkdIR0D1xBxqvUtZqp3
+	 zL2kNa6YSoVoa+OpR6ZxsrrlNkMQUBn4QODrJO1BJGqEnDkCHkcQx7ncwOJc/GWnj6
+	 ylMMAjxTg5J7A==
+Date: Thu, 17 Dec 2026 12:01:21 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: chenhuacai@kernel.org
+Cc: dongtai.guo@linux.dev, yangtiezhu@loongson.cn, hengqi.chen@gmail.com,
+	guodongtai@kylinos.cn, bpf@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+	ast@kernel.org, memxor@gmail.com
+Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
+Message-ID: <20261217190121.GA603259@ax162>
+References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+ <20261201095106.468000-4-dongtai.guo@linux.dev>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -105,100 +59,107 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797456751.git.avagin@google.com> <20261216225235.1537849-2-avagin@google.com>
- <ayPtg-4uSI4MMwsi@seanjc-mac.roam.internal>
-In-Reply-To: <ayPtg-4uSI4MMwsi@seanjc-mac.roam.internal>
-From: Andrei Vagin <avagin@google.com>
-Date: Thu, 17 Dec 2026 09:49:55 -0800
-X-Gm-Features: Aa3M54ogbJ_az9cKJA9uwwmXmTaKNxK_Wes2Z-g3JKJaZHQiDSoQUu3c1KHtT6A
-Message-ID: <CAEWA0a4izUuxntpiDtd42Y=gmRk9C0oLkh-gCpp85LOcXJk2Sw@mail.gmail.com>
-Subject: Re: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
- kvm_gfn_to_hva_cache_init() fails
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, Yosry Ahmed <yosryahmed@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201095106.468000-4-dongtai.guo@linux.dev>
 
-On Thu, Dec 17, 2026 at 6:11=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 16, 2026, Andrei Vagin wrote:
-> > A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
-> > initialized for the new range (generation, hva, memslot), while ghc->gp=
-a
-> > and ghc->len still describe the old one. The cache looks like a valid
-> > cache of the old range, but every access through it fails with -EFAULT
-> > until the memslot generation changes.
-> >
-> > This breaks callers that use ghc->gpa to decide whether the cache has t=
-o
-> > be re-initialized, e.g. the nVMX VMCS link pointer cache: after a faile=
-d
-> > init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a vali=
-d
-> > VMLAUNCH/VMRESUME with the old GPA.
->
-> I would much rather invalidate the GPA and HVA, e.g.
->
-> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> index 40ad39e8b1c6..3c6f50d89953 100644
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@ -3557,11 +3557,11 @@ static int __kvm_gfn_to_hva_cache_init(struct kvm=
-_memslots *slots,
->
->         /* Update ghc->generation before performing any error checks. */
->         ghc->generation =3D slots->generation;
-> +       ghc->gpa =3D INVALID_GPA;
-> +       ghc->hva =3D KVM_HVA_ERR_BAD;
+Hi Huacai,
 
-We can't clobber ghc->gpa in __kvm_gfn_to_hva_cache_init(), because
-kvm_{read,write}_guest_offset_cached() pass ghc->gpa back into it on a
-memslot generation mismatch.
++ bpf folks from 0af9879da4c0 as an FYI
 
-If we decide to go this way, we will need to invalidate ghc->gpa in
-kvm_gfn_to_hva_cache_init(). Yosry suggested doing that too. Please
-read the comment below, maybe it will convince you that leaving *ghc
-untouched is actually what most callers expect.
+On Tue, Dec 01, 2026 at 01:51:03AM -0800, George Guo wrote:
+> From: George Guo <guodongtai@kylinos.cn>
+> 
+> In order to implement JIT support for BPF exceptions, bpf_throw() needs
+> to find the frame of the exception boundary program by walking the
+> stack, and then call the exception callback with the stack pointer and
+> frame pointer of that frame.
+> 
+> The stack walking is done by arch_bpf_stack_walk(), which was added by
+> commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
+> implementation") and only works with the ORC unwinder, so make
+> bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
+> is enabled.
+...
+>  arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
+>  1 file changed, 76 insertions(+), 6 deletions(-)
+> 
+> diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
+> index eafa8e8d3e15..04b40558a859 100644
+> --- a/arch/loongarch/net/bpf_jit.c
+> +++ b/arch/loongarch/net/bpf_jit.c
+> @@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx, int *store_offset)
+>   *                            +-------------------------+
+>   *                            |           tcc_ptr       |
+>   *                            +-------------------------+
+> - *                            |           arena         |
+> - *                            |         (optional)      |
+> + *                            |   $s6 (arena/exception) |
+> + *                            |        (optional)       |
+> + *                            +-------------------------+
+> + *                            |           $s7           |
+> + *                            +-------------------------+
+> + *                            |           $s8           |
+> + *                            |   (exception, optional) |
+>   *                            +-------------------------+ <--BPF_REG_FP
+>   *                            |  prog->aux->stack_depth |
+>   *                            |        (optional)       |
+>   * current $sp -------------> +-------------------------+
+>   *                                        low
+>   *
+> - * The area from $ra down to the optional arena slot is allocated on its own
+> + * The area from $ra down to the optional $s8 slot is allocated on its own
+>   * and addressed with small offsets from $sp or $fp. The BPF stack below
+>   * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, which
+>   * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
+>   */
+>  static int jit_save_area_size(const struct jit_ctx *ctx)
+>  {
+> +	const struct bpf_prog *prog = ctx->prog;
+> +	/*
+> +	 * Exception boundary and callback programs must agree on the frame
+> +	 * layout: the callback reuses the boundary's frame to restore its
+> +	 * callee-saved registers, so the s6, s7 and s8 slots are always
+> +	 * reserved for them.
+> +	 */
+> +	const bool is_exception_prog = prog->aux->exception_boundary ||
+> +				       prog->aux->exception_cb;
 
->
-> -       if (start_gfn > end_gfn) {
-> -               ghc->hva =3D KVM_HVA_ERR_BAD;
-> +       if (start_gfn > end_gfn)
->                 return -EINVAL;
-> -       }
->
->         /*
->          * If the requested region crosses two memslots, we still
->
-> > It also breaks callers that keep using the old range after a failed ini=
-t,
-> > e.g. the Hyper-V VP assist page after a rejected write to MSR_KVM_PV_EO=
-I_EN,
-> > which shares the cache.
->
-> Do we care?  If we do care, overlaying the VP assist page on the PV EOI s=
-truct
-> is a horrific hack that shouldn't exist, and kvm_lapic_set_pv_eoi() shoul=
-d be
-> responsible for restoring its cache.
+I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
+for exceptions") in -next should be dropped/reverted, as it conflicts
+with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
+which appears to make this patch unnecessary?
 
-It isn't just the Hyper-V VP assist page: kvm_pv_enable_async_pf(),
-kvm_lapic_set_pv_eoi() (even for plain MSR_KVM_PV_EOI_EN), and
-kvm_lapic_set_vapic_addr() all leave their state unchanged on a failed
-kvm_gfn_to_hva_cache_init() and continue using the previously active
-cache. In all cases, they follow the same idea that a failing operation
-shouldn't silently break an already-enabled feature.
+  arch/loongarch/net/bpf_jit.c: In function 'jit_save_area_size':
+  arch/loongarch/net/bpf_jit.c:153:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
+    153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                 ^~
+  arch/loongarch/net/bpf_jit.c:153:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                                                  ^~
+  arch/loongarch/net/bpf_jit.c: In function 'build_prologue':
+  arch/loongarch/net/bpf_jit.c:170:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
+    170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                 ^~
+  arch/loongarch/net/bpf_jit.c:170:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                                                  ^~
+  arch/loongarch/net/bpf_jit.c:193:22: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    193 |         if (prog->aux->exception_cb) {
+        |                      ^~
+  arch/loongarch/net/bpf_jit.c: In function '__build_epilogue':
+  arch/loongarch/net/bpf_jit.c:292:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
+    292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                 ^~
+  arch/loongarch/net/bpf_jit.c:292:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                                                  ^~
+  arch/loongarch/net/bpf_jit.c: At top level:
+  arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for 'bpf_jit_supports_exceptions' [-Wmissing-prototypes]
+   2821 | bool bpf_jit_supports_exceptions(void)
+        |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  make[6]: *** [scripts/Makefile.build:303: arch/loongarch/net/bpf_jit.o] Error 1
 
-With the current change, no callers need to be modified. Invalidating
-ghc on failure would require updating multiple callers to preserve or
-restore their caches, which feels like a clue that it isn't what callers
-actually expect (regardless of what was originally intended :)).
-
-I don't have a strong opinion here and am ready to rework the patch if
-you think invalidating on failure is the better approach.
-
-Thanks,
-Andrei
+-- 
+Cheers,
+Nathan
