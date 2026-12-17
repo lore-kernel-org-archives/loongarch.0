@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499789;
-	b=CIjPtXVfpXhKq7cxDtYCGB7/ubwQxBr6odzqGw6Tjzdwfh9u4cn7IKCa9DcASA6cL1H/
-	 dKQp6xMXy4apEzUUpqtjc+TkVx+bdWI47UdVnE+enBykjLIHusB/FwNMPjbhXBaAWPSPv
-	 CwlldeIjGkyhnHrRpz5DPRQuwGxLYuL89j577tv47Zyyeg7uryjFfOjhJEMYez+1RIPa0
-	 YasuK/eOGAzOgvfnmwAEBz1ZiJPUTWUOxa13WdgDFbc0PkqbiVZHxYyVNXKqkb1CvYpZE
-	 OB0V+GMGT4odZyjwlouxw8kO6DO+wBobJIGzJE6NBQ71Fy3t0KczgAUTZwXgbBYKncg==
+	t=1797499807;
+	b=jTcIntLpP1EOOln/g5LiBljktKVPzI9P0Mcow9jKmyXrGQivRbi/e58i6HHvuLV8px0z
+	 6Ev8g6sfObHH5rwS/PMOGdFiooT0AZOf3+bdpsLDNZGXZQ/yU/7VmS3aQFkPGk+rywymL
+	 KQkmYYu3V4xnCUjqquurl1aG9ExQ1WzKfe2h++vhd1RkRFZUhLhtWsT7hQJknD/Ar6K4h
+	 Zp0pvF0qW6i9vUgH9xlkUDehekoNCMMSOFH8oiDRb4RAgg7foQXX7lplFxYs6+BWr85mp
+	 9tpFuRU90igBLk5vrbLfMzBFFGy+DQcmgDtlCuY9YPN7hNdzxVRSoKkQauNBPwBsJ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499807;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kl8MdquuQN0mATR8AIkqwsTH5IDd1D3+01qtXiTHOAs=;
-	b=yeiySHRS/0aLCeeoqnGDlHdZKQNK6f3cktu3Aadid6zrqP1C6G3wYEJQDPjc3GKLqaG2
-	 bSR6/ZTqft0qlA7d5Z9i3QTSY07W7F8FdCti4oxUVQkZG0KZnpnXKtkfRrxCd0ch0gvxr
-	 6RKbV4dfTszIOsGaxt7y3ENdXHRYjt2VMzUTwfH+FBSTny0l8LbmtxkkZ/2O3nRD/u6YE
-	 9aLHXuLefLNFX1FwZBqh1u1fOie1susuTFVcdzDiwzOcP3ykwMxdDg8NWnL/a4EtrWz+i
-	 fhhL4Je+avMxdpLax2SrQvt/obTIPjSKIguohp8yX6oiNMXQveAjz9YJ2ub+UpJ+Adw==
+	bh=OvPZlwbmAWNImGFC3OHhz+6amGogSQNWDayc0zdpYLg=;
+	b=Vh0IoHdybfvIbMkqdejgxbeb40pQfd83cg/69pGvukIkopPUh/R6jiZ9uw/VO9QESxNQ
+	 LcN+oZ0zK4tlVUwPPeAqaC8OpPeRRMxU78XeoC9GBE7f6DRr4Mv+Ybxh3KkEJ7EW/5xSU
+	 ua5GX4MV3f7HaPbVraGyH/bnFr+iLjd6cfKi5d83kKnus9YVGB70qcY6TpDZEZGy6ybUf
+	 lXxWaFnw9WTcKwrmgLsQtOmkggtD5IlX/LgL8owt3fs7MlBZsWyey+He9gDk5Vkh5/Edx
+	 aZvqKsfZSRsQzYVtj0p2BXlbe1lkMsBDjq2J1SF0x4s6eyO8EotLIMGLM5JDIbmhvnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTpzPdBw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDvOFKT5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D142E606A32F
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68072606A32D
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTpzPdBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC041F01565
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDvOFKT5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45EB01F0156C
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499789;
-	bh=kl8MdquuQN0mATR8AIkqwsTH5IDd1D3+01qtXiTHOAs=;
+	s=k20260515; t=1797499807;
+	bh=OvPZlwbmAWNImGFC3OHhz+6amGogSQNWDayc0zdpYLg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NTpzPdBwj2whIMAG8KiX4L+YfwNaILQO1T8XBlDmJRIZ1orGMTGsMqAh8NxJvGaR9
-	 tM8/K15MnSr/KLU493D9YitOORpQrp0QYgbPTLFVJ4Z5Mbyav3PD4NINr/jBEAMF/z
-	 gMgt/uw8SiyoXm0mLdu7n+PjmVFWh7YhKWlo9hsIn3IIw3j55o4si5P3rigDudpPSf
-	 4w/7C/Y39GnSu15saM7wbvK3dxFhCpaMH9AQ4gMROSL/h6Q+j1IGwKWane/6MHDnwa
-	 BPoOdZ1kGSkb+0BlYPyOMRVIhEDkQxa347P781Cvo1zQB34nZQ4Osu9BeKa0H/0EC8
-	 KKAgznp1TMDcQ==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ee895fc8so87003266b.0
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:29:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFy+cc0rOs6l5lDX5FZ8yvtWOv029zx3yC+4u5/Xky3+LcsYhEy6+alq/eq7dcqNoU86LwqfFO1CHo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF48/tgf9PlLfJg60ZVA0Y26gyIkQ6orhsYW4pQqdlVpx0LbOq6
-	XstMCVf6NtuN52ps4BT3xbYo6BqjmnvCW00YdZuPQUFgg6ue9cZ0C2Q4dorHTxBoNS+4UoMWA+K
-	GPakApXICpxDoEdPIxNlRkCbA9q45yQ0=
-X-Received: by 2002:a17:907:9406:b0:c55:7351:eedb with SMTP id
- a640c23a62f3a-c56a35c45afmr81285566b.22.1797499788260; Thu, 17 Dec 2026
- 01:29:48 -0800 (PST)
+	b=LDvOFKT5A0+ugtJSdFhnkUxWho1O4skNT7jmmc2JzneGEfYKVDGeaP5o0uqqa98GF
+	 /5WXRG26yYZ6OJ0iMItz8uDYRVagjikvt1C0pGgzIkejy8HBwk/UEplrGAZXDVbh5o
+	 GmbFGHbVLUsacZrsyWlUtVyF+/HPC34DOCBHaNeswAvudHYqV056XQsvV5KsUPWldW
+	 /q42CIYLEXArYLDpdmum0CS2Gs1t07SYcY5x+rDZmyB1MzX7c8D4VrgSLQdr3HQbdn
+	 qt3IGb6dayQhFHI1OkV1P+aXrD/631VgCK6Iug7zm1YNOCCxGmjZCSgSk2sC1Zt0NK
+	 56aNEJfs2Z7Ng==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5578d07096so150999866b.1
+        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:30:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFHGyKp/yXXW4/gPMfSlmrUUwwaU05zhpYiBGrsaZxURxgwEMeGGgg3jEassyX7kMzj7dxfTE8fqWQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEe8NMPCEOVWjghXn8H9wQkYrwBFPwZgzOxw77sjME9nKomdCF0
+	D1o3O07pXZnSnyO0qvwWPbYwS+FmOH4rCExpv8tjTgSoJKmqLRxn/fLrObDP8OGebjF+fbUvc05
+	UzDQ+1wXSQURqQbdxH+f+1A94eiqVqXU=
+X-Received: by 2002:a17:907:6095:b0:c55:4a9e:a88f with SMTP id
+ a640c23a62f3a-c5690fbe845mr185407766b.2.1797499805953; Thu, 17 Dec 2026
+ 01:30:05 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,16 +59,20 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206062404.306981-1-cui.tao@linux.dev>
-In-Reply-To: <20261206062404.306981-1-cui.tao@linux.dev>
+References: <20261206055734.304756-1-cui.tao@linux.dev>
+In-Reply-To: <20261206055734.304756-1-cui.tao@linux.dev>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:29:35 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7k7dOzpSOphF+rHt9K5KSGQWxCoO+nXGBJJ9O38btqEg@mail.gmail.com>
-X-Gm-Features: Aa3M54p6KjAUSsnuBJylPwHPi6MqTbhRfT_nCpUz5BBJqN9S9olD6zMHklOU4qA
-Message-ID: <CAAhV-H7k7dOzpSOphF+rHt9K5KSGQWxCoO+nXGBJJ9O38btqEg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: Use pmdp_get() in spurious_fault()
+Date: Thu, 17 Dec 2026 17:29:51 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7P_AfHKg1TzCTEt_DCKX7pMkWmcpRfZUbPKCPUL-eQAw@mail.gmail.com>
+X-Gm-Features: Aa3M54rd2AmkCFJm0tPyt7UKcvZG5hD95h8JUcgQJa0WUIgX3h3MPDMuPJbpRBc
+Message-ID: <CAAhV-H7P_AfHKg1TzCTEt_DCKX7pMkWmcpRfZUbPKCPUL-eQAw@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: kgdb: Use larch_insn_read() for the step
+ target instruction
 To: Tao Cui <cui.tao@linux.dev>
-Cc: kernel@xen0n.name, loongarch@lists.linux.dev, Tao Cui <cuitao@kylinos.cn>
+Cc: kernel@xen0n.name, jianghaoran@kylinos.cn, clopez@suse.de, 
+	zhangqing@loongson.cn, zhoubinbin@loongson.cn, lihui@loongson.cn, 
+	rdunlap@infradead.org, loongarch@lists.linux.dev, 
+	kgdb-bugreport@lists.sourceforge.net, Tao Cui <cuitao@kylinos.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -76,43 +80,66 @@ Applied, thanks.
 
 Huacai
 
-On Sun, Dec 6, 2026 at 2:24=E2=80=AFPM Tao Cui <cui.tao@linux.dev> wrote:
+On Sun, Dec 6, 2026 at 1:58=E2=80=AFPM Tao Cui <cui.tao@linux.dev> wrote:
 >
 > From: Tao Cui <cuitao@kylinos.cn>
 >
-> The spurious_fault() page table walk reads every level through the
-> pudp_get()/pmdp_get()/ptep_get() accessors except for the pmd_leaf()
-> check, which dereferences the pmd directly.  Commit f93f67d06b10
-> ("LoongArch: Improve hardware page table walker") introduced this line
-> as the only bare dereference of the walk, so KCSAN flags a data race
-> on it against concurrent page table updates.  Use pmdp_get() like
-> everywhere else in the function.
+> Stepping to an address whose instruction page is not readable kills
+> the whole debugging session on LoongArch: the kernel faults on the
+> read, the fault re-enters the debugger, and the re-entry guard kills
+> all breakpoints and panics with "Recursive entry to debugger":
 >
-> Tested on x86_64 host with qemu-system-loongarch64 -M virt (TCG,
-> QEMU 11.1.1) and edk2-stable202408 firmware: the patched kernel boots
-> with no functional change; the data race is identified by KCSAN
-> inspection rather than a runtime splat.
+>   KGDB: re-enter exception: ALL breakpoints killed
+>   CPU: 1 UID: 0 PID: 72 Comm: mount Not tainted 7.4.0-rc5-next-20261204
+>   Call Trace:
+>    [<90000000003dab14>] kgdb_reenter_check+0x138/0x144
+>    [<90000000003dabb8>] kgdb_handle_exception+0x98/0x104
+>    [<9000000000249a20>] kgdb_loongarch_notify+0x7c/0xf4
 >
-> Fixes: f93f67d06b10 ("LoongArch: Improve hardware page table walker")
+> get_step_address() decodes the instruction at the step target by
+> dereferencing the instruction pointer directly, so an unreadable
+> target faults inside the debugger itself.  Read the instruction with
+> the fault-tolerant larch_insn_read() instead and reject unreadable
+> targets: the same step is then answered with an error reply and the
+> session survives.
+>
+> Tested on qemu-system-loongarch64 -M virt (TCG) with kgdboc=3DttyS0:
+> breakpoints and single steps work normally, a step to an unmapped
+> address gets an error reply.
+>
+> Fixes: e14dd076964e ("LoongArch: Add basic KGDB & KDB support")
 > Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 > ---
->  arch/loongarch/mm/fault.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  arch/loongarch/kernel/kgdb.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
 >
-> diff --git a/arch/loongarch/mm/fault.c b/arch/loongarch/mm/fault.c
-> index 2c93d33356e5..f54749cb5f2a 100644
-> --- a/arch/loongarch/mm/fault.c
-> +++ b/arch/loongarch/mm/fault.c
-> @@ -58,7 +58,7 @@ static int __kprobes spurious_fault(unsigned long write=
-, unsigned long address)
->         if (!pmd_present(pmdp_get(pmd)))
->                 return 0;
+> diff --git a/arch/loongarch/kernel/kgdb.c b/arch/loongarch/kernel/kgdb.c
+> index e7b59f8a4b05..160cd16a354c 100644
+> --- a/arch/loongarch/kernel/kgdb.c
+> +++ b/arch/loongarch/kernel/kgdb.c
+> @@ -298,13 +298,18 @@ static int get_step_address(struct pt_regs *regs, u=
+nsigned long *next_addr)
+>         char cj_val;
+>         unsigned int si, si_l, si_h, rd, rj, cj;
+>         unsigned long pc =3D instruction_pointer(regs);
+> -       union loongarch_instruction *ip =3D (union loongarch_instruction =
+*)pc;
+> +       union loongarch_instruction insn, *ip =3D &insn;
 >
-> -       if (pmd_leaf(*pmd)) {
-> +       if (pmd_leaf(pmdp_get(pmd))) {
->                 return write ? pmd_write(pmdp_get(pmd)) : 1;
->         } else {
->                 pte =3D pte_offset_kernel(pmd, address);
+>         if (pc & 3) {
+>                 pr_warn("%s: invalid pc 0x%lx\n", __func__, pc);
+>                 return -EINVAL;
+>         }
+>
+> +       if (larch_insn_read((void *)pc, &insn.word)) {
+> +               pr_warn_ratelimited("%s: failed to read pc 0x%lx\n", __fu=
+nc__, pc);
+> +               return -EINVAL;
+> +       }
+> +
+>         *next_addr =3D pc + LOONGARCH_INSN_SIZE;
+>
+>         si_h =3D ip->reg0i26_format.immediate_h;
 > --
 > 2.43.0
 >
