@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499646;
-	b=1/0ixsJQGDJRGqEJO654o/I16J38JHsZyQJdCTl0gl7f06ZGyEJaF0ewPpx7jdWjoSnj
-	 jYxwR8aFmz1k6uoPl0WrNgvmM0jPTiTcoGJ6oA5WMEO2CUwe06f1uVgKLqFqa7CXnoL7/
-	 hll1eNaP/mwnHebv4LHdUE3EcHDS3JFSUvSdlTHINriWgjuslmlPD8sbHVmyacI/QT+ps
-	 zWls52eQKR1+TB2qW+3IgWVZ7FVaNkXyJwSrO0EE17nl8Yvo1XmW1nEyi8rj3slAICqMM
-	 Jeo6wQ1wRBYe5FSWo3RXxRtZVLUreb3nYCHRB6cyNdCZrKQTPcVVbK445Pv96a+A12Q==
+	t=1797499722;
+	b=VURDpudtWRgy5yT08y/RnTI68OfPCK8W4LH7G6uDEVvZSZjXVUxgawt02CUSspWfRpmr
+	 41FJJ6LYFloNn+mjo0FsNXhfv9oOMFSX1SJQ2jmRiDS6UpDFOJGh4FxZIsIsfXlHBu60E
+	 /78uFOBJub59X/knZlkUZYeOxTJWHprn0X9HSBEw8sxKfqJxripiR5c/tN0GQZOkyaFLK
+	 a1VSdaGcl1Ydgh4n6Yd2QuuM/lxg+UdCqews48HCqrxakSeCncTd6tuY30r7kykyOjbOH
+	 lhWRjuVruV3nQgUWSv49elAFxYhMQonX8UOgnJA0coAa6MOVbDjk6LEwepds0aeluOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499722;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=J+6oXNCxcug+PMOSER2KKLfa0+/gc0YsnhZiAKGFk4k=;
-	b=BaBjrXc0PhY5uUXKKYRdWN0EG7pjDGbCCA+MfZq/7SN3Mt11CTUN6AVtwPw105jVQB9z
-	 oHCtBnGP/uTcXCg6Ro41LuzAXj/3RKl7In2t/nIskr+zlaeH7jGlJ6xNYJafomIVb19ok
-	 1QRRQy52jmjNWHEVJ+pAWxPORlQ/oxRzNuSg2GtKHok5Nk9mJKKmZGl/9ClMK/Q/6YUwO
-	 21WnZmM/tZmdy8LYJpyM5Bgguwij40awhR4GYur1AdP/CSt78EIPGRLaZ21T+unWz7wcH
-	 rTHuz9ZIJ5db+lgPAc5y04SJeq6SnfcwTqw1i1WTaAjBWEiHoaSBkVVj3kH8J6jaQag==
+	bh=aU5jaTb9/Y1iFSzMIEJJxgf/l1jHRI9vantIc/4qihs=;
+	b=wb40ksqIcBfrEURWM5rgDvj3CEr254sURFGjqxiyUrHgwtdQtABdWQ3yoGBLWFRseZg4
+	 V4CFZ0fo4wSZHJ6KOt+cNw8fI8S08l5Y59Ipfr5CYbsM0VpFgzzzFmf7HT+HzHnm7sWUL
+	 WSlc9becVnU9qg/VUK9FU+T1e56isRXQajet91yIHRxOjylWtxt0tnt+bYOITuXmO9+vt
+	 iWJHFsghOpw6gZ58TJUQz/XuQkwbaVH9XQdDrGWf2pFYSqJ1rUiLh3vvhtLkvQYHSrwq+
+	 OwJHzOQ9AVNsejs8yU89468xc6rrUI6Q4123JB8k05UxRViv2JvYCGev+lDuM/yF89Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1Ld0xAc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NslEQ6vU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F6E606A32C
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343FB606A69D
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1Ld0xAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02E21F0157F
-	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:27:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NslEQ6vU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A4E1F01579
+	for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 09:28:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499645;
-	bh=J+6oXNCxcug+PMOSER2KKLfa0+/gc0YsnhZiAKGFk4k=;
+	s=k20260515; t=1797499722;
+	bh=aU5jaTb9/Y1iFSzMIEJJxgf/l1jHRI9vantIc/4qihs=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=c1Ld0xAcbSQfW7JoOLpOfRkSNeVS3dQn/mnw9sBYQRLxComxctza77KiBDRfGxSk2
-	 m/vhP5zP1a8zYGgiecddsDgRcjR+1rhzNw6BucTc/FD0+tFXSRQCG64org9lcUvYjg
-	 vlCPQmzQDFJ0BNcnbXVoaySZ3tg3ByAKgNMVPDXYhn86ao6+0q81jj5sY48kJbuKTm
-	 wlO8pQPylCMsqmnzmQKXc3zaXfEBsFhvl9qwoBroIiP6myuDikI8ieS5U3BAW2Sz53
-	 WxT3F/BFwK/3NRqsSWulLUhWkGymLQSe6wWXN2XqC34Mkl4zMV04bvEGQ1iKb3kBSW
-	 41leeoIAU1zaQ==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c566cf8359cso91864066b.0
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:27:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHeaVn6ObCSY3uynuhz4xdt6KeMrXxniCcfC4Md89u3u32G/hglU8wRQ7bq3cItd9tEu5EsnlUsFdc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFVNablegeIWqyr2luavr3peraoCTwJ91oO4YQ7ZgQ9FSadJI1h
-	vVTgZANPUyK7qL918IoI/az+pup4WoHkYzNbQwz7L9ObNtWkIx0dYVGiXC8m0Z+rKrak0CnHHdu
-	Xsyz37f2o6zx4RrkDFvJt/+Ny5m7K6x8=
-X-Received: by 2002:a17:907:940e:b0:c56:42e0:c2db with SMTP id
- a640c23a62f3a-c56a38b4ce9mr83868866b.44.1797499644530; Thu, 17 Dec 2026
- 01:27:24 -0800 (PST)
+	b=NslEQ6vUOrtLpTlmcAaEtdxEe8UxRC+IBYxN8V028MHU+y/JrP37dusv82B+FZNtQ
+	 Wle12nu7BqtnGd5DR2jcTXBwp7eAmkg3yUhcugtrVZtcBzchnBb01cuuwb5ZjD7n6M
+	 SMcJgGBH6fi/jlmWKRrKJv71Y3kYTM++ZMn/cpx3KVfxnsCmIwr5pHws/3Jh+6uSGE
+	 XIuMkoeppJrFwttgl34cLVkCAFtQiN/d7I0NclpGpEuiDgeIppD3tKaqr1vNTJr2nH
+	 7YzlnnGqvdoz1EYj+SVPxTMVo6pqyNgR5PmYFCYlTd2baCKRvThCETx9KUIuTzc0f3
+	 ebZ0HzpH8iDOg==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55e785b41fso83502966b.2
+        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 01:28:41 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEkoxW9bMZYbEdfMbVy791aY/suucV2e8TgKXLL7VVbFBk8PAU7npoYUNBLn/LuBNPbu5pC4aogIxU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHlbAuQBYD7qsQpcc4RWtQ5kpypnwWeAG3YAhFonQhvx9ZH7DOa
+	lARYVCDiJUAZqu3dnLvpytK43mlcPp89c3zTGHGfay8r/2DA/5hQclB06+8rMlq0RjrK6RzchQp
+	K0HnAwmV3mtclvimitp/BYwJOXvYYn4M=
+X-Received: by 2002:a17:906:794d:b0:c51:f967:649c with SMTP id
+ a640c23a62f3a-c56a35a353bmr83743566b.8.1797499720643; Thu, 17 Dec 2026
+ 01:28:40 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,18 +59,17 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215070607.28522-1-yangtiezhu@loongson.cn>
-In-Reply-To: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+References: <20261206110441.7802-1-shyliuli@aosc.io>
+In-Reply-To: <20261206110441.7802-1-shyliuli@aosc.io>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:27:10 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H5PKhOtoc26sDa-yQxG1=LBg+0qSFDUWRiV816_qq0Azw@mail.gmail.com>
-X-Gm-Features: Aa3M54rQhvkTackUz_QvF-L7sYE9E7_b31harVSoemRmxafxkgtaJXRE_BH_EBE
-Message-ID: <CAAhV-H5PKhOtoc26sDa-yQxG1=LBg+0qSFDUWRiV816_qq0Azw@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] LoongArch: Fix ptrace single-step and hw
- breakpoint signal handling
-To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: George Guo <guodongtai@kylinos.cn>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 17:28:27 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6YHrLQne-VRge_Y+rtMpE7muaBg-3zizZC7a2fZV2j9Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rUL9DSOKpWuNWgX2AJVaxT5H966zmDmkrBaoNKZf4Y9iV-tPi3amwaDvk
+Message-ID: <CAAhV-H6YHrLQne-VRge_Y+rtMpE7muaBg-3zizZC7a2fZV2j9Q@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: Avoid livelock when saving sctx_info in signal frame
+To: Haoyu Sun <shyliuli@aosc.io>
+Cc: WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -78,314 +77,322 @@ Applied, thanks.
 
 Huacai
 
-On Tue, Dec 15, 2026 at 3:06=E2=80=AFPM Tiezhu Yang <yangtiezhu@loongson.cn=
-> wrote:
+On Sun, Dec 6, 2026 at 7:05=E2=80=AFPM Haoyu Sun <shyliuli@aosc.io> wrote:
 >
-> Based on 7.4-rc7, but can also apply cleanly to the latest
-> loongarch-next tree.
+> In a LoongArch signal frame, each optional extended context (FPU, LSX,
+> LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
+> preceding the context body:
 >
-> Add a new patch #1 to fix the corner case where a debugger
-> single-steps first and then sets a hardware breakpoint in
-> slot 0 via PTRACE_SETREGSET (NT_LOONGARCH_HW_BREAK).
+> struct extended_context {
+>   // unwritable page!
+>   struct sctx_info info;
+>   // --- page boundary ---
+>   struct {fpu,lsx,lasx,lbt}_context ctx;
+> }
 >
-> Keep the v3 change in do_watch() as patch #2 to only send
-> SIGTRAP for ptrace single-step, fixing the BPF "perf_skip"
-> selftest failure.
+> Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
+> and info->size inside the while (1) retry loop, after unlocking FPU/LBT
+> ownership. When a page boundary falls between info and ctx, with info
+> on an unwritable page and ctx on a writable page, saving ctx succeeds,
+> __put_user() to info->magic fails with -EFAULT, and then the retry path
+> only probes ctx on the writable page. That probe succeeds and resets
+> err to 0, causing an infinite livelock in kernel mode.
 >
-> Both patches have been tested on Loongson-3A6000/3C6000:
+> While one could also touch info in the retry path, the retry loop only
+> exists because saving the hardware context runs inside
+> lock_{fpu,lbt}_owner() with page faults disabled, so resolvable faults
+> such as COW cannot be handled inline. Writing sctx_info, however, runs
+> with page faults enabled: resolvable faults are handled transparently
+> by do_page_fault(), so an -EFAULT here is already unrecoverable and
+> should never be retried. Move the __put_user() calls for info->magic
+> and info->size before the while (1) loop and return immediately
+> on error.
 >
-> (1) perf event
-> $ sudo ./test_progs -t perf_skip | tail -1
-> Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
+> Found with a signal frame page-boundary scanner while investigating
+> related LBT signal frame fault-handling issues:
+> https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io=
+/
 >
-> (2) ptrace hwbp
-> $ cat test.c
->   #include <stdio.h>
+> I tested this patch on Loongson-3B6000 (bare metal and KVM).
 >
->   int a =3D 0;
+> Antigravity assisted with writing the reproducer and translating this
+> commit message.
 >
->   int main()
->   {
->         printf("start test\n");
->         a =3D 1;
->         printf("a =3D %d\n", a);
->         printf("end test\n");
->         return 0;
->   }
-> $ gcc -g test.c -o test
-> $ ./test
-> start test
-> a =3D 1
-> end test
-> $ gdb test
-> ...
-> (gdb) start
-> Temporary breakpoint 1 at 0x1200006d8: file test.c, line 7.
-> ...
-> Temporary breakpoint 1, main () at test.c:7
-> 7               printf("start test\n");
-> (gdb) watch a
-> Hardware watchpoint 2: a
-> (gdb) hbreak 10
-> Hardware assisted breakpoint 3 at 0x120000700: file test.c, line 10.
-> (gdb) c
-> Continuing.
-> start test
+> Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
+> Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
+> Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) ex=
+tension support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+> ---
+> Based on top of the LBT signal frame fault handling series [1] (already
+> applied). The scanner below sweeps signal-frame page boundaries across
+> all save and restore paths.
 >
-> Hardware watchpoint 2: a
+> Tested together with [1] on mainline on Loongson-3B6000 (bare metal and
+> KVM): all four modes complete cleanly with other=3D0 and hang=3D0. Note t=
+hat
+> if you run this scanner with only this patch applied (without [1]),
+> save_lo passes cleanly, while save_hi will still hit the kernel oops in
+> _save_ftop_context() fixed by [1], which is expected.
 >
-> Old value =3D 0
-> New value =3D 1
-> main () at test.c:9
-> 9               printf("a =3D %d\n", a);
-> (gdb) c
-> Continuing.
-> a =3D 1
+> [1] https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aos=
+c.io/
 >
-> Breakpoint 3, main () at test.c:10
-> 10              printf("end test\n");
-> (gdb) c
-> Continuing.
-> end test
-> [Inferior 1 (process 58353) exited normally]
+> Reproducer (scan_sigreturn.c):
 >
-> (3) ptrace step
-> $ cat test_step.c
->   #include <stdio.h>
->   #include <stdlib.h>
->   #include <unistd.h>
->   #include <sys/ptrace.h>
->   #include <sys/wait.h>
->   #include <sys/user.h>
->
->   int main(void)
->   {
->         pid_t child =3D fork();
->
->         if (child =3D=3D 0) {
->                 ptrace(PTRACE_TRACEME, 0, NULL, NULL);
->                 kill(getpid(), SIGSTOP);
->
->                 asm volatile("nop\n\t"
->                              "nop\n\t"
->                              "nop\n\t");
->                 return 0;
->         }
->
->         int status;
->         waitpid(child, &status, 0);
->         if (!WIFSTOPPED(status)) {
->                 printf("Child did not stop initially.\n");
->                 return 1;
->         }
->
->         printf("Triggering PTRACE_SINGLESTEP...\n");
->         if (ptrace(PTRACE_SINGLESTEP, child, NULL, NULL) < 0) {
->                 perror("ptrace PTRACE_SINGLESTEP failed");
->                 return 1;
->         }
->
->         waitpid(child, &status, 0);
->         if (WIFSTOPPED(status) && WSTOPSIG(status) =3D=3D SIGTRAP) {
->                 printf("SUCCESS: Child stopped on SIGTRAP after single-st=
-ep!\n");
->         } else if (WIFEXITED(status)) {
->                 printf("FAIL: Child ran to completion without stopping on=
- SIGTRAP!\n");
->         } else {
->                 printf("UNEXPECTED: status =3D 0x%x\n", status);
->         }
->
->         ptrace(PTRACE_CONT, child, NULL, NULL);
->         waitpid(child, &status, 0);
->         return 0;
->   }
-> $ gcc test_step.c -o test_step
-> $ ./test_step
-> Triggering PTRACE_SINGLESTEP...
-> SUCCESS: Child stopped on SIGTRAP after single-step!
->
-> (4) ptrace step and hwbp
-> $ cat test_step_hwbp.c
 >   #define _GNU_SOURCE
->   #include <elf.h>
+>   #include <errno.h>
 >   #include <signal.h>
->   #include <stddef.h>
 >   #include <stdint.h>
 >   #include <stdio.h>
+>   #include <stdlib.h>
 >   #include <string.h>
->   #include <sys/ptrace.h>
->   #include <sys/uio.h>
->   #include <sys/user.h>
+>   #include <sys/mman.h>
+>   #include <sys/prctl.h>
+>   #include <sys/syscall.h>
 >   #include <sys/wait.h>
 >   #include <unistd.h>
 >
->   struct loongarch_hw_bp {
->         uint64_t dbg_info;
->         struct {
->                 uint64_t addr;
->                 uint64_t mask;
->                 uint32_t ctrl;
->                 uint32_t pad;
->         } dbg_regs[16];
->   };
+>   void *g_prot_addr;
+>   size_t g_pgsz;
 >
->   extern char target_one[], target_two[];
+>   /*
+>    * if (g_prot_addr !=3D NULL)
+>    *     mprotect(g_prot_addr, g_pgsz, PROT_NONE);  // syscall 226
+>    * rt_sigreturn();                                // syscall 139
+>    */
+>   extern void raw_handler(int sig);
+>   __asm__(".text\n"
+>           ".globl raw_handler\n"
+>           "raw_handler:\n"
+>           "  la.local $t0, g_prot_addr\n"
+>           "  ld.d     $a0, $t0, 0\n"
+>           "  beqz     $a0, 1f\n"
+>           "  la.local $t0, g_pgsz\n"
+>           "  ld.d     $a1, $t0, 0\n"
+>           "  ori      $a2, $zero, 0\n"
+>           "  ori      $a7, $zero, 226\n"
+>           "  syscall  0\n"
+>           "1:\n"
+>           "  ori      $a7, $zero, 139\n"
+>           "  syscall  0\n");
 >
->   static pid_t __attribute__((noinline)) start_child(void)
+>   static void run_one(int mode, size_t off)
 >   {
->         int st;
->         pid_t pid =3D fork();
+>       /*
+>        * Disable coredumps for expected SIGSEGV children so systemd-cored=
+ump
+>        * does not slow them down and cause false-positive hang timeouts.
+>        */
+>       prctl(PR_SET_DUMPABLE, 0);
+>       g_pgsz =3D (size_t)sysconf(_SC_PAGESIZE);
+>       char *base =3D mmap(NULL, 2 * g_pgsz, PROT_READ | PROT_WRITE,
+>                         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+>       if (base =3D=3D MAP_FAILED)
+>           _exit(99);
+>       memset(base, 0x41, 2 * g_pgsz);
 >
->         if (pid =3D=3D 0) {
->                 ptrace(PTRACE_TRACEME, 0, NULL, NULL);
->                 kill(getpid(), SIGSTOP);
->                 asm volatile("nop\n\t"
->                              ".globl target_one\n\t"
->                              "target_one:\n\t"
->                              "nop\n\t"
->                              ".globl target_two\n\t"
->                              "target_two:\n\t"
->                              "nop\n\t");
->                 _exit(0);
->         }
->         waitpid(pid, &st, 0);
->         return pid;
->   }
+>       if (mode =3D=3D 2) {
+>           if (mprotect(base + g_pgsz, g_pgsz, PROT_NONE) !=3D 0)
+>               _exit(98);
+>           g_prot_addr =3D NULL;
+>       } else if (mode =3D=3D 3) {
+>           if (mprotect(base, g_pgsz, PROT_NONE) !=3D 0)
+>               _exit(98);
+>           g_prot_addr =3D NULL;
+>       } else if (mode =3D=3D 0) {
+>           g_prot_addr =3D base;
+>       } else {
+>           g_prot_addr =3D base + g_pgsz;
+>       }
 >
->   static uint64_t read_pc(pid_t pid)
->   {
->         struct user_regs_struct regs;
->         struct iovec io =3D { .iov_base =3D &regs, .iov_len =3D sizeof(re=
-gs) };
+>       stack_t ss =3D { .ss_sp =3D base, .ss_size =3D g_pgsz + off, .ss_fl=
+ags =3D 0 };
+>       if (sigaltstack(&ss, NULL) !=3D 0)
+>           _exit(97);
 >
->         ptrace(PTRACE_GETREGSET, pid, NT_PRSTATUS, &io);
->         return regs.csr_era;
->   }
+>       struct sigaction sa =3D { 0 };
+>       sa.sa_handler =3D raw_handler;
+>       sa.sa_flags =3D SA_ONSTACK | SA_SIGINFO;
+>       if (sigaction(SIGUSR1, &sa, NULL) !=3D 0)
+>           _exit(96);
 >
->   static int install_bp0(pid_t pid, uint64_t addr)
->   {
->         struct loongarch_hw_bp state =3D {
->                 .dbg_regs[0] =3D { .addr =3D addr, .ctrl =3D 0x8 }
->         };
->         struct iovec io =3D {
->                 .iov_base =3D &state,
->                 .iov_len =3D offsetof(struct loongarch_hw_bp, dbg_regs[1]=
-)
->         };
->         return ptrace(PTRACE_SETREGSET, pid, NT_LOONGARCH_HW_BREAK, &io);
->   }
+>       /* Activate FPU, LASX, and LBT state */
+>       __asm__ volatile("movgr2fr.d $f0, $zero\n"
+>                        "xvldi      $xr0, 0\n"
+>                        "movgr2scr  $scr0, $zero\n");
 >
->   static int single_step(pid_t pid)
->   {
->         int st;
->         siginfo_t info;
->         uint64_t old_pc =3D read_pc(pid);
->
->         if (ptrace(PTRACE_SINGLESTEP, pid, NULL, NULL) < 0)
->                 return -1;
->         waitpid(pid, &st, 0);
->         if (!WIFSTOPPED(st) || WSTOPSIG(st) !=3D SIGTRAP)
->                 return -1;
->         if (read_pc(pid) =3D=3D old_pc)
->                 return -1;
->
->         ptrace(PTRACE_GETSIGINFO, pid, NULL, &info);
->
->         if (info.si_code =3D=3D SI_KERNEL)
->                 return 0;
->         else
->                 return -1;
->   }
->
->   static int verify_bp(pid_t pid, uint64_t want_pc)
->   {
->         int st;
->         siginfo_t info;
->
->         ptrace(PTRACE_CONT, pid, NULL, NULL);
->         waitpid(pid, &st, 0);
->         if (!WIFSTOPPED(st) || WSTOPSIG(st) !=3D SIGTRAP)
->                 return -1;
->
->         ptrace(PTRACE_GETSIGINFO, pid, NULL, &info);
->
->         if (read_pc(pid) =3D=3D want_pc && info.si_code =3D=3D TRAP_HWBKP=
-T)
->                 return 0;
->         else
->                 return -1;
->   }
->
->   static int test_seq(int mode)
->   {
->         int st, ok =3D -1;
->         uint64_t pc1 =3D (uint64_t)(uintptr_t)target_one;
->         uint64_t pc2 =3D (uint64_t)(uintptr_t)target_two;
->         pid_t pid =3D start_child();
->         const char *names[] =3D {
->                 "",
->                 "hwbp -> step -> hwbp",
->                 "step -> hwbp -> step -> hwbp",
->         };
->
->         if (mode =3D=3D 1) {
->                 /* 1. Start with hwbp at pc1 */
->                 if (install_bp0(pid, pc1) || verify_bp(pid, pc1))
->                         goto out;
->                 /* 2. Switch to single-step */
->                 if (single_step(pid))
->                         goto out;
->                 /* 3. Switch back to hwbp at pc2 */
->                 if (install_bp0(pid, pc2) || verify_bp(pid, pc2))
->                         goto out;
->         } else {
->                 /* 1. Start with single-step */
->                 if (single_step(pid))
->                         goto out;
->                 /* 2. Switch to hwbp at pc1 */
->                 if (install_bp0(pid, pc1) || verify_bp(pid, pc1))
->                         goto out;
->                 /* 3. Switch back to single-step */
->                 if (single_step(pid))
->                         goto out;
->                 /* 4. Switch back to hwbp at pc2 */
->                 if (install_bp0(pid, pc2) || verify_bp(pid, pc2))
->                         goto out;
->         }
->
->         ok =3D 0;
->   out:
->         printf("[Case %d] %s (%s)\n",
->                 mode, ok =3D=3D 0 ? "PASS" : "FAIL", names[mode]);
->         ptrace(PTRACE_KILL, pid, NULL, NULL);
->         waitpid(pid, &st, 0);
->         return ok;
+>       raise(SIGUSR1);
+>       _exit(0);
 >   }
 >
 >   int main(void)
 >   {
->         int c1 =3D test_seq(1);
->         int c2 =3D test_seq(2);
+>       setvbuf(stdout, NULL, _IONBF, 0);
+>       size_t pgsz =3D (size_t)sysconf(_SC_PAGESIZE);
+>       const char *names[4] =3D { "restore_lo", "restore_hi", "save_hi", "=
+save_lo" };
+>       printf("Page size: %zu bytes\n", pgsz);
 >
->         return (c1 || c2) ? 1 : 0;
+>       for (int mode =3D 0; mode < 4; mode++) {
+>           int n_ok =3D 0, n_segv =3D 0, n_other =3D 0, n_hang =3D 0;
+>           printf("=3D=3D=3D mode: %s =3D=3D=3D\n", names[mode]);
+>           for (size_t off =3D 16; off <=3D 2048; off +=3D 16) {
+>               pid_t pid =3D fork();
+>               if (pid =3D=3D 0)
+>                   run_one(mode, off);
+>               int status =3D 0, waited =3D 0;
+>               for (int i =3D 0; i < 50; i++) {
+>                   if (waitpid(pid, &status, WNOHANG) =3D=3D pid) {
+>                       waited =3D 1;
+>                       break;
+>                   }
+>                   usleep(10000);
+>               }
+>               if (!waited) {
+>                   n_hang++;
+>                   printf("[%s] off=3D%4zu: HANG/LIVELOCK!\n", names[mode]=
+, off);
+>                   kill(pid, SIGKILL);
+>                   usleep(50000);
+>                   waitpid(pid, &status, WNOHANG);
+>               } else if (WIFSIGNALED(status)) {
+>                   int s =3D WTERMSIG(status);
+>                   if (s =3D=3D SIGSEGV)
+>                       n_segv++;
+>                   else {
+>                       n_other++;
+>                       printf("[%s] off=3D%4zu: sig=3D%d\n", names[mode], =
+off, s);
+>                   }
+>               } else if (WIFEXITED(status) && WEXITSTATUS(status) !=3D 0)=
+ {
+>                   n_other++;
+>                   printf("[%s] off=3D%4zu: exit=3D%d\n", names[mode], off=
+,
+>                          WEXITSTATUS(status));
+>               } else {
+>                   n_ok++;
+>               }
+>           }
+>           printf("[%s] summary: ok=3D%d segv=3D%d other=3D%d hang=3D%d\n"=
+,
+>                  names[mode], n_ok, n_segv, n_other, n_hang);
+>       }
+>       printf("DONE\n");
+>       return 0;
 >   }
-> $ gcc test_step_hwbp.c -o test_step_hwbp
-> $ ./test_step_hwbp
-> [Case 1] PASS (hwbp -> step -> hwbp)
-> [Case 2] PASS (step -> hwbp -> step -> hwbp)
 >
-> Tiezhu Yang (2):
->   LoongArch: ptrace: Fix breakpoint slot reusing between step and hbp
->   LoongArch: Only send SIGTRAP signal for ptrace single-step in
->     do_watch()
+>  arch/loongarch/kernel/signal.c | 36 +++++++++++++++++++---------------
+>  1 file changed, 20 insertions(+), 16 deletions(-)
 >
->  arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
->  arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
->  arch/loongarch/kernel/ptrace.c             |  9 ++++++++-
->  arch/loongarch/kernel/traps.c              | 12 +++++-------
->  4 files changed, 17 insertions(+), 26 deletions(-)
+> diff --git a/arch/loongarch/kernel/signal.c b/arch/loongarch/kernel/signa=
+l.c
+> index 57231a4d580d..843607173935 100644
+> --- a/arch/loongarch/kernel/signal.c
+> +++ b/arch/loongarch/kernel/signal.c
+> @@ -373,6 +373,11 @@ static int protected_save_fpu_context(struct extctx_=
+layout *extctx)
+>         uint64_t __user *fcc    =3D &fpu_ctx->fcc;
+>         uint32_t __user *fcsr   =3D &fpu_ctx->fcsr;
 >
+> +       err |=3D __put_user(FPU_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->fpu.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_fpu_owner();
+>                 if (is_fpu_owner())
+> @@ -380,10 +385,6 @@ static int protected_save_fpu_context(struct extctx_=
+layout *extctx)
+>                 else
+>                         err =3D copy_fpu_to_sigcontext(fpu_ctx);
+>                 unlock_fpu_owner();
+> -
+> -               err |=3D __put_user(FPU_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->fpu.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the FPU context and try again */
+> @@ -442,6 +443,11 @@ static int protected_save_lsx_context(struct extctx_=
+layout *extctx)
+>         uint64_t __user *fcc    =3D &lsx_ctx->fcc;
+>         uint32_t __user *fcsr   =3D &lsx_ctx->fcsr;
+>
+> +       err |=3D __put_user(LSX_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->lsx.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_fpu_owner();
+>                 if (is_lsx_enabled())
+> @@ -452,10 +458,6 @@ static int protected_save_lsx_context(struct extctx_=
+layout *extctx)
+>                         err =3D copy_lsx_to_sigcontext(lsx_ctx);
+>                 }
+>                 unlock_fpu_owner();
+> -
+> -               err |=3D __put_user(LSX_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->lsx.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the LSX context and try again */
+> @@ -518,6 +520,11 @@ static int protected_save_lasx_context(struct extctx=
+_layout *extctx)
+>         uint64_t __user *fcc    =3D &lasx_ctx->fcc;
+>         uint32_t __user *fcsr   =3D &lasx_ctx->fcsr;
+>
+> +       err |=3D __put_user(LASX_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->lasx.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_fpu_owner();
+>                 if (is_lasx_enabled())
+> @@ -530,10 +537,6 @@ static int protected_save_lasx_context(struct extctx=
+_layout *extctx)
+>                         err =3D copy_lasx_to_sigcontext(lasx_ctx);
+>                 }
+>                 unlock_fpu_owner();
+> -
+> -               err |=3D __put_user(LASX_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->lasx.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the LASX context and try again */
+> @@ -599,6 +602,11 @@ static int protected_save_lbt_context(struct extctx_=
+layout *extctx)
+>         uint64_t __user *regs   =3D (uint64_t *)&lbt_ctx->regs;
+>         uint32_t __user *ftop   =3D &lbt_ctx->ftop;
+>
+> +       err |=3D __put_user(LBT_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->lbt.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_lbt_owner();
+>                 if (is_lbt_owner())
+> @@ -610,10 +618,6 @@ static int protected_save_lbt_context(struct extctx_=
+layout *extctx)
+>                 else
+>                         err |=3D copy_ftop_to_sigcontext(lbt_ctx);
+>                 unlock_lbt_owner();
+> -
+> -               err |=3D __put_user(LBT_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->lbt.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the LBT context and try again */
 > --
-> 2.42.0
+> 2.56.0
+>
 >
