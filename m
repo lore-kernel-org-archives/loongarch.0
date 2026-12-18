@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561483;
-	b=LuV4fV1acvWEcUyTLsnuxK92cxo7tjOSZnz/EXNHvUZf6WNusmefUCw1g+IP7p/vOBXN
-	 vOa8FyMhwB1ydDUNqWVFf+qLHt5/6jJAfEUL8VTyHnINSQcZ6CY88X4WAoHidUvJW3woJ
-	 4Ey4hNe87qwr4A9Kar/2pt6oCJfM7eB2ZqCOFzJv/eqHSFIFhgX1tqFnJrVVV3Lw+fVEg
-	 UGbOrGScn//nQHd4oO13YDE+aBRSPQlBddw5hSh636k0/I0r9Xh4nAhpCIoU3b4BHqi6n
-	 Eh3PBkMzweP4yDroso4WIscigaZiCaZaH6lyKTgy8fsCkodDXVukaeLkT7T5ZwSUN6g==
+	t=1797563850;
+	b=WLI3QKkHNqP2rg3XmLmi5AJl4hiozo2RsJXh9jTucpLGeV4bVXGm+FPtimxEnJUviwwo
+	 YAi5DDJvmzTcQHR29rOCb+z+H0ABCCnfsF9GssJm5aKlqQTfoGRMdq2E3AL2hKEOXKJUs
+	 z2pC3dpDCXzN8a8wTAlRlDcTolNiH55dTXkeKfOD8AylJgo1KVHPuf5caI5+1aomILtjh
+	 azbS+yVSOBqFHAnMvgZifwLuXKmkJ28eIpAKxXrEMyaP+ohTZSMg6Z9ep8pCyaQ4axgRS
+	 h2zBFF2hEiC6k7VRzSubbHNd8I35XT61MhXJ0xZSSqR9O849Xg5JhvUIh/1Leb1AUtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561483;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KSYul4/pd7QPp9s9sH3yYpTsVEUJ2oxmLGov9zKBaRo=;
-	b=Bbqp/N8r46OuQxWE6B4AJN0T+e1LZAkTXTAECq0qTnpqPQ9+LxVbzAvtHA88LWJnSsPh
-	 Sdv+8WuFV2PaTh0llPQbPN91CTlZ3Weox6XCSmn5+F6frYslaMQsOsh3FGtCoMkd+mXAH
-	 hS85AgM4GnkbQ9bTO82mWYQv2pB08HNsfBaarj3ByPCYXX0l4Nfz2DIvKcaw/OjkMIhYK
-	 rGmGfCPSP5B4Uv8qwJDXumSAx6lSrmuhyVuSbIg20vCic57Np/TtFpBIoqtQ6F1xGOz8D
-	 b+HbyRelCpv6fU9BSqcwA1dLQTlQnqx4tCvOhDaMvy5Akl+1M7tYgMDOCKIf++FAY8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563850;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=TxnPYCEz+ITGWQkJNF4Bao/8PSFx6RDJWWwx7iFxUVw=;
+	b=yqhdC66erTGyoPv7UsfIGoiKz4Q0/31JnqlQZll5SAAEKOc2UcJj5MC+OnJUrFYyvb1H
+	 tMkJst94De3sVgfQ5q8F5M64JM9uq+BVlvbcTMbwjMH/SwfBxOMqiJQh5VMBivzHOdTLS
+	 ebmwPnACIw1XGqDdxfjHylz0kWSLev9w+t1b0ktbCPZ59VH2plTWMxnhH2lqmFacuONnU
+	 kEzCtJNmKJZOp/jrc1hSrWeq7vrWiPoYPhja71OnKO6Nycd29YIRtcCOWnnMA0Jmov0nr
+	 rq5t9a5TAMhUYjnFPaL4lVxYj2wtQcgALxuNf4/SG4ecSqyaAe0tx1qDsLrYJshnAOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxFrrSJ0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189B6606A334
-	for <loongarch@lists.linux.dev>; Fri, 18 Dec 2026 02:38:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxFrrSJ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B08E71F00ACA
-	for <loongarch@lists.linux.dev>; Fri, 18 Dec 2026 02:38:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561482;
-	bh=KSYul4/pd7QPp9s9sH3yYpTsVEUJ2oxmLGov9zKBaRo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZxFrrSJ0RZTHnVyInWaxie9GChNG6agXF1ZQ8HWifHdfSDKvNbxQrCV/xl++fY2ZI
-	 mCaBIzAwZuzC0OFEMGHsV3xhZ1J6rBGjymzfjkfJgxyBzfo7G2YNYSA5rGgjcAntPU
-	 zG7Md2fPa3LMGpQi0sbTkDPI2pQ9Gf0Al1asGoOddgxRr0durlap4Q2QGF7Fmar3wa
-	 r8t4q3HtdpvEFoW5kod+bBH3Tq+MZAse1H5+jvQW8AQRn71WNwK/Zqo9FcbtD5N1HK
-	 TMQBBCkQOrHhXULgxKokEv1apgIapH/qGRsCfCl86YQSf01A7EC1odLjC5N5QRhlxN
-	 +fHioosmNM7vA==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c521de65d01so251567666b.1
-        for <loongarch@lists.linux.dev>; Thu, 17 Dec 2026 18:38:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHZZErMwi3dDAetRhF6RGTb/OTCudPeENbHxHTUPGwBfI5KtSfsSiBasigAu5w5w1EABdMMn4An4fQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGk6LWgqzTge6KI7/EuHIJIH9Fyaap1cPvg57qdpeULyUI4CDQS
-	DNTbr+vaMFyUWQ5c0t3YVc7GDc8lV4DTzd0/aX9pAvLdE4o4+Db1i9IS2gneDFwcl72wM0fW9yt
-	xz3M4ulvMoaufm1xBF/ybEnJRdp9aGBg=
-X-Received: by 2002:a17:907:3fa6:b0:c3f:d912:ff8e with SMTP id
- a640c23a62f3a-c56a359d889mr271714666b.16.1797561481387; Thu, 17 Dec 2026
- 18:38:01 -0800 (PST)
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A1BC606A31D
+	for <loongarch@lists.linux.dev>; Fri, 18 Dec 2026 03:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A1BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [223.64.69.66])
+	by gateway (Coremail) with SMTP id _____8DxjdDGpSRrMtApAA--.21345S3;
+	Fri, 18 Dec 2026 11:17:26 +0800 (CST)
+Received: from kernelserver (unknown [223.64.69.66])
+	by front1 (Coremail) with SMTP id qMiowJCx9cy8pSRrrY8+AA--.29717S2;
+	Fri, 18 Dec 2026 11:17:24 +0800 (CST)
+From: Huacai Chen <chenhuacai@loongson.cn>
+To: Linus Torvalds <torvalds@linux-foundation.org>,
+	Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Guo Ren <guoren@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Huacai Chen <chenhuacai@loongson.cn>
+Subject: [GIT PULL] LoongArch fixes for v7.4-final
+Date: Fri, 18 Dec 2026 11:17:09 +0800
+Message-ID: <20261218031709.3712675-1-chenhuacai@loongson.cn>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,155 +55,92 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
- <20261201095106.468000-4-dongtai.guo@linux.dev> <20261217190121.GA603259@ax162>
-In-Reply-To: <20261217190121.GA603259@ax162>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 18 Dec 2026 10:37:49 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
-X-Gm-Features: Aa3M54oNUbQmAKtuv4YTlhbcO1hp7KEA5qY2cx2HmLyWuVrCcT-k90p8ZJ-Ca1Y
-Message-ID: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
-Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: dongtai.guo@linux.dev, yangtiezhu@loongson.cn, hengqi.chen@gmail.com, 
-	guodongtai@kylinos.cn, bpf@vger.kernel.org, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, ast@kernel.org, memxor@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCx9cy8pSRrrY8+AA--.29717S2
+X-CM-SenderInfo: hfkh0x5xdftxo6or00hjvr0hdfq/
+X-Coremail-Antispam: 1Uk129KBj93XoWxXr4kWrWrAry8ArWfCF13Jrc_yoW5WFyfpr
+	ya9F9xJr4rGrZxXFnxt345urn8trs7G347WF4ayw1rCr1UZr1UXryxJr97XFy5J3yrJr10
+	qryrWw4YgF1UJwbCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1WlkUUUUU=
 
-On Fri, Dec 18, 2026 at 3:01=E2=80=AFAM Nathan Chancellor <nathan@kernel.or=
-g> wrote:
->
-> Hi Huacai,
->
-> + bpf folks from 0af9879da4c0 as an FYI
->
-> On Tue, Dec 01, 2026 at 01:51:03AM -0800, George Guo wrote:
-> > From: George Guo <guodongtai@kylinos.cn>
-> >
-> > In order to implement JIT support for BPF exceptions, bpf_throw() needs
-> > to find the frame of the exception boundary program by walking the
-> > stack, and then call the exception callback with the stack pointer and
-> > frame pointer of that frame.
-> >
-> > The stack walking is done by arch_bpf_stack_walk(), which was added by
-> > commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
-> > implementation") and only works with the ORC unwinder, so make
-> > bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
-> > is enabled.
-> ...
-> >  arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
-> >  1 file changed, 76 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.=
-c
-> > index eafa8e8d3e15..04b40558a859 100644
-> > --- a/arch/loongarch/net/bpf_jit.c
-> > +++ b/arch/loongarch/net/bpf_jit.c
-> > @@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_=
-ctx *ctx, int *store_offset)
-> >   *                            +-------------------------+
-> >   *                            |           tcc_ptr       |
-> >   *                            +-------------------------+
-> > - *                            |           arena         |
-> > - *                            |         (optional)      |
-> > + *                            |   $s6 (arena/exception) |
-> > + *                            |        (optional)       |
-> > + *                            +-------------------------+
-> > + *                            |           $s7           |
-> > + *                            +-------------------------+
-> > + *                            |           $s8           |
-> > + *                            |   (exception, optional) |
-> >   *                            +-------------------------+ <--BPF_REG_F=
-P
-> >   *                            |  prog->aux->stack_depth |
-> >   *                            |        (optional)       |
-> >   * current $sp -------------> +-------------------------+
-> >   *                                        low
-> >   *
-> > - * The area from $ra down to the optional arena slot is allocated on i=
-ts own
-> > + * The area from $ra down to the optional $s8 slot is allocated on its=
- own
-> >   * and addressed with small offsets from $sp or $fp. The BPF stack bel=
-ow
-> >   * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, wh=
-ich
-> >   * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
-> >   */
-> >  static int jit_save_area_size(const struct jit_ctx *ctx)
-> >  {
-> > +     const struct bpf_prog *prog =3D ctx->prog;
-> > +     /*
-> > +      * Exception boundary and callback programs must agree on the fra=
-me
-> > +      * layout: the callback reuses the boundary's frame to restore it=
-s
-> > +      * callee-saved registers, so the s6, s7 and s8 slots are always
-> > +      * reserved for them.
-> > +      */
-> > +     const bool is_exception_prog =3D prog->aux->exception_boundary ||
-> > +                                    prog->aux->exception_cb;
->
-> I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
-> for exceptions") in -next should be dropped/reverted, as it conflicts
-> with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
-> which appears to make this patch unnecessary?
-Hi, Tiezhu and George,
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-What's your opinion? If there are no objections I will drop this patch.
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-Huacai
+are available in the Git repository at:
 
->
->   arch/loongarch/net/bpf_jit.c: In function 'jit_save_area_size':
->   arch/loongarch/net/bpf_jit.c:153:49: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_boundary'
->     153 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                 ^~
->   arch/loongarch/net/bpf_jit.c:153:82: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     153 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                                =
-                  ^~
->   arch/loongarch/net/bpf_jit.c: In function 'build_prologue':
->   arch/loongarch/net/bpf_jit.c:170:49: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_boundary'
->     170 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                 ^~
->   arch/loongarch/net/bpf_jit.c:170:82: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     170 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                                =
-                  ^~
->   arch/loongarch/net/bpf_jit.c:193:22: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     193 |         if (prog->aux->exception_cb) {
->         |                      ^~
->   arch/loongarch/net/bpf_jit.c: In function '__build_epilogue':
->   arch/loongarch/net/bpf_jit.c:292:49: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_boundary'
->     292 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                 ^~
->   arch/loongarch/net/bpf_jit.c:292:82: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     292 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                                =
-                  ^~
->   arch/loongarch/net/bpf_jit.c: At top level:
->   arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for=
- 'bpf_jit_supports_exceptions' [-Wmissing-prototypes]
->    2821 | bool bpf_jit_supports_exceptions(void)
->         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
->   make[6]: *** [scripts/Makefile.build:303: arch/loongarch/net/bpf_jit.o]=
- Error 1
->
-> --
-> Cheers,
-> Nathan
+  git://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson.git tags/loongarch-fixes-7.4-2
+
+for you to fetch changes up to d80805f5e466fe4080aaa8e2889800aa519c3931:
+
+  platform/loongarch: laptop: Fix backlight device lifetime on unload (2026-12-17 14:39:47 +0800)
+
+----------------------------------------------------------------
+LoongArch fixes for v7.4-final
+
+Fix several bugs about exception, signal, breakpoint, modules, kgdb,
+ftrace, BPF JIT and platform drivers.
+----------------------------------------------------------------
+George Guo (2):
+      LoongArch: Fix PCALA64 relocations across a page in modules
+      LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
+
+Hanlu Li (1):
+      LoongArch: Handle faults when saving and restoring FTOP
+
+Haoyu Sun (3):
+      LoongArch: Enforce 16-byte alignment for rt_sigreturn() frames
+      LoongArch: Avoid livelock when saving sctx_info in signal frame
+      LoongArch: Probe ftop instead of eflags for LBT sigcontext access
+
+Luo Qiu (1):
+      platform/loongarch: laptop: Fix backlight device lifetime on unload
+
+Shirong Qu (1):
+      LoongArch: Mask FCSR Cause bits against Enable bits in do_fpe()
+
+Tao Cui (3):
+      LoongArch: Use pmdp_get() in spurious_fault()
+      LoongArch: Use larch_insn_read() for the step target instruction
+      LoongArch: Fix return address offset in function graph tracing
+
+Tiezhu Yang (4):
+      LoongArch: Fix preemptible warnings from smp_processor_id()
+      LoongArch: Call fixup_exception() for unaligned accesses
+      LoongArch: Fix breakpoint slot reusing between single-step and hbp
+      LoongArch: Only send SIGTRAP signal for ptrace single-step in do_watch()
+
+Xuanlin Chen (1):
+      LoongArch: Fix off-by-one in bt_address() exception vector check
+
+ arch/loongarch/include/asm/hw_breakpoint.h   |  4 +--
+ arch/loongarch/kernel/cacheinfo.c            |  8 ++---
+ arch/loongarch/kernel/ftrace.c               |  2 +-
+ arch/loongarch/kernel/hw_breakpoint.c        | 18 ++--------
+ arch/loongarch/kernel/kgdb.c                 |  7 +++-
+ arch/loongarch/kernel/lbt.S                  |  4 +--
+ arch/loongarch/kernel/module.c               | 31 ++++++++++++++---
+ arch/loongarch/kernel/ptrace.c               |  7 ++++
+ arch/loongarch/kernel/signal.c               | 52 +++++++++++++++++-----------
+ arch/loongarch/kernel/traps.c                | 30 +++++++++-------
+ arch/loongarch/kernel/unaligned.c            |  4 +++
+ arch/loongarch/kernel/unwind_orc.c           |  2 +-
+ arch/loongarch/mm/fault.c                    |  2 +-
+ arch/loongarch/mm/tlb.c                      | 22 ++++++------
+ arch/loongarch/net/bpf_jit.c                 | 16 ++++-----
+ arch/loongarch/net/bpf_jit.h                 |  6 +++-
+ drivers/platform/loongarch/loongson-laptop.c | 25 ++++++++-----
+ 17 files changed, 147 insertions(+), 93 deletions(-)
+
