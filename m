@@ -1,54 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587415;
-	b=PhzoRcQQVrusEZv2Tk3TLWz8ULJibhcnZKW3ZKzed553jtDhKibo+frWU+Y2XzINcVNU
-	 NcsHHn/ilHHl3vtgpL64VuBqIYzVSn+wR/k4bVunfCRQhskeNrNEYey9856yim2OeGmS9
-	 3o+q/5RReM8qYLz5WYCCix2cQsJnpGWGPWaPwrUQeQhxRNtN5B/CpSPk3K179IOAGgZpQ
-	 n51Zg64mVx6vpxhwedBGyibt2iCocPDiqEL5u/Rj1jusLc7IvR/xgqj0s/QJ0vHeUlwDh
-	 Usk15QCo87ybQQ3l3LYsMNRt/zhLXRa7Wml7SIhxr9nD5exp0XtO6Kns8qZRQpuec0w==
+	t=1797591648;
+	b=4nAcBuBR8ANzjCBagiuP8c3YJ0Ue21TqIaF+y62hUpZ0dvq3alveooduuJgMsiQlVnon
+	 /CtdZbuHeN0+8/PrzZdkl5cXsNrkvjQVSjTGHEQZYpmK4btdAfyOVk8BKHDQOpKc0aNGk
+	 x/0OYqltKyc+MXfX1Po2zfcpT6f4EmtE/RT6n38vnd2u5Viu2BbpxOx3fnODbXoJwZPla
+	 UFPOaMjt7e+M6w2HiXELjMD5BoGh8vfCdYSavmnh3xxE2YeCm69a2Weyb2H4btaj/yXns
+	 Y7tF+0TBLG4nV6b8s9hqjdf9VGHeoz8O4/KJ1EN+LYjiyXCoObU4Yw9BhrxCm9GnwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587415;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iF4jjGrzZWEgDiYDXD0oHgM+uIcfrkDpxRPBs1PZvhA=;
-	b=WaLQflWnoyOoWUsJd6WDBqArijaWKz5EsAOhO6ev7DrdmX8kZUTqPxU3Ya4yS0x1HBok
-	 T8r/l1/A6+mJP37uDrrNqtp2dTmX231SVyW+b/UyV6KiWd1AstqcCnn04sd30Lgmi4DB/
-	 y7kKF/cwwRZ2UqqFxz1UsND1ifvAW0d0IUVB7ee6TggL0BBinLAI62MmSK9hIcwqcOmFE
-	 A+M+tBYjqsGMm1nvyqXMVlFeFldRbx5U3Zt6w6wEUAxA35NUDBYy1oKCdYBloOxjqvKdM
-	 EEQaT4pQjyfhfr3wbrl5X/lkinN45mkt1gGRF6T+OUHSdYGuthXK3H7N0tWa4IPaClw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591648;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wXelK+GIlL+hlPvAMban78trDD/6lK8AmzHBZFB/wqc=;
+	b=eE/x0ihvqjzx9qvuZ2P+fK6hZWpIczPuZs08JmfyqLaMbFJOQkNPiEuCgX8/367JMvg0
+	 A7Pa4IIDzY5TuwwReY9s/ysKm7HxFHog567EsDU+kVd0cp4/YMJ6nw49okLZaGjhmnVJz
+	 YlKgOZA8h2Zrvnu84W5f5zsH/5R+tS3MDn5MedPRHC4Kp1fEqvbif1VMr9Ux4hEW1sJrl
+	 BPqzr3Nxet8xYT8VMpnI6e/74oMyH5zC734ThayrFTdVURCe1PvFW5WquUSL6aCjmCpRZ
+	 uWMvRx5FzMk+nF6iC2y7TgQEAcB50ZXFXo6iRl5wD7S0gM1cXQvkLKrVZF1zWu4kmGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UsclH4c5;
-	arc=none smtp.remote-ip=91.218.175.246
-Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.147
+Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDD5606A336
-	for <loongarch@lists.linux.dev>; Fri, 18 Dec 2026 09:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDD5606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UsclH4c5
-X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=apHrjbGRAK1NfdaJOJz0PDgQt5KON7+RachtTt/nwMM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797587410; v=1; x=1798192210;
- b=UsclH4c5GRHVnTM/cJi5ZRyZjZHZ3KjmETQcJaXqwbO9kFkWEDMUi+E91zhWS6w7/5GtgbSQ
- PXH2GgzV4L4s5dN2Ef0dd4e7bFTVSdxLAkS4a0lIl+6a+GclfgrhhFMZ1uY2RQ1FoMerUpmjWF2
- 2V4ZIEulHRycb53icwq6D48U=
-X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f21a232ee22bf1c4;
-	Fri, 18 Dec 2026 09:50:10 +0000
-X-Mizu-Trace-ID: f21a232ee22bf1c4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8a49002c-7e6d-475b-abd4-6f25bd734370@linux.dev>
-Date: Fri, 18 Dec 2026 17:50:04 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6594F606A33C;
+	Fri, 18 Dec 2026 11:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6594F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436261|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0212642-0.00754688-0.971189;FP=18102197811556392154|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=25;RT=25;SR=0;TI=SMTPD_---.kQwkZBo_1797591634;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kQwkZBo_1797591634 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 19:00:35 +0800
+Message-ID: <58d4b633-19ff-417b-947f-59044d6ce142@open-hieco.net>
+Date: Fri, 18 Dec 2026 19:00:39 +0800
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,44 +46,221 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev
-Subject: Re: [PATCH 1/3] LoongArch: KVM: Disable preemption while updating
- steal-time cache
-To: loongarch@lists.linux.dev
-References: <cover.1797456751.git.avagin@google.com>
- <20261216225235.1537849-1-avagin@google.com>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261216225235.1537849-1-avagin@google.com>
+Subject: Re: [RFC PATCH v3 05/13] MIPS: Initialize sbm topology on multi-node
+ systems
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+ Peter Zijlstra <peterz@infradead.org>, Chen Yu <yu.c.chen@intel.com>,
+ Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
+ Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>,
+ linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-mips@vger.kernel.org, loongarch@lists.linux.dev,
+ driver-core@lists.linux.dev, Thomas Bogendoerfer
+ <tsbogend@alpha.franken.de>, Huacai Chen <chenhuacai@kernel.org>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>
+References: <20261001192849.74788-1-kprateek.nayak@amd.com>
+ <20261001192849.74788-6-kprateek.nayak@amd.com>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <20261001192849.74788-6-kprateek.nayak@amd.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
+Hi Prateek,
 
-
-在 2026/12/17 06:52, Andrei Vagin 写道:
-> kvm_update_stolen_time() runs from kvm_enter_guest_check() with
-> preemption enabled while vcpu_load() has registered kvm_sched_out().
-> If the vCPU thread is preempted during kvm_update_stolen_time(),
-> kvm_sched_out() -> kvm_arch_vcpu_put() invokes
-> kvm_vcpu_set_pv_preempted(), which also accesses vcpu->arch.st.cache.
+On 10/2/2026 3:28 AM, K Prateek Nayak wrote:
+> For MIPS systems that support NUMA, configure the sparsebitmap (sbm)
+> topology.
 > 
-> This creates two races on vcpu->arch.st.cache:
+> The two systems that toggle NUMA - loongson64 and sgi-ip27, find the
+> number of nodes and the maximum threads present in an instance. The
+> data structures used to parse the topology are marked __initdata to
+> allow reclaim post init.
 > 
-> 1. Preemption inside kvm_gfn_to_hva_cache_init() can expose a partially
->    updated cache to kvm_vcpu_set_pv_preempted() (e.g. updated generation
->    with a stale memslot pointer on a memslot change, or updated gpa with
->    a stale memslot once kvm_gfn_to_hva_cache_init() updates *ghc via a
->    struct copy), causing a stale memslot dereference or an out-of-bounds
->    set_bit_le() in mark_page_dirty_in_slot().
-> 2. Preemption after kvm_gfn_to_hva_cache_init() succeeds and before
->    mark_page_dirty_in_slot() can let kvm_vcpu_set_pv_preempted() fail a
->    re-init and set ghc->gpa = INVALID_GPA, causing
->    kvm_update_stolen_time() to pass gpa_to_gfn(INVALID_GPA) to
->    mark_page_dirty_in_slot().
+> In both cases - loongson64 and sgi-ip27, loongson3_smp_setup() and
+> node_scan_cpus() sets node IDs for all possible CPUs ensuring
+> configure_sbm_topology() captures the full possible system.
 > 
-> Disable preemption around updating and snapshotting @ghc (hva and
-> memslot), and pass the snapshotted memslot and local gpa to
-> mark_page_dirty_in_slot(). The memslot remains protected for the entire
-> function by the SRCU read lock held in kvm_enter_guest_check().
+> arch_sbm_cpu_instance_id() returns the cpu_to_node() mapping to derive
+> the instance ID and group the CPUs sharing the node on the same sbm
+> instance (leaf).
+> 
+> Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+> ---
+> Tested on QEMU with loongson3_defconfig from
+> https://gitlab.postmarketos.org/royka1/linux/-/blob/apollo-7.1.0-r3/arch/mips/configs/loongson3_defconfig?ref_type=tags
+> 
+> QEMU cmdline:
+> 
+>   qemu-system-mips64el \
+>   -M loongson3-virt,accel=tcg \
+>   -smp sockets=2,cores=4 \
+>   -cpu Loongson-3A1000 \
+>   -kernel vmlinux \
+>   -append "console=ttyS0 root=/dev/ram" \
+>   -nographic
+> ---
+>  arch/mips/include/asm/topology.h |  6 +++++
+>  arch/mips/kernel/topology.c      | 43 ++++++++++++++++++++++++++++++++
+>  arch/mips/loongson64/smp.c       |  3 +++
+>  arch/mips/sgi-ip27/ip27-smp.c    |  3 +++
+>  4 files changed, 55 insertions(+)
+> 
+> diff --git a/arch/mips/include/asm/topology.h b/arch/mips/include/asm/topology.h
+> index 5158c802eb65..7a57cbd59819 100644
+> --- a/arch/mips/include/asm/topology.h
+> +++ b/arch/mips/include/asm/topology.h
+> @@ -21,4 +21,10 @@ extern struct cpumask __cpu_primary_thread_mask;
+>  #define cpu_primary_thread_mask ((const struct cpumask *)&__cpu_primary_thread_mask)
+>  #endif
+>  
+> +#ifdef CONFIG_NUMA
+> +extern void configure_sbm_topology(void);
+> +#else /* !CONFIG_NUMA */
+> +static void __maybe_unused configure_sbm_topology(void) { }
+> +#endif /* CONFIG_NUMA */
+> +
+>  #endif /* __ASM_TOPOLOGY_H */
+> diff --git a/arch/mips/kernel/topology.c b/arch/mips/kernel/topology.c
+> index 9429d85a4703..729a811e8b99 100644
+> --- a/arch/mips/kernel/topology.c
+> +++ b/arch/mips/kernel/topology.c
+> @@ -5,9 +5,52 @@
+>  #include <linux/node.h>
+>  #include <linux/nodemask.h>
+>  #include <linux/percpu.h>
+> +#include <linux/sbm.h>
+>  
+>  static DEFINE_PER_CPU(struct cpu, cpu_devices);
+>  
+> +#ifdef CONFIG_NUMA
+> +/* sbm setup data - only needed during init */
+> +static struct cpumask cpu_sbm_setup_map __initdata;
+> +static int __node_thread_count[NR_CPUS] __initdata;
+> +
+> +int arch_sbm_cpu_instance_id(int cpu)
+> +{
+> +	return cpu_to_node(cpu);
+> +}
+> +
+> +void __init configure_sbm_topology(void)
+> +{
+> +	int num_sbm_instances, max_threads_per_instance = 1;
+> +	int i;
+> +
+> +	for_each_possible_cpu(i) {
+> +		bool found = false;
+> +		int j;
+> +
+> +		for_each_cpu(j, &cpu_sbm_setup_map) {
+> +			if (cpu_to_node(i) == cpu_to_node(j)) {
+> +				found = true;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (!found) {
+> +			cpumask_set_cpu(i, &cpu_sbm_setup_map);
+> +			__node_thread_count[i] = 1;
+> +			continue;
+> +		}
+> +
+> +		__node_thread_count[j] += 1;
+> +		max_threads_per_instance = max(max_threads_per_instance,
+> +					       __node_thread_count[j]);
+> +	}
+> +
+> +	num_sbm_instances = cpumask_weight(&cpu_sbm_setup_map);
+> +	sbm_set_topology(num_sbm_instances, max_threads_per_instance);
+> +}
 
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+I checked the subsequent patches in this series and noticed that
+cpu_sbm_setup_map is not used. Do you think changing configure_sbm_topology() to
+the form below changes the original logic?
+
+void __init configure_sbm_topology(void)
+{
+	int num_sbm_instances = 0;
+	int max_threads_per_instance = 1;
+	int nid;
+
+	for_each_node(nid) {
+		int count = cpumask_weight_and(cpumask_of_node(nid),
+					  cpu_possible_mask);
+		if (!count)
+			continue;
+
+		num_sbm_instances++;
+		max_threads_per_instance =
+			max(max_threads_per_instance, count);
+	}
+
+	sbm_set_topology(num_sbm_instances, max_threads_per_instance);
+}
+
+For this series of patches, I came up with an idea. For example, we could define
+struct cpumask nohz_llc[llc_size] and associate each entry with the
+corresponding LLC scheduling domain. When a global NOHZ mask is needed, we can
+merge the per-LLC masks into a complete NOHZ mask (for example, by tracking a
+NOHZ_LLC state; if nothing has changed in NOHZ_LLC, we can keep using the
+previous NOHZ mask). Would this simplify the topology handling and improve most
+scenarios? What do you think of this idea?
+
+> +#endif /* CONFIG_NUMA */
+> +
+>  static int __init topology_init(void)
+>  {
+>  	int i, ret;
+> diff --git a/arch/mips/loongson64/smp.c b/arch/mips/loongson64/smp.c
+> index e584299d0fde..22174ae2b574 100644
+> --- a/arch/mips/loongson64/smp.c
+> +++ b/arch/mips/loongson64/smp.c
+> @@ -17,6 +17,7 @@
+>  #include <asm/smp.h>
+>  #include <asm/time.h>
+>  #include <asm/tlbflush.h>
+> +#include <asm/topology.h>
+>  #include <asm/cacheflush.h>
+>  #include <loongson.h>
+>  #include <loongson_regs.h>
+> @@ -493,6 +494,8 @@ static void __init loongson3_smp_setup(void)
+>  	if (smp_group[0])
+>  		ipi_write_enable(0);
+>  
+> +	configure_sbm_topology();
+> +
+>  	cpu_set_core(&cpu_data[0],
+>  		     cpu_logical_map(0) % loongson_sysconf.cores_per_package);
+>  	cpu_data[0].package = cpu_logical_map(0) / loongson_sysconf.cores_per_package;
+> diff --git a/arch/mips/sgi-ip27/ip27-smp.c b/arch/mips/sgi-ip27/ip27-smp.c
+> index 62733e049570..244f8d987f13 100644
+> --- a/arch/mips/sgi-ip27/ip27-smp.c
+> +++ b/arch/mips/sgi-ip27/ip27-smp.c
+> @@ -15,6 +15,7 @@
+>  #include <asm/page.h>
+>  #include <asm/processor.h>
+>  #include <asm/ptrace.h>
+> +#include <asm/topology.h>
+>  #include <asm/sn/agent.h>
+>  #include <asm/sn/arch.h>
+>  #include <asm/sn/gda.h>
+> @@ -80,6 +81,8 @@ void cpu_node_probe(void)
+>  		highest = node_scan_cpus(nasid, highest);
+>  	}
+>  
+> +	configure_sbm_topology();
+> +
+>  	printk("Discovered %d cpus on %d nodes\n", highest + 1, num_online_nodes());
+>  }
+>  
+
+-- 
+thanks,
+kunyu
 
