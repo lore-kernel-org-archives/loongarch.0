@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596201;
-	b=waByKeKSeKLXzbrksaWx2ztm45Dx/xfgesWLhOM5DKPKNJJrcD0/9xxGnmH52eMF0qQm
-	 Agj8x03yKQReK6Fn+toEZvBd90esR0u/4XBQNLpTFHFo4Vt31ztWSj1En4yYtxiJkyftF
-	 Zg/U76l925JWSBozhFFRp+XL+7P5pFAvTX6QBv0FJV16fGpjPQtKG7C7hz7lKBtA9Ew3K
-	 s/ozcoTkUqLhq28YyPtiv+g4DYXaiC3qSRbe7EzqpiBZHrzYnecTPrUVz+S1gB/Jf/u2G
-	 /jysiGUskdGlniPXrt/FnFOMOMySTJjNgegrgu//QIFDeEC98YuuPgxeH+V7EtF//4Q==
+	t=1797657897;
+	b=Pw3ImbK+isL/wCrbNKDbTvQ2DmuMcGDOmeZpWgCR5PNlDehAt4pzwZY9a/+rsZlxvoF5
+	 9n7mJYSePkBim2xxRSCJtfCOTT4RWzY1F/zX2dAOHxFRajC4Zt4ydlWnZhWoZfQVY7PZc
+	 cPZeiScGcCQWN1hZ5GfCOJQIjLDk+wGkOYN8eWkSP8YOts0JulrwusrDdSnaWV7v9P6/w
+	 yC8ueHBbaJez55E3BZLkKpTs2HP3KOyXgwyids8T1SgGhNjDqBAe0y93R2/XpoYKM9dQI
+	 daxYo/hi6aMDtsivh26BFr0NtAXnaK5q+iFqh2UvhAbLa7Q11dHThrOAQP3fqBEHp/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596201;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zAAeBVX4qu/Hbf3YfrFvBIUFHIkQP09G9kA1hMqIxkU=;
-	b=YyHUkMM9kCu3oHPzjShpvEZMSvjS2RCUPf6Ro/q9k5hOxmd3zMx23ZpQD3JqMrMF6YUd
-	 yF1NM7latz5sCZFv7LZruQTlsRdwcGeRfOkdmGThTBemPZoQvHtGUxvm37ovg9rhBfzof
-	 R+1KURX1fEzpShSqYR2cTx9PnjMTrNCbnpxM5XTuXbT4dk1ASO4+YMq9mJnYPcbH945lE
-	 G1oYjvUXu35efew5KxMWiX0Ob/bdCVgCA8NJzEmh5mOtluOxd+hUVen+pIW/s4jLvBYaE
-	 8dndijSaQozmPLRuTJ2E10vnfpq/746INrVmr1NrJNWs3QlUS0wzTsarv2uW97t/pHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657897;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ud7uiuuMieUhHhRaY7cLu6sNe7HJszqIHEifA0K2rcM=;
+	b=r2MzBFNPmV7pOFQ2n0pFeV5wb5IbwSjNHp5cOFxJziVNmev46SFfM99NJihsY/ds4Ra8
+	 obJtM8V3uo2vbKdcbJD0yXN3M6cb4IKFb2am42Ch/64v4uzriYPQjBxUA/yjGjQVG7wg5
+	 9084IYxlzXAcDntIywXwtMtBizVD2ByrLfCDKAyofzan7KHTOMX5byvJOuvruL3DURTvn
+	 8b2950cNWKYkU8/sqEYocAZLNfmM7FOAlZYf/Ciw3IBGX0o1pUyiwDsHGTWEssnVx3TK0
+	 VYTanGbiN9iJauwiv6D6id9CrrigDPokX96GoTciRjOEP/HAzTDs1TtLKdquJZtXZTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=iaU4RFar;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b2VhbrUl;
+	arc=none smtp.remote-ip=91.218.175.220
+Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455A2606A32E
-	for <loongarch@lists.linux.dev>; Fri, 18 Dec 2026 12:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455A2606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4917606A32F
+	for <loongarch@lists.linux.dev>; Sat, 19 Dec 2026 05:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4917606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=iaU4RFar
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797596195; bh=zAAeBVX4qu/Hbf3YfrFvBIUFHIkQP09G9kA1hMqIxkU=;
-	h=From:To:Cc:Subject:Date;
-	b=iaU4RFary0PPUiZQj8uKnWWRUiJ07KJe/KbcRj3pKr8MolD3ePrQ7iaKnVIJG7LXU
-	 5mQgq2+RsLiz4tDiY8sOFfWaakngO8daxjzIZS/F+WAkV2qu53XnbLSiOXZv8eExxw
-	 y1AMBGSqMtpciigJ4GvJaitOwOO7aI594T/OYoiE=
-Received: from DESKTOP-B8A9UI9.lan ([111.193.19.182])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 419B963C; Fri, 18 Dec 2026 20:16:25 +0800
-X-QQ-mid: xmsmtpt1797596185t63ohrpqk
-Message-ID: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
-X-QQ-XMAILINFO: M2rJoAAR5VBflFI5WSffc2S6eF55TAL9EF+NOqvGmgbLmJ5ZXe7nen0Nye/rE0
-	 Pk2FGIbVC/1Qb+JQKzaDbO5eHxBLUC//Adr1Pn0+b8/Q9lRcsjVSNiQf6x5fARqssJozlOVR5sPg
-	 Xh9y9uBFYf+QZ8OYLIof+IsZ1TocyLRH7eqp+3ljqmFTYbjgAtXhyFkrlmKplCZGgspoRzOTistR
-	 uiq4cEJHx1xrChG+iPpXQDXv8L7SP/nJpuyqvxaQlcRvk2vBkgB3VIJqpX20AkM8AsxVXIa8Zzkh
-	 YmN5tIPqH79Vjl1GrEkfpF6yHE7c9VVz2f5sw3iE8Z51BhHRHbIZH5Vbj98YJ9dWeUb8HQCjIXIb
-	 7YidXCgYmLjznLDNkION1LB9nu7jMW+oqGvx8rbKW1UN1q8A/Rq+ea7T2Hgxugm6p8GEG/PCiH/p
-	 jAQJATqVJ4oCK9Qn6vikF0U5fwitkMdCTgfWoSqZQNJWOiCbFcGDdfLqSxqxJWhw1Xk3cIh1D71L
-	 6KJPfC1kj1JkOByqhoww+KkrgmOFNTtcT0AHWL4SmZjWyGXSx+ZRoBQMA5NZ1ylEDsOQ4aBBy+c+
-	 XTUkJSZtIEG21GbQQsGyRHvcV283x8idMvmFKIXGVNPRJ1iumi6TscQgHIwSOmWbKM3jTdBIG/Xf
-	 TkaZ2OSCqUhJtvTgSiiRx+vs+Mh75AkIYegYgLtnC9B78muq43PE60VeOERHoisvOz4JslotRLz5
-	 XDxdtHyqEWCYXnlUsjBMXHuaQsvLZlhh60IqzdLTck0dgRtozF5RO7PJIYP0cu3VGaAcinnwKk9O
-	 JyMmV+Ua7ZsXZhBKpMEns9E9Or1CRoczF++w7Qa+JM4vFyFuumE3Pv43m7LuT7oNpWnWNS6mi5PD
-	 yDQ1aHTzhJI56QX9seEEPM49GuVtrJ0aTk+5II9QrSR4WWLf+2AjJLksjzYz+AuQNlkqiEHsideP
-	 Bwbw2oNsVYTMoqusqtU6NE6Yu5BMBoNf4SxAFPNzDO2PH79E4b+r8B0cZ9o5ZQtZTLhiYaaV69qk
-	 AN6jerIeNOePO24pQXd3NT3K/1a9u/mb+fr773hgqAXzRawK59aMgYXj0yUsToCwn2i4jVzplfkr
-	 xJ844kYyVCJieDT2h8kttLdfo244Y78h5E+O+mmAT6k3kqF3ZdPwtp78RXbJSy8nTq0VI/9A9eUV
-	 mK4ks=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Haichen Wu <970308389@qq.com>
-To: Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>,
-	kvm@vger.kernel.org,
-	loongarch@lists.linux.dev
-Subject: [PATCH] LoongArch: KVM: Don't write emulation results to $r0
-Date: Fri, 18 Dec 2026 04:16:23 -0800
-X-OQ-MSGID: <20261218121623.63454-1-970308389@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b2VhbrUl
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=rKxgnm4UJABFHz1K1HPNexj1wFfbC1DhTyelrXOogp8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797657893; v=1; x=1798262693;
+ b=b2VhbrUl6E6Tgx8d39DSLa93Fdxf+oo/o4g/FGHF4qJ9vWaU//77P6E5KXNn/casAdHxO6Sv
+ R2mDApL3TwNGQFiZziWr+vBG51B4qL61SfVV2uIL/PR1dE0O9dKbntiaoEGr8ilR2AiC7C0tv8B
+ 98/EC/z4Xyyd+SHX75ZpX/0c=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 78a7675e3d5dabd4;
+	Sat, 19 Dec 2026 05:24:53 +0000
+X-Mizu-Trace-ID: 78a7675e3d5dabd4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fb4b177e-92bb-4d63-bddb-8dda260c7516@linux.dev>
+Date: Sat, 19 Dec 2026 13:24:49 +0800
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -81,183 +58,55 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
+ loongarch@lists.linux.dev
+Subject: Re: [PATCH] LoongArch: KVM: Don't write emulation results to $r0
+To: Haichen Wu <970308389@qq.com>, Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Bibo Mao <maobibo@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
+References: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LoongArch register $r0 always reads as zero and writes to it are
-discarded. KVM does not follow this when it emulates an instruction: the
-results of CPUCFG, CSR, IOCSR and MMIO read emulation are stored in
-vcpu->arch.gprs[rd] even if rd is 0.
+Hello, Haichen,
 
-The guest entry code does not load $r0 from gprs[0], so the guest still
-reads zero from the real register. But gprs[0] keeps the stale value,
-because nothing clears it except KVM_SET_REGS, and KVM uses it as the
-operand of the instructions it emulates later. For example, after
-"ld.w $zero" from an emulated device, "st.w $zero" to a device writes
-the old load result instead of 0.
+在 2026/12/18 20:16, Haichen Wu 写道:
+> The LoongArch register $r0 always reads as zero and writes to it are
+> discarded. KVM does not follow this when it emulates an instruction: the
+> results of CPUCFG, CSR, IOCSR and MMIO read emulation are stored in
+> vcpu->arch.gprs[rd] even if rd is 0.
+> 
+> The guest entry code does not load $r0 from gprs[0], so the guest still
+> reads zero from the real register. But gprs[0] keeps the stale value,
+> because nothing clears it except KVM_SET_REGS, and KVM uses it as the
+> operand of the instructions it emulates later. For example, after
+> "ld.w $zero" from an emulated device, "st.w $zero" to a device writes
+> the old load result instead of 0.
+> 
+> This was seen with a clang-built Android guest kernel on QEMU. Tracing on
+> the host showed the virtio-pci driver executing "st.w $zero" to select
+> feature word 0, while KVM passed non-zero values such as 0x21 to QEMU.
+> The driver then read the wrong feature bits, and virtio-gpu came up
+> without 3D support. A load into $zero is what a compiler may generate
+> for a readl() whose result is not used.
+> 
+> Discard writes to $r0 in kvm_write_reg(), and use it for all registers
+> written by instruction emulation.
 
-This was seen with a clang-built Android guest kernel on QEMU. Tracing on
-the host showed the virtio-pci driver executing "st.w $zero" to select
-feature word 0, while KVM passed non-zero values such as 0x21 to QEMU.
-The driver then read the wrong feature bits, and virtio-gpu came up
-without 3D support. A load into $zero is what a compiler may generate
-for a readl() whose result is not used.
+The fix looks good to me.
 
-Discard writes to $r0 in kvm_write_reg(), and use it for all registers
-written by instruction emulation.
+Besides MMIO writes, a stale gprs[0] can also affect CSR, CPUCFG
+and IOCSR emulation. For example, "csrwr $zero, csr" could write
+a stale value to the CSR instead of zero. The CPUCFG index and
+IOCSR address can similarly be wrong when rj is zero. Keeping
+gprs[0] zero fixes these cases as well.
 
-RISC-V had the same problem with MMIO loads, see commit d8538f942fd1
-("RISC-V: KVM: Don't write MMIO load result to x0").
+Since you already have a test using the KVM API directly, would you
+consider adding it to the KVM selftests as a follow-up patch?
 
-Tested on a Loongson-3A6000 host running mainline after v7.4-rc7, with a
-small test that uses the KVM API directly: all four paths fail without
-this patch and pass with it. An Android guest still boots and works.
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
 
-The problem was analysed, and this patch and the test were written, with
-the help of an AI assistant (Claude Opus 5.5).
-
-Fixes: da50f5a693ff ("LoongArch: KVM: Implement handle csr exception")
-Fixes: 81efe043a351 ("LoongArch: KVM: Implement handle iocsr exception")
-Fixes: 13c82f5e6e50 ("LoongArch: KVM: Implement handle gspr exception")
-Fixes: d5b65882d57c ("LoongArch: KVM: Implement handle mmio exception")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haichen Wu <970308389@qq.com>
----
- arch/loongarch/include/asm/kvm_vcpu.h |  4 ++-
- arch/loongarch/kvm/exit.c             | 40 +++++++++++++--------------
- 2 files changed, 23 insertions(+), 21 deletions(-)
-
-diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/include/asm/kvm_vcpu.h
-index a70a32103..b69d48471 100644
---- a/arch/loongarch/include/asm/kvm_vcpu.h
-+++ b/arch/loongarch/include/asm/kvm_vcpu.h
-@@ -139,7 +139,9 @@ static inline unsigned long kvm_read_reg(struct kvm_vcpu *vcpu, int num)
- 
- static inline void kvm_write_reg(struct kvm_vcpu *vcpu, int num, unsigned long val)
- {
--	vcpu->arch.gprs[num] = val;
-+	/* $r0 always reads as zero, writes to it are discarded */
-+	if (num)
-+		vcpu->arch.gprs[num] = val;
- }
- 
- static inline bool kvm_pvtime_supported(void)
-diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
-index 3b6daa946..e8f6849d6 100644
---- a/arch/loongarch/kvm/exit.c
-+++ b/arch/loongarch/kvm/exit.c
-@@ -43,18 +43,18 @@ static int kvm_emu_cpucfg(struct kvm_vcpu *vcpu, larch_inst inst)
- 	preempt_disable();
- 	switch (index) {
- 	case 0 ... (KVM_MAX_CPUCFG_REGS - 1):
--		vcpu->arch.gprs[rd] = vcpu->arch.cpucfg[index];
-+		kvm_write_reg(vcpu, rd, vcpu->arch.cpucfg[index]);
- 		break;
- 	case CPUCFG_KVM_SIG:
- 		/* CPUCFG emulation between 0x40000000 -- 0x400000ff */
--		vcpu->arch.gprs[rd] = *(unsigned int *)KVM_SIGNATURE;
-+		kvm_write_reg(vcpu, rd, *(unsigned int *)KVM_SIGNATURE);
- 		break;
- 	case CPUCFG_KVM_FEATURE:
- 		ret = vcpu->kvm->arch.pv_features & LOONGARCH_PV_FEAT_MASK;
--		vcpu->arch.gprs[rd] = ret;
-+		kvm_write_reg(vcpu, rd, ret);
- 		break;
- 	default:
--		vcpu->arch.gprs[rd] = 0;
-+		kvm_write_reg(vcpu, rd, 0);
- 		break;
- 	}
- 	preempt_enable();
-@@ -136,18 +136,18 @@ static int kvm_handle_csr(struct kvm_vcpu *vcpu, larch_inst inst)
- 	switch (rj) {
- 	case 0: /* process csrrd */
- 		val = kvm_emu_read_csr(vcpu, csrid);
--		vcpu->arch.gprs[rd] = val;
-+		kvm_write_reg(vcpu, rd, val);
- 		break;
- 	case 1: /* process csrwr */
- 		val = vcpu->arch.gprs[rd];
- 		val = kvm_emu_write_csr(vcpu, csrid, val);
--		vcpu->arch.gprs[rd] = val;
-+		kvm_write_reg(vcpu, rd, val);
- 		break;
- 	default: /* process csrxchg */
- 		val = vcpu->arch.gprs[rd];
- 		csr_mask = vcpu->arch.gprs[rj];
- 		val = kvm_emu_xchg_csr(vcpu, csrid, csr_mask, val);
--		vcpu->arch.gprs[rd] = val;
-+		kvm_write_reg(vcpu, rd, val);
- 	}
- 
- 	return EMULATE_DONE;
-@@ -236,20 +236,20 @@ int kvm_emu_iocsr(larch_inst inst, struct kvm_run *run, struct kvm_vcpu *vcpu)
- int kvm_complete_iocsr_read(struct kvm_vcpu *vcpu, struct kvm_run *run)
- {
- 	enum emulation_result er = EMULATE_DONE;
--	unsigned long *gpr = &vcpu->arch.gprs[vcpu->arch.io_gpr];
-+	unsigned int rd = vcpu->arch.io_gpr;
- 
- 	switch (run->iocsr_io.len) {
- 	case 1:
--		*gpr = *(s8 *)run->iocsr_io.data;
-+		kvm_write_reg(vcpu, rd, *(s8 *)run->iocsr_io.data);
- 		break;
- 	case 2:
--		*gpr = *(s16 *)run->iocsr_io.data;
-+		kvm_write_reg(vcpu, rd, *(s16 *)run->iocsr_io.data);
- 		break;
- 	case 4:
--		*gpr = *(s32 *)run->iocsr_io.data;
-+		kvm_write_reg(vcpu, rd, *(s32 *)run->iocsr_io.data);
- 		break;
- 	case 8:
--		*gpr = *(s64 *)run->iocsr_io.data;
-+		kvm_write_reg(vcpu, rd, *(s64 *)run->iocsr_io.data);
- 		break;
- 	default:
- 		kvm_pr_unimpl("Bad IOCSR length: %d, addr is 0x%lx\n",
-@@ -501,31 +501,31 @@ int kvm_emu_mmio_read(struct kvm_vcpu *vcpu, larch_inst inst)
- int kvm_complete_mmio_read(struct kvm_vcpu *vcpu, struct kvm_run *run)
- {
- 	enum emulation_result er = EMULATE_DONE;
--	unsigned long *gpr = &vcpu->arch.gprs[vcpu->arch.io_gpr];
-+	unsigned int rd = vcpu->arch.io_gpr;
- 
- 	/* Update with new PC */
- 	update_pc(&vcpu->arch);
- 	switch (run->mmio.len) {
- 	case 1:
- 		if (vcpu->mmio_needed == 2)
--			*gpr = *(s8 *)run->mmio.data;
-+			kvm_write_reg(vcpu, rd, *(s8 *)run->mmio.data);
- 		else
--			*gpr = *(u8 *)run->mmio.data;
-+			kvm_write_reg(vcpu, rd, *(u8 *)run->mmio.data);
- 		break;
- 	case 2:
- 		if (vcpu->mmio_needed == 2)
--			*gpr = *(s16 *)run->mmio.data;
-+			kvm_write_reg(vcpu, rd, *(s16 *)run->mmio.data);
- 		else
--			*gpr = *(u16 *)run->mmio.data;
-+			kvm_write_reg(vcpu, rd, *(u16 *)run->mmio.data);
- 		break;
- 	case 4:
- 		if (vcpu->mmio_needed == 2)
--			*gpr = *(s32 *)run->mmio.data;
-+			kvm_write_reg(vcpu, rd, *(s32 *)run->mmio.data);
- 		else
--			*gpr = *(u32 *)run->mmio.data;
-+			kvm_write_reg(vcpu, rd, *(u32 *)run->mmio.data);
- 		break;
- 	case 8:
--		*gpr = *(s64 *)run->mmio.data;
-+		kvm_write_reg(vcpu, rd, *(s64 *)run->mmio.data);
- 		break;
- 	default:
- 		kvm_pr_unimpl("Bad MMIO length: %d, addr is 0x%lx\n",
-
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
--- 
-2.43.0
-
+Thanks,
+Tao
