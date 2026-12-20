@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782783;
-	b=HUPe0gQzTE/BbBf23ABFt7qi6J1cmmF91/IppdGzTc699JddsXleFjKX7Xi0YcwCyUWx
-	 VBa6QMsb2VhPEQ5Zwy16UsceSitkwcHm6rm44w8AKGUQQAk3idAjaxCnM48UcvPyCRkcl
-	 1mgGmtgaJTf/dRViPsPUtM0roTHiFzXJtqUm1JquIfmZ4lJ1ysI+E+T8LtLKAB5g5SMoj
-	 bmX7kZcJ+tjE8cr9kqkjOlos2WKXXCpoTYqBuWsrhV8yrap7x+tMmFyCrjx4XV7OiqToE
-	 ulj6wp22JCnn4YufxVvKLZKPzJ8fM+6BcxlTQljkmtvRm5Lfe8a3c3+EJURKzUUBnLA==
+	t=1797782787;
+	b=T3L/4U0lg+G3/jXsc6Xw3gGlr67AvyHg7KPtJYfnQi+6YvoU7/afB0v9LGAFcws8Y7Tv
+	 iPXq056ktP5DLd437dzBldAWylC8xBphxUazpc6O+sW0vOS/cY5qXHCIRtvK6YZst2Bg6
+	 bL5zJbZ0mDQXpL+mkMFU5dZmSgLGC9iMqEHfYXlGDOea5EuxpUZKtx0FZtuanU43CBAlQ
+	 4gDH5Ng4yzNDYM0paTez/+0a3oQaa2QTdWzqowV+j7XurL8aP9N+t/SElJBSra49EM3EC
+	 Kz1iC0kpVSrfQcA8hj25CcGywA5Fw8p2fBW+OqI6Nwg/abU7rvVYpkFrG4CQHKdwNQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=yUyee8igo/0T6j1wU43O3K1IptZKt5k2U9c4h6FRezQ=;
-	b=cL/rHlHz4ww1R5s8zaT+SxMrbUbyXFVQrKnnX6qjfLSDeZBOhlTKNGKD6/Q1pjZEMry6
-	 tJ/BCGP2XIQ4WJLx+3GJUaxZEGbpAu1hsKpXVk4h1w58szCP1b7kj9d/nALmHMb/1AyjE
-	 4Hzvcn7KY7EN2o4mwBGRH1lWgbAz69nYL7mFAIN9HLn+/g7JLfZAazJZBjZ1dMP+lB2JJ
-	 rDQffei6LO3RltvcBwsPxuzs3W/hdu5xkW9aeAzbqKpZOIrV34rpJccczR5ilZz/msQSx
-	 7KZGgI3sQDemGX3MniWVEevbOCflkgfdSJRPFWnpcGYvJFuI9S7eC1MmkRXkhPxTp7Q==
+	bh=QNy83loTxzcXqoJwe1JBL1vxyRD35q9Tj+N/sN0+Ti0=;
+	b=P7sr2AWqZ/yZAyFjN1I/m6G9IGCVwLvAHrMUHVy3XH+j1u6qixP/UEurPz+ZowZn07Xm
+	 +IgbU05StEpyyTiJha0Z8x21Ui0vJCG9y9O2XiORqTggDYuhtzHEX3b+0QTFx/9+PNVhX
+	 lRQr9iOAppzX+htTL1ij0ZGWeJoZwsv7ExvT090uRefazNaRq3SzmsOZOkPRni5lBpJEI
+	 O8bSOOQJDP/6zIc4SA2Go7TZRk/WeHg5JH0Qk2Zv3HNQLksUmX17GhPIpJTtHdhAlWSaY
+	 2ORyrvdP//xNHmyxXKa/fd8qgl2ijoFYJxYTzjfc8uaDeC0lH5dsLAFkTsMLS0RQEOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=DlCSIv5A;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=DBMiLdI0;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54213606A334
-	for <loongarch@lists.linux.dev>; Sun, 20 Dec 2026 16:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54213606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00BE606A33A
+	for <loongarch@lists.linux.dev>; Sun, 20 Dec 2026 16:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00BE606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=DlCSIv5A
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd999df950so24725835e9.3
-        for <loongarch@lists.linux.dev>; Sun, 20 Dec 2026 08:06:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=DBMiLdI0
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso30030795e9.0
+        for <loongarch@lists.linux.dev>; Sun, 20 Dec 2026 08:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797782782; x=1798387582; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1797782785; x=1798387585; darn=lists.linux.dev;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=yUyee8igo/0T6j1wU43O3K1IptZKt5k2U9c4h6FRezQ=;
-        b=DlCSIv5AYVbyguxMkaYRWX/7DnPr+5uiQmU+lDVMic1H+RAfPsUHRKMhzm6O9b3iYw
-         z2V5rxQF4xXvW+3Xx6kQ6rxkNj77hIxCBmUm44qQm8LgwiLq6639mtak9Y3GWn9vn1JR
-         +Cr4qoPyokA7DGSZoQgd5LZu3403CZ2FPH/EQ=
+        bh=QNy83loTxzcXqoJwe1JBL1vxyRD35q9Tj+N/sN0+Ti0=;
+        b=DBMiLdI0NPOzwCy+jiWk9Mh8ilwvcnj0HNN00TAMp/mQ4RFnxsMzmbMRuFIdUOsRFK
+         qcen2YTP3oNwk7yy2y4CQotRkf7H6zuuEn7ypV5Dl5oeVgKk5lCQwygjBulZ1J1+K0QH
+         wyLqSX7JqVt2DCvV9jLswKd/Kyh8ntiRn2jNo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782782; x=1798387582;
+        d=1e100.net; s=20260707; t=1797782785; x=1798387585;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yUyee8igo/0T6j1wU43O3K1IptZKt5k2U9c4h6FRezQ=;
-        b=cFWc1drx+L0g5Sc8It5I/Z6K8+QAdw1cqGWKvILjTwKc1oZCjPvlxAyNHY8b+NKV9u
-         hyT3jdy6bYQhm8qJcLTo1qgUogkh1/qCmaxGCwMUOwkSO3PdZBTH7XB2jcV9sloUvtKu
-         mAQ9ecW6uaJPbbGavFSZsnxfMLf56Ha0J6m3DVXoXJiRYsmVPaGGmsSc1qEneeOO6xcT
-         l0a+ISQ7TsZ6jehlJQQMy9EmXt0uDGNHEss2HQDUBC63mAwJOxWdFA4bwCDiO9WPRwDV
-         gU2ulWQMukSf4DMy0iO0ersGSmh+NTlcDVpzI+gbMsX6Um2Uh9QFGJg24MGa9VAsCeYH
-         TM8A==
-X-Forwarded-Encrypted: i=1; AL+hErGJ27mG6ejiBl9K7pOM6ngo9TqgKMBlU3zTwNRn+sxtBnBWuzgzId/tjr5GEB5IZ9cIOt4evF89bOw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGIWwtThHMBAEod2qixAjPBbYTci5bRRFYJ4P61DNxgiTSHTvM/
-	tt4TO9xRUvuiotZf2Ki8A8wl01lPQNc/rtKjOwNmCS03HibOJW/z6LDOpexHkEzbbfc=
-X-Gm-Gg: AZFdTZdODqgLZXWNyF5Yj4gdF+57lM6q257+boaf1XSeswzRhcHREq/6g7zujjaqIxM
-	JWjxd4MriIItxzQqA8JHRsivKy5Xz0g38lRTq7AG4fjPy/Ms56UB38MMoY4cylM8pGbyfNf0+nZ
-	jOxdq6qf5FZTk5KfAy0GWkpZ9+oUvvyZdLSbyCVN5/Lc6Q3ZhbjGvpiuDoCZyC8tVdNm4kWC4WL
-	cfk68lh3pmmRta9O1k/FYbzAvJ/nVuLaR914Xnn3uawHY0Zazs5m2MzP9bi5dt7tvuZUy7iX8ch
-	XiCNWORr23nU19AIyN4BU/6zcd+Q0kDsi41eYC26Hzd/6RTXuURs5AXLrJhr/1pZrzc4cQ0akDf
-	TNG1A2upAGty19npq3kBvPY2LqQxkQieNLR5MuiTZdBdgQeNADbzpaYLbXE3rmvWp6zNxg/sCin
-	TNYw0ejc3ulsun4WgOa/AqwsoQoUrbnpCOMu+MkL8bChueYNFPIsX8gSPgYfnbqtOStL3QUNQrS
-	pp9gtIoBEjVqT5FlxbRrIAECD9vx9cJJRD9HLJFtz7taGnr2PhfB9/kQbbBIYPLbdlCe5v3XR+T
-	iqopuWPkbQd7+DOy/N3AdLAybDVBzQ95iP0Op1tOrDUE9QLNQCE3EHwM0P86nwg8yc91HmZfEoZ
-	KIF/ky6Ld0Xs2g4JyvT9WTAjh/ers7J2th+3O4gv/r0j9T4FenT78o4SrTDAmfHKzAUo4NeMddb
-	V79NjLXE9XKPERkSx4Nz9cH9v2uz3JQAIXjhsJnzyCpIMvNl3Of2cVI2mba0JqK2uGOQiZ2XfnX
-	RTYuJHfrEmzPayoYaDC6xE9JCplRGjOMkjZJrf26vM=
-X-Received: by 2002:a05:600c:3b8c:b0:4bd:90cb:d5b6 with SMTP id 5b1f17b1804b1-4bdb25557eemr75968545e9.26.1797782781344;
-        Sun, 20 Dec 2026 08:06:21 -0800 (PST)
+        bh=QNy83loTxzcXqoJwe1JBL1vxyRD35q9Tj+N/sN0+Ti0=;
+        b=MmD4jcMi9y2C4GCq467aQev788VqXiGI3RsDjgv3b90sccvH+QCnLWp1itZqzNOtNL
+         0Bww/O9Z+jr7/PT6sCdQUpqzh/BexF8GKpnbPQzx7R1omTgc18f7cGm3C1E4h+97qiNL
+         CR96m0HPlJ6LDhYTg+7xX30sQKCFShfQEmTVsZfBXjmwNUz3ZOoT7++PVYB5+uzKITWz
+         xNnqv4+uvG6wW7VsE4N8YDBcZMGQ/Hzv7u+JOoIqCp9S4ysZ1HbKar8Q5a1/6xjjqDTd
+         Oa+ceQy4G7obO0C7yKtlTZK+pNCltk9Mm2I/0t35XkpLXMmlZD0giXhJAm7Js3jffCq7
+         5C4A==
+X-Forwarded-Encrypted: i=1; AL+hErFunxvLBrroTcV9TPeJYCYz8VxmBjQNH4Ml7qar3qisJlJGgsKm/h3uIaHV7DuJVH5BX4fiJjrTL94=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGM9Ot1dYw682aVnzjmn4hGqPol9kZz0d8CX0POnKTP8eXQdW1W
+	j5uHPwH1DZ0E5noxMFkyq2hzXZDY6YIN/3rmy3sp+lDK/iPZIhNz6fLnyjMy4hpW7zk=
+X-Gm-Gg: AZFdTZd324X5OV3W3GjEU+eg2+nM0tJQeaDlCFYDHmmtfrURxZkTmfuR9keVUfZZBKN
+	lYySnUJDDFcC8TdWnqLS3yjwZxRCaL5lHvZjCp74AtffwyC07OgcZx6d1sychKN0P/IlxLIOBsK
+	aDpYTi/LXD+4CB7EI8bDu7scimES3tDBMe+Kxr5I2YqZU8AeiI/DmQm4S/CePxUqklbO6zpEkfJ
+	YS+DqaZ+S63G3xzvw03UTOTBHq0zzOY2gPo4/Yo3reI1bz0C0z+doQt+tA10Mrkp0p6BntX9ggF
+	Y5W9Y7j1h80YWgHoyFEeXz+eE45p3P0nJLjhWY8rx2jGTAu4ioV3Pe8SabgkrVc9/TLr0cWQa0v
+	e49hwkNM9g7Qiq9NSb80CzMXzebhwatAG+OH4S5EQ0joZTWMbBZPlMoTYGs0me0qQmXc1kUKLd2
+	lKCCOQXGzjq5dR63FK0AQ8b7oE7/7PB9shIFqDgvpg6c+R1wsEIic9t4n/S0iXeCVCwwP020a7u
+	NoTc16W/Ht4kVkzj4Iku7MKO/elXVu+EINJCfUcpZTiYYrMkDTbufhRGY2i9xgOE1tX1bS+DJbO
+	0QDdBX66WQAUd8XLU3OM8SiwQLu3kotWOB1ZYSuMJ0WMUbM/cX5HM24g0Ib7EVwsoyU6ETY5rex
+	VfI+FaCDlR7W1ouAmDZBuyDiWZnt2OMet0zn6tOWG4aAJV2K3A/nZPwuNSHAa4OrzlX9xbO1H/H
+	w2GOxqyaVEdIlPNIqlT0jAa8+XVKH0XfcRgxD8xfVH0t/Uf0EQfJ590jnakrKHCAOZDuOV7OGJD
+	9gLud63ImFFBAcByG2CX+yA63viM7ZvpH+CRc6rQ04=
+X-Received: by 2002:a05:600c:1f8d:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdb2545b0amr80963235e9.8.1797782785006;
+        Sun, 20 Dec 2026 08:06:25 -0800 (PST)
 Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f45f82sm12583395f8f.15.2026.12.20.08.06.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40bdsm86353205e9.2.2026.12.20.08.06.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 08:06:20 -0800 (PST)
-Date: Sun, 20 Dec 2026 08:06:17 -0800
+        Sun, 20 Dec 2026 08:06:23 -0800 (PST)
+Date: Sun, 20 Dec 2026 08:06:21 -0800
 From: Chris Down <chris@chrisdown.name>
-To: Jiri Olsa <olsajiri@gmail.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
 	David Hildenbrand <david@kernel.org>,
 	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
@@ -94,7 +93,7 @@ Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
 	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
@@ -121,14 +120,13 @@ Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
- can't be unmapped
-Message-ID: <ayf8-VP1Y2Upjag5@chrisdown.name>
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 2/4] mm/mseal: seal system mappings in
+ __install_special_mapping()
+Message-ID: <ayf8_bweOgjTTgUG@chrisdown.name>
 References: <cover.1796862702.git.chris@chrisdown.name>
- <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
- <axrwVvcMM0ROzTFG@gremlin>
- <ax-5e60hEViZVZSn@krava>
+ <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
+ <axrVWOMUjMfyyoLi@gremlin>
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -140,22 +138,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax-5e60hEViZVZSn@krava>
+In-Reply-To: <axrVWOMUjMfyyoLi@gremlin>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Jiri Olsa writes:
->ok, I think it's better to keep unmapping the trampoline when the
->optimization fails.. is there a way we could seal the mapping only
->after the optimization succeeds? from that point on it needs to
->stay mapped anyway
+Lorenzo Stoakes (ARM) writes:
+>Maybe worth saying instead that VM_SEALED_SYSMAP uses the legacy flags API
+>and this patch avoid sthat?
 
-Agreed on keeping the unmap. v5 will leave the trampoline unsealed, as it
-is today, so this patch can just go away.
+That's much better, thanks.
 
-From a quick hacked up version on top of that, sealing it once
-swbp_optimize() has succeeded works, since we still hold mmap_lock for
-writes there.
+>For x86 though,your series changes things, it removes the
+>!CONFIG_CHECKPOINT_RESTORE conditional, which then makes this reachable
+>dynamically via map_vdso_once(), and then you do have a problem.
+>
+>So you need to figure something out for this or reinstate the
+>!CHECKPOINT_RESTORE requirement.
 
-It needs a small helper in mm to seal a special mapping which is already
-installed, and trampolines aren't sealed today, so I'd rather look at that
-separately afterwards than add it to this series.
+Good catch, thank you!
+
+I'll put the dependency back in v5, so that those unwinds can still only
+run when exec is failing anyway.
+
+For the help text, I'll go back to the current wording about system
+mappings and take out the part about passing the flag.
