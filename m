@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797849823;
-	b=Lc22vjUerFLuGvJ2ur0n5tzz4+pusYzYkcdvWrmu+G9Zx5OBdYltlwQyUlJkVFd3iPOL
-	 l+FSQxvFQnkzwu0rTq16XElyv+Wri+rWvW12U2JLAwKnzUCUMnvxHOiTL53VwnFBOaTG8
-	 ta9HXKTDI9dt3t60gJQXDOOzCb74U/g05buVrCg895S2mgTNo3p+dm1n6fApRZ6Fn+xai
-	 gYh6TeBs+E98bOYKJhT+Kq+12jxRTYmYjg7t6SjAuRm3bSHJfYujevq3g+sx80pC9JND1
-	 g+SfwHc+i6QGKEvvrWwgPjI5U4OE9W5VRxfFOfhuBY7w2pY/iGCZPWolETh4cZWfChA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849823;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	b=1dd+bHn0Sc783bCWHwh2Jvr+0x1WvB2dTKzIO/eKOYDsov3SqZI/Fnaoo/sAt1lMUHOD
-	 Ax26P61NR5fno2ukn8mHT42zVFCCHWJtRIIMLunt7SIFNkAgXRbzDvHD1uShmr6rErF3R
-	 F9JFvdvoNx/iOiUBq0Si4Ur/8PvTMKuGiu8f9/dX1SBrnCY2vHZ6iI2yscOeWFnnGu3nA
-	 X1ZpxDX3OB9GI4nUoX0c1+SeIs8B66RdCVLMN75TwW98k4ecpoyM+WLG1Z34hOtBh/zux
-	 1w/tYAlW+XjKwRpRBemOLgY5pQ9XsFY3B2PhD3iFoMN/lSkmPuNcaE5Jv4E4TKqXbUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcU6MP4H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EF1606A698;
-	Mon, 21 Dec 2026 10:43:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcU6MP4H
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849823;
-	b=lQAwJw0OxzWM2gzWcrtG8hMgxAQbFt7xkRWPcWw4xBhoyY3D1Agav9YD1dpRcmHyj2HP
-	 jQkQML1GxGTACNdZd8dFRna4fUHfBaDwwSPWzhBwMc9fLgleSk7tRfiEisd41RoeIYfMq
-	 ILe1EGgvrSocC2Q4LPHIDFOvH0aLOFgokTNwJrKByf9KSfayL8NSkFL6iRcXnEUyY9SLu
-	 F28LQefPpvNxfCkHi+nXELT5V0T/n2bscPjZexeRJVKsc3YhYLQ+AjNz0JqUrxr8yhnhY
-	 usTRKYrGrQVtFVOl+RNEWvyqLAwEZA3gSzwn7xlEP3EX4LbwekHmxIeu8j6/avjhK+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849823;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	b=h19hbpV95j/EpOSfPLKc3BVmYTPnzlX5Xy1uLL0vrY5GotShfAoMsVcgtwnu1YbdHWrO
-	 Oq+dYAonfpMGE3BrI4v36+N0NCxtOUN+Devm9a9yVWsNWUM7HqTR5YXUebOTCkAidv1hB
-	 MWz3FFdYN878HhZzmpDD8lfQLTStSGnGSwaq+Zjjz520TxnIEUizHL66xhzcGqp/CxwoL
-	 fl/41oT5Pek4ypnzHfsek8HoyxqZlEAYHzn3yj9fxaezcYyFPE6WbhJSO7BphlPhl07EO
-	 MPBIRuQE166nMXxl+dySjyagJvH0K4hcaOD4mMntI3xfXOvvHu39zBHCIO8dTh2TJjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1781F00AC4;
-	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849823;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IcU6MP4HH67dc2vtGFOsk0mA0/yWS4AfSEs4XR7mgULaDG4yER5ECTXTwNds7AQCe
-	 Zu3mK44Gb6Ad/boTgOd9TkTyBSv5AuRhPr6SIi8Bw1fP2PwMECRGqcUjQ76anGgDi7
-	 /+lRZd88hq9DUZWq6spG96ztP7KSeh8fIBZ/sKMZ+Tuu6NFKGNgvQfC69ByltIy7+v
-	 tcx3EhqSsoM41YhaYw4b8l3IkJWHcx+tzjxL7gVmOsIQ69HZ2KmKyE11Xkcfv3LNDW
-	 HvkdrUZf7kdRwYRjD3PXtCoC3pouB20G2mor4jFeh7S5GiyuvdvwfL1mWev1aZh8S1
-	 0Vj6I1e5oC88w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A539561C2;
-	Mon, 21 Dec 2026 10:43:40 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:43:40 +0800
-Subject: [PATCH 5/5] mm/debug_vm_pgtable: add pud_protnone_tests()
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797852946;
+	b=180ONvwPrfKli7LgkHaqqsUCkPNqWmIhLXQ9aVmHUWcX6PSTyJhYcmozzaczTlHB2P92
+	 owGV3klpoUv3f0mOkbmhaIN5E6bKhIN0dqtEbr9kvqEcxq8d0tXS1W5tVnkQ+GaYMW2ia
+	 0p1KQJayO2h/IzLggvNsma/vJSQjcTJ9/u0fnL2bbsHYMmaM/UaGRGMr7gHoCRkbNWg+L
+	 rPstLsxncAVwAE8c8p22bsQ390YG77J+/L07vEVY8fEgZukHVz2HXzGEshgvg3M80vaAH
+	 +Ou0/ck40RTeDpSWul+8/uj8pV5VGXIzI3eA76toZQ2E75+DUY18FyXkvwXIEWITrxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852946;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=0yKG6KGENxMEF/VHW11nMR6+HWoYyDS73/FWX/fqoPU=;
+	b=IlGkw3LigsF48MNEATpQ6OHO9wjqTM9/R11MZi6+Lsm+Q/SagyB3bvpB+2G9nSEoRMC5
+	 WrDRIDjWeRDDaGi8jiQXv0HOLk+SEqhFu6WNhG9ZR9ilFl0aMSyUgvZR5TSKkJ4xg2EQj
+	 Sz92P8nP3gEaSzTAqXXGCmoVlWprni4oo08/OUzp53FuPIZlxn/sWTWPtM0czznhPngh4
+	 o51VRtCkyg40Cp4JiGNQc1fVDzEiHl/FuNBMYanqy2M/iqRczKxO+zqSeVeXqKBM3AGua
+	 sFl9oNzYmpc/2XHcCdIQW4++mhq3BgvkNA6iG0EzPB7KDqGLPxoEVr8E73QPKUrbXjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EC35606A6A2
+	for <loongarch@lists.linux.dev>; Mon, 21 Dec 2026 11:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC35606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8DxytEGDylrRdMqAA--.50454S3;
+	Mon, 21 Dec 2026 19:35:34 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxxMwADylr2ew_AA--.33676S2;
+	Mon, 21 Dec 2026 19:35:30 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: BPF: Advertise JIT support for kfunc
+ ret_reg_pair
+To: Yangyang Lian <lianyangyang@kylinos.cn>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Yonghong Song <yonghong.song@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Hengqi Chen <hengqi.chen@gmail.com>, Huacai Chen <chenhuacai@kernel.org>
+Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261221092112.602204-1-lianyangyang@kylinos.cn>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <b430676f-d670-02ae-05ef-1ed2185c811a@loongson.cn>
+Date: Mon, 21 Dec 2026 19:35:28 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -82,115 +60,83 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-5-ad2d165c88a4@gmail.com>
-References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
-In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, 
- Guillaume Morin <guillaume@morinfr.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>, 
- Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=2015;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=0U3T0iu5LLMZnNQeKAeHUBWbOYRppgESX8bZ+L5XZRE=;
- b=KmCnqu36/31VydkFMi4CWAVArLqE595dYXZtjU9thHHEeCTxt2qvA0vrYA915ekG8bPZM/YM+
- JfbYicm2tMRCzF9239DZO9x5oQKtiUDzKiNw4INqsvJce6ZTqvr0YiO
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
+In-Reply-To: <20261221092112.602204-1-lianyangyang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJDxxMwADylr2ew_AA--.33676S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7Zr47CF48Zw1kJFy8WFWkZrc_yoW8uFy8pF
+	WfGw4Ykr1DGr43JFn7Xa1jqr4fAFy3XFW5Kr10kryDuwnxJrWIyr4fKayq9as8u34rWFWY
+	vw4xXa9xCa1DAacCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUPIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	AVWUtwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxk0xIA0c2IEe2xFo4CEbIxvr21lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67
+	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIY
+	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14
+	v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8
+	JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jOiSdUUU
+	UU=
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On 12/21/26 5:21 PM, Yangyang Lian wrote:
+> The verifier rejects a kfunc returning more than 8 bytes unless the JIT
+> declares support for the R0:R2 return register pair. LoongArch already
+> satisfies the ABI requirement: BPF_REG_2 maps to A1, which is the second
+> integer return register per the LoongArch psABI, so the upper half of a
+> 16-byte return naturally lands in BPF R2 and needs no extra move. The
+> lower half is covered by the existing a0 -> BPF R0 (a5) move emitted
+> after every call.
+> 
+> Opt in by overriding bpf_jit_supports_kfunc_ret_reg_pair() to return
+> true, like arm64 and riscv64 do. Enable the aggregate_ret_kfunc_precise
+> selftest on LoongArch and allow the i128 kfunc in bpf_testmod there so
+> the new capability is covered.
+> 
+> Testing:
+>    On LoongArch64, with the selftest enabled but without the override:
+>      # ./test_progs -n 2/12
+>      aggregate_ret/aggregate_ret_kfunc_precise:FAIL
+>        "kfunc bpf_kfunc_call_test_i128 with >8-byte return is not
+>         supported by JIT" (-EOPNOTSUPP)
+> 
+>    With the override:
+>      # ./test_progs -n 2/12
+>      aggregate_ret/aggregate_ret_kfunc_precise:OK
+>      Summary: 1/1 PASSED, 1 SKIPPED, 0/0 FAILED
+> 
+> Signed-off-by: Yangyang Lian <lianyangyang@kylinos.cn>
+> ---
+>   arch/loongarch/net/bpf_jit.c                            | 5 +++++
+>   tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c | 2 +-
+>   tools/testing/selftests/bpf/test_kmods/bpf_testmod.c    | 4 ++--
 
-Add a boot-time pgtable helper test matching pte_protnone_tests() and
-pmd_protnone_tests() to verify that a PROT_NONE huge PUD entry satisfies
-pud_protnone(), pud_present(), and pud_leaf() on architectures with
-CONFIG_ARCH_HAS_PTE_PROTNONE and CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD.
+Please split this into two patches:
+one for the JIT changes and one for the selftests.
 
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
- mm/debug_vm_pgtable.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+Usually, the loongarch-next tree takes the JIT patches,
+while the bpf-next tree takes the selftest patches.
 
-diff --git a/mm/debug_vm_pgtable.c b/mm/debug_vm_pgtable.c
-index 2875fd22d7bb..403894df1c28 100644
---- a/mm/debug_vm_pgtable.c
-+++ b/mm/debug_vm_pgtable.c
-@@ -696,8 +696,30 @@ static void __init pmd_protnone_tests(struct pgtable_debug_args *args)
- 	WARN_ON(!pmd_protnone(pmd));
- 	WARN_ON(!pmd_present(pmd));
- }
-+
-+#ifdef CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args)
-+{
-+	pud_t pud;
-+
-+	if (!IS_ENABLED(CONFIG_ARCH_HAS_PTE_PROTNONE))
-+		return;
-+
-+	if (!has_transparent_pud_hugepage())
-+		return;
-+
-+	pr_debug("Validating PUD protnone\n");
-+	pud = pud_mkhuge(pfn_pud(args->fixed_pud_pfn, args->page_prot_none));
-+	WARN_ON(!pud_protnone(pud));
-+	WARN_ON(!pud_present(pud));
-+	WARN_ON(!pud_leaf(pud));
-+}
-+#else  /* !CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
-+#endif /* CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
- #else  /* !CONFIG_TRANSPARENT_HUGEPAGE */
- static void __init pmd_protnone_tests(struct pgtable_debug_args *args) { }
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
- #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
- 
- static void __init pte_soft_dirty_tests(struct pgtable_debug_args *args)
-@@ -1315,6 +1337,7 @@ static int __init debug_vm_pgtable(void)
- 	pte_special_tests(&args);
- 	pte_protnone_tests(&args);
- 	pmd_protnone_tests(&args);
-+	pud_protnone_tests(&args);
- 
- 	pte_soft_dirty_tests(&args);
- 	pmd_soft_dirty_tests(&args);
+For now, please submit the JIT patch to the loongarch
+and bpf lists.
 
--- 
-Git-157)
+It is also recommended to send the selftest patch as
+[PATCH RFC] to the loongarch list only (without the bpf
+list) so reviewers can easily test it.
 
+Once the JIT patch lands in bpf-next (i.e., after the
+trees converge), please formally send the selftest patch
+with [PATCH bpf-next] in the subject to bpf@vger.kernel.org.
+
+Also, when preparing the selftest patch, please enable all
+the remaining related test cases.
+
+Thanks,
+Tiezhu
 
