@@ -1,60 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873338;
-	b=eoXpHgrS8prd3OuDDnXPNNi4ATuwzOqFP8GZtgxNAAddMf/wunJa+VJNq96g//bb5J/U
-	 KAYsA5Rv5osrygRNAc+DWHCHfWZO1kSZmGYtRV6zNS9A9YpaiQYqk4jlIcc16TTaNPL+H
-	 NcpKup692s42Nh780mDAVbOQTHzd+Q/o5mH7mctaCiT2FHeh4oTtOhsowQGSRTyf6XyGU
-	 Z1HTWDgdMgDPkFNk3uFAQdlkIyfScfG2D2mKbLiTZVdjjW9A3jiY8xYH9juEr6TDD5+jD
-	 c6VAR0HOAzCj6p9wC73FQ6sH9wCzdKYibyD73FYfRXjPW+6BVZBR7q/g78CRTjnfC4w==
+	t=1797877326;
+	b=Tixl2ZUcC+2HNlBd4nEFxPXcniCszcoRrGGT74m0X5qiCXcCgCOjburElGEIRMZFJTEy
+	 r2rpNrQkvyoNO2gk0k1D6T2aD9QeRi2HW2nl6pZ1F2E9mlTbq24uLg6AyH0abqWidn6Lx
+	 KR7QzJ6BbNH7U7xtjkyTV9oH2UMWF47GLn/fOe27ekh0RBdac7c+nNqeFm+45TDhfE03n
+	 cugf+e9HyZqIC85Dn+YOPDspOz7DpZYdq5W1DousBB1pXILsFVgBr9v/QoXdHiQRE7F4B
+	 yiyeCXu7IOpIAKj1dni7GRxQX9ieJaf7cIcdgcJ6ECXmM8Xp1Q0A+RETMTvMG/u+maQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873338;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fRy5ra02V7dD8WDXP1NBazfG9CFJwNXk5b3ZSv2dJLE=;
-	b=QIksHs9O7O4asRW2ZOfY1IB8ZIsH+dRCp7bTEH7+YUr1Mw/L2Hn1iKldBGqImd7dJM5w
-	 7OsuBmxNzd7atggVN15P/dDRl13wTeVEWDVMuwGFWDy6jDArIc0tYiQnGac5VYeETk1Xb
-	 henVYMUY7Uehdv+qIEUjc+imVV1D412PeJ2JxmfzaiH2ohV5mCrCdvl0I2C/j6otBVhzC
-	 jJI/6Ic40bAYSXPgWcIQBlHAyjVsLZOjF4L+Cbgfb6yBcBYe/PR7BEXZ5mH1pZrbM5KyF
-	 XE2r/pEKDt/h35gwD24Jz4xAi87R6nNs/8zAxYcZtkaURUKXlsnEFNtiyM5sL/t9hZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877326;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	b=VbqfGhPVPLl9HEVrRO5h7BG90ZkgU+U3JTNdogHdrYPTrvDNwoq2YIWzjAMqUoMvmxAt
+	 TcnkTr9G/ZsSLj3p56dVxJwK8RRhN7I1hbROMAgnF5JYy/zFdrkIpvadJLq7P45GC6VCY
+	 dFtf6Nn81BxbnC3iHCtfYylg4fv21xVC7d8gILNDob4rZMKbw/UDTS9P5sO8EwHUSBANN
+	 3oZD7PwEKe+7oWBrVuh0GDjB9PXaTukgQDmYF/w7Tb+ZxLVLkNlazEj2dzIDurmsaE8gP
+	 fY/evNY7aGKRE0A3Tey1xgTc1rSVQBuZilB7l71jtd8vbSwcqp/iSuYETOW+DN+VNGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Phz4+yva;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCDD606B9A0;
-	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7557606A604;
+	Mon, 21 Dec 2026 18:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Phz4+yva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962871F000DE;
-	Mon, 21 Dec 2026 17:15:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC2A1F000D9;
+	Mon, 21 Dec 2026 18:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873338;
-	bh=fRy5ra02V7dD8WDXP1NBazfG9CFJwNXk5b3ZSv2dJLE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Phz4+yvacBf2BStJIr2MVx6F++y/SjbJlWGzuAGS5zUYpYFuIaLYZlZPguQQiY9ge
-	 kx8ilklLeZAeDeWnyFIh29orPScLjw+Njh4jfQVF9FZ8PNXN/4Oye26ofeNvmsLqd1
-	 RiEiOtitvOhnKawBsWkJdqHMZkfKyk/SlcwAF+QLg1XhNtxm3Z1+x2e/fGvoHi+HQm
-	 ysncmHavKQkNv8OQ8OQkDJ3f4LG63ebWVpUtaIIFPUvB0NR1GPqOuVM3Aoysm4Km9w
-	 UyfDwaAYB3dBM/8kz4HMAd7dxQwaNCavjDHQ7XCe5dU4NtfQjqM+ZoSSwEHYbhdbuY
-	 zqsD8BYgxATlA==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	Sasha Levin <sashal@kernel.org>,
-	chenhuacai@kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] LoongArch: Set NX compat flag in PE/COFF efi header
-Date: Mon, 21 Dec 2026 11:49:52 -0500
-Message-ID: <20261221171316.1184659-77-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	s=k20260515; t=1797877326;
+	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=czaf0B1DI/9Vb/IywXge8vaoK3UcWrWBksS5wuBKlpSaoAIldAGmj9uo02rdTQkLl
+	 gCzON3RcIQTeIP1fi/xgQaNpXIXl/pmFlREVBuTlWXBKPOGpPGjJvL9Hkmg3Li9x38
+	 uegaBBuNOhBeEvuQwTvepA9cOa2Te3FlVtaXxKYjiHAA66Ql2HJ+u6jmJPlTexq87Z
+	 DvthhYfLg2Y+Xi+b66Izj5dgeIyf/aOgLLzRRT4q5qbmcPLpJHOIua2Q4ynrdsOWZH
+	 hmCEQCjixgKnn5Dt55xUfEtler+TUUqDIdH4LIYIDG9Ee4PnCgddGW4h+TeOUEUlOb
+	 Q/Xdo6iEQ0UiA==
+Message-ID: <4496d7d2-465a-4a50-9851-067be7d6e233@kernel.org>
+Date: Mon, 21 Dec 2026 19:21:52 +0100
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -64,239 +51,108 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] mm/gup, x86, riscv: Fix PROT_NONE and userfaultfd-wp
+ handling on huge PUDs
+To: pavee.zheng@gmail.com, Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, "Kiryl Shutsemau (Meta)"
+ <kas@kernel.org>, Guillaume Morin <guillaume@morinfr.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-arch@vger.kernel.org
+References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+On 12/21/26 11:43, Pavee Zheng via B4 Relay wrote:
+> This 5-patch series fixes missing PROT_NONE and userfaultfd-wp checks on
+> huge PUD lookup paths in GUP/HMM, fixes x86 and riscv pud_present() to
+> treat PROT_NONE PUD leaves as present per the generic pgtable contract,
+> and adds a boot-time debug_vm_pgtable check for huge PUD protnone
+> helpers.
 
-[ Upstream commit 21e3af1bc639c4bd2376d155def53fe0e9ea1264 ]
+Is any of that urgent?
 
-The flag IMAGE_DLLCHARACTERISTICS_NX_COMPAT informs the firmware that
-the EFI stub binary does not rely on pages that are both executable and
-writable.
+If not [1]
 
-As the Linux kernel neither has RWX sections nor needs RWX pages for
-relocation we should set the flag.
+applies and it shall be ignored.
 
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
-LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.6. It's a one-line PE/COFF header change
-that applies cleanly and matches the same change already taken into
-stable for arm64, RISC-V and zboot. The main caveat: no user has
-reported a failure on LoongArch.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `LoongArch:` with the verb "Set". It sets the NX-
-  compatible flag in the EFI PE/COFF header.
-- **1.2 Tags:** only two Signed-off-by lines (Heinrich Schuchardt of
-  Canonical, the author, and Huacai Chen, the LoongArch maintainer).
-  There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or
-  Cc: stable.
-- **1.3 Body:** `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` tells the firmware
-  or loader that the image never needs memory that is both writable and
-  executable. The kernel has no RWX sections and needs no RWX pages to
-  relocate, so the flag should be set. No crash or reproducer is
-  described. The practical effect comes from the identical RISC-V commit
-  by the same author (d41373a4b9109): "The flag is used by some distro
-  versions of GRUB to decide if the EFI binary may be executed."
-- **1.4 Hidden bug fix?** Partly. Leaving the flag at 0 under-declares
-  the image, so loaders or firmware that require NX compatibility (for
-  example under Secure Boot policies) can refuse to load it or relax
-  protections. Upstream treated the same omission as a stable-worthy bug
-  on RISC-V (Fixes: + Cc: stable) and on arm64 (Cc: stable).
-
-## Phase 2: Diff
-
-- **2.1** One file, `arch/loongarch/kernel/efi-header.S`: one line
-  added, one removed. It changes data in the header macro only; no code.
-- **2.2** Before, the DllCharacteristics field was `0`. After, it is
-  `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` (0x0100). Nothing changes in the
-  kernel at run time; only how the firmware or loader treats the image.
-- **2.3** Category: firmware compatibility metadata, like a quirk. The
-  real question is whether the claim it makes is true. I checked:
-  - The PE `.text` section, from `.Lefi_header_end` to `__inittext_end`,
-    is marked CODE|READ|EXECUTE. It holds head, text and init/exit text.
-  - The PE `.data` section, from `__initdata_begin` to `_end`, is marked
-    DATA|READ|WRITE.
-  - The stub is built with `--prefix-alloc-sections=.init`. Its globals
-    land in `INIT_DATA_SECTION`/`.init.bss`, which sit in the RW region,
-    and `.got` is also in the RW region.
-  - So no section is RWX.
-- **2.4** The change is trivially correct as written. The only possible
-  regression is firmware changing its policy because the flag is set;
-  Phase 8 covers that.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the `.short 0` line comes from ead384d956345
-  ("efi/loongarch: Add efistub booting support", 2022, the v6.1 cycle).
-  It has never been changed since.
-- **3.2 Fixes:** there is no Fixes: tag. The logical origin is
-  ead384d956345, which is in this tree.
-- **3.3 File history:** 7b2afeafaf9c2, 46550e2b878d6 (which renamed the
-  macro to `IMAGE_DLLCHARACTERISTICS_NX_COMPAT`, v6.16 cycle),
-  414cefc798a30 and ead384d956345. The renamed macro exists in this tree
-  (`include/linux/pe.h:150`). The patch is standalone; it is not part of
-  a series.
-- **3.4 Author:** Heinrich made the RISC-V equivalent and many other
-  RISC-V/EFI commits. The maintainer, Huacai Chen, applied this one.
-- **3.5 Dependencies:** none beyond the macro, which is present.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig` found a single version: "[PATCH 1/1] loongarch: efi:
-  Set NX compat flag in PE/COFF header", 2026-09-20,
-  <20260920091237.136637-1-heinrich.schuchardt@canonical.com>. The
-  thread is two messages. The only reply is Huacai's "Applied, thanks."
-  There were no objections and no stable discussion.
-- **4.2** Huacai's reply was Cc'd to WANG Xuerui, Arnd Bergmann, Jiaxun
-  Yang, Ard Biesheuvel, loongarch@lists.linux.dev and LKML, so the EFI
-  maintainer (Ard) saw it.
-- **4.3** No bug report is linked.
-- **4.4** Siblings on other architectures, all upstream:
-  - x86: 24b72bb12e84c (2022)
-  - zboot: c7d9e628b8ff4, "Cc: stable # v6.2+"
-  - arm64: 3c66bb1918c26, Cc: stable
-  - riscv: d41373a4b9109, Cc: stable + Fixes:, acked by Ard
-- **4.5** A `lei` search for NX_COMPAT + LoongArch found no stable
-  discussion.
-
-## Phase 5: Code semantics
-
-- **5.1–5.3** The changed field is read by UEFI firmware and PE loaders
-  (GRUB, shim) when they load `vmlinux.efi`. The LoongArch stub then
-  copies the kernel into an `EFI_LOADER_DATA` allocation
-  (`efi_relocate_kernel`) and jumps to it after ExitBootServices
-  (`efi_boot_kernel`).
-- **5.4** Both LoongArch defconfigs set `CONFIG_EFI_ZBOOT=y`, so the
-  default image is `vmlinuz.efi`. The zboot header
-  (`drivers/firmware/efi/libstub/zboot-header.S:66`) already sets
-  NX_COMPAT, and zboot reaches the same `efi_stub_common` →
-  `handle_kernel_image` → relocate-and-jump path. That path has been
-  booting with the flag declared since 2023. This patch only affects
-  users who boot the uncompressed `vmlinux.efi` (EFI_ZBOOT=n).
-- **5.5** Every other EFI-stub architecture in this tree already sets
-  the flag: arm64, riscv, x86 and zboot. LoongArch was the only one
-  missing it.
-
-## Phase 6: This tree
-
-- **6.1** The tree is v7.3.6. The buggy line exists here, unchanged
-  since v6.1.
-- **6.2** The file blob here (6df56241cb95a) is identical to the
-  upstream parent's blob, and `git apply --check` passes. It applies
-  cleanly.
-- **6.3** No other fix for this is present.
-
-## Phase 7: Subsystem
-
-- **7.1** This is LoongArch EFI boot, which is architecture-specific:
-  important for LoongArch users, peripheral overall.
-- **7.2** The file rarely changes (five commits since 2022).
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** LoongArch systems that boot `vmlinux.efi`
-  through UEFI.
-- **8.2 Trigger:** a loader or firmware policy that requires or honours
-  NX_COMPAT. Without the flag, the image can be refused or loaded with
-  weaker protections. I did not verify which LoongArch distro GRUB or
-  shim builds enforce this.
-- **8.3 Severity:** if a loader refuses the image, the kernel does not
-  boot (high, but only under that policy). Otherwise the effect is
-  reduced hardening (low/medium).
-- **8.4 Benefit vs risk:** the benefit is moderate (bootability and
-  consistency with every other architecture). The risk is very low: a
-  one-line metadata change whose claim holds for the section layout, and
-  whose boot path is already exercised by zboot images that set the
-  flag.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It's one line, applies cleanly and has no dependencies.
-- The same change was taken as a stable fix on arm64, RISC-V (with
-  Fixes:) and zboot.
-- The section layout shows no RWX.
-- The default zboot images have run the same stub path with the flag
-  declared for years.
-
-**Against backporting:**
-- No reported failure.
-- No stable tag from the maintainer.
-- It only affects non-zboot images.
-
-**Stable rules checklist:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS (section flags checked) |
-| 2 | Fixes a real problem | PASS, weak (wrong capability declaration;
-enforcement by specific loaders not verified) |
-| 3 | Important | PASS, borderline (bootability under NX-enforcing
-loaders) |
-| 4 | Small | PASS (1 line) |
-| 5 | No new features | PASS (header metadata; the same class as the
-stable-tagged siblings) |
-| 6 | Applies | PASS |
-
-**Exception category:** firmware compatibility workaround, similar to a
-quirk.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 21e3af1bc639c (`git describe
-  --contains`: v7.4-rc1); its only tags are two SoBs.
-- [Phase 2] `efi-header.S:70-96`: `.text` is CODE|READ|EXECUTE and
-  `.data` is DATA|READ|WRITE. `vmlinux.lds.S:44-112` puts
-  `.init.data`/`.init.bss`/`.got` after `__initdata_begin`. Stub section
-  prefixing is at `drivers/firmware/efi/libstub/Makefile:154`.
-- [Phase 3] `git blame -L54`: the line comes from ead384d956345 (v6.1
-  cycle). The macro is at `include/linux/pe.h:150`.
-- [Phase 3] `git show` of 3c66bb1918c26 (arm64), c7d9e628b8ff4 (zboot)
-  and d41373a4b9109 (riscv): all carry Cc: stable. 24b72bb12e84c (x86)
-  is in this tree.
-- [Phase 4] `b4 dig -a`: v1 only. The mbox has two messages; the only
-  reply is Huacai's "Applied, thanks."
-- [Phase 4] `lei` search: no stable-list discussion found.
-- [Phase 5] `loongarch-stub.c:39-123` and `loongarch.c:60-104`:
-  relocation into `EFI_LOADER_DATA`, then a jump after ExitBootServices.
-- [Phase 5] `zboot-header.S:66` sets NX_COMPAT;
-  `loongson32/64_defconfig` have `CONFIG_EFI_ZBOOT=y`.
-- [Phase 6] `git describe`: v7.3.6. The file blob matches the upstream
-  parent exactly; `git apply --check` passes.
-- UNVERIFIED: which LoongArch GRUB/shim/firmware builds actually refuse
-  images without NX_COMPAT. I also don't know whether LoongArch UEFI
-  firmware enforces NX on `EFI_LOADER_DATA` depending on this flag; that
-  risk is the same one the zboot path already carries.
-
-**YES**
-
- arch/loongarch/kernel/efi-header.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/loongarch/kernel/efi-header.S b/arch/loongarch/kernel/efi-header.S
-index 6df56241cb95a..c041dad5bbb6c 100644
---- a/arch/loongarch/kernel/efi-header.S
-+++ b/arch/loongarch/kernel/efi-header.S
-@@ -51,7 +51,7 @@
- 	.long	.Lefi_header_end - _head		/* SizeOfHeaders */
- 	.long	0					/* CheckSum */
- 	.short	IMAGE_SUBSYSTEM_EFI_APPLICATION		/* Subsystem */
--	.short	0					/* DllCharacteristics */
-+	.short	IMAGE_DLLCHARACTERISTICS_NX_COMPAT	/* DllCharacteristics */
- 	.quad	0					/* SizeOfStackReserve */
- 	.quad	0					/* SizeOfStackCommit */
- 	.quad	0					/* SizeOfHeapReserve */
 -- 
-2.53.0
+Cheers,
 
+David
