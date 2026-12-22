@@ -1,53 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940879;
-	b=aYmRTe8gZtGbs6wKEeM8wFvvjFfLl7t9BMN0G7pLqZVqT0cg/0eL3/D2Ibn4On8rP0qp
-	 FWBa191U7n2U31w4qJm7AnOVDr84ufnLuhRnWaeV2+l9Q8wYP7mqfHpl4alBJh5K8zRvG
-	 2QbMmmSZvt0DBeUc7UqwFkMreV/20TK7mzVMO3RP06TsMoyx1BBxq1z+6DXHKC8EPEDL6
-	 62FDyKRQNTjS5Rmtz9VzX+lFQhqRMnsWRv4kTKJWeZKsoSNkMTEOtFqFQgyk6AJQPTnLx
-	 toAF8Ll/U7VapSlQNUR172XvSJ6QyEBxelPP73Dt7MBxdHuAl7BczFhBPSW2L19LMpg==
+	t=1797945605;
+	b=BEFN4g/av3114gztS0vvnj/JjrVRlJi1RcgcbuPiGP4nDViPMuEdMepdqJe+bSUUHEkE
+	 eM+9kG3hQ+O2aPoLSvwUn9PWTKWIg79ymhwFjo8SykdFXW5Yt1Krw02vOZu0t4IwVmfwX
+	 yapV820ADdvR6mwfs8h9lq62eBSCV4ulJ6PDNmRDTJZ18oQnbpa6YTvQSd66lLvVrI3hZ
+	 sPNlQnfc7lybLy74Jcmdv/21ZulYTrUkqUlBg5EmJV2kAGH6kbZCtE1jU4kYtJoaddjx4
+	 DAemmsBf2JxfwJrjJYeha6OmEjuq7XlSRTtZzAVAgPsbGBnSUrBAchII9Y2S4lqhJyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940879;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=aP4mnE4Lp8C9w/Do+2WEcCLYXXzDhB0l4g/ikHL0qyU=;
-	b=opn3R37G2/bKhaBewx13oediWtMEKSAFQweWNsMqz5YSQiQIU9YtkuuJTKvGuYjVglaN
-	 e9vS/In7e+1sgFSwQeJHI1AtyEiCFYgL8prKf5LAcd6oC7CnOzqFggb2F7OnpkIVmN8UJ
-	 20dq0p0hZGehTzfTYE0VxcxokcAJULjwlv1+ilyMLvAIhJLWwaDHD/WcWOBHovu5QabRA
-	 a0scedXU1+OyroNMyt39sCS5VQoMzdLQvu/Fd/XhSdXnO1Wc+g4Ri0UbdNjmWATNePBQw
-	 eSle9YMDCQaTFlXBJju1agpYpVzokuHsXKnp1+JG/uTMAK4J1G/6+mmeC0LAcMSd6rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945605;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0WWN+7+rrhiDgFPwgl+pOUulCRUD5QfaePhO6dPRICQ=;
+	b=HIQ1m4h2ai/GqcT1vQAJ8qk4bdRcjvQxjmXytvQigfSVthVyd8QywDpyvls8UP4u+9M9
+	 0wDo96BCcX7660fFdXajqWVGnePQnkQmYS731vibOfVQ0QZL3D3/lLWtu5fBuecGSI8RF
+	 zEwfpmOdF4oN6LULzgd9anxCpCtsP0pOv42uV11deEuXqp5zwis0Q/J/h8/vk2JEFCT9E
+	 hg61qemwElCpBKKuFVDgoQpLsEOwIQXYvflADPF8J0jnXfXw9cTnC8qwHIVBNHsOJxf0Q
+	 YWHIHgGgvZAjL9G1Ih8SUwAo3lNnTwozfnrmy66/0MQUbQAA33m16lN7SK/rEilHzrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C95D6606A682;
-	Tue, 22 Dec 2026 12:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C95D6606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.2.5.213])
-	by gateway (Coremail) with SMTP id _____8CxutGMZipr0jcrAA--.51472S3;
-	Tue, 22 Dec 2026 20:01:16 +0800 (CST)
-Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJBx6c2JZiprk1FAAA--.59190S3;
-	Tue, 22 Dec 2026 20:01:15 +0800 (CST)
-From: Bibo Mao <maobibo@loongson.cn>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev,
-	loongarch@lists.linux.dev
-Subject: [PATCH 5/5] MAINTAINERS: Add loongArch IOMMU driver entry
-Date: Tue, 22 Dec 2026 20:00:57 +0800
-Message-Id: <20261222120057.2134283-6-maobibo@loongson.cn>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261222120057.2134283-1-maobibo@loongson.cn>
-References: <20261222120057.2134283-1-maobibo@loongson.cn>
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeMq9sLy;
+	arc=none smtp.remote-ip=91.218.175.119
+Received: from mta0.migadu.com (out-119.mta0.migadu.com [91.218.175.119])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BAE606A333
+	for <loongarch@lists.linux.dev>; Tue, 22 Dec 2026 13:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BAE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeMq9sLy
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=no1VtvkV+Vs1uQhQ3uRaIjhloLZxLRkrof1OV5YoMDo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797945602; v=1; x=1798550402;
+ b=KeMq9sLyRhpln8sxnSEQl0/wVL+BmC1Un3geyB6eAoOdIKCxb7+6ZDr3lcZ4L5iTRzLnPNz0
+ IUvLMpY5GLC3OI+hdA8SLTozjH9NEqYPASqAVpR0rNTRCQ+nsVQfELySlS7nq+M5io4NwFmBt6H
+ ZF2E2RaEbgCYDuJOkD+zf4Hk=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id f39b2a58b523b89a;
+	Tue, 22 Dec 2026 13:20:02 +0000
+X-Mizu-Trace-ID: f39b2a58b523b89a
+X-Migadu-Flow: FLOW_OUT
+From: Tao Cui <cui.tao@linux.dev>
+To: zhaotianrui@loongson.cn,
+	maobibo@loongson.cn,
+	chenhuacai@kernel.org
+Cc: kvm@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	kernel@xen0n.name,
+	cui.tao@linux.dev,
+	Tao Cui <cuitao@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
+Date: Tue, 22 Dec 2026 21:19:47 +0800
+Message-ID: <20261222131947.1014513-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -58,37 +70,84 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJBx6c2JZiprk1FAAA--.59190S3
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
 
-Add loongArch IOMMU driver entry information in MAINTAINERS.
+From: Tao Cui <cuitao@kylinos.cn>
 
-Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+KVM reuses the guest CSR slots for GSTAT and GINTC to save and
+restore Root.GSTAT and Root.GINTC during vCPU context switches.
+
+Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
+default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
+CSRs marked with INVALID_GCSR, userspace can read and overwrite
+both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
+
+On the next vCPU load, KVM writes the userspace-supplied values to
+the corresponding Root CSRs.
+
+For GSTAT, this can leave the hardware GID inconsistent with the
+VPID assigned by KVM, since __kvm_check_vpid() only updates the
+GID when assigning a new VPID.  For GINTC, direct writes bypass
+the masking applied when setting ESTAT, which only updates the
+virtual interrupt pending bits in GINTC.
+
+Mark both slots with INVALID_GCSR to reject direct userspace
+access.  KVM's internal accesses to these slots do not consult the
+flag table, and guest CSR emulation only checks SW_GCSR.
+
+Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
+Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 ---
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1656342c3780..9512a6f645a7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15741,6 +15741,13 @@ F:	arch/loongarch/
- F:	drivers/*/*loongarch*
- F:	drivers/cpufreq/loongson3_cpufreq.c
+Tested on a Loongson 3A6000 running next-20261221.
+
+Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
+GSTAT and GINTC before the fix and fail with EINVAL afterwards.
+Access to GCFG and CRMD is unchanged.  A KVM guest also booted
+with identical serial output before and after the fix.
+
+ arch/loongarch/kvm/main.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
+index fb3dc8237499..7b7f0fca5bf4 100644
+--- a/arch/loongarch/kvm/main.c
++++ b/arch/loongarch/kvm/main.c
+@@ -39,15 +39,28 @@ static inline void set_gcsr_hw_flag(int csr)
+ 		gcsr_flag[csr] |= HW_GCSR;
+ }
  
-+LOONGARCH IOMMU
-+M:	Bibo Mao <maobibo@loongson.cn>
-+M:	Huacai Chen <chenhuacai@kernel.org>
-+L:	loongarch@lists.linux.dev
-+S:	Maintained
-+F:	drivers/iommu/loongarch/
++static inline void set_gcsr_invalid_flag(int csr)
++{
++	if (csr < CSR_MAX_NUMS)
++		gcsr_flag[csr] |= INVALID_GCSR;
++}
 +
- LOONGSON AUDIO (ASoC) DRIVERS
- M:	Binbin Zhou <zhoubinbin@loongson.cn>
- L:	linux-sound@vger.kernel.org
+ /*
+- * The default value of gcsr_flag[CSR] is 0, and we use this
+- * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
+- * gcsr is software or hardware. It will be used by get/set_gcsr,
+- * if gcsr_flag is HW we should use gcsrrd/gcsrwr to access it,
+- * else use software csr to emulate it.
++ * SW_GCSR and HW_GCSR identify guest CSRs emulated in software
++ * and implemented in hardware, respectively.  Unregistered CSR
++ * slots remain accessible through ONE_REG unless explicitly
++ * marked with INVALID_GCSR.
+  */
+ static void kvm_init_gcsr_flag(void)
+ {
++	/*
++	 * KVM uses these slots to save and restore Root.GSTAT and
++	 * Root.GINTC during vCPU context switches.  Keep them
++	 * inaccessible through ONE_REG.
++	 */
++	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
++	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
++
+ 	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
+ 	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
+ 	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
 -- 
-2.39.3
+2.53.0
 
