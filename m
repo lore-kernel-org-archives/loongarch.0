@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030649;
-	b=16F1A+7mKFdUznW8QD9uuHzGmV57e8Gp/EQx0/drIvpaPjWAm1I01pAAo5nnvApuFCOx
-	 EGlDzXNadhWcejCix0SQU1sWOWLuCKS4Nom0IPEfu7mQexnpUcRINBsMVn8tlG5z0RTIS
-	 zV5SG+KiYewtR68204SeJ/v2ze0av/3dwdOmE6I9AQWowM4E0QQTrG4OLceCpcviWk9TY
-	 2Dozq9eKtAOp0OcGH6bx0cm3gNc4/io1OabxqyIQ7LfquYjd2ulfF9kdJvO7W6DfFey1c
-	 C8ZjdFkDLQqukCI86droFZ4FBnsCT6mtqBp4qx0a/zBTEF83EiquRF6RSwZsDk2dKdg==
+	t=1798031505;
+	b=Xss2UiaWMYuRcGuh4zF1c4DeZ25IkfM8BK1xLa9K6TsVOy6ACNBGfBBTsysHRRH+jBWJ
+	 A+LGI843298or8XLSdkobbccfcI8anFpkGihdrZ7xKtfmdEGZCJDXaCWiINeRx7uTkQr0
+	 RFgQuW/SQ+c3FLPdhlcmIloA11MlEXw9xC/hDcdlZtA0lVxwxEv+5l1IWpRQ8oAqWJUQ+
+	 /uJ36ZBwpSzpAanLeNpjQrAC6HE/jFCO2/CWHCedmE5+UJRcOVH5rLXGQI7Hw6sWjkvlJ
+	 kPd2RQRcXrbnflnqoumgWZCrKQUa3K6bV66W8jdGgHEkb62LwKqMtWCA8gcy9Zpw7Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031505;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nxXrtwMcS88UyRfB1uQtQs4FTCB2OlK4mXaH7AePuyI=;
-	b=DAuoWq6qoeL6Y6iA50j1qwkxnlUHddsrdYZiTPMa6sy/eOo8oHtLDDAHZqnHkWOPzaCb
-	 eqcCWUS7HYHeDo5tpxIyW2ZPWy+Nv9pYmLkbHbykBu0TZh4uJSARc53Qev6HT7pvrceQr
-	 kuRVMkDNtBiq/xtH1k/Vg8qWVUWbQQJIsmGACx14mAoUjNfPsGR9O6I1zT5etyNz2bgFs
-	 I7YIkE6AVQyBycY8xv+KFZlEeAkK90zm+sYuQ1oSH40Yj2lVe2X65BV4kkOzAl+RJFC60
-	 c0DiZh5W7n6bEhpKoG3g4hm5lLdPb8OnJeONamosaQB/UgYFo4uqxtqDiCG4Ov3UrLg==
+	bh=E3WYNGZppL7VPrypPNNXUZ5lf612t/PIzomCRU6UCLw=;
+	b=PV7u2cGrxES7f8JNAsuisb1D7w7TA7HTQCoAsXhR8JUx+0a1rS+QXc63aXBSV8sVv9ju
+	 Z/2Au+4p+35VqY7tmR3cCNLEfgkEg7PJx32WvGWcY5n+eYFbXoof3oCnmmdDD0868Ut0b
+	 p7Icmqr27kxE3Av/KBEr2swG2p3xzc/nh/G671mZ9PraSH385ON+VdvZNrJXj8xdFSeLn
+	 Vc3wm663gjNVi+MdgxvSmXo4DnaTbU34P1MdFAps+P1+6Oc8yxr430HTWsfW9gftXdhq9
+	 5st66+yk/4JDrg0OxcUbPTL515JvG9hIMa8e8LqppipLnAgg5CB+TTBFTh7PROHrUWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+pVSYbd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZgbV16j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FEC606A31F
-	for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 12:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27ECC606A333
+	for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 13:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+pVSYbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5811F000E4
-	for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 12:57:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZgbV16j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13491F000E4
+	for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 13:11:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030648;
-	bh=nxXrtwMcS88UyRfB1uQtQs4FTCB2OlK4mXaH7AePuyI=;
+	s=k20260515; t=1798031505;
+	bh=E3WYNGZppL7VPrypPNNXUZ5lf612t/PIzomCRU6UCLw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=C+pVSYbdOCknMYURIzU+aSH/+PoF10Srrksh2b/B9kQgkzyfzjGnNBQmZBBmWG1cM
-	 CMzVG88idA66YTnpCKjDHcMQR4LLNrvCFAFrgQ1PNceRLEjwCy1LTCRQ4nrQy8EtWn
-	 ab1D1weuzqYaBJCseFDb5CJIizT4GIZskZvJNdN5mMQtl6yV88WIm/V0IcA+7Iy9qV
-	 3t8eta2FgQAWNVvxTbdG9A9MgITxbS33hkeV+nHH5kUvrC4ahmIuJHLwj0mL/6hOd+
-	 ds0CbxPv44+0aMd43M7GZsroD1bogJFu6lkmcfevaqJb8Qv2vEce2jA2CZenNWHcp/
-	 moSDC+QY4hxpg==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c59b602888cso287394466b.2
-        for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 04:57:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFOT6HdvAt9p+O7QpAcHwkSluQ3vyedThWYOxroPylJvaE/bKTIjGeGiOOsBs7hvN57NecxXiyl/WM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEg2fSYkpQoui5UHAPGH6x9JaVRTsMt5vHGQWpdd22N6XoLOftA
-	PlgyB1rWcRnTYb2+aQ/VHFx65XVtE0Uu3RwvEF4zWvJ70VXU+R7tPwH/JFclXJfWywMO5oG3Ws5
-	jqQB2KFftC+15JsDseP+61vSr2Xsv1r8=
+	b=BZgbV16j8dQuSiOYw6OEdCeJz87IJ7DdG01vVqRv0A2XeSaZagfj+cQuoWf7q6ICc
+	 9UXP8Tbodedj7607aTMQE41/soHvHyQkrFZRnwMuT6goekOCxA3XP6PMyhDMvwddn9
+	 fEdFZ6ffjrnT1dMGn4KnfsVDuPKnO2jrenju1q4uAQsuABT72EE27/+SMvV84N6suO
+	 yEZ0dIwVDuWlELw2NpU2rgITyqWHWLQ6pNitKGmCjodQ/bjYo+fSw6Buf6+jvVVquy
+	 0ZxyGCvP3GUbCPaULbtfkCn+vyurRAQiod73hKM9dSXQY1OV3fb+h7ikxY6f9TtfMz
+	 1EhvhrZAh+JIg==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59da68672dso287252466b.3
+        for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 05:11:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGQYTFcqG/iIAzu3e6CQh4Z8aroZn4oaO3SLhU1Km0xWQPmLlXPIO4pSjm7RTfboMhSDQA7IZiWOjM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEqKHOPtWLoFndQhzHWLlVKsD64YJZZq/pUcvhv22ERnI85KXK9
+	ewHDu+yjjqfekEOQA+0Yi/mKYd9bstcCYA75rAqDegnaSawxrW08b6Smsie32AHTUXGDNHykRHB
+	knaOlAmgCBbMY3PlDeOnhi8ByOrQj0q4=
 X-Received: by 2002:a17:907:9281:b0:c52:504c:bd7 with SMTP id
- a640c23a62f3a-c59ea80f01dmr368474666b.26.1798030647473; Wed, 23 Dec 2026
- 04:57:27 -0800 (PST)
+ a640c23a62f3a-c59ea80f01dmr371906166b.26.1798031503556; Wed, 23 Dec 2026
+ 05:11:43 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,65 +59,100 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222120057.2134283-1-maobibo@loongson.cn>
-In-Reply-To: <20261222120057.2134283-1-maobibo@loongson.cn>
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-9-mathieu.desnoyers@efficios.com> <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+ <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com> <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+ <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
+In-Reply-To: <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Wed, 23 Dec 2026 20:57:16 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H69MqYEmh=+LGREr8Vd50bGmOLaJzHO5EK1VQ_GLrqdiQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ryUznjPl52Shw7VtXAzYEyZ1NA6nGupxMksevH6zq1g3rBXijBCBjt_FU
-Message-ID: <CAAhV-H69MqYEmh=+LGREr8Vd50bGmOLaJzHO5EK1VQ_GLrqdiQ@mail.gmail.com>
-Subject: Re: [PATCH 0/5] iommu/loongarch: Add LoongArch IOMMU support
-To: Bibo Mao <maobibo@loongson.cn>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, linux-kernel@vger.kernel.org, iommu@lists.linux.dev, 
-	loongarch@lists.linux.dev
+Date: Wed, 23 Dec 2026 21:11:32 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+X-Gm-Features: Aa3M54oFAsDac_l7JNGO6tCU8kIe57kf5tEmtqfoU6SZCAPcEKYR_YIMug-eUi0
+Message-ID: <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi, Bibo,
+On Fri, Dec 4, 2026 at 10:35=E2=80=AFPM Mathieu Desnoyers
+<mathieu.desnoyers@efficios.com> wrote:
+>
+> Hi Huacai,
+>
+> On 2026-12-04, Huacai Chen wrote:
+> > I should say sorry because my previous reply has some mistakes.
+> > Writing to PGDL/PGDH/ASID doesn't imply a "dbar 0", instead, it
+> > implies a "ibar 0".
+> > But "ibar 0" is also enough for the current purpose. It doesn't block
+> > previous read, but blocks previous write, and for hazard protection it
+> > flush (not just stall) the pipeline, so blocks succeeding read and
+> > write.
+> > So the effect is similar to "dbar 0b11000", and it will still be true
+> > in future (yes, I think our manuals should be updated).
+>
+> Thank you for the correction.
+>
+> I agree that "dbar 0b11000" is enough here. membarrier needs the
+> store to rq->curr to be ordered before the user-space accesses which
+> follow. That store is a write, so the reads which stay unordered do
+> not matter. I checked it with the Linux kernel memory model. I added
+> a fence which orders previous writes before all later accesses, and
+> nothing else. The membarrier scenario of patch 8 cannot fail with it.
+> It fails with "dbar 0b10010", the barrier of smp_store_release().
+> I can send these litmus tests if you want them.
+>
+> The model assumes one more property. Before a later access runs, the
+> previous stores must be visible to the other CPUs. Ordering them on
+> the local CPU only is not enough. Is that what "blocks previous write"
+> means?
+Sorry for the long delay.
 
-If this driver can be shared by MIPS and LoongArch, then it is better
-to call it "loongson iommu" rather than "loongarch iommu".
+From deeper discussion with chip designers, I was told that a real
+"ibar 0" makes previous stores visible to other CPUs, but the "ibar
+effect" of CSR write is a little weaker (order locally but not visible
+to other CPUs). But I still think it is enough, because we have a
+finish_task() after switch_mm_irqs_off().
+
+>
+> Two more questions:
+>
+> 1. Can this guarantee be written down, in the manual or in a document
+>    from Loongson which the kernel can cite? Without it, a later
+>    change to switch_mm_irqs_off() can drop these CSR writes, and
+>    nobody will know that membarrier needs them.
+Manual modifications need a long time, but it can be written down in
+the kernel code.
+
+>
+> 2. Does it also hold in a KVM guest, when the guest writes PGDL and
+>    ASID?
+KVM guest writes its own PGDL/ASID, the behavior is the same in the guest.
+
+>
+> If the answers are yes, the planned next version drops this patch. It
+> adds a comment in atomic_update_pgd_asid() instead. The comment says
+> that membarrier relies on these CSR writes as a barrier, and cites
+> the document. Patch 10 ("Documentation/membarrier: Update the
+> per-architecture barrier list") then names these CSR writes as the
+> LoongArch barrier. Would you ack such a comment?
+Yes, I can.
 
 Huacai
 
-On Tue, Dec 22, 2026 at 8:01=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
-e:
 >
-> This series add IOMMU support on LoonArch platform, currently IOMMU
-> hardware only supports 16 devices and 16 domain IDs per-IOMMU device,
-> IOMMU is mainly used for VFIO device pass-through to VMs with
-> IOMMU_DOMAIN_UNMANAGED type.
+> Until the guarantee is written down, I would rather keep the smp_mb().
+> It runs only when the next mm is registered for an expedited
+> membarrier command, so other processes do not pay for it.
 >
-> The first three patches add the IOMMU driver itself, first the core drive=
-r
-> and identity domain, then paging domain support, and finally the page
-> table mapping operations. The remaining two patches add Kconfig, and
-> MAINTAINERS for LoongArch IOMMU driver.
+> Thanks,
 >
-> Bibo Mao (5):
->   iommu/loongarch: Add IOMMU driver core
->   iommu/loongarch: Add paging domain support
->   iommu/loongarch: Add page table mapping support
->   iommu/loongarch: Add LOONGARCH_IOMMU option in Kconfig
->   MAINTAINERS: Add loongArch IOMMU driver entry
+> Mathieu
 >
->  MAINTAINERS                      |    7 +
->  drivers/iommu/Kconfig            |    1 +
->  drivers/iommu/Makefile           |    1 +
->  drivers/iommu/loongarch/Kconfig  |   13 +
->  drivers/iommu/loongarch/Makefile |    2 +
->  drivers/iommu/loongarch/iommu.c  | 1169 ++++++++++++++++++++++++++++++
->  drivers/iommu/loongarch/iommu.h  |  170 +++++
->  7 files changed, 1363 insertions(+)
->  create mode 100644 drivers/iommu/loongarch/Kconfig
->  create mode 100644 drivers/iommu/loongarch/Makefile
->  create mode 100644 drivers/iommu/loongarch/iommu.c
->  create mode 100644 drivers/iommu/loongarch/iommu.h
->
->
-> base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
 > --
-> 2.39.3
->
->
+> Mathieu Desnoyers
+> EfficiOS Inc.
+> https://www.efficios.com
