@@ -1,50 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992740;
-	b=AOUWKMC94W165dbu/VpBmy1Zl/Gqn7D3McwBy7H55mQWiSEf/tQXpBRW0kLXsy4iMXMY
-	 JpVqGOt5YA/Ln3g807LuY10VVVLGbKLYO0r8BwSyT1GpMSA7CWlUUZbPQmSTPqRVEWEEy
-	 jsnKOXn+4A/X7iXq/mbtRyvDhQDtQw5vtpu1HnArgFgAPL1TVjHKgTyrBxjgp04Dfrmgd
-	 fk3xNx5hNzzIfSIILLfS6aS+Qh9dtvTCQfpBaEw1WdTVHEZ3tbip05ohmq+BNofWPUNlI
-	 hAGOTo/bUv3jOyXwtRFhz4/vD1SxiPBFVM1VoVFNqOqnARufJ7mDqDHVpWjnziP4ENw==
+	t=1798004856;
+	b=DZzoOmIv8lfw0ifZakYjS6t/9zIZLlsWV7VL38EWkrpHa51OxJEPN2/xUDj7nbWZdUdV
+	 CZYoevgwyACrTHO3jrw2CLB7r4CMZAhUDsxbhpN2SwexBroYNxUo/Mh2qwEhi5UolWJFb
+	 F+OXGqT4v9WTL5bWpPOAyarZMCwn1i6WHWxgHnOQg8VFfYGJQqf+vaA1tgRTJgF9NqZy1
+	 qXkclLxeoe28TFmiD2nZcQg6eMTnwV25j9bJh3nLJQ9X5M3OVuuKxs3E0XxRymhIs4c0t
+	 bhY7K5os4cwZab9kt/lz8WDv1k453JXRQE1fx/iiOzUjrQjJrnE7vsHvLTYBqocE5Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992740;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=+zpmHJb0NpkgrFB4yaDQal/XNZzKfhoKUBN4qCVkVfI=;
-	b=vTEgncBprV3nv0ExUGEmyNz5t+DRDLTSn2v90iE3nGM//sDr2J++RcJUmd08xX2OltUF
-	 uVfvyZCeOEe9ITdxRtQNMHl+rrXXH4wdHOCMcEnZcLpPDc2pGw5oPY3JUjH2d3J4/bW60
-	 Y3sHuBuiGYYMjSuMhcNlXmY91Kis1OIYSa7kDAqoeI8HiDJS4NxPNhMC90eG5xl26fmfU
-	 lTh+Y1iRVDwtCiiQrBGxfqUvnHWXSgHioaKXcvPB4v4C/Ox+xAUGfTxtjz4cxBHtIGjzj
-	 IHacDZwI6nNPNe5N54i3MkXK/nDfNxAElhQz7udycEwz+Tn0h/lPvVI0raHDAFLeXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798004856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+	b=odGfIgGrgTTVikNJgvWdJQlPBZmEo/CvP82dUXnAkjTq9wRwMegi5Mp2R/1MKH1JGSdF
+	 C+H7jn4w0jnXCuw29f2Q0lPCO5PwaYUQXwgMAJsUhPyMqcoDUmKIr77005162GgGxuvgj
+	 uWDTDCW+HLmppBGrMSJfJ7WLSAU3bAmu+Sht19n/qRAN5kvgNj6mP+/YTmeDmrRMbpS5d
+	 sVZP5u8CqsrZTAhElPmG3hfuFFn/6RPLD/YmHVAWlfg5plkgNJSJ3zyEr1a6hnG1eEV1X
+	 szmjdDZC5XcDQJp11h3axQEVC5nh0Mbb3jWT5uFyEU0qij1E50XBQyENoqZTTzmStHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27AE1606A333
-	for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 02:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27AE1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8AxntAgMStrpG4rAA--.11593S3;
-	Wed, 23 Dec 2026 10:25:36 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJDxBc0fMStrc5FAAA--.33909S2;
-	Wed, 23 Dec 2026 10:25:36 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
-To: Tao Cui <cui.tao@linux.dev>, zhaotianrui@loongson.cn,
- chenhuacai@kernel.org
-Cc: kvm@vger.kernel.org, loongarch@lists.linux.dev, kernel@xen0n.name,
- Tao Cui <cuitao@kylinos.cn>, stable@vger.kernel.org
-References: <20261222131947.1014513-1-cui.tao@linux.dev>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <6e6ea163-1e19-a5ff-18ef-5e6b9fcaab4d@loongson.cn>
-Date: Wed, 23 Dec 2026 10:26:45 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=awxrqlXq;
+	arc=none smtp.remote-ip=74.125.229.132
+Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80153606A333
+	for <loongarch@lists.linux.dev>; Wed, 23 Dec 2026 05:47:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80153606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=awxrqlXq
+Received: by mail-dl2-f4.google.com with SMTP id a92af1059eb24-1b26e33645fso48311c88.0
+        for <loongarch@lists.linux.dev>; Tue, 22 Dec 2026 21:47:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798004855; x=1798609655; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+        b=awxrqlXqjAO5OBVsKEkagJj0PRTJAnyv2CFO5QNxtmCC105kCEp7CmGGX0roHZvJyr
+         IPAUvXag1ku9p+aG9qZMZUdei9MVeYl9bCa75uBboRDfgfk3nkI3qQTRrCk/3YIUHVzq
+         EQg+GiB9c72eJTdRKN1oiYCv6raLupyIw6M9xAYhoaHeo6UMBtSN/HFcZdM3aBjbmrLa
+         jyyudF49Hn3ZUGukPlhFEamR7ztHC8NdOt0XZZv3VgTmrwdYFL1ux/wM7G84mvctCdlf
+         tSgVFzLQEcMeFCnxdDkC1RaAGPuw5X5P2VPALwEDmTjesvC2yfR57hw6yTdD9PPfAZge
+         CYdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798004855; x=1798609655;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+        b=ZOsuYzD3ViCJUsuo76sv+CZNMUL5TdSQy/QKlvSUb8PIEL6V6uLKhC7wWKjwWmfKM2
+         ZkNRy7tdy5HQUF+wxGT3NWLLUPnyQKKpWaDvhWxGFv2FtShvToPUK1dLm0caVobccBhb
+         sfhh39reTbQMAPwwEWnAfkd56YgsS7m8qCqWlRE4YKIUjFHEOzVkfEc2J+dtmRCCqCki
+         QV1CBbendH3hKVNTjKRcXhcPNDhioxzwZ/s+HD08RNc84jnl3ln1oetsU42/nwuIk3mL
+         n69nih8ANh++P9Rtk+4M3hZLe3diu8+VDpa4ax+NntTBYARszLF7w9y3SegoeztiGUBl
+         FXcA==
+X-Forwarded-Encrypted: i=1; AL+hErHvBABdevG4PFDrTfChCoRXLFdSvibg1TIjkDi2vK4jPACvZi7ajXo53MrWOnGiPdQ+qFQ1SfniAE8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEC4qDcpkeTEUKCOyiKSbdr6BX04ztQfrudGCdaLcQMO/oADUgh
+	dvlJiGl6E1YDNL/aF3wX9rGbeWaCb599G1M/tbCdy1vCYMTUDdfd183y
+X-Gm-Gg: AZFdTZeH6nknGcZpygE1i0MoqnfOnTn43rK/txjrnwqjaBcNi8z67TbqcLWU90FnEFt
+	2Sp+t7SpaZHro5TcsR7/h/4qdS7imMgbrb3XXFvVMnrgJeMMwx+V0n5uyZbPMuv0d+cHEhNnHOg
+	tBMqcpyAob2PcBbzId96ZH1lNzSTRntK/2YiRz8B/NkYQYNCRKsqA/iYOuNrtZyPqQT08kqoRtw
+	dtQ+hkcWqQAS//N4TfXtYCoVzJrPZFNNyE9VCCWB2L0eXIGjO1LpKl/4C4xNNrFlaImsW90ZS1W
+	cSRAkUSzKEQ+04gewbY1i4wxR/uont35bqVX001EoDJ3720HvBnJkwSd98T2ERaTShqCn56hklL
+	Mwmmuf04wC2iVjut50SfPMANEmzrp/jCIfVqxRIKPfvMCH1rqVkbMntADnyvYOuFu4Z7xvsY9sE
+	6YC6rUKWtvBfj7YmIb3JolLr2QrE9oOv/q4GO/ufzYzZm2r5QepsfvCO1hXHdTdSmGyKZVdDe/h
+	OrK3G7Y84N64KaY3Dwhm+KrzEdcXEYkPg3xmwbvfoP4OIKx24qiO/1LOZUocMtuki0KiuFceZsd
+	OggESXusoPkzAlNU9EnprEFMvFXMd5h59sYB3zCEXN3uoCvM5is=
+X-Received: by 2002:a05:701b:4582:20b0:1b5:aa3f:5eda with SMTP id a92af1059eb24-1c9bbc5bb1emr4017465c88.13.1798004855407;
+        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+Received: from [127.0.1.1] ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm38065383c88.14.2026.12.22.21.47.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+	Pu Lehui <pulehui@huawei.com>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Huacai Chen <chenhuacai@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Hengqi Chen <hengqi.chen@gmail.com>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Shuah Khan <shuah@kernel.org>,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	loongarch@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 0/3] bpf: Fix bpf_strrchr() char handling and RV64/LoongArch64 narrow unsigned kfunc args
+Date: Wed, 23 Dec 2026 13:47:12 +0800
+Message-ID: <20261223054712.3047320-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -54,117 +119,55 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261222131947.1014513-1-cui.tao@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxBc0fMStrc5FAAA--.33909S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxWry8GF45Ar1fWr43Cr17Jwc_yoW5tr4kpr
-	W7AryfCr4UKr1xW3Zag3WSgF4rXrW8trs5Ar43t3y8Ca15Jrn5AFWxKwnxWFy5JrWfJF4x
-	Crsa93s3uF4qyFgCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUB0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4j6r4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
-	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_
-	Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
-	CYjI0SjxkI62AI1cAE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwV
-	AFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv2
-	0xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4
-	v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AK
-	xVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUc0eHDUUUU
+
+v1 of "bpf: Take a char in bpf_strrchr()" changed bpf_strrchr()'s second
+parameter from int to char to match bpf_strchr(), bpf_strnchr() and
+bpf_strchrnul(), and added a selftest with a byte >= 0x80 ('\xe9').
+
+As Sashiko pointed out on v1, changing c to char fixes x86_64 and arm64,
+but the new high-bit selftest (as well as existing bpf_strchr(),
+bpf_strnchr() and bpf_strchrnul() calls with bytes >= 0x80) still fails
+on RV64 and LoongArch64:
+
+- The kernel builds with -funsigned-char, so BTF encodes char as an
+  unsigned 1-byte scalar (BTF_FMODEL_SIGNED_ARG unset).
+- Both the RISC-V LP64 and LoongArch LP64D ABIs require callers to
+  zero-extend unsigned 8-bit and 16-bit arguments to 64 bits, so C
+  callees compare the register without masking upper bits.
+- Both BPF JITs skipped unsigned 1-byte and 2-byte kfunc arguments,
+  leaving sign-extended upper bits in the argument register when a BPF
+  program passes a signed char >= 0x80.
+
+Fix the RV64 and LoongArch64 BPF JITs first (patches 1 and 2) so narrow
+unsigned kfunc arguments are properly zero-extended, then switch
+bpf_strrchr() to char and enable the high-bit selftest (patch 3).
+
+Verified under QEMU across x86_64, arm64, riscv64 (both Zbb and non-Zbb)
+and loongarch64. AI tooling assisted with the cross-architecture JIT
+audit, patch preparation and QEMU test automation.
+
+Changes in v2:
+- Prepend patch 1/3 (RV64 BPF JIT narrow unsigned kfunc zero-extension)
+  and patch 2/3 (LoongArch64 BPF JIT narrow unsigned kfunc
+  zero-extension) as reported by Sashiko on v1.
+- Shorten test_strrchr_hi() within 80 columns in patch 3/3.
+
+Link to v1: https://lore.kernel.org/r/20261221065554.10647-1-li.richking@gmail.com
+
+Li Ruijian (3):
+  riscv, bpf: Zero-extend narrow unsigned kfunc arguments on RV64
+  LoongArch: BPF: Zero-extend narrow unsigned kfunc arguments
+  bpf: Take a char in bpf_strrchr()
+
+ arch/loongarch/net/bpf_jit.h                              | 14 +++++---
+ arch/riscv/net/bpf_jit_comp64.c                           | 45 ++++++++++++---------
+ kernel/bpf/helpers.c                                      |  2 +-
+ tools/testing/selftests/bpf/progs/string_kfuncs_success.c |  2 ++
+ 4 files changed, 38 insertions(+), 25 deletions(-)
 
 
-
-On 2026/12/22 下午9:19, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> KVM reuses the guest CSR slots for GSTAT and GINTC to save and
-> restore Root.GSTAT and Root.GINTC during vCPU context switches.
-> 
-> Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
-> default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
-> CSRs marked with INVALID_GCSR, userspace can read and overwrite
-> both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
-> 
-> On the next vCPU load, KVM writes the userspace-supplied values to
-> the corresponding Root CSRs.
-> 
-> For GSTAT, this can leave the hardware GID inconsistent with the
-> VPID assigned by KVM, since __kvm_check_vpid() only updates the
-> GID when assigning a new VPID.  For GINTC, direct writes bypass
-> the masking applied when setting ESTAT, which only updates the
-> virtual interrupt pending bits in GINTC.
-> 
-> Mark both slots with INVALID_GCSR to reject direct userspace
-> access.  KVM's internal accesses to these slots do not consult the
-> flag table, and guest CSR emulation only checks SW_GCSR.
-> 
-> Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
-> Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
-> 
-> Tested on a Loongson 3A6000 running next-20261221.
-> 
-> Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
-> GSTAT and GINTC before the fix and fail with EINVAL afterwards.
-> Access to GCFG and CRMD is unchanged.  A KVM guest also booted
-> with identical serial output before and after the fix.
-> 
->   arch/loongarch/kvm/main.c | 23 ++++++++++++++++++-----
->   1 file changed, 18 insertions(+), 5 deletions(-)
-> 
-> diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
-> index fb3dc8237499..7b7f0fca5bf4 100644
-> --- a/arch/loongarch/kvm/main.c
-> +++ b/arch/loongarch/kvm/main.c
-> @@ -39,15 +39,28 @@ static inline void set_gcsr_hw_flag(int csr)
->   		gcsr_flag[csr] |= HW_GCSR;
->   }
->   
-> +static inline void set_gcsr_invalid_flag(int csr)
-> +{
-> +	if (csr < CSR_MAX_NUMS)
-> +		gcsr_flag[csr] |= INVALID_GCSR;
-> +}
-> +
->   /*
-> - * The default value of gcsr_flag[CSR] is 0, and we use this
-> - * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
-> - * gcsr is software or hardware. It will be used by get/set_gcsr,
-> - * if gcsr_flag is HW we should use gcsrrd/gcsrwr to access it,
-> - * else use software csr to emulate it.
-> + * SW_GCSR and HW_GCSR identify guest CSRs emulated in software
-> + * and implemented in hardware, respectively.  Unregistered CSR
-> + * slots remain accessible through ONE_REG unless explicitly
-> + * marked with INVALID_GCSR.
->    */
-Hi Tao,
-
-yes, this is a problem.
-can we remove modification with comments to backport to stable kernel 
-smoothly? The modification with comments can be added in later patch.
-
-Regards
-Bibo Mao
->   static void kvm_init_gcsr_flag(void)
->   {
-> +	/*
-> +	 * KVM uses these slots to save and restore Root.GSTAT and
-> +	 * Root.GINTC during vCPU context switches.  Keep them
-> +	 * inaccessible through ONE_REG.
-> +	 */
-> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
-> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
-> +
->   	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
->   	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
->   	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
-> 
-
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.43.0
