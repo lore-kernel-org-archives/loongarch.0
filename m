@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798086150;
-	b=v1GSXOYmKIJQgimW9buTLko23qSF14yn/n1UH7OTPcvQcvVc/sUkVgsY8b6mrfZsKS5s
-	 7tBRFBZbiMBW9hh9Ok9nq+VR1pwA9r9hQ/qZI6xQcogqj5i9u1NINvw2xwxL2HOH4Cd76
-	 O+4vwWCpkLw0V6yMGtAwdv+NDa6xR89yYUkCiba8iUJrX4o1Mc740+jSQRINsyl4wC+hT
-	 VpFgeuxeRHqgGKCUsP1AGuuWiRG1PfVwzAWRcJEXDlwcZ0NznlptPiftdiwqpzPS4vVHQ
-	 R++VKOZp0QfuGjzG0KFa4ZTZ7SwDU+8XihRP41KPh7BxoV4+wUNL5HTAe6rNwItkTuQ==
+	t=1798090898;
+	b=1gT4josugEqU/CWzn+iICApxinQ4+yGt1pimgHpDKfPVVUb0kjm43BsrxmfPXaQV0SMg
+	 5W4+Rsj1iTK0q3GaYrAxrE6TZ7RtWQcyfczV/zjmpZRUcOJC8ix3dgeTW3IqFx62egnpx
+	 ntVmPAEXP9LcdtlnYaUWVOFgbXhfgM4nMjRz/CYwKi3KMFZOv7ga29vnhFqwSUt/HASFZ
+	 MqF8L0gkEX8RUVKdYjSSwd2GbLXcmIMedDxtKq5TS96lqiw1atbYIQVXe/Nt5783SVmOX
+	 8xMHDmiksa2VrAJnU8I37eoTvXvrMB4uUsr1vG0h4DGmsZui30CT5thp8IivYmZt+tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798086150;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=mRvlHPpsqHSQozm0x5ZK/KJdzsb7w8Ka1HRCcKrMRq8=;
-	b=cVHQ1hMQfRbWUzd3dGcuX0bV4oKojl+URpdKdJ1Cqo5j65ks7QAghwlCD1k0nm2tQx6F
-	 wZlzaxl947NVqNhksGz3tHg6onDiYyFrPrTBa8dU/imdjJYNeWbwV4ndlr9+FAbVxSIXs
-	 18sSbaXMUAkQwpaTKaHV5ZAg28Nt2AinQiG3HCFvyKu7ZTSWgNttQfTAE8AihrULoeCVk
-	 5Omq1gCyhm8tk3ufJZmEo1rQhoys5mGTlTTgadpQp6YCI1KUQLuplIN1JUZKfnu+yBfV0
-	 hjtY2+2jO0u7oRNCyCkkfZm90kvt1z1flBCM55Emo/y7Pl19X2G0yUsjw2msRXHR+eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090898;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jVaR2S+/KqtYUkdcxzk1MxDx+yjEUErKYwEOjJzsGXU=;
+	b=sKAkbeZDmf7ODiq7zOs0sjFYME0LNFQHoX57LHvpR0lwlP82KeRsgI6H3/pnYsWc7NrY
+	 X47HhVJzoGgTu1EVy2xbgt+Bq6EjjrWTPfFpg54+siVVnBWjiuaLaguTU66hdQyovB0Y6
+	 PSxl/330oRRFrtXGyb8/aZnXs6nVQnyeZJCHb815DWyHIgRO7Wm9UHZtfWsCiYOHgKzaE
+	 VEepIxuDpcWcYZ4Et4AIYB82ZbXB+SQzHokMuFA+XkU+eBI0uSTQ+lTxRhvL1dspEXw1k
+	 cZq1OcRPJUhTy1hUk5a6+rTPBhVqB2gpu1dK99ZBgtIWbQZq7Q0w2yCO+EXzXYzjiyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A550C606A31A
-	for <loongarch@lists.linux.dev>; Thu, 24 Dec 2026 04:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A550C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8BxNrUDnixrHcArAA--.24752S3;
-	Thu, 24 Dec 2026 12:22:27 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJCxtMwCnixreAZBAA--.36119S2;
-	Thu, 24 Dec 2026 12:22:26 +0800 (CST)
-Subject: Re: [PATCH RFC] selftests/bpf: Enable aggregate-return tests on
- LoongArch
-To: Yangyang Lian <lianyangyang@kylinos.cn>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>
-Cc: loongarch@lists.linux.dev
-References: <20261221092112.602204-1-lianyangyang@kylinos.cn>
- <4fa98ea0-2e09-4b8b-a339-a33c33acc97b@kylinos.cn>
- <2db1065b-7dde-439a-b6d7-7a91a66512bc@kylinos.cn>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <83e0f727-40fd-3696-2c77-566531ec05fe@loongson.cn>
-Date: Thu, 24 Dec 2026 12:22:26 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tu+z9GtK;
+	arc=none smtp.remote-ip=91.218.175.79
+Received: from out-79.mta0.migadu.com (out-79.mta0.migadu.com [91.218.175.79])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B26C606A334
+	for <loongarch@lists.linux.dev>; Thu, 24 Dec 2026 05:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B26C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tu+z9GtK
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=tVimdz7R4kKhQJOoh12JxIftUYQYCEzQuhu+0gU0Mss=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798090895; v=1; x=1798695695;
+ b=Tu+z9GtKj+r0NzFDR0En1D4GwBJCKTizHrsGaoytu70JtZMQ0Zk7x32m7lYYY7vaU4N8P2XW
+ p2A1oy/IvpeqWU+7CuG2uwVhHRYDsAehvDuLjMzPbQHXXOV1SmmBpXcVypWOg5XCCQ+eYtPvOzv
+ 80kyv3Ze4ptFywTOgv973hoA=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id e5314f288b906d1d;
+	Thu, 24 Dec 2026 05:41:35 +0000
+X-Mizu-Trace-ID: e5314f288b906d1d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <7353817e-5ef9-4c87-9ba0-ca8914793321@linux.dev>
+Date: Thu, 24 Dec 2026 13:41:27 +0800
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -58,57 +58,27 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <2db1065b-7dde-439a-b6d7-7a91a66512bc@kylinos.cn>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJCxtMwCnixreAZBAA--.36119S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrtw43AF15GFW3ZF1fXw1kWFX_yoWDWrbEv3
-	97W34kCas2qF1xCa47Cr15ZFZrurWjga15AFykXr4xWa4fWa1fXFZ0k34Fv342qFyrG3s3
-	CFs2qFWIkr47uosvyTuYvTs0mTUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbfAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr1j6F4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
-	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_
-	WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
-	CYjI0SjxkI62AI1cAE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwV
-	AFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv2
-	0xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4
-	v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AK
-	xVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8EeHDUUUUU==
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] LoongArch: KVM: Add lock protection with
+ kvm_arch_flush_shadow_all()
+To: Bibo Mao <maobibo@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
+References: <20261224011801.2691478-1-maobibo@loongson.cn>
+ <20261224011801.2691478-2-maobibo@loongson.cn>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261224011801.2691478-2-maobibo@loongson.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/24/26 9:30 AM, Yangyang Lian wrote:
-> Hi all,
+
+在 2026/12/24 09:17, Bibo Mao 写道:
+> There is a race condition between mmu_notifier_unregister() and
+> __mmu_notifier_release(). Assume two tasks, task A calling
+> mmu_notifier_unregister() as a result of a filp_close() ->flush() callout,
+> and the other task B calling mmu_notifier_release() from an mmput().
 > 
-> A quick note on this RFC: the first hunk of
-> tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c was generated
-> against an older tree. In the current loongarch-next branch of
-> linux-loongson, `__log_level(2)` has already been removed from this
-> file, so the patch no longer applies cleanly.
-> 
-> I will send an updated version based on the current loongarch-next
-> tree. The code changes themselves are unchanged.
+> Here add lock protection with function kvm_arch_flush_shadow_all().
 
-Given that we are currently in the merge window
-and the next trees are a moving target, there is
-no need to rush a respin of this RFC patch right
-now.
-
-You can wait until -rc1 is out and the JIT patch
-lands in bpf-next, then rebase and send the formal
-selftest patch directly to bpf-next.
-
-Also, a small tip for future submissions:
-please send new patch versions (v2, v3, etc.)
-as standalone threads rather than in-reply-to
-the previous version, so maintainers and tracking
-tools don't miss them.
-
-Thanks,
-Tiezhu
-
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
