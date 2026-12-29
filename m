@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532326;
-	b=RbzaqJgWYxYjm6IH1oT3ktp9xJt3dav6NkfdYfa4BS84VbgOe5UihIyVvhz5ZXwV+wqP
-	 5DkhZVfFnoOUQdVHQOl6oyc3g1WFrjjHDd4hmLiAaAqzKmh8fMsM2KIpKmF+ntRgcGJcj
-	 hnxdHitwUiMZWOK8EaNe4V1LbklcRUa0cIMuP8x/fUeOk1Xjm5bBPUP05LHX7QJ+kRjw7
-	 RWMvw7K8sgxILFZbWFPZhB1mKmgwzWVI2a+PGR0dzjO5E+GYAMq61khPoo28Yk/RF5gLF
-	 fNHsroSbQY5gcQDrTsY2FfO2fDFQ1UjavwcIzE7beszioxl0OMhAHZEpNzp6h5+Aldg==
+	t=1798532327;
+	b=4kBlIvmKO/R59SCcpCCwvw3woxJaImG0j9ul9ozzne9DcSvPjJZKzsgivAHYQi8TcqIH
+	 PPP1RVvCRdhRpy7kqRP/jV0wcwTENJc/Tp7WreMrJUbJQ2pQwgy7rmdkX9uh1F5pJ46DQ
+	 RUI6ekGdjanpr+2u7oSsV/2xXObjoqc1I07lVaqR+GjB6WwwNVs4ppGhEjiP4OWuDi3zY
+	 fx3sgP7EGb6ZNNH9c84n61G3lh10VDG4VueiRSrMhiAzt792wA+8e1VWDcFSg5ihWy3YY
+	 RGeDPH9sENlNIoxTpMWEQ9+TdPZntbmx8IV3WeGWS+wHi8n8Uwo6wit/y9Y+bgo7ptw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532327;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=2fthn+miNeyLMo5wKpowXdIoo2wU2pdQKISjXfmCRXk=;
-	b=T4PcYaAW78tioz36i0tn4bKIUa09bwsklWMpggTGr1kUSo/GAPVuVjBYt/n5BJu/lL+i
-	 +dmmf6q6JMah6Nn+8WeIjSTkPZ/2MeYKc9bNFYKKw6d54mvNvAHIpi69jqOpFsBaeZCp1
-	 N75mVr7VouV2pnEl3OujxOP5AliF9WXdV3e3x0sNzvEOXWEaTWcA76lwc2uYxgb5jx3qO
-	 4qvjZyp3qdd7ne+0sVq9ukDvKbPCuDmDLdaSJfXdBS9jKUQfY/VblY0E6Doa8ncxwUnHK
-	 kyONnvxxYpDFVpxw67E+yoJsobihR6cFwOGDKaehxXh1q0PnBObZBA/9sbrB95O1ejg==
+	bh=qFdCcFlb5dozsZyMUEm/m5m+VBb/NBejCng3vfZWifs=;
+	b=ky9W+XiuWcDb572BG3r0RSD1moyFroOWqcjAOf/kagN+BesvkTqKqblU+6LgDNiFTuPL
+	 ztw8wW1iBT9p+6hs0ikaSxXjRzo9OuOXsHkoCo9p4gZDIj7UeKYMBiwvNZXFgtOvfMS+h
+	 0jCnuh7jFmcEx/jpgxW+6ak/7OurI0a1tW85KsfSHECvRGaxGqpX1Z13hT+XNXD8NBMb4
+	 L/DXL0D7oIZicDHBCGdYpGHNFwaXkWoydGPoXIwrtn6FK58yOP95pKb9EIFDBkHy5+3re
+	 U/R/pRet70VP6sIs+bDYzYP5kcN6qM2/kpO3h5iQf8/bOcE7R9bLpZtk8dgCdzYQ+hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F301606A682
-	for <loongarch@lists.linux.dev>; Tue, 29 Dec 2026 08:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F301606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB180606A6AB
+	for <loongarch@lists.linux.dev>; Tue, 29 Dec 2026 08:18:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB180606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [10.2.5.213])
-	by gateway (Coremail) with SMTP id _____8AxntDibDNr2xgtAA--.14624S3;
-	Tue, 29 Dec 2026 16:18:42 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8DxTNLfbDNryRgtAA--.14663S3;
+	Tue, 29 Dec 2026 16:18:39 +0800 (CST)
 Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxXuDhbDNrCigAAA--.214S3;
-	Tue, 29 Dec 2026 16:18:42 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJBxUuHbbDNrBygAAA--.495S3;
+	Tue, 29 Dec 2026 16:18:38 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: Huacai Chen <chenhuacai@kernel.org>
 Cc: WANG Xuerui <kernel@xen0n.name>,
 	kvm@vger.kernel.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	cui.tao@linux.dev
-Subject: [PATCH v3 5/5] LoongArch: KVM: Free page table immediately in kvm_arch_flush_shadow_all()
-Date: Tue, 29 Dec 2026 16:18:11 +0800
-Message-Id: <20261229081811.3406003-6-maobibo@loongson.cn>
+	cui.tao@linux.dev,
+	stable@vger.kernel.org,
+	Tao Cui <cuitao@kylinos.cn>
+Subject: [PATCH v3 1/5] LoongArch: KVM: Add lock protection with kvm_arch_flush_shadow_all()
+Date: Tue, 29 Dec 2026 16:18:07 +0800
+Message-Id: <20261229081811.3406003-2-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261229081811.3406003-1-maobibo@loongson.cn>
 References: <20261229081811.3406003-1-maobibo@loongson.cn>
@@ -57,117 +59,81 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxXuDhbDNrCigAAA--.214S3
+X-CM-TRANSID:qMiowJBxUuHbbDNrBygAAA--.495S3
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
 X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
 	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
 	nUUI43ZEXa7xR_UUUUUUUUU==
 
-When kvm_arch_flush_shadow_all() is called, and the secondary MMU
-page tables are no longer in use. Since the secondary MMU page table
-walker is lockless, the page directory tables can be freed immediately
-instead of being added to a list and freed later.
+There is a race condition between mmu_notifier_unregister() and
+__mmu_notifier_release(). Assume two tasks, task A calling
+mmu_notifier_unregister() as a result of a filp_close() ->flush() callout,
+and the other task B calling mmu_notifier_release() from an mmput().
 
+Here add lock protection with function kvm_arch_flush_shadow_all().
+
+Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
+Cc: stable@vger.kernel.org
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
 ---
- arch/loongarch/include/asm/kvm_mmu.h |  6 +++++
- arch/loongarch/kvm/mmu.c             | 33 ++++++++++++++--------------
- 2 files changed, 23 insertions(+), 16 deletions(-)
+ arch/loongarch/kvm/mmu.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/arch/loongarch/include/asm/kvm_mmu.h b/arch/loongarch/include/asm/kvm_mmu.h
-index e36cc7e8ed20..8f0530457ec9 100644
---- a/arch/loongarch/include/asm/kvm_mmu.h
-+++ b/arch/loongarch/include/asm/kvm_mmu.h
-@@ -25,6 +25,7 @@
- 
- #define _KVM_FLUSH_PGTABLE	0x1
- #define _KVM_HAS_PGMASK		0x2
-+#define _KVM_FLUSH_LOCKLESS	0x4
- #define kvm_pfn_pte(pfn, prot)	(((pfn) << PFN_PTE_SHIFT) | pgprot_val(prot))
- #define kvm_pte_pfn(x)		((phys_addr_t)((x & _PFN_MASK) >> PFN_PTE_SHIFT))
- 
-@@ -104,6 +105,11 @@ static inline int kvm_need_flush(kvm_ptw_ctx *ctx)
- 	return ctx->flag & _KVM_FLUSH_PGTABLE;
- }
- 
-+static inline bool kvm_flush_lockless(kvm_ptw_ctx *ctx)
-+{
-+	return !!(ctx->flag & _KVM_FLUSH_LOCKLESS);
-+}
-+
- static inline kvm_pte_t *kvm_pgtable_offset(kvm_ptw_ctx *ctx, kvm_pte_t *table,
- 					phys_addr_t addr)
- {
 diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-index 144c5757d95d..57a31486bf8d 100644
+index 75a2b9eb052c..c79db04718d2 100644
 --- a/arch/loongarch/kvm/mmu.c
 +++ b/arch/loongarch/kvm/mmu.c
-@@ -203,9 +203,15 @@ static int kvm_ptw_leaf(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_p
- 	if (kvm_need_flush(ctx)) {
- 		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
- 		if (start + size == end) {
--			list = (struct list_head *)child;
--			list_add_tail(list, &ctx->list);
-+			/* Clear page pte entries before dir entry */
-+			smp_wmb();
- 			*dir = ctx->invalid_ptes[ctx->level + 1];
-+
-+			if (!kvm_flush_lockless(ctx)) {
-+				list = (struct list_head *)child;
-+				list_add_tail(list, &ctx->list);
-+			} else
-+				free_page((unsigned long)child);
- 		}
- 	}
- 
-@@ -247,9 +253,15 @@ static int kvm_ptw_dir(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
- 	if (kvm_need_flush(ctx)) {
- 		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
- 		if (start + size == end) {
--			list = (struct list_head *)child;
--			list_add_tail(list, &ctx->list);
-+			/* Clear page sub-dir entries before dir entry */
-+			smp_wmb();
- 			*dir = ctx->invalid_ptes[ctx->level + 1];
-+
-+			if (!kvm_flush_lockless(ctx)) {
-+				list = (struct list_head *)child;
-+				list_add_tail(list, &ctx->list);
-+			} else
-+				free_page((unsigned long)child);
- 		}
- 	}
- 
-@@ -501,12 +513,10 @@ void kvm_arch_flush_shadow_all(struct kvm *kvm)
+@@ -285,11 +285,10 @@ static int kvm_ptw_top(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
+  * @kvm:	KVM pointer.
+  * @start_gfn:	Guest frame number of first page in GPA range to flush.
+  * @end_gfn:	Guest frame number of last page in GPA range to flush.
+- * @lock:	Whether to hold mmu_lock or not
+  *
+  * Flushes a range of GPA mappings from the GPA page tables.
+  */
+-static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int lock)
++static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn)
  {
- 	kvm_pte_t *pgd;
+ 	int ret;
  	kvm_ptw_ctx ctx;
--	struct list_head *pos, *temp;
- 
- 	ctx.ops = kvm_flush_pte;
--	ctx.flag = _KVM_FLUSH_PGTABLE;
-+	ctx.flag = _KVM_FLUSH_PGTABLE | _KVM_FLUSH_LOCKLESS;
+@@ -300,16 +299,14 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
  	kvm_ptw_prepare(kvm, &ctx);
--	INIT_LIST_HEAD(&ctx.list);
+ 	INIT_LIST_HEAD(&ctx.list);
  
- 	spin_lock(&kvm->mmu_lock);
- 	pgd = kvm->arch.pgd;
-@@ -518,15 +528,6 @@ void kvm_arch_flush_shadow_all(struct kvm *kvm)
- 		kvm_ptw_top(pgd, 0, kvm->arch.gpa_size, &ctx);
- 		free_page((unsigned long)pgd);
- 	}
--
--	/*
--	 * free pte table page after mmu_lock
--	 * the pte table page is linked together with ctx.list
--	 */
--	list_for_each_safe(pos, temp, &ctx.list) {
--		list_del(pos);
--		free_page((unsigned long)pos);
--	}
+-	if (lock)
+-		spin_lock(&kvm->mmu_lock);
++	spin_lock(&kvm->mmu_lock);
+ 	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+ 			  end_gfn << PAGE_SHIFT, &ctx);
+ 
+ 	/* Flush vpid for each vCPU individually */
+ 	if (ret)
+ 		kvm_flush_remote_tlbs(kvm);
+-	if (lock)
+-		spin_unlock(&kvm->mmu_lock);
++	spin_unlock(&kvm->mmu_lock);
+ 
+ 	/*
+ 	 * free pte table page after mmu_lock
+@@ -494,7 +491,7 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+ 
+ void kvm_arch_flush_shadow_all(struct kvm *kvm)
+ {
+-	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT, 0);
++	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
  }
  
  void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
+@@ -503,7 +500,7 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot
+ 	 * The slot has been made invalid (ready for moving or deletion), so we
+ 	 * need to ensure that it can no longer be accessed by any guest vCPUs.
+ 	 */
+-	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages, 1);
++	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages);
+ }
+ 
+ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
 -- 
 2.39.3
 
