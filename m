@@ -1,89 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798487589;
-	b=XH4F+81yXAVAduvdJm7bXVtwOsWBw3Ra1jOr6TQwXygJqkhwtdLKAAqROkmXS1s0KiNf
-	 0Y/wuMIHZ1GPBzdXuJhJ29Af9WpZEvWHrOA3kotP+p+V5ELA0VV+oV40bVDnYifzXreYy
-	 /PgjC82AIzwjM/Rk3GTz9o6jb5D9uQXsae5SpzHw3+NXXATVaUIrgooDk/0juk7+sXXUz
-	 crmcVHvL53w2pnOSfY56bGDRkoooPZ0+gZw0iKok3RGGm7mVaK56Px4usmBVF9DiKCozI
-	 DuePjLeH9tLh7bO8mCbxoeMkEI+/jKjAC7aDKYIl+d9qONI6TBcUCpzX20z9GSbTwEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487589;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hHV+QTn2/i/CVEAMbdIF90QKmtVBeVSm/bR5jj+tNcY=;
-	b=yj5PLGicki0S/FCcKE0JMV5x0beTn/P7nEPMYWhUjfQts5GXqB+iQpG6/afxm8c1AmKX
-	 qdeFBEXV/51OzdjYHAuEXJdJD+Fwom+NUwoSCcM1D5+c4vFvGYJzQ37KVHWjDynib0TOd
-	 u+KFNuVgT3WgPl6fmeqhc6DZmuY11xuq4/e6zlhfUgxoKA/1tmHM66czSrqE/jbqbctoq
-	 AmTRJ2d9qU3OKxQizcWT02kr4HB2M0ga6lGfYaZ/qw2zX5CA44GpgqxJnfNzAlr0fGb0r
-	 gL08Xu88xEHmaccP4WBC+UShiWXFl7zCUNb9LRmPUw0cZgO9frGp1iJZhsqDgckzTrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=J9MPeuNh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.60
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazolkn19012060.outbound.protection.outlook.com [52.103.66.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A60606A31F
-	for <loongarch@lists.linux.dev>; Mon, 28 Dec 2026 19:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A60606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=J9MPeuNh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QnurVMJDeWmuJ6dSjvYtap/Y3DMlaK/hmv74/SEgMJTKknT3CrZZk0IuXLduDAVWh7cu79TxRVI2k8AomTW+RfjS1TXVY3Ea9UZsZJbcpRLtY0tUUt/IkuNXkLlECnADPRZ9AqPkCHt9A33QUf+CJ/K1JhbZYVd9htXRRl3kK1+/wAm9F+d3pQBo/u+gIHKWPUJ1Du1FLcXPQ6ExOcC6Al/uHTMuNsHN5SdVAv2Y2carh90gH6YkHE9ceA6bb3fgQUNVAKr5gHTnXIXQS0V6cKZepu+cx2bjIbEpoOdao6Xsc7Xmyhkn7rJhGcn1F7quznV+QN44vBYrVbsu6a4Ulg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hHV+QTn2/i/CVEAMbdIF90QKmtVBeVSm/bR5jj+tNcY=;
- b=fy3vC3bsDl3PqVFj2Q2vUpl5mfnkocGLy4ivanxdOsLi1uUgnIkicEtduNiGwvHin3vKdh5lSHst5yY6hPIk/tcVqZhYA4h5MNSvLj1bo02NqLu5KR9AAPRu2FyYADokaC3Y3CJfxY8EIR4OxNIaWXetIM27AVEGm4ftlFzeQR31tICkxCiTH/CrnS3Yq3AhePKiZiC0jl3FCqBt3iD0Nys/0zQ87EczlaXrzkDXkJilQ7kmMvRrto58/mYH363IqfDsZg3cThG4HgBLZv2792NWy+Lf48Twi+Okf/NFB8ht/MH7mTVmDitSIE676wNtkxxUc9pCMRYFJ7cRqNfotQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hHV+QTn2/i/CVEAMbdIF90QKmtVBeVSm/bR5jj+tNcY=;
- b=J9MPeuNhalplONtoSTpOuPUHSH7kfSWgZ9J5Fy2SY808HaiZHpQ2Xn4L5nS+fJsnMlopfEa3eAaaE+hJnKObyYHlZ+wDJEMZsE4MKWUgHlcKRdL156QkBZlXNOFxtw/qlDFyV6Quk9qClINwrpgIq2WU205GYnLPyDGYJ9aM7dFxEqLtp9NpQS/zydty0DI4ffsNyaEqQ2VLfFBMuF4Mt1/vtSEO6sWq2hpAWk9G3l8OMv/0rZBOyigswvZ6t3tq6KCFjqk/aR8eocYKW3hrQPdc+/nJyqnESb9SSZuy7Xuyd4Fp6HnIRnviqNck6N7ONqXlSUoz2s4LWnuDuFCtaA==
-Received: from PSAPR03MB5640.apcprd03.prod.outlook.com (2603:1096:301:61::12)
- by SI6PR03MB8595.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
- 2026 19:53:04 +0000
-Received: from PSAPR03MB5640.apcprd03.prod.outlook.com
- ([fe80::a7a8:9b1:b466:b1ea]) by PSAPR03MB5640.apcprd03.prod.outlook.com
- ([fe80::a7a8:9b1:b466:b1ea%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 19:53:04 +0000
-From: Shirong Qu <qc_n3ep@outlook.com>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: loongarch@lists.linux.dev,
-	WANG Xuerui <kernel@xen0n.name>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>
-Subject: [PATCH] LoongArch: Fix uninitialized pt_regs slots in handle_syscall
-Date: Tue, 29 Dec 2026 03:52:33 +0800
-Message-ID:
- <PSAPR03MB56408B1C9A28D1107A625AACD922A@PSAPR03MB5640.apcprd03.prod.outlook.com>
-X-Mailer: git-send-email 2.98.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TY4P286CA0126.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:37c::19) To PSAPR03MB5640.apcprd03.prod.outlook.com
- (2603:1096:301:61::12)
-X-Microsoft-Original-Message-ID:
- <20261228195233.1277056-1-qc_n3ep@outlook.com>
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798509472;
+	b=GlC8vwCGAb2nQgEKDMKR7AkYUvXxqvgUPY6f50mj2axR0BKKcHwakGor2ZkfKk6lMk6O
+	 Bwvazwv+lyoNRrD/Ta78gamaRkRYVDzIl+N0vMUZ07vZLnrLfpXCe85rTQy4n4iVb1ySl
+	 jIcatEoxUvgl5Px2zweOMFPZx8rswuW/rocv7zryBxyDp6Xn5Lz7gGF/FWxDZXfgUshBq
+	 Mm3SOxs35nTiFXdZxzOfyVcNQKTfBl0/+B2Oxvm2DipgcuNkNq3bsWRHxMbGDYCjdhHX7
+	 0ee9BR2iIX09i+aTyWjMfcvfLDyrJE2xcdUyFWBqmSI8W0H8lBjRsS/O1VPTYYjNZrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509472;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=hE3sYJwGgzaC7U+5LrYNDsUF6+xWjah/+PpvZcqD0zY=;
+	b=XiCROjkST587FcCFFRZFXo4Q9gwGCGmbyzHx7FeHrzpot+rPfQXM4x+hvQ52X+URKxf/
+	 m6mge7lUvpU/EYqPEJHMDofQuQBwadyIzvVyOhZALwN9cWt1o9kWiJPEuD8YCoGcGl8Gj
+	 kb2UO9oyvVfp1ebpicUvRlDWm1p2xRZjZO03AioR4iZvRdjdnJ51cenC6F5whTv84vE8l
+	 oKNBXjxOQj+k38p37TyNrTXjdWXnGGr6DnmdhrsDNGsoiqUiKdDtAVSI95R6QF+s++AiT
+	 Y3gaF9+CgJIWT2P2RsxQWbZ4Ed6Jh0sB+WDA/oYSdipCHPTi9kzWTfElDUHn39Llinw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDCFF606A689
+	for <loongarch@lists.linux.dev>; Tue, 29 Dec 2026 01:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCFF606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8Cx+9GZEzNrFQstAA--.15348S3;
+	Tue, 29 Dec 2026 09:57:45 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAxQuGZEzNrQwIAAA--.82S2;
+	Tue, 29 Dec 2026 09:57:45 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Don't write emulation results to $r0
+To: Haichen Wu <970308389@qq.com>, Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
+ loongarch@lists.linux.dev
+References: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <dfa9c7c1-deb4-28f2-bfea-3b3aec60c8b8@loongson.cn>
+Date: Tue, 29 Dec 2026 09:58:52 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -93,139 +54,208 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: PSAPR03MB5640:EE_|SI6PR03MB8595:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6b482a05-9734-4c67-b33e-c1451bbfa817
-request-id: 5252ae57-03ab-4634-6771-08df651c2f5c
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|8060799015|261223233016899003|5072599009|5062599005|19101099003|25010399006|23021999003|15080799012|260925184616899003|51005399006|3412199025|440099028|12091999003|40105399003;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?7uHgBUaSnkb46je82wW/CH+lW76hrZtQp6+z2xw/oxT4SwJDstuDbO3MleOf?=
- =?us-ascii?Q?KmNqYuZ4SUAyCLyc3TpX1gjojPKpt9A27FZ5WAl5U06mYgSo2P45Y9Vmm1kP?=
- =?us-ascii?Q?LUXAIOsK7gNnZGVmVT1SRmbeFsX8MNAN4QOGCIrc7YWD9eETBrEvrwjJMKx3?=
- =?us-ascii?Q?7xr3Iy+osVdus6fM9HML8ifHL9b3eYTKSZgduVkXIckmFC2Du97DhmjHKWqK?=
- =?us-ascii?Q?20mu3KinpYWYporBR0ng4o3eIDWWvGqx8oCtSBu2HHiIb4yLUSOZdRSX6Dhm?=
- =?us-ascii?Q?jieVz9sfWB/O8lBUwS8pNi3MojXogCUUYehLlB0VfjwmNvb6Z/bW3ywSYZcN?=
- =?us-ascii?Q?nXFy+1krnR7ZjSwBSINjh9cDDGjayJjJdvgM4sAEE1uyYpfYpCMJoGdkAw0D?=
- =?us-ascii?Q?oNGgH9NsZjLQJsD+kfUPRbF7nkkGI9TJumahgB8X2a3QFosH5mkVeS1R/29t?=
- =?us-ascii?Q?q548lb2CL8ryRxcbhAPMz2vM5+5Y1VGwj7VaN8xvX7z3e0/Z5gvjdRETqwIM?=
- =?us-ascii?Q?fgDqWK6l6yFd8+OBuVva/XglJ2JIgX33oQHlfbYuuoo8fThE3g7aah10n151?=
- =?us-ascii?Q?uV54jSUimyzjx/+qXvOY8VPgT9AL/Bs6u9P8JNCCoWFexz/BKprUn/+kK7a2?=
- =?us-ascii?Q?eVdChoA49Japrva6YP+88r1rKS1Tg/ZFOXru7qVzDKgt094OKrZ7yuxRTRdC?=
- =?us-ascii?Q?eREo46zzXi1Rsbpq5DOKyH/wU4NFmaoyRlKMiKWNlUWVKsORJuHy0D6jiB8+?=
- =?us-ascii?Q?tQ6lVlD/tvMJB0ZLo2ko8VZZWL8UwTccsVdhWiHZgG3nT0goR+Z/W/xveAFv?=
- =?us-ascii?Q?m6e54I4b7uQtK0KNAWTbG5UVn9+Q+xCNT1rKtXwnxybJyCPKVxBjgJtsu79J?=
- =?us-ascii?Q?cBxtEN7T0QFcPi0Y9UDPxB/tnpMPKG2MZ4hVPHl/JaRhDLEclVvwpYqAQKna?=
- =?us-ascii?Q?d5SJWzuo+OepkzPUQzrKPSAdlPER8L1ZuZoN71xJe9X8TEKJtxhMpvrqeQxg?=
- =?us-ascii?Q?5JLl?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?OIK55ubuMV4GbHs6at8ip1O5xylS46R1CujaNK9vrNrAuAoKy9b8w8y0zAD3?=
- =?us-ascii?Q?sW3hF/OviJIF1j1aaBjPaluFkwYouvv8uIvFLy8RGOZhpXGHthcjqYpiZUag?=
- =?us-ascii?Q?MYJ3RIIXYZez6lQUC6V1oVta6uGIsKEygy9xTQBIF4SRF9myNKDm0PHwCuOq?=
- =?us-ascii?Q?t2NwZ8y02BeKB9nbxWVzTEwVw1xP1jdfYyjqQPJPGRJBDESpiTpEg7qoaT81?=
- =?us-ascii?Q?Ai3g3GKtdUd4K3b0RFGP2POUKBOlXDi9GVAP7ur5Sw0O+GjvmeChRCrqKqne?=
- =?us-ascii?Q?0cvNkI+1FMoC7IwIkAEsqqVjKTLVR7tllYb6C+iJCGKZ3W0vuUKrAXmgA2iq?=
- =?us-ascii?Q?hadxOG0jzA2iisKzlCPSLLZx+ShWCakNx0n2h1jQ0gOsKQtV1gmfYbJsBy2l?=
- =?us-ascii?Q?KvjRmZB0ym2AlmcADiImK2CxNE4yJgRlqR3mey7zeQUTJuELQFzZWepBeaPT?=
- =?us-ascii?Q?6SdFBIyEbThW2C7VaZub6cgvPNpxFQPFLJXJSZJSwOSUqGJEEPnxsw85eSOK?=
- =?us-ascii?Q?iqqdt/XuBwhH/L9GYF5mk5fkawWnKs31aG/co1kCHnMbz3f8f/kUHX5ummvo?=
- =?us-ascii?Q?xgndECIrV7Tu2k0YgjLMN4B3d/K1Kt5IpmNLtqOtxjDLRx46XZDhDkPs4Ft2?=
- =?us-ascii?Q?1aGl6SeUXHwx3Uf9f8cuBeHTwBfE2FpuB31OgvTn5bOZlaf/nYRtPCcCjY/J?=
- =?us-ascii?Q?PBCQ1+ADCQRmDWI+gytwf6YTJslWBBCMPNKi+AZXqMG9JKcGInYQ6ak7Ctxh?=
- =?us-ascii?Q?IBBav8GU1BctqDmGPez0f3wOLWN16v+nRZMT8PLI/AKpOepKxhDHfNyIGBVb?=
- =?us-ascii?Q?EHUR/vEY2cwiPWrnxB28f/jJJenN90xD+RAc0wQIXZhuCc3PHsoGK6LaX6kx?=
- =?us-ascii?Q?VB30lm8lz8epZM6oS9/lphG5hdvSMedT5cf5+hzJM1QWUG0hOo2Elr7bd0Tj?=
- =?us-ascii?Q?AL98c+AiJnRm0BklKd3AoymchE7mwT+PR4Rc+Z5yRFKXtyF7dwXHgS96zjC4?=
- =?us-ascii?Q?KFEUnZ7UrNZTqw7QpQf6E8t9E721s9zLCucngNXrUwkYZDBYz26W2YoSyJuJ?=
- =?us-ascii?Q?yoekKYS4AAPfuIhxELV6etkZGOpRuV39JvxhJMiG5CqCP8C3VxvYvL7o8Fj3?=
- =?us-ascii?Q?v8MnM4n3Y9nYLi1pGF1yyKx0kQA5+7GKN/LJ1UvsxZ5ZNi12yHAp3qDeyGAX?=
- =?us-ascii?Q?lF/DevlYKti4CJ0r4K444epHhlexScw8M13ImK07h/CkfZ1yUw54Nhp3o4tg?=
- =?us-ascii?Q?mGBvSGFkVuGBP2hIOpWL1oYwStuYfbLYW/AXn+6V5Yoswxdf5hq8EY4iUNay?=
- =?us-ascii?Q?+8ZAyYNKB9DozDI8C5Jhm5zDUThXv/d4vQuu27vNcGKCyXIkZpFRFsz4JFin?=
- =?us-ascii?Q?QcSeOm+s+eYOkKZ/ysdfEonHprub?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5252ae57-03ab-4634-6771-08df651c2f5c
-X-MS-Exchange-CrossTenant-AuthSource: PSAPR03MB5640.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 19:53:03.9373
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI6PR03MB8595
+In-Reply-To: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAxQuGZEzNrQwIAAA--.82S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxKw1fXw4UJryruw18GFy7CFX_yoWxZw13pr
+	W7C3Z7urWrK34IywnxJwsF9r4aga1DGF1xZryft3yfWF1j9F98JF4vgrZrXF4jgFyrAFWf
+	ZFyF9w1xur4UCacCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AK
+	xVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jOb18U
+	UUUU=
 
-handle_syscall() stores pt_regs fields manually and leaves regs[12..20]
-and csr_badvaddr unwritten, while the exit path restores t0-t8 from
-those uninitialized stack slots with RESTORE_ALL_AND_RET.
 
-Unprivileged users can read these uninitialized slots through ptrace
-on a tracee stopped at a PTRACE_SYSCALL stop. Both NT_PRSTATUS via
-gpr_get() and PTRACE_PEEKUSER read all of them, including csr_badvaddr
-at index 34, and ELF core dumps use gpr_get() for NT_PRSTATUS as well.
-Signal frames built by setup_sigcontext() copy regs[12..20] into
-sc_regs[].
 
-t0-t8 are syscall-clobbered per the ABI, listed in the nolibc syscall
-clobber list, and handle_syscall() overwrites t0-t2 at entry anyway, so
-zeroing them loses no user state. Zero PT_R12..PT_R20 on entry and save
-csr_badvaddr from LOONGARCH_CSR_BADV as build_prep_badv() does. This
-initializes the previously unwritten slots in syscall frames built by
-handle_syscall() without adding extra CSR backup on the syscall fast path.
+On 2026/12/18 下午8:16, Haichen Wu wrote:
+> The LoongArch register $r0 always reads as zero and writes to it are
+> discarded. KVM does not follow this when it emulates an instruction: the
+> results of CPUCFG, CSR, IOCSR and MMIO read emulation are stored in
+> vcpu->arch.gprs[rd] even if rd is 0.
+> 
+> The guest entry code does not load $r0 from gprs[0], so the guest still
+> reads zero from the real register. But gprs[0] keeps the stale value,
+> because nothing clears it except KVM_SET_REGS, and KVM uses it as the
+> operand of the instructions it emulates later. For example, after
+> "ld.w $zero" from an emulated device, "st.w $zero" to a device writes
+> the old load result instead of 0.
+> 
+> This was seen with a clang-built Android guest kernel on QEMU. Tracing on
+> the host showed the virtio-pci driver executing "st.w $zero" to select
+> feature word 0, while KVM passed non-zero values such as 0x21 to QEMU.
+> The driver then read the wrong feature bits, and virtio-gpu came up
+> without 3D support. A load into $zero is what a compiler may generate
+> for a readl() whose result is not used.
+> 
+> Discard writes to $r0 in kvm_write_reg(), and use it for all registers
+> written by instruction emulation.
+> 
+> RISC-V had the same problem with MMIO loads, see commit d8538f942fd1
+> ("RISC-V: KVM: Don't write MMIO load result to x0").
+> 
+> Tested on a Loongson-3A6000 host running mainline after v7.4-rc7, with a
+> small test that uses the KVM API directly: all four paths fail without
+> this patch and pass with it. An Android guest still boots and works.
+> 
+> The problem was analysed, and this patch and the test were written, with
+> the help of an AI assistant (Claude Opus 5.5).
+> 
+> Fixes: da50f5a693ff ("LoongArch: KVM: Implement handle csr exception")
+> Fixes: 81efe043a351 ("LoongArch: KVM: Implement handle iocsr exception")
+> Fixes: 13c82f5e6e50 ("LoongArch: KVM: Implement handle gspr exception")
+> Fixes: d5b65882d57c ("LoongArch: KVM: Implement handle mmio exception")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haichen Wu <970308389@qq.com>
+> ---
+>   arch/loongarch/include/asm/kvm_vcpu.h |  4 ++-
+>   arch/loongarch/kvm/exit.c             | 40 +++++++++++++--------------
+>   2 files changed, 23 insertions(+), 21 deletions(-)
+> 
+> diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/include/asm/kvm_vcpu.h
+> index a70a32103..b69d48471 100644
+> --- a/arch/loongarch/include/asm/kvm_vcpu.h
+> +++ b/arch/loongarch/include/asm/kvm_vcpu.h
+> @@ -139,7 +139,9 @@ static inline unsigned long kvm_read_reg(struct kvm_vcpu *vcpu, int num)
+>   
+>   static inline void kvm_write_reg(struct kvm_vcpu *vcpu, int num, unsigned long val)
+>   {
+> -	vcpu->arch.gprs[num] = val;
+> +	/* $r0 always reads as zero, writes to it are discarded */
+> +	if (num)
+> +		vcpu->arch.gprs[num] = val;
+>   }
+>   
+>   static inline bool kvm_pvtime_supported(void)
+> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
+> index 3b6daa946..e8f6849d6 100644
+> --- a/arch/loongarch/kvm/exit.c
+> +++ b/arch/loongarch/kvm/exit.c
+> @@ -43,18 +43,18 @@ static int kvm_emu_cpucfg(struct kvm_vcpu *vcpu, larch_inst inst)
+>   	preempt_disable();
+>   	switch (index) {
+>   	case 0 ... (KVM_MAX_CPUCFG_REGS - 1):
+> -		vcpu->arch.gprs[rd] = vcpu->arch.cpucfg[index];
+> +		kvm_write_reg(vcpu, rd, vcpu->arch.cpucfg[index]);
+>   		break;
+>   	case CPUCFG_KVM_SIG:
+>   		/* CPUCFG emulation between 0x40000000 -- 0x400000ff */
+> -		vcpu->arch.gprs[rd] = *(unsigned int *)KVM_SIGNATURE;
+> +		kvm_write_reg(vcpu, rd, *(unsigned int *)KVM_SIGNATURE);
+>   		break;
+>   	case CPUCFG_KVM_FEATURE:
+>   		ret = vcpu->kvm->arch.pv_features & LOONGARCH_PV_FEAT_MASK;
+> -		vcpu->arch.gprs[rd] = ret;
+> +		kvm_write_reg(vcpu, rd, ret);
+>   		break;
+>   	default:
+> -		vcpu->arch.gprs[rd] = 0;
+> +		kvm_write_reg(vcpu, rd, 0);
+>   		break;
+>   	}
+>   	preempt_enable();
+> @@ -136,18 +136,18 @@ static int kvm_handle_csr(struct kvm_vcpu *vcpu, larch_inst inst)
+>   	switch (rj) {
+>   	case 0: /* process csrrd */
+>   		val = kvm_emu_read_csr(vcpu, csrid);
+> -		vcpu->arch.gprs[rd] = val;
+> +		kvm_write_reg(vcpu, rd, val);
+>   		break;
+>   	case 1: /* process csrwr */
+>   		val = vcpu->arch.gprs[rd];
+>   		val = kvm_emu_write_csr(vcpu, csrid, val);
+> -		vcpu->arch.gprs[rd] = val;
+> +		kvm_write_reg(vcpu, rd, val);
+>   		break;
+>   	default: /* process csrxchg */
+>   		val = vcpu->arch.gprs[rd];
+>   		csr_mask = vcpu->arch.gprs[rj];
+>   		val = kvm_emu_xchg_csr(vcpu, csrid, csr_mask, val);
+> -		vcpu->arch.gprs[rd] = val;
+> +		kvm_write_reg(vcpu, rd, val);
+>   	}
+>   
+>   	return EMULATE_DONE;
+> @@ -236,20 +236,20 @@ int kvm_emu_iocsr(larch_inst inst, struct kvm_run *run, struct kvm_vcpu *vcpu)
+>   int kvm_complete_iocsr_read(struct kvm_vcpu *vcpu, struct kvm_run *run)
+>   {
+>   	enum emulation_result er = EMULATE_DONE;
+> -	unsigned long *gpr = &vcpu->arch.gprs[vcpu->arch.io_gpr];
+> +	unsigned int rd = vcpu->arch.io_gpr;
+>   
+>   	switch (run->iocsr_io.len) {
+>   	case 1:
+> -		*gpr = *(s8 *)run->iocsr_io.data;
+> +		kvm_write_reg(vcpu, rd, *(s8 *)run->iocsr_io.data);
+>   		break;
+>   	case 2:
+> -		*gpr = *(s16 *)run->iocsr_io.data;
+> +		kvm_write_reg(vcpu, rd, *(s16 *)run->iocsr_io.data);
+>   		break;
+>   	case 4:
+> -		*gpr = *(s32 *)run->iocsr_io.data;
+> +		kvm_write_reg(vcpu, rd, *(s32 *)run->iocsr_io.data);
+>   		break;
+>   	case 8:
+> -		*gpr = *(s64 *)run->iocsr_io.data;
+> +		kvm_write_reg(vcpu, rd, *(s64 *)run->iocsr_io.data);
+>   		break;
+>   	default:
+>   		kvm_pr_unimpl("Bad IOCSR length: %d, addr is 0x%lx\n",
+> @@ -501,31 +501,31 @@ int kvm_emu_mmio_read(struct kvm_vcpu *vcpu, larch_inst inst)
+>   int kvm_complete_mmio_read(struct kvm_vcpu *vcpu, struct kvm_run *run)
+>   {
+>   	enum emulation_result er = EMULATE_DONE;
+> -	unsigned long *gpr = &vcpu->arch.gprs[vcpu->arch.io_gpr];
+> +	unsigned int rd = vcpu->arch.io_gpr;
+>   
+>   	/* Update with new PC */
+>   	update_pc(&vcpu->arch);
+>   	switch (run->mmio.len) {
+>   	case 1:
+>   		if (vcpu->mmio_needed == 2)
+> -			*gpr = *(s8 *)run->mmio.data;
+> +			kvm_write_reg(vcpu, rd, *(s8 *)run->mmio.data);
+>   		else
+> -			*gpr = *(u8 *)run->mmio.data;
+> +			kvm_write_reg(vcpu, rd, *(u8 *)run->mmio.data);
+>   		break;
+>   	case 2:
+>   		if (vcpu->mmio_needed == 2)
+> -			*gpr = *(s16 *)run->mmio.data;
+> +			kvm_write_reg(vcpu, rd, *(s16 *)run->mmio.data);
+>   		else
+> -			*gpr = *(u16 *)run->mmio.data;
+> +			kvm_write_reg(vcpu, rd, *(u16 *)run->mmio.data);
+>   		break;
+>   	case 4:
+>   		if (vcpu->mmio_needed == 2)
+> -			*gpr = *(s32 *)run->mmio.data;
+> +			kvm_write_reg(vcpu, rd, *(s32 *)run->mmio.data);
+>   		else
+> -			*gpr = *(u32 *)run->mmio.data;
+> +			kvm_write_reg(vcpu, rd, *(u32 *)run->mmio.data);
+>   		break;
+>   	case 8:
+> -		*gpr = *(s64 *)run->mmio.data;
+> +		kvm_write_reg(vcpu, rd, *(s64 *)run->mmio.data);
+>   		break;
+>   	default:
+>   		kvm_pr_unimpl("Bad MMIO length: %d, addr is 0x%lx\n",
+> 
+> base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
 
-Cc: stable@vger.kernel.org
-Fixes: be769645a2ae ("LoongArch: Add system call support")
-Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
----
-Tested with loongson64_defconfig on QEMU loongarch64 virt and on a
-physical Loongson 3A5000, running the PTRACE_SYSCALL and
-PTRACE_GETREGSET reproducer as unprivileged uid=1000. It read leftover
-stack data in regs[12..20] before the patch on both and all zero values
-after the patch on QEMU.
-
-AI assistance by Kimi was used to help investigate the issue.
-The author reviewed all changes and verified the test results.
-
- arch/loongarch/kernel/entry.S | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/arch/loongarch/kernel/entry.S b/arch/loongarch/kernel/entry.S
-index 53bce27f516b..a0e48f470aea 100644
---- a/arch/loongarch/kernel/entry.S
-+++ b/arch/loongarch/kernel/entry.S
-@@ -53,12 +53,29 @@ SYM_CODE_START(handle_syscall)
- 	csrrd		ra, LOONGARCH_CSR_ERA
- 	LONG_S		ra, sp, PT_ERA
- 	cfi_rel_offset	ra, PT_ERA
-+	csrrd		t2, LOONGARCH_CSR_BADV
-+	LONG_S		t2, sp, PT_BVADDR
- 
- 	cfi_st		tp, PT_R2
- 	cfi_st		u0, PT_R21
- 	cfi_st		fp, PT_R22
- 
- 	SAVE_STATIC
-+
-+	/*
-+	 * t0-t8 are clobbered by syscalls and not saved above, but their pt_regs
-+	 * slots are restored below and also read by ptrace, signal frames and core
-+	 * dumps. Zero them so they never hold uninitialized kernel stack data.
-+	 */
-+	LONG_S		zero, sp, PT_R12
-+	LONG_S		zero, sp, PT_R13
-+	LONG_S		zero, sp, PT_R14
-+	LONG_S		zero, sp, PT_R15
-+	LONG_S		zero, sp, PT_R16
-+	LONG_S		zero, sp, PT_R17
-+	LONG_S		zero, sp, PT_R18
-+	LONG_S		zero, sp, PT_R19
-+	LONG_S		zero, sp, PT_R20
- 	UNWIND_HINT_REGS
- 
- #ifdef CONFIG_KGDB
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.98.0
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
