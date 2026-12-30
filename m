@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612652;
-	b=qSseV/OTVb3uSCPW4eorykiTeqyjzs4rlt5OnlJ2pOs7XbRXhpUKa8ieX/iLrQHu85MG
-	 PMtcymBQF/wg/evGqgGRFvAilZScA21IRLN51uCvZnQDypJ6TjchH5Tb3xxQ35oLXL92f
-	 Z3zj+4sjO2pEKXK3aJdDt72WuGMO86zY9Su7mTJF2d7+oq6CL7F4Lt9te7CgSBDZezoTw
-	 XPvYoF37nmc4cYt5XhAhp8mcTl6wr3+wPoTdTHU2oqpt1Vq+N2Ko28sploY50WJRIHTQE
-	 DTvl+DEMpkNYcfmdY9ev+SuozDwcXC1zZipgYk39boaMc91SmVpuhx8rJanPwmm/K+Q==
+	t=1798612654;
+	b=PfrSRv+PD39nOz2ahNbICEtt/XCde5JHOQfKK0ZFFaFbO8czEeRYBbGngKxEGgsxnObr
+	 3cyQd0lC5AAoyPJ4/RKKRw+ZY+qfERQoKVEjfqdpGlGvukRHR7Ls4DmP1gAxilWo/n/JV
+	 AzS3Ue8HE8Q/kamjWklAn9FKhEPMwQddNhD1Tdw2l3ItZYXY8rTjNkTJvLS2Gd50C6xor
+	 HDBt47IQ5hzCIQDETTan6mrijdVrf4mFDR4QcM6gPbrQ2scyUQN9+3TMuqn+5LBBouqUC
+	 s86hGV12z0Che0G2UxM5coYgvKC67ZFJJ79FSSRqOlAfkTxdBOf/MaxUlk/BUO+fF9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612654;
 	h=DMARC-Filter:Received:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=Mlw/P6n7sP3m9r8DREE5yK6pg7ZOkZI88ajisM8Xuhw=;
-	b=Co/VLZA0jcen+EaW37BEwS+zMcg2f4b1s6ZxVMaFoAr0Ivg4jUMz22h6ujlDwdX8CdfQ
-	 luMEl2NKfafHYPQaYdbi1U/R4erDBj6GLYRqC9025idcj8L7Yp8Yn9yRGk2nB03Y9vqU/
-	 Z9A538irRIWVRQF8S02AsQ08HntFj4ruyoJ1yI+hiwf0DCMGRMZL3DcSEYpeWQQCoH45o
-	 OHptrGOuQd2LM0QBruWEW2aRkFax5/IpXCY8vdyZcuETNPMTbRgcKgAjL24MnHn3Vxtw9
-	 N7IAB/VMMvHyy35h4LDut5WXfDI9SdehbAtdvg8OQcoIb1z5y3ASypndT/VCkAXHsHw==
+	bh=VxneSW9qAwB7TFGWb0gPGMePuFjzI+NzO5KI0zenwDY=;
+	b=cqBY+ICeQxqr3VihzlFAB4D4hwy0a8fOv6H2SAu60nkzYmLc3f1ktDzkknt4+mUjKU0T
+	 SKiefVoCgotntaY8c+Pf728qGU0eDVKX+qUKcLQEc5gEq5rSP+ATOpBg1U6AFe6lRgW/v
+	 yU8Dv34xaTdAoEV87QLe8ZXkrZ9UTrEf+l8Ax8AROJ3YVMKuNHjx3oj2IgqroRcemHZ3K
+	 jU8rdDXBAITs+r6UL2B9HqJL8qYWEZaJ2SVafvvdmzhbV9oP3g6rRV6HX3eaSNxhfV94M
+	 vt4dOlvI3/WsgJh+Y19LsEcolMFZ5rt/Zy6ZoUQPs9d1BfCsmItubGFjrmVVIHzNVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44D6E606A688
-	for <loongarch@lists.linux.dev>; Wed, 30 Dec 2026 06:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D6E606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6E59606A6BD
+	for <loongarch@lists.linux.dev>; Wed, 30 Dec 2026 06:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6E59606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxHNKhpjRrIXYtAA--.16440S3;
-	Wed, 30 Dec 2026 14:37:21 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8DxTNCipjRrJHYtAA--.15714S3;
+	Wed, 30 Dec 2026 14:37:22 +0800 (CST)
 Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S7;
-	Wed, 30 Dec 2026 14:37:20 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S8;
+	Wed, 30 Dec 2026 14:37:21 +0800 (CST)
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/7] LoongArch: BPF: Remap BPF_REG_0 and REG_TCC
-Date: Wed, 30 Dec 2026 14:37:13 +0800
-Message-ID: <20261230063715.13495-6-yangtiezhu@loongson.cn>
+Subject: [RFC PATCH 6/7] LoongArch: BPF: Add support for stack arguments
+Date: Wed, 30 Dec 2026 14:37:14 +0800
+Message-ID: <20261230063715.13495-7-yangtiezhu@loongson.cn>
 X-Mailer: git-send-email 2.42.0
 In-Reply-To: <20261230063715.13495-1-yangtiezhu@loongson.cn>
 References: <20261230063715.13495-1-yangtiezhu@loongson.cn>
@@ -53,14 +53,14 @@ List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S7
+X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S8
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxGry3Wr1fArW3Xr18Cr43CFX_yoWrtry7p3
-	4xZ3s7Kw18Gay7W3WUta1UuFyrXFs5XrW3ur1fGrWrZFnrXr97Xw48Kr13GFW5ta9YvwnY
-	vayIvwn09ay8X3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoW3Gw1ftr4fAw47XrW3Cw48GrX_yoWxAFy5pr
+	n8ZF4rKFWjqw4IgFy8JrZrZr1akFs3JF4UWFW2yay8JrWaqryrW3W5KF13Kas8A3s5Xw4x
+	urnYvrZF93y7JacCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
 	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
 	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
 	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
 	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
@@ -70,128 +70,210 @@ X-Coremail-Antispam: 1Uk129KBj93XoWxGry3Wr1fArW3Xr18Cr43CFX_yoWrtry7p3
 	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
 	C0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
 	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j8CztUUUUU=
+	CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
 
-To prepare for supporting BPF stack arguments and unifying the calling
-convention between bpf2bpf calls and kfunc calls, remap BPF_REG_0 from
-a5 to t6 and REG_TCC from a6 to t5.
+Implement bpf_jit_supports_stack_args() for LoongArch to allow BPF
+subprograms and kfuncs to pass and receive more than 5 arguments.
 
-In the LoongArch ABI, the registers a0-a7 are designated for passing
-function arguments, so freeing a5 and a6 allows bpf2bpf calls to pass
-extra arguments (6th to 8th) via a5-a7 consistently with kfuncs.
+In the LoongArch ABI, the first 8 arguments are passed in a0 to a7,
+while arguments 9 and above reside on the stack. To align bpf stack
+arguments with this calling convention and unify bpf2bpf calls with
+kfuncs, map the first 3 BPF stack arguments (6th to 8th) directly to
+registers a5-a7. For the remaining arguments (9th and above), store
+them relative to $sp in the caller and load them relative to $fp in
+the callee.
 
-Update the registers in arch_bpf_timed_may_goto() and the relevant JIT
-selftest assertions accordingly.
-
-Tested with BPF selftests (no regressions):
-
-  $ sudo ./test_progs -t verifier_jit_inline
-  Summary: 1/2 PASSED, 0 SKIPPED, 0/0 FAILED
-  $ sudo ./test_progs -t verifier_ldsx
-  Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
-  $ sudo ./test_progs -t verifier_tailcall
-  Summary: 2/8 PASSED, 3 SKIPPED, 0/0 FAILED
-  $ sudo ./test_progs -t verifier_may_goto
-  Summary: 2/8 PASSED, 1 SKIPPED, 0/0 FAILED
-
-This is similar to commit f80a09c486e7 ("riscv, bpf: Remap BPF_REG_0
-and RV_REG_TCC").
+In addition, adjust the prologue stack allocation when stack_arg_cnt
+exceeds 3, and extend kfunc argument sign extension handling to cover
+stack-passed parameters as well.
 
 Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- arch/loongarch/net/bpf_jit.c                            | 4 ++--
- arch/loongarch/net/bpf_timed_may_goto.S                 | 6 +++---
- tools/testing/selftests/bpf/progs/verifier_jit_inline.c | 4 ++--
- tools/testing/selftests/bpf/progs/verifier_ldsx.c       | 6 +++---
- 4 files changed, 10 insertions(+), 10 deletions(-)
+ arch/loongarch/net/bpf_jit.c | 96 +++++++++++++++++++++++++++++++++++-
+ arch/loongarch/net/bpf_jit.h |  1 +
+ 2 files changed, 95 insertions(+), 2 deletions(-)
 
 diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index c482b3a7295b..429ea474557f 100644
+index 429ea474557f..939b9f0696e7 100644
 --- a/arch/loongarch/net/bpf_jit.c
 +++ b/arch/loongarch/net/bpf_jit.c
-@@ -26,7 +26,7 @@
- #define LOONGARCH_FENTRY_NBYTES (LOONGARCH_FENTRY_NINSNS * 4)
- #define LOONGARCH_BPF_FENTRY_NBYTES (LOONGARCH_LONG_JUMP_NINSNS * 4)
+@@ -12,6 +12,7 @@
+ #define DBAR_LLSC_MB	0x700
  
--#define REG_TCC		LOONGARCH_GPR_A6
-+#define REG_TCC		LOONGARCH_GPR_T5
- #define REG_ARENA	LOONGARCH_GPR_S6 /* For storing arena_vm_start */
- /* tcc_ptr sits below $ra, $fp, $s0-$s5 and tcc, see the stack layout below */
- #define BPF_TAIL_CALL_CNT_PTR_FP_OFF	(-80)
-@@ -37,7 +37,7 @@
+ #define LOONGARCH_MAX_REG_ARGS 8
++#define LOONGARCH_EXTRA_STK_ARGS (LOONGARCH_MAX_REG_ARGS - MAX_BPF_FUNC_REG_ARGS)
  
- static const int regmap[] = {
- 	/* return value from in-kernel function, and exit value for eBPF program */
--	[BPF_REG_0] = LOONGARCH_GPR_A5,
-+	[BPF_REG_0] = LOONGARCH_GPR_T6,
- 	/* arguments from eBPF program to in-kernel function */
- 	[BPF_REG_1] = LOONGARCH_GPR_A0,
- 	[BPF_REG_2] = LOONGARCH_GPR_A1,
-diff --git a/arch/loongarch/net/bpf_timed_may_goto.S b/arch/loongarch/net/bpf_timed_may_goto.S
-index 91bec021f141..9204b8916248 100644
---- a/arch/loongarch/net/bpf_timed_may_goto.S
-+++ b/arch/loongarch/net/bpf_timed_may_goto.S
-@@ -13,8 +13,8 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
- 	addi.d		sp, sp, -64
- 	st.d		ra, sp, 56
+ #define LOONGARCH_SAVE_RA_NINSNS   1
+ #define LOONGARCH_LONG_JUMP_NINSNS 5
+@@ -234,6 +235,11 @@ static void build_prologue(struct jit_ctx *ctx)
+ 		ctx->stack_size += bpf_stack_adjust;
+ 	}
  
--	/* Save BPF registers R0 - R5 (a5, a0 - a4) */
--	st.d		a5, sp, 8
-+	/* Save BPF registers R0 - R5 (t6, a0 - a4) */
-+	st.d		t6, sp, 8
- 	st.d		a0, sp, 16
- 	st.d		a1, sp, 24
- 	st.d		a2, sp, 32
-@@ -28,7 +28,7 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
- 	move		t0, a0
++	if (ctx->stack_arg_sz) {
++		emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -ctx->stack_arg_sz);
++		ctx->stack_size += ctx->stack_arg_sz;
++	}
++
+ 	if (ctx->arena_vm_start)
+ 		move_imm(ctx, REG_ARENA, ctx->arena_vm_start);
+ }
+@@ -846,6 +852,52 @@ static void emit_mul64(struct jit_ctx *ctx, u8 dst, u8 src, s16 off)
+ 	}
+ }
  
- 	ld.d		ra, sp, 56
--	ld.d		a5, sp, 8
-+	ld.d		t6, sp, 8
- 	ld.d		a0, sp, 16
- 	ld.d		a1, sp, 24
- 	ld.d		a2, sp, 32
-diff --git a/tools/testing/selftests/bpf/progs/verifier_jit_inline.c b/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-index eed58e34c255..3d08a11d75cb 100644
---- a/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-@@ -13,7 +13,7 @@ __jited("	mrs	x8, SP_EL0")
- __arch_riscv64
- __jited("	mv	t6, tp")
- __arch_loongarch
--__jited("	move	$a5, $tp")
-+__jited("	move	$t6, $tp")
- int inline_bpf_get_current_task(void)
++static void emit_stack_arg_ldx(struct jit_ctx *ctx, u8 dst, s16 off)
++{
++	int idx = off / 8 - 1;
++	int stk_off = (idx - LOONGARCH_EXTRA_STK_ARGS) * 8;
++
++	if (idx < LOONGARCH_EXTRA_STK_ARGS) {
++		u8 src = LOONGARCH_GPR_A5 + idx;
++
++		if (dst != src)
++			move_reg(ctx, dst, src);
++		return;
++	}
++
++	emit_insn(ctx, ldd, dst, LOONGARCH_GPR_FP, stk_off);
++}
++
++static void emit_stack_arg_st(struct jit_ctx *ctx, s16 off, s32 imm)
++{
++	int idx = -off / 8 - 1;
++	int stk_off = (idx - LOONGARCH_EXTRA_STK_ARGS) * 8;
++
++	if (idx < LOONGARCH_EXTRA_STK_ARGS) {
++		move_imm(ctx, LOONGARCH_GPR_A5 + idx, imm);
++		return;
++	}
++
++	move_imm(ctx, LOONGARCH_GPR_T1, imm);
++	emit_insn(ctx, std, LOONGARCH_GPR_T1, LOONGARCH_GPR_SP, stk_off);
++}
++
++static void emit_stack_arg_stx(struct jit_ctx *ctx, s16 off, u8 src)
++{
++	int idx = -off / 8 - 1;
++	int stk_off = (idx - LOONGARCH_EXTRA_STK_ARGS) * 8;
++
++	if (idx < LOONGARCH_EXTRA_STK_ARGS) {
++		u8 dst = LOONGARCH_GPR_A5 + idx;
++
++		if (dst != src)
++			move_reg(ctx, dst, src);
++		return;
++	}
++
++	emit_insn(ctx, std, src, LOONGARCH_GPR_SP, stk_off);
++}
++
+ static void emit_extension(struct jit_ctx *ctx, int rd, int rj, u8 size, bool sign);
+ 
+ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool extra_pass)
+@@ -1403,10 +1455,23 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 				return -EINVAL;
+ 
+ 			for (i = 0; i < m->nr_args; i++) {
+-				u8 reg = regmap[BPF_REG_1 + i];
+ 				bool sign = m->arg_flags[i] & BTF_FMODEL_SIGNED_ARG;
++				u8 arg_sz = m->arg_size[i];
++
++				if (arg_sz == 8 || (!sign && (arg_sz == 1 || arg_sz == 2)))
++					continue;
+ 
+-				emit_extension(ctx, reg, reg, m->arg_size[i], sign);
++				if (i < LOONGARCH_MAX_REG_ARGS) {
++					u8 reg = LOONGARCH_GPR_A0 + i;
++
++					emit_extension(ctx, reg, reg, arg_sz, sign);
++				} else {
++					int stk_off = (i - LOONGARCH_MAX_REG_ARGS) * 8;
++
++					emit_insn(ctx, ldd, t1, LOONGARCH_GPR_SP, stk_off);
++					emit_extension(ctx, t1, t1, arg_sz, sign);
++					emit_insn(ctx, std, t1, LOONGARCH_GPR_SP, stk_off);
++				}
+ 			}
+ 		}
+ 
+@@ -1463,6 +1528,11 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 	case BPF_LDX | BPF_MEM | BPF_H:
+ 	case BPF_LDX | BPF_MEM | BPF_W:
+ 	case BPF_LDX | BPF_MEM | BPF_DW:
++		if (is_stack_arg_ldx(insn)) {
++			emit_stack_arg_ldx(ctx, dst, off);
++			break;
++		}
++		fallthrough;
+ 	case BPF_LDX | BPF_PROBE_MEM | BPF_DW:
+ 	case BPF_LDX | BPF_PROBE_MEM | BPF_W:
+ 	case BPF_LDX | BPF_PROBE_MEM | BPF_H:
+@@ -1563,6 +1633,11 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 	case BPF_ST | BPF_MEM | BPF_H:
+ 	case BPF_ST | BPF_MEM | BPF_W:
+ 	case BPF_ST | BPF_MEM | BPF_DW:
++		if (is_stack_arg_st(insn)) {
++			emit_stack_arg_st(ctx, off, imm);
++			break;
++		}
++		fallthrough;
+ 	/* ST | PROBE_MEM32: *(size *)(dst + REG_ARENA + off) = imm */
+ 	case BPF_ST | BPF_PROBE_MEM32 | BPF_B:
+ 	case BPF_ST | BPF_PROBE_MEM32 | BPF_H:
+@@ -1626,6 +1701,11 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 	case BPF_STX | BPF_MEM | BPF_H:
+ 	case BPF_STX | BPF_MEM | BPF_W:
+ 	case BPF_STX | BPF_MEM | BPF_DW:
++		if (is_stack_arg_stx(insn)) {
++			emit_stack_arg_stx(ctx, off, src);
++			break;
++		}
++		fallthrough;
+ 	/* STX | PROBE_MEM32: *(size *)(dst + REG_ARENA + off) = src */
+ 	case BPF_STX | BPF_PROBE_MEM32 | BPF_B:
+ 	case BPF_STX | BPF_PROBE_MEM32 | BPF_H:
+@@ -2496,6 +2576,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
  {
- 	bpf_get_current_task();
-@@ -26,7 +26,7 @@ __success __retval(0)
- __arch_x86_64
- __jited("	movl	%gs:{{.*}}, %eax")
- __arch_loongarch
--__jited("	ld.wu	$a5, $tp, 16")
-+__jited("	ld.wu	$t6, $tp, 16")
- int inline_bpf_get_smp_processor_id(void)
+ 	bool extra_pass = false;
+ 	u8 *image_ptr, *ro_image_ptr;
++	u16 stack_arg_cnt;
+ 	int image_size, prog_size, extable_size;
+ 	int priv_stack_alloc_sz;
+ 	struct jit_ctx ctx;
+@@ -2545,6 +2626,12 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	}
+ 
+ 	memset(&ctx, 0, sizeof(ctx));
++
++	stack_arg_cnt = bpf_out_stack_arg_cnt(env, prog);
++	/* First 3 stack args in regs, rest on stack */
++	if (stack_arg_cnt > LOONGARCH_EXTRA_STK_ARGS)
++		ctx.stack_arg_sz = round_up((stack_arg_cnt - LOONGARCH_EXTRA_STK_ARGS) * 8, 16);
++
+ 	ctx.prog = prog;
+ 	if (bpf_prog_uses_arena_insns(prog)) {
+ 		ctx.arena_vm_start = bpf_arena_get_kern_vm_start(prog->aux->arena);
+@@ -2852,3 +2939,8 @@ bool bpf_jit_supports_hmul(void)
  {
- 	bpf_get_smp_processor_id();
-diff --git a/tools/testing/selftests/bpf/progs/verifier_ldsx.c b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-index ca6f797051cd..14bda71fba91 100644
---- a/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-@@ -300,11 +300,11 @@ __jited("lh	s4, 0x18(t2)")
- __jited("add	t2, a0, s7")
- __jited("lb	s4, 0x20(t2)")
- __arch_loongarch
--__jited("add.d	$t2, $a5, $s6")
-+__jited("add.d	$t2, $t6, $s6")
- __jited("ld.w	$s2, $t2, 16")
--__jited("add.d	$t2, $a5, $s6")
-+__jited("add.d	$t2, $t6, $s6")
- __jited("ld.h	$s2, $t2, 24")
--__jited("add.d	$t2, $a5, $s6")
-+__jited("add.d	$t2, $t6, $s6")
- __jited("ld.b	$s2, $t2, 32")
- __jited("add.d	$t2, $a0, $s6")
- __jited("ld.w	$s3, $t2, 16")
+ 	return true;
+ }
++
++bool bpf_jit_supports_stack_args(void)
++{
++	return true;
++}
+diff --git a/arch/loongarch/net/bpf_jit.h b/arch/loongarch/net/bpf_jit.h
+index e3a817feaa04..7b6e08689f25 100644
+--- a/arch/loongarch/net/bpf_jit.h
++++ b/arch/loongarch/net/bpf_jit.h
+@@ -20,6 +20,7 @@ struct jit_ctx {
+ 	union loongarch_instruction *image;
+ 	union loongarch_instruction *ro_image;
+ 	u32 stack_size;
++	u32 stack_arg_sz;
+ 	u64 arena_vm_start;
+ 	u64 user_vm_start;
+ 	bool priv_sp_used;
 -- 
 2.42.0
 
