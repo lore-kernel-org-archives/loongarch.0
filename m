@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634732;
-	b=PYlsK8MtvwV7KFn7iEvmVL77Yhstpl3bzoASFTKZjebenJt4vNcl6+zcK4DVCRlNUVif
-	 1JTCY8TyMqxZdjmRhkxFaiAeKLuLA9DbCCIxCgyAXWATz6g341elIuSxCcqcYlOa7Pmv2
-	 LBeUDKlFHjbpbTIAl0HrmS2drQPorAu2KieL2+W2Hw1sX5lVDA/Ix7GWap7KcfcBg+1fP
-	 Qwx26VHQODXp3SStG10k6oFNqvbdD3yJHpgdP56L0fQgmVTdbGynQ24G84/rc0TyQHu/b
-	 MVBNvbMDVZW43iInvv6lGKHgp7hjSqNARNqMSgUGUWrsoENKK8++ir2iXJ/PjXO30uA==
+	t=1798795759;
+	b=hiRnTsrh+DL7nqMp930/iQpb/vNjBSZGwdDZHcgFSGH0D+ufy5gXXlqggPkXP2VeeJQW
+	 ktPcdmvUKtoOwZWi9DdAvrxxbmnJilDg5I+N2JOEdGEXp3tXDvQPi0GeeQkadyX7hKdFr
+	 eoHH3k+YTqfyDpvDzbgaGYm3WDU8xt8v9QrQUAVQKIrfBPMICu0Z0m5xE4uQnR9flnl+J
+	 S8La/RwHwTSosuCsa1nBqpAwnS37C9llpyb1eXfogudEu0C225aN7aYpPkwGaG/BLY6jJ
+	 tJYzX6ZiZsxRpUtWiwVXjULCDhA30YAS1MuLD2lh1DVdouO9hX6pBeTBL4fduI0k5nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634732;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=AGv/W1MzXddaAxe/eUEKabU03rwUurue0axkWefdy3E=;
-	b=fxMAOdzpVvnm/wxqYl7msvQK/udID0nBxCqjDb2UKKEt/z4LjO4PVqlsFBSWRwRUX2lw
-	 q6G/HGcQniPanpXzvjcklp1SpIyGXuBfqBWEtg0VUX1PXpDnCv2oIzo7CQS/WE3rqbtSw
-	 v5LndYML/fzpAbQBJ0TfGUz9XB41G/SCKa4GWHsITxBzJFJR6Xn7QsZsSygG2rsmJIMX3
-	 /uTuRg42GUwJuC+LSdqRFEveJKEgFgjaMuKCfcXLn8SvD4Qch+/xRKOnLpqTRj5sx/gL8
-	 B5ZfQU+ua1wFDvNfM8XRhOw4YooFXehqTWGG8gPWgUhbYIGjpGvkraPVvj3dQM+s6lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795759;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
+	b=nk6EJu7Du34cqLey5yEdLuAAioiX4z0mJ7T0DW9CS3tX7/Q45Js9aAOEz3rIdUyJtOeT
+	 FWPBzRYbto/h6ZB+BW2d5PCmJ8HnduNYhPuRPaiC/7nI45IdaBzAJT3pLAy1RXEczGt/r
+	 qOCf1wsxKzlekRpz6WqUXnXehTrKG0OCzYSzKblVDhmN1nYcw2c1R0F0xHnVGq1UiiPf8
+	 b6Mq7b/xXkFiHqMfZgOfvh+oDZQlqOm4by7iR32qy2Dc2zzkmJ08Y7REPJa4X6m1ISvOc
+	 EEQ+sYiGS8KgT9MIKNuKoy/we4Fyn+VsW1oLF/eV5ggqe/T85npOqiynJYptOpzibOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87D76606A31F
-	for <loongarch@lists.linux.dev>; Wed, 30 Dec 2026 12:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D76606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.68.129])
-	by gateway (Coremail) with SMTP id _____8Bx69Hi_DRrkpEtAA--.16391S3;
-	Wed, 30 Dec 2026 20:45:22 +0800 (CST)
-Received: from kernelserver (unknown [223.64.68.129])
-	by front1 (Coremail) with SMTP id qMiowJAxILPR_DRrRdEAAA--.4372S2;
-	Wed, 30 Dec 2026 20:45:21 +0800 (CST)
-From: Huacai Chen <chenhuacai@loongson.cn>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>,
-	Huacai Chen <chenhuacai@kernel.org>
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>,
-	loongarch@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: loongson-64bit: Normalize labels in loongson_gpio_chip_data
-Date: Wed, 30 Dec 2026 20:43:46 +0800
-Message-ID: <20261230124346.3230485-1-chenhuacai@loongson.cn>
-X-Mailer: git-send-email 2.52.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4908606A684
+	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 546811F000D2
+	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798795759;
+	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Uwr5dcMQ7Fp6yTTyi4DZ/SXcHLiAN5ceuoKIU2O2Ubvo6K6PEbzPsOtlGDAIK6PSW
+	 GwhYaYUA1sZ1Gb9vRtCMqpFjJhcw9SwZWSVSc3T8U1JlXRUqn4fK2TK6u4KJ5GJDgJ
+	 JrcjJFusZAI8g2J0TAi0PnZHMmsg/Q+qWTkAR8lhcKM6Xc9bk4qpv4POKP/9nrZSdq
+	 2QLDuedIc1A5HBg9aeN91JZ1P+cd11UID7rc34U2zFxoeyXnhgrF+yM1v0sld02Qpd
+	 D/UoZS6sChmmHCXuTyvgJO3zGaHkRSumSrbsUuF8j/0Eok7p6drSAe8rkVouZ4xlCQ
+	 0oMdixehTs28Q==
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6e48cbbdccbso121524a12.3
+        for <loongarch@lists.linux.dev>; Fri, 01 Jan 2027 01:29:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG91GK/NCP3tmDN8IQMvKDd6N7YB6QU07XdQYBU8aL+SXP7PQTtzjY0VwceEJ/oP0nfuu4RXDhL2ak=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEX7hsv+iQl2IcE/nV6MunBkjWKYyld/t5fbNACjiX374oGlxC2
+	GAgj1qs00TLsKUnPH/JCrW33Z11F2HbHzufk9Q0rEX7BaJodIhMC6xQWvhMze/Q9T7A7DI2181E
+	mia2NOwPkmnmH4BwTTiPD2LmQj+swv34=
+X-Received: by 2002:a05:6402:a6c2:10b0:6da:7d63:98f2 with SMTP id
+ 4fb4d7f45d1cf-6da7d63a208mr6014369a12.29.1798795758054; Fri, 01 Jan 2027
+ 01:29:18 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -56,222 +59,81 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxILPR_DRrRdEAAA--.4372S2
-X-CM-SenderInfo: hfkh0x5xdftxo6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoWxKFW3Xr1rCw43WF4kuF1xJFc_yoWxAFy8pF
-	ZFvw15Kr1fXF4Y9FyDX34DAFWxC3sayrnFya12k3s3Gryqgw1UXFWxtF1FganIyrWUAr13
-	XrWSgFW7X3WDCwcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
-	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
-	kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8yCJUUUUU=
+References: <20261229081811.3406003-1-maobibo@loongson.cn> <20261229081811.3406003-3-maobibo@loongson.cn>
+In-Reply-To: <20261229081811.3406003-3-maobibo@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 17:29:06 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
+X-Gm-Features: Aa3M54oLQdM7_zteTsAmNor2nkWm8WUhpY1LElG72_BmXfhWR7jK8xS-766Aqp8
+Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/5] LoongArch: KVM: Open-code kvm_flush_range() in kvm_arch_flush_shadow_all()
+To: Bibo Mao <maobibo@loongson.cn>
+Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, cui.tao@linux.dev, Tao Cui <cuitao@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-LS2K0500 has two groups of GPIOs and LS2K2000 has three groups of GPIOs.
-However, all groups of the same SOCs have the same labels, which may
-confuse gpio_device_find_by_label(). So use different labels for them.
-Until now there is no consumers use gpio_device_find_by_label() on top
-of this driver, so we have the chance to change labels.
+Hi, Bibo,
 
-BTW, change "ls2k_gpio/ls7a_gpio" to "ls2k1000_gpio/ls7a1000_gpio" for
-consistency.
+On Tue, Dec 29, 2026 at 4:18=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
+e:
+>
+> Open-code kvm_flush_range() in kvm_arch_flush_shadow_all(), this is a
+> pure code movement with no functional change, in preparation for
+> subsequent improvements.
+kvm_flush_range() has two callers: kvm_arch_flush_shadow_all() and
+kvm_arch_flush_shadow_memslot(). You open-code
+kvm_arch_flush_shadow_all() and then both kvm_arch_flush_shadow_all()
+and kvm_flush_range() are improved later. So why not also open-code
+kvm_arch_flush_shadow_memslot()?
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
----
- drivers/gpio/gpio-loongson-64bit.c | 76 +++++++++++++++---------------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+Huacai
 
-diff --git a/drivers/gpio/gpio-loongson-64bit.c b/drivers/gpio/gpio-loongson-64bit.c
-index 197f821d5277..d2d0b2415477 100644
---- a/drivers/gpio/gpio-loongson-64bit.c
-+++ b/drivers/gpio/gpio-loongson-64bit.c
-@@ -353,15 +353,6 @@ static int loongson_gpio_probe(struct platform_device *pdev)
- 	return loongson_gpio_init(pdev, lgpio, reg_base);
- }
- 
--static const struct loongson_gpio_chip_data loongson_gpio_ls2k_data = {
--	.label = "ls2k_gpio",
--	.mode = BIT_CTRL_MODE,
--	.conf_offset = 0x0,
--	.in_offset = 0x20,
--	.out_offset = 0x10,
--	.inten_offset = 0x30,
--};
--
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k0300_data = {
- 	.label = "ls2k0300_gpio",
- 	.mode = BYTE_CTRL_MODE,
-@@ -380,7 +371,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k0300_data = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data0 = {
--	.label = "ls2k0500_gpio",
-+	.label = "ls2k0500_gpio0",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x0,
- 	.in_offset = 0x8,
-@@ -389,7 +380,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data0 = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data1 = {
--	.label = "ls2k0500_gpio",
-+	.label = "ls2k0500_gpio1",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x0,
- 	.in_offset = 0x8,
-@@ -397,8 +388,17 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data1 = {
- 	.inten_offset = 0x98,
- };
- 
-+static const struct loongson_gpio_chip_data loongson_gpio_ls2k1000_data = {
-+	.label = "ls2k1000_gpio",
-+	.mode = BIT_CTRL_MODE,
-+	.conf_offset = 0x0,
-+	.in_offset = 0x20,
-+	.out_offset = 0x10,
-+	.inten_offset = 0x30,
-+};
-+
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data0 = {
--	.label = "ls2k2000_gpio",
-+	.label = "ls2k2000_gpio0",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x0,
- 	.in_offset = 0xc,
-@@ -407,7 +407,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data0 = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data1 = {
--	.label = "ls2k2000_gpio",
-+	.label = "ls2k2000_gpio1",
- 	.mode = BYTE_CTRL_MODE,
- 	.conf_offset = 0x800,
- 	.in_offset = 0xa00,
-@@ -416,7 +416,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data1 = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data2 = {
--	.label = "ls2k2000_gpio",
-+	.label = "ls2k2000_gpio2",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x4,
- 	.in_offset = 0x8,
-@@ -432,8 +432,18 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls3a5000_data = {
- 	.inten_offset = 0x14,
- };
- 
--static const struct loongson_gpio_chip_data loongson_gpio_ls7a_data = {
--	.label = "ls7a_gpio",
-+/* Loongson-3A6000 node GPIO */
-+static const struct loongson_gpio_chip_data loongson_gpio_ls3a6000_data = {
-+	.label = "ls3a6000_gpio",
-+	.mode = BIT_CTRL_MODE,
-+	.conf_offset = 0x0,
-+	.in_offset = 0xc,
-+	.out_offset = 0x8,
-+	.inten_offset = 0x14,
-+};
-+
-+static const struct loongson_gpio_chip_data loongson_gpio_ls7a1000_data = {
-+	.label = "ls7a1000_gpio",
- 	.mode = BYTE_CTRL_MODE,
- 	.conf_offset = 0x800,
- 	.in_offset = 0xa00,
-@@ -443,7 +453,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls7a_data = {
- 
- /* LS7A2000 chipset GPIO */
- static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data0 = {
--	.label = "ls7a2000_gpio",
-+	.label = "ls7a2000_gpio0",
- 	.mode = BYTE_CTRL_MODE,
- 	.conf_offset = 0x800,
- 	.in_offset = 0xa00,
-@@ -453,28 +463,14 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data0 = {
- 
- /* LS7A2000 ACPI GPIO */
- static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data1 = {
--	.label = "ls7a2000_gpio",
-+	.label = "ls7a2000_gpio1",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x4,
- 	.in_offset = 0x8,
- 	.out_offset = 0x0,
- };
- 
--/* Loongson-3A6000 node GPIO */
--static const struct loongson_gpio_chip_data loongson_gpio_ls3a6000_data = {
--	.label = "ls3a6000_gpio",
--	.mode = BIT_CTRL_MODE,
--	.conf_offset = 0x0,
--	.in_offset = 0xc,
--	.out_offset = 0x8,
--	.inten_offset = 0x14,
--};
--
- static const struct of_device_id loongson_gpio_of_match[] = {
--	{
--		.compatible = "loongson,ls2k-gpio",
--		.data = &loongson_gpio_ls2k_data,
--	},
- 	{
- 		.compatible = "loongson,ls2k0300-gpio",
- 		.data = &loongson_gpio_ls2k0300_data,
-@@ -487,6 +483,10 @@ static const struct of_device_id loongson_gpio_of_match[] = {
- 		.compatible = "loongson,ls2k0500-gpio1",
- 		.data = &loongson_gpio_ls2k0500_data1,
- 	},
-+	{
-+		.compatible = "loongson,ls2k-gpio",
-+		.data = &loongson_gpio_ls2k1000_data,
-+	},
- 	{
- 		.compatible = "loongson,ls2k2000-gpio0",
- 		.data = &loongson_gpio_ls2k2000_data0,
-@@ -503,9 +503,13 @@ static const struct of_device_id loongson_gpio_of_match[] = {
- 		.compatible = "loongson,ls3a5000-gpio",
- 		.data = &loongson_gpio_ls3a5000_data,
- 	},
-+	{
-+		.compatible = "loongson,ls3a6000-gpio",
-+		.data = &loongson_gpio_ls3a6000_data,
-+	},
- 	{
- 		.compatible = "loongson,ls7a-gpio",
--		.data = &loongson_gpio_ls7a_data,
-+		.data = &loongson_gpio_ls7a1000_data,
- 	},
- 	{
- 		.compatible = "loongson,ls7a2000-gpio1",
-@@ -515,10 +519,6 @@ static const struct of_device_id loongson_gpio_of_match[] = {
- 		.compatible = "loongson,ls7a2000-gpio2",
- 		.data = &loongson_gpio_ls7a2000_data1,
- 	},
--	{
--		.compatible = "loongson,ls3a6000-gpio",
--		.data = &loongson_gpio_ls3a6000_data,
--	},
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, loongson_gpio_of_match);
-@@ -526,7 +526,7 @@ MODULE_DEVICE_TABLE(of, loongson_gpio_of_match);
- static const struct acpi_device_id loongson_gpio_acpi_match[] = {
- 	{
- 		.id = "LOON0002",
--		.driver_data = (kernel_ulong_t)&loongson_gpio_ls7a_data,
-+		.driver_data = (kernel_ulong_t)&loongson_gpio_ls7a1000_data,
- 	},
- 	{
- 		.id = "LOON0007",
--- 
-2.52.0
-
+>
+> Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+> Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+> ---
+>  arch/loongarch/kvm/mmu.c | 26 +++++++++++++++++++++++++-
+>  1 file changed, 25 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+> index c79db04718d2..9432d0b2d6b6 100644
+> --- a/arch/loongarch/kvm/mmu.c
+> +++ b/arch/loongarch/kvm/mmu.c
+> @@ -491,7 +491,31 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+>
+>  void kvm_arch_flush_shadow_all(struct kvm *kvm)
+>  {
+> -       kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
+> +       int ret;
+> +       kvm_ptw_ctx ctx;
+> +       struct list_head *pos, *temp;
+> +
+> +       ctx.ops =3D kvm_flush_pte;
+> +       ctx.flag =3D _KVM_FLUSH_PGTABLE;
+> +       kvm_ptw_prepare(kvm, &ctx);
+> +       INIT_LIST_HEAD(&ctx.list);
+> +
+> +       spin_lock(&kvm->mmu_lock);
+> +       ret =3D kvm_ptw_top(kvm->arch.pgd, 0, kvm->arch.gpa_size, &ctx);
+> +
+> +       /* Flush vpid for each vCPU individually */
+> +       if (ret)
+> +               kvm_flush_remote_tlbs(kvm);
+> +       spin_unlock(&kvm->mmu_lock);
+> +
+> +       /*
+> +        * free pte table page after mmu_lock
+> +        * the pte table page is linked together with ctx.list
+> +        */
+> +       list_for_each_safe(pos, temp, &ctx.list) {
+> +               list_del(pos);
+> +               free_page((unsigned long)pos);
+> +       }
+>  }
+>
+>  void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_sl=
+ot *slot)
+> --
+> 2.39.3
+>
