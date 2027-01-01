@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795759;
-	b=hiRnTsrh+DL7nqMp930/iQpb/vNjBSZGwdDZHcgFSGH0D+ufy5gXXlqggPkXP2VeeJQW
-	 ktPcdmvUKtoOwZWi9DdAvrxxbmnJilDg5I+N2JOEdGEXp3tXDvQPi0GeeQkadyX7hKdFr
-	 eoHH3k+YTqfyDpvDzbgaGYm3WDU8xt8v9QrQUAVQKIrfBPMICu0Z0m5xE4uQnR9flnl+J
-	 S8La/RwHwTSosuCsa1nBqpAwnS37C9llpyb1eXfogudEu0C225aN7aYpPkwGaG/BLY6jJ
-	 tJYzX6ZiZsxRpUtWiwVXjULCDhA30YAS1MuLD2lh1DVdouO9hX6pBeTBL4fduI0k5nQ==
+	t=1798796717;
+	b=TNSOVKmJJkbUOmihoFO+fcHRaTY2DfqaRMIOSCqvfmEOTbyPx6SijG/27LZKOBMmtzFU
+	 h+rFHfLQyY4cb7TPdlUgiUk4Q0iqef6O8xIHCIxA7N+ykZjLpaHw4/W0e7W/aMjMu42hs
+	 U7uV0pGxtb8EfHGHC6eTaYDjteqJWcJXwj2k94pQB7Tofsk5oB0wxNvyvQhPp+UdduACR
+	 8uOCe99LFGbH0xQQUv5YuY/e+f7842YH8fMIL5wfPXzB+qAuxY8ENqfh4IDbbFIVBekUI
+	 3SuWGECKJw+GlaEbK8psm4QND4sZho2QI+P8L6P8vWuJ7rVj2tqm5CWdzXwJw65Nj+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796717;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
-	b=nk6EJu7Du34cqLey5yEdLuAAioiX4z0mJ7T0DW9CS3tX7/Q45Js9aAOEz3rIdUyJtOeT
-	 FWPBzRYbto/h6ZB+BW2d5PCmJ8HnduNYhPuRPaiC/7nI45IdaBzAJT3pLAy1RXEczGt/r
-	 qOCf1wsxKzlekRpz6WqUXnXehTrKG0OCzYSzKblVDhmN1nYcw2c1R0F0xHnVGq1UiiPf8
-	 b6Mq7b/xXkFiHqMfZgOfvh+oDZQlqOm4by7iR32qy2Dc2zzkmJ08Y7REPJa4X6m1ISvOc
-	 EEQ+sYiGS8KgT9MIKNuKoy/we4Fyn+VsW1oLF/eV5ggqe/T85npOqiynJYptOpzibOg==
+	bh=iABW/kAqxiRHoZ1KmaQlpLRkfMtT7zue6FSUuU3+kbE=;
+	b=YrxBCYMuw1htAPWQ4zhUhvPQhNCPTijKQyREDhFOKbZnCYs/361C57qQ7ls+j6h25UoN
+	 nodHbZ83JWgU9Zf001Irw0043Ivu5bMrOOryEOkCKuJeF1EOuINzuCLYcJucbsa5tVT7a
+	 Xv9xKGKWq62jOtTO3fbSreL5cnAjsS1QuZm0tOXi/ch+PZ3wb5nmlmdIZVzv/2EOKDbov
+	 xtbJuCnkRYL9aoQCLye2kpiZHnkwUM85k5c8ef22Ne9EYjV+rtzhJeCBSxb9eseTAx5MN
+	 EPWbT06w30/T0N2+VpGADo933VKFOfVMqG3h3zbPOrZVBUQrg+JdD6tbZ22cb1OyEIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onJTIv10;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4908606A684
-	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C438606A31F
+	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 09:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 546811F000D2
-	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onJTIv10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9FA91F000E1
+	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 09:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798795759;
-	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
+	s=k20260515; t=1798796717;
+	bh=iABW/kAqxiRHoZ1KmaQlpLRkfMtT7zue6FSUuU3+kbE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Uwr5dcMQ7Fp6yTTyi4DZ/SXcHLiAN5ceuoKIU2O2Ubvo6K6PEbzPsOtlGDAIK6PSW
-	 GwhYaYUA1sZ1Gb9vRtCMqpFjJhcw9SwZWSVSc3T8U1JlXRUqn4fK2TK6u4KJ5GJDgJ
-	 JrcjJFusZAI8g2J0TAi0PnZHMmsg/Q+qWTkAR8lhcKM6Xc9bk4qpv4POKP/9nrZSdq
-	 2QLDuedIc1A5HBg9aeN91JZ1P+cd11UID7rc34U2zFxoeyXnhgrF+yM1v0sld02Qpd
-	 D/UoZS6sChmmHCXuTyvgJO3zGaHkRSumSrbsUuF8j/0Eok7p6drSAe8rkVouZ4xlCQ
-	 0oMdixehTs28Q==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6e48cbbdccbso121524a12.3
-        for <loongarch@lists.linux.dev>; Fri, 01 Jan 2027 01:29:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG91GK/NCP3tmDN8IQMvKDd6N7YB6QU07XdQYBU8aL+SXP7PQTtzjY0VwceEJ/oP0nfuu4RXDhL2ak=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEX7hsv+iQl2IcE/nV6MunBkjWKYyld/t5fbNACjiX374oGlxC2
-	GAgj1qs00TLsKUnPH/JCrW33Z11F2HbHzufk9Q0rEX7BaJodIhMC6xQWvhMze/Q9T7A7DI2181E
-	mia2NOwPkmnmH4BwTTiPD2LmQj+swv34=
-X-Received: by 2002:a05:6402:a6c2:10b0:6da:7d63:98f2 with SMTP id
- 4fb4d7f45d1cf-6da7d63a208mr6014369a12.29.1798795758054; Fri, 01 Jan 2027
- 01:29:18 -0800 (PST)
+	b=onJTIv10yHjnemUxzQ0lpSocX9+ZFPY1SS6CXN4mqmzqK2LlhUvh8nFlb7trFs9Vf
+	 F95p8Wu+SSpZ37kVbVF/DZgIY763cDazuSy9xsISUG6TBKSTT1D5vmeQaYcyCVZHYv
+	 QBrmHeREBpOoTki8pT+/iDSMZk2YrSTIB5B9Y4P0ktIFybu5jnglKC4h33SF2Vb0T/
+	 ZBNPfPXgx22KTV+L7die8As5ObwFiCXYkDe1nrAej+B0YWMkhQJq/sNYq+K8/ePCKt
+	 uNx2YYx5XptfMWP0HQlPe08P3cFMhM2G343/LOqi/x4Y1m5zAfTYFXeOT75IRAH6eV
+	 P0LXif0AeNJGQ==
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6e37784cd7cso793865a12.0
+        for <loongarch@lists.linux.dev>; Fri, 01 Jan 2027 01:45:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXf3qNToDXdXcG1s3WLaYXKLiPXxrFvTZ1PqCHhuQ2hr6bzF05Bdw/gAc7VB8UZ5ntZ6LJlVrcinU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGlYLKkjkniCXoDGnFnsG7wQmzbigDoySP3aH3JtnTFcbHbLOPQ
+	kI8pqEQx35r2kuS1g2Siw9J0PPGe38sONHkEqXhZg6D5rQkOblxNj2XnD1oqX0ObN1n2SO4BsSg
+	l2+ibuYU90xrja6wW7MggzajVzwOk/tE=
+X-Received: by 2002:a05:6402:280d:b0:6bd:37e2:d0f9 with SMTP id
+ 4fb4d7f45d1cf-6d2fcc615f8mr15671619a12.1.1798796715437; Fri, 01 Jan 2027
+ 01:45:15 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,81 +59,451 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229081811.3406003-1-maobibo@loongson.cn> <20261229081811.3406003-3-maobibo@loongson.cn>
-In-Reply-To: <20261229081811.3406003-3-maobibo@loongson.cn>
+References: <cover.1798439360.git.zhoubinbin@loongson.cn> <e591a40418a7d39e53b028b74caf42c3e299b490.1798439360.git.zhoubinbin@loongson.cn>
+In-Reply-To: <e591a40418a7d39e53b028b74caf42c3e299b490.1798439360.git.zhoubinbin@loongson.cn>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 1 Jan 2027 17:29:06 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
-X-Gm-Features: Aa3M54oLQdM7_zteTsAmNor2nkWm8WUhpY1LElG72_BmXfhWR7jK8xS-766Aqp8
-Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/5] LoongArch: KVM: Open-code kvm_flush_range() in kvm_arch_flush_shadow_all()
-To: Bibo Mao <maobibo@loongson.cn>
-Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, cui.tao@linux.dev, Tao Cui <cuitao@kylinos.cn>
+Date: Fri, 1 Jan 2027 17:45:04 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6N+ehjPEQx=SJA43xuaToAiRyrL66_xhp1uUAiASyiNQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ohITvRiD-4oh8qyeZVnwDcqy3FN4hrJQW5XBoBqAMkDbHCFao-3eYod_8
+Message-ID: <CAAhV-H6N+ehjPEQx=SJA43xuaToAiRyrL66_xhp1uUAiASyiNQ@mail.gmail.com>
+Subject: Re: [PATCH v10 2/3] can: loongson_canfd: Add hardware timestamping support
+To: Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Binbin Zhou <zhoubb.aaron@gmail.com>, Huacai Chen <chenhuacai@loongson.cn>, 
+	Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
+	Bingxiong Li <libingxiong@loongson.cn>, Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	linux-can@vger.kernel.org, jeffbai@aosc.io
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi, Bibo,
+Hi, Binbin,
 
-On Tue, Dec 29, 2026 at 4:18=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
-e:
+On Mon, Dec 28, 2026 at 3:32=E2=80=AFPM Binbin Zhou <zhoubinbin@loongson.cn=
+> wrote:
 >
-> Open-code kvm_flush_range() in kvm_arch_flush_shadow_all(), this is a
-> pure code movement with no functional change, in preparation for
-> subsequent improvements.
-kvm_flush_range() has two callers: kvm_arch_flush_shadow_all() and
-kvm_arch_flush_shadow_memslot(). You open-code
-kvm_arch_flush_shadow_all() and then both kvm_arch_flush_shadow_all()
-and kvm_flush_range() are improved later. So why not also open-code
-kvm_arch_flush_shadow_memslot()?
+> Add hardware RX and TX timestamping support using the controller's
+> 16-bit free-running counter.
+>
+> The driver configures the timestamp prescaler for a 2 us tick period
+> (~131 ms wrap window) and extends the 16-bit counter to 64-bit
+> CLOCK_REALTIME nanoseconds via the kernel's cyclecounter/timecounter
+> infrastructure. A periodic anchoring mechanism slews minor clock drift
+> and re-locks the epoch if large jumps occur.
+>
+> For RX frames, the 16-bit timestamp latched in the frame metadata is
+> folded into the most recent past window. Since the hardware does not
+> latch per-frame TX timestamps, TX timestamps are sampled directly from
+> the counter upon TX completion interrupt.
+>
+> Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+> ---
+>  drivers/net/can/loongson_canfd.c | 254 ++++++++++++++++++++++++++++++-
+>  1 file changed, 253 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/can/loongson_canfd.c b/drivers/net/can/loongson_=
+canfd.c
+> index 7a19a66744ac..5b6371800e08 100644
+> --- a/drivers/net/can/loongson_canfd.c
+> +++ b/drivers/net/can/loongson_canfd.c
+> @@ -11,6 +11,7 @@
+>  #include <linux/can/dev.h>
+>  #include <linux/can/error.h>
+>  #include <linux/cleanup.h>
+> +#include <linux/clocksource.h>
+>  #include <linux/delay.h>
+>  #include <linux/device.h>
+>  #include <linux/interrupt.h>
+> @@ -20,6 +21,8 @@
+>  #include <linux/property.h>
+>  #include <linux/regmap.h>
+>  #include <linux/skbuff.h>
+> +#include <linux/timecounter.h>
+> +#include <linux/timekeeping.h>
+>  #include <linux/unaligned.h>
+>
+>  #define LOONGSON_CANFD_DEVICE_ID       0x0     /* CANFD controller ID Re=
+gister */
+> @@ -350,6 +353,38 @@
+>  /* Upper bound on the number of ISR drain iterations */
+>  #define LOONGSON_CANFD_IRQ_LOOP_MAX            10000
+>
+> +/*
+> + * 16-bit counter couples resolution and window length:
+> + *     window =3D 2^16 * tick
+> + *
+> + * A 2 us tick yields ~131 ms, well above the worst case a frame can
+> + * stay in the 32 KB RX ring before NAPI dequeues it.
+> + */
+> +#define LOONGSON_CANFD_HWTS_TICK_NS            2000
+> +#define LOONGSON_CANFD_HWTS_COUNTER_BITS       16
+> +#define LOONGSON_CANFD_HWTS_SLEW_SHIFT         3
+> +#define LOONGSON_CANFD_HWTS_SLEW_BAND_NS       2000
+> +
+> +/**
+> + * struct loongson_canfd_hwts - Hardware timestamp state
+> + * @cc: Cycle counter abstracting the 16-bit timestamp counter
+> + * @tc: Nanosecond time counter built on @cc, anchored to CLOCK_REALTIME
+> + * @lock: Serializes access to @tc (NAPI, TX interrupt, chip start)
+> + * @window_ns: Length of the unambiguous window, 2^16 tick periods
+> + * @tick_ns: Achieved tick period in nanoseconds
+> + * @psc: Prescaler value currently programmed into REG_TS_PSC
+> + * @ready: Timestamping is configured and usable
+> + */
+> +struct loongson_canfd_hwts {
+> +       struct cyclecounter     cc;
+> +       struct timecounter      tc;
+> +       spinlock_t              lock;   /* protect the tc context */
+> +       u64                     window_ns;
+> +       u32                     tick_ns;
+> +       u32                     psc;
+> +       bool                    ready;
+> +};
+> +
+>  /**
+>   * struct loongson_canfd_rx_desc - Parsed on-wire frame descriptor
+>   * @hdr0: First header word: ID / RTR / XDT / ESI
+> @@ -376,6 +411,7 @@ struct loongson_canfd_rx_desc {
+>   * @mem_res: Pointer to the CAN device resource (MMIO region)
+>   * @tx_len: Payload byte length of each pending TX buffer
+>   * @tx_lock: Lock for synchronizing TX interrupt handling
+> + * @hwts: Hardware timestamp state
+>   */
+>  struct loongson_canfd_priv {
+>         struct can_priv         can;
+> @@ -384,6 +420,7 @@ struct loongson_canfd_priv {
+>         struct resource         *mem_res;
+>         u8                      tx_len[LOONGSON_CANFD_TXBUF_NUM];
+>         spinlock_t              tx_lock;        /* protect the sending qu=
+eue */
+> +       struct loongson_canfd_hwts      hwts;
+>  };
+>
+>  /**
+> @@ -522,6 +559,192 @@ static bool loongson_canfd_rx_is_empty_fifo(struct =
+loongson_canfd_priv *priv)
+>         return !!(rx_stat & REG_RX_STAT_RXE);
+>  }
+>
+> +/**
+> + * loongson_canfd_hwts_read_cycles() - Read the free-running timestamp c=
+ounter
+> + * @cc: Cycle counter whose read callback is being invoked
+> + *
+> + * Reads LOONGSON_CANFD_TS and extracts the 16-bit counter field (bits 1=
+5:0).
+> + * The register is marked volatile in loongson_canfd_volatile_reg(), so
+> + * regmap_read() bypasses the cache and returns a live value.
+> + *
+> + * Return: Current value of the 16-bit timestamp counter.
+> + */
+> +static u64 loongson_canfd_hwts_read_cycles(struct cyclecounter *cc)
+> +{
+> +       struct loongson_canfd_hwts *hwts =3D
+> +               container_of(cc, struct loongson_canfd_hwts, cc);
+> +       struct loongson_canfd_priv *priv =3D
+> +               container_of(hwts, struct loongson_canfd_priv, hwts);
+> +       u32 val;
+> +
+> +       /* REG_TS is volatile, so this returns a live counter value */
+> +       regmap_read(priv->regmap, LOONGSON_CANFD_TS, &val);
+> +
+> +       return FIELD_GET(REG_TS_TIMESTAMP, val);
+> +}
+> +
+> +/**
+> + * loongson_canfd_hwts_anchor() - Refresh the nanosecond epoch
+> + * @priv: Driver private data
+> + *
+> + * Calls timecounter_read() so a single wrap can be followed, then
+> + * nudges the epoch toward CLOCK_REALTIME. A deviation of half a window
+> + * or more means the epoch is worthless and is re-initialized instead.
+> + *
+> + * Caller must hold @hwts.lock.
+> + */
+> +static void loongson_canfd_hwts_anchor(struct loongson_canfd_priv *priv)
+> +{
+> +       struct loongson_canfd_hwts *hwts =3D &priv->hwts;
+> +       u64 real_ns;
+> +       s64 dev;
+> +
+> +       timecounter_read(&hwts->tc);
+> +
+> +       if (!hwts->window_ns)
+> +               return;
+> +
+> +       real_ns =3D ktime_get_real_ns();
+> +       dev =3D (s64)real_ns - (s64)hwts->tc.nsec;
+> +
+> +       /* Whole windows lost: re-lock only forward so stamps stay monoto=
+nic */
+> +       if (dev >=3D (s64)hwts->window_ns / 2 ||
+> +           dev <=3D -(s64)hwts->window_ns / 2) {
+The if condition can be put in one line.
+
+> +               if (real_ns > hwts->tc.nsec)
+> +                       timecounter_init(&hwts->tc, &hwts->cc, real_ns);
+> +               return;
+> +       }
+> +
+> +       if (dev > -LOONGSON_CANFD_HWTS_SLEW_BAND_NS &&
+> +           dev < LOONGSON_CANFD_HWTS_SLEW_BAND_NS)
+The same.
+
+> +               return;
+> +
+> +       /* Only slew forward or slow down gently without stepping backwar=
+d */
+> +       if (dev > 0)
+> +               timecounter_adjtime(&hwts->tc, dev >> LOONGSON_CANFD_HWTS=
+_SLEW_SHIFT);
+> +}
+> +
+> +/**
+> + * loongson_canfd_hwts_ts() - Convert a raw 16-bit stamp to a ktime_t
+> + * @priv: Driver private data
+> + * @raw: Raw 16-bit timestamp taken from the frame
+> + *
+> + * Frames are always stamped before the driver reads them, so the
+> + * result is folded into the most recent past window, making the
+> + * reconstruction exact for any frame age below one full window.
+> + *
+> + * Return: ktime_t of @raw, in CLOCK_REALTIME nanoseconds.
+> + */
+> +static ktime_t loongson_canfd_hwts_ts(struct loongson_canfd_priv *priv, =
+u32 raw)
+> +{
+> +       struct loongson_canfd_hwts *hwts =3D &priv->hwts;
+> +       s64 age, ts;
+> +
+> +       guard(spinlock_irqsave)(&hwts->lock);
+> +
+> +       loongson_canfd_hwts_anchor(priv);
+> +
+> +       ts =3D (s64)timecounter_cyc2time(&hwts->tc, raw);
+> +
+> +       age =3D (s64)hwts->tc.nsec - ts;
+> +       if (age < 0)
+> +               age +=3D (s64)hwts->window_ns;
+> +
+> +       return ns_to_ktime((s64)hwts->tc.nsec - age);
+> +}
+> +
+> +/**
+> + * loongson_canfd_hwts_now() - Timestamp of the current moment
+> + * @priv: Driver private data
+> + *
+> + * Samples the counter before converting, so the result is never later
+> + * than the moment of the call.
+> + *
+> + * Return: ktime_t of now, in CLOCK_REALTIME nanoseconds.
+> + */
+> +static ktime_t loongson_canfd_hwts_now(struct loongson_canfd_priv *priv)
+> +{
+> +       struct loongson_canfd_hwts *hwts =3D &priv->hwts;
+> +
+> +       /* Sample first: the counter is the earlier of the two instants *=
+/
+> +       return loongson_canfd_hwts_ts(priv, (u32)hwts->cc.read(&hwts->cc)=
+);
+> +}
+> +
+> +/**
+> + * loongson_canfd_hwts_setup() - Program the prescaler and start the epo=
+ch
+> + * @ndev: Network device
+> + *
+> + * The 16-bit free-running counter is extended to 64-bit nanoseconds
+> + * via a cyclecounter/timecounter pair anchored to CLOCK_REALTIME. On
+> + * failure @hwts.ready is left false; the controller can still run,
+> + * just without timestamping.
+> + *
+> + * Return: 0 on success, negative error code on failure.
+> + */
+> +static int loongson_canfd_hwts_setup(struct net_device *ndev)
+> +{
+> +       struct loongson_canfd_priv *priv =3D netdev_priv(ndev);
+> +       struct loongson_canfd_hwts *hwts =3D &priv->hwts;
+> +       u32 tick_hz, clk =3D priv->can.clock.freq;
+> +       u32 mult, shift, psc, tick_ns;
+> +       u64 frac =3D 0, div, window_ns;
+> +       struct cyclecounter cc_tmp =3D {
+> +               .read =3D loongson_canfd_hwts_read_cycles,
+> +               .mask =3D CYCLECOUNTER_MASK(LOONGSON_CANFD_HWTS_COUNTER_B=
+ITS),
+> +       };
+> +       int ret;
+> +
+> +       /* Disable timestamping until the new setup succeeds */
+> +       WRITE_ONCE(hwts->ready, false);
+> +
+> +       if (!clk) {
+> +               netdev_warn(ndev, "Zero clock, HW timestamp unavailable\n=
+");
+> +               return -EINVAL;
+> +       }
+> +
+> +       /* tick =3D (psc + 1) / clk, aim for LOONGSON_CANFD_HWTS_TICK_NS =
+*/
+> +       div =3D DIV_ROUND_CLOSEST_ULL((u64)LOONGSON_CANFD_HWTS_TICK_NS * =
+clk,
+> +                                   NSEC_PER_SEC);
+The same.
+
+Others look good to me.
+
+Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
 
 Huacai
 
->
-> Signed-off-by: Bibo Mao <maobibo@loongson.cn>
-> Reviewed-by: Tao Cui <cuitao@kylinos.cn>
-> ---
->  arch/loongarch/kvm/mmu.c | 26 +++++++++++++++++++++++++-
->  1 file changed, 25 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-> index c79db04718d2..9432d0b2d6b6 100644
-> --- a/arch/loongarch/kvm/mmu.c
-> +++ b/arch/loongarch/kvm/mmu.c
-> @@ -491,7 +491,31 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
->
->  void kvm_arch_flush_shadow_all(struct kvm *kvm)
->  {
-> -       kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
-> +       int ret;
-> +       kvm_ptw_ctx ctx;
-> +       struct list_head *pos, *temp;
+> +       div =3D clamp_t(u64, div, 1, FIELD_MAX(REG_TS_PSC) + 1ULL);
 > +
-> +       ctx.ops =3D kvm_flush_pte;
-> +       ctx.flag =3D _KVM_FLUSH_PGTABLE;
-> +       kvm_ptw_prepare(kvm, &ctx);
-> +       INIT_LIST_HEAD(&ctx.list);
-> +
-> +       spin_lock(&kvm->mmu_lock);
-> +       ret =3D kvm_ptw_top(kvm->arch.pgd, 0, kvm->arch.gpa_size, &ctx);
-> +
-> +       /* Flush vpid for each vCPU individually */
-> +       if (ret)
-> +               kvm_flush_remote_tlbs(kvm);
-> +       spin_unlock(&kvm->mmu_lock);
-> +
-> +       /*
-> +        * free pte table page after mmu_lock
-> +        * the pte table page is linked together with ctx.list
-> +        */
-> +       list_for_each_safe(pos, temp, &ctx.list) {
-> +               list_del(pos);
-> +               free_page((unsigned long)pos);
+> +       psc =3D div - 1;
+> +       tick_ns =3D DIV_ROUND_CLOSEST_ULL(div * NSEC_PER_SEC, clk);
+> +       tick_hz =3D clk / (u32)div;
+> +       if (!tick_hz) {
+> +               netdev_warn(ndev, "Clock too slow for HW timestamp (%u Hz=
+)\n", clk);
+> +               return -EINVAL;
 > +       }
+> +
+> +       clocks_calc_mult_shift(&mult, &shift, tick_hz, NSEC_PER_SEC, 60);
+> +       cc_tmp.mult =3D mult;
+> +       cc_tmp.shift =3D shift;
+> +       window_ns =3D cyclecounter_cyc2ns(&cc_tmp, cc_tmp.mask + 1, 0, &f=
+rac);
+> +
+> +       /* Update only the prescaler bits, leave the counter alone */
+> +       ret =3D regmap_update_bits(priv->regmap, LOONGSON_CANFD_TS, REG_T=
+S_PSC,
+> +                                FIELD_PREP(REG_TS_PSC, psc));
+> +       if (ret) {
+> +               netdev_err(ndev, "Failed to program TS prescaler: %d\n", =
+ret);
+> +               return ret;
+> +       }
+> +
+> +       /* Protect cc/window_ns updates alongside timecounter_init() */
+> +       scoped_guard(spinlock_irqsave, &hwts->lock) {
+> +               hwts->psc =3D psc;
+> +               hwts->tick_ns =3D tick_ns;
+> +               hwts->cc =3D cc_tmp;
+> +               hwts->window_ns =3D window_ns;
+> +               timecounter_init(&hwts->tc, &hwts->cc, ktime_get_real_ns(=
+));
+> +       }
+> +
+> +       WRITE_ONCE(hwts->ready, true);
+> +
+> +       netdev_dbg(ndev, "HW timestamp: psc=3D%u, tick=3D%u ns, window=3D=
+%llu ns\n",
+> +                  hwts->psc, hwts->tick_ns, hwts->window_ns);
+> +
+> +       return 0;
+> +}
+> +
+>  /**
+>   * loongson_canfd_reset() - Issue soft reset to controller
+>   * @ndev: Network device
+> @@ -767,6 +990,8 @@ static int loongson_canfd_chip_start(struct net_devic=
+e *ndev)
+>
+>         int_msk =3D REG_INT_MASK_SET & ~int_ena;
+>
+> +       loongson_canfd_hwts_setup(ndev);
+> +
+>         priv->can.state =3D CAN_STATE_ERROR_ACTIVE;
+>
+>         regmap_update_bits(priv->regmap, LOONGSON_CANFD_CONF, REG_CONF_EN=
+A,
+> @@ -794,6 +1019,9 @@ static void loongson_canfd_chip_stop(struct net_devi=
+ce *ndev)
+>         regmap_update_bits(priv->regmap, LOONGSON_CANFD_CONF, REG_CONF_EN=
+A, 0);
+>
+>         priv->can.state =3D CAN_STATE_STOPPED;
+> +
+> +       /* The timestamp counter only runs while the controller is enable=
+d */
+> +       WRITE_ONCE(priv->hwts.ready, false);
 >  }
 >
->  void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_sl=
-ot *slot)
+>  /**
+> @@ -1234,6 +1462,13 @@ static int loongson_canfd_rx_deliver(struct net_de=
+vice *ndev,
+>                 stats->rx_bytes +=3D cfd->len;
+>         stats->rx_packets++;
+>
+> +       /* Raw 0 is a legal counter sample on the wrap boundary */
+> +       if (READ_ONCE(priv->hwts.ready)) {
+> +               u32 raw =3D FIELD_GET(REG_FRAME_META1_TIMESTAMP, d->hdr1)=
+;
+> +
+> +               skb_hwtstamps(skb)->hwtstamp =3D loongson_canfd_hwts_ts(p=
+riv, raw);
+> +       }
+> +
+>         netif_receive_skb(skb);
+>
+>         return 0;
+> @@ -1696,6 +1931,7 @@ static void loongson_canfd_tx_interrupt(struct net_=
+device *ndev)
+>         bool processed =3D false, tx_ok =3D false;
+>         u32 tx_frame_cnt, tx_stat, dummy_len;
+>         enum loongson_canfd_txbuf_sts sts;
+> +       struct sk_buff *skb;
+>
+>         guard(spinlock_irqsave)(&priv->tx_lock);
+>
+> @@ -1727,6 +1963,19 @@ static void loongson_canfd_tx_interrupt(struct net=
+_device *ndev)
+>                 processed =3D true;
+>                 switch (sts) {
+>                 case TX_BS_VALID:
+> +                       skb =3D priv->can.echo_skb[buf_id];
+> +
+> +                       /*
+> +                        * The controller does not latch a per-frame TX s=
+tamp,
+> +                        * so the instant the handler reads the counter i=
+s the
+> +                        * best estimate of the end of the frame.
+> +                        */
+> +                       if (skb &&
+> +                           (skb_shinfo(skb)->tx_flags & SKBTX_IN_PROGRES=
+S) &&
+> +                           READ_ONCE(priv->hwts.ready))
+> +                               skb_hwtstamps(skb)->hwtstamp =3D
+> +                                               loongson_canfd_hwts_now(p=
+riv);
+> +
+>                         dummy_len =3D can_get_echo_skb(ndev, buf_id, NULL=
+);
+>                         (void)dummy_len;
+>                         stats->tx_bytes +=3D priv->tx_len[buf_id];
+> @@ -1983,10 +2232,12 @@ static const struct net_device_ops loongson_canfd=
+_netdev_ops =3D {
+>         .ndo_open           =3D loongson_canfd_open,
+>         .ndo_stop           =3D loongson_canfd_close,
+>         .ndo_start_xmit     =3D loongson_canfd_start_xmit,
+> +       .ndo_hwtstamp_get   =3D can_hwtstamp_get,
+> +       .ndo_hwtstamp_set   =3D can_hwtstamp_set,
+>  };
+>
+>  static const struct ethtool_ops loongson_canfd_ethtool_ops =3D {
+> -       .get_ts_info =3D ethtool_op_get_ts_info,
+> +       .get_ts_info =3D can_ethtool_op_get_ts_info_hwts,
+>  };
+>
+>  static const struct regmap_range loongson_canfd_reg_table_wr_range[] =3D=
+ {
+> @@ -2129,6 +2380,7 @@ static int loongson_canfd_probe(struct platform_dev=
+ice *pdev)
+>
+>         priv =3D netdev_priv(ndev);
+>         spin_lock_init(&priv->tx_lock);
+> +       spin_lock_init(&priv->hwts.lock);
+>         priv->regmap =3D regmap;
+>         priv->mem_res =3D mem_res;
+>
 > --
-> 2.39.3
+> 2.52.0
 >
