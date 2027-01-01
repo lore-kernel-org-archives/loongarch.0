@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800993;
-	b=NhIaAhOariB1g4ZpQ8Up8VUWaUGOa7J+QudaZKqtxf3i/zwqhAqX7wLs8ci8VwLA0eti
-	 hvBYsTc3S10X1pDZhtXq2duddWiN7pdcWXneGNGd3S48vV9XrT4Go/WpY+Z/Yo5OVGlGF
-	 LqcER+94Jj8L2//H0YLhtMubUBkKLR54OGw8hw3EmJFkv+O78uJH7U0WLxUO9JMIj4/Z2
-	 cdOLu26jiuwmADkx2WbRg00NhvnCZa6/hCoFXPJIlfNOH7kyCwZiHjKdhH4s1YRMr53bl
-	 NO8kg8Rj/bnw2hbg/82QMmCWnME0bYENAI4gVfCMe/rtPr1BCNwZLcaLFOM8bEJBOqA==
+	t=1798809457;
+	b=gRT7ph+OVgml9yMZfb7ZJynFHIqxc3/FcY2/k3ERR33VgsREJ93PYjJjXKmoTkAsymze
+	 OPs6C2ilTMI8w6vE4Xkk+sd5wwKeloS0LCIkby4M3OH++gAsDWQzHsRtFAGJeuQTlwZoM
+	 0jFvYoQmaSo7EMeg90d50NaLwLHXjBYV6mUWkwxKgecms67UA0YDGdQKfer02TUmOC2mI
+	 51c5bxdRcuurE5x5KtA4NEcaEnTbL2yAjKGblig8+VUb+dLODSeMu7oEHmS+bUtuZTPcr
+	 eoD5QRhFwBafcxqWf8zUYsZ7clAeMZIW1Kk78TurcNRCF5y16hroPnk0ah+ZGisiNmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809457;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XYc3I38tiOJdTSZbaeaiZjXCJ8tmYPoeeUIBSBqjcOY=;
-	b=D58AaIw8sXCsFjOJuKlkjeduD0ZnK7p9abejLlk9bwTntVERbhArkekbW9iHWEnwhNBM
-	 /dJPALiA6/j7FHo3xtBaBSgfq0Jjamplevs+NQFSyfvtstkhGAgRPs7AQDG/xR69ddSe9
-	 WiDYFHIIAeE3VSKL9XthaVbJIAqwD3thZGRNeeQWTM7Aps4fhCSjshKQwPB8b6ICNfIeP
-	 W8/tg1EHugyI010Z2Hcc03EMxTxuyZ8pRCPyOYKTwNC0BYyyVkgvqN9Va+aEFcCQhkGbh
-	 n25WtZBlYw0e9PCNX3zQ2SQ4nC2B4pX1uF79OshDv6nmxrYTT02OOUCFYqjTVB/zuQg==
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	b=TeMjGt9lFjvLI7XbWiBOmR8QQyeNSSFQ/jxIqNqaiXOyyp92SA+u1t+y/xhDNAaUcrAP
+	 KvarFFlL0ra/XO1tzkoi7PTXxqNYHds16fshjf4APuka9mo/Kg7WoQ4BB4Z61REyVR+0v
+	 HOLT8hTmk/raDltAIh8J3YNyIsaMtef23grpAZHQUnOcrehxVMWlWvcbCrQOGwf0u30dC
+	 5enGOrYNIxMEY+YU+/YofN+GA+SHbXox3GclbuQutDw37fufgPHCd+szPdgvDvVDvBXSI
+	 K1eZBMa1tTCckwMnz7WbK3nXrC53dtli8h6X48cACziFXi2kSQ1O6ArqrabGo2OggrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McNNoUQZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05925606A683
-	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 10:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815C0606A686
+	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McNNoUQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2BE71F000D4
-	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 10:56:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE2E1F000D0
+	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798800992;
-	bh=XYc3I38tiOJdTSZbaeaiZjXCJ8tmYPoeeUIBSBqjcOY=;
+	s=k20260515; t=1798809457;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=McNNoUQZ3iMLz2gPcFiRiQg0lPXihsh95MNthMH5SViwb666sErZsRzkdy9i5PYAk
-	 0p8VT5hIdHvyRn+ekeWlhB6aOpzZkvfFUYka8YdYiND7F8KXG7AqMxCUcssGZVUL86
-	 94hER90HA7dFk3X5QcnjVw46CCXCEMKDQ0X1y2BljfsQcDo4eKlgPHrpEC57yVVYcw
-	 n8j15zA/SusC5YX8BDmZWmFCqg5ynId5Ly+QZi+LmwG8eZx5do9FEZ0bXKt6TXR4ZZ
-	 BWW3tS8NaNe9gVBYibNJujjPEoKhCMQFIW4kKXyXdUGUlTLK71Rkm7lUQ42dv/2OCc
-	 S6HK6fcX6QyIQ==
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so11574708a12.3
-        for <loongarch@lists.linux.dev>; Fri, 01 Jan 2027 02:56:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE57bnCdsx4Zz5BEyA8XOiFNpsbtRv0rHFTOtYzKDKpyBJGmhRmScvfjBZxqbHr2FbhIrNJht0bXuo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHiiqwPXUuyVxXNaTKQQudmajfzHh9wnv3d2f3bS+q7zubW80H1
-	UymQF1FpRl9wEFKyaG0Ukch23cD9GPZI/AhMT17fAN37+lQ3fdp1GO9GMgbS5fXHN8b6E4VMEtm
-	pmAKgi6rCO50D9j73g6JJNOMSivmaeTA=
-X-Received: by 2002:a05:6402:2709:b0:6d6:6770:99a2 with SMTP id
- 4fb4d7f45d1cf-6d667709cacmr12534429a12.27.1798800991311; Fri, 01 Jan 2027
- 02:56:31 -0800 (PST)
+	b=HBNQj2V+PEegrJad9eEh2k2k93knkhrj0dI55iiXUIc7EY9WyZVIMeIU+TKLiNmPz
+	 daxOakXv8eEIhdvFtOeoDKsBg9H6T+CU22NCC6GnersQwqX7wglFDXijpIv6n181EQ
+	 5U9tSxg8FPoEHQUvOlqga5WQ6MYvo/vbqtjAPtjHXZ4v6DE3q17IpX6Hg/+9m08BdZ
+	 VAa2sTzk9UoGi8/M/ZDIZm25KhGejHcU2q2qouZhbFIU/953zBSLBuKRNhd+HnjAmi
+	 qBU6ZaqByxWVKZyOvpe52WcwxZ83tKCmfvwaccX0YFYx+Bkgg9aUr2KgCF1N4J/asl
+	 qWpvdjlC89cdA==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c59f95a796eso1062434366b.1
+        for <loongarch@lists.linux.dev>; Fri, 01 Jan 2027 05:17:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFB7V6vu5VdhJGuR4GVbp94GFm3LGplkQQZ4YLDw6DmbmU27nsCW5Ip8/XT6mSOqqXEwgdGvZVsMyg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFInaaMt6QmyZFLQLhELfPjpez9YhuVKmOHLoXvz5QRA4SZ8oDC
+	6Utc9EkpAORgaZmvkxSFAn3MQdomXa5hS4hgetj+niXTUoWQg01zVZg69lmBT3f4zevClrPzqSJ
+	WeFG98WsJsh1QVhVSsozRfHjnSJNmn0c=
+X-Received: by 2002:a17:907:948e:b0:c56:8583:6322 with SMTP id
+ a640c23a62f3a-c59ea943240mr2040215466b.39.1798809454933; Fri, 01 Jan 2027
+ 05:17:34 -0800 (PST)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,112 +59,291 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
- <20261127185822.158216-9-mathieu.desnoyers@efficios.com> <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
- <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com> <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
- <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com> <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
- <f8422cad-3d83-4416-b391-292f996da156@efficios.com> <CAAhV-H4+R8gp2StKjwo5oyP5unpDBPJT04A4w3V6w+izOQOW_g@mail.gmail.com>
- <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
-In-Reply-To: <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-5-ruanjinjie@huawei.com> <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+In-Reply-To: <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 1 Jan 2027 18:56:19 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
-X-Gm-Features: Aa3M54r3nzWZsgeQqxF0IitUc1SJtI3_CL0wE37lloJc-2x93orGj0Mh3fKFxnE
-Message-ID: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
-Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
- in switch_mm()
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 1 Jan 2027 21:17:23 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+X-Gm-Features: Aa3M54r9HMWYpZgINnHnj9Hh1gBdjnP0qT9Sm0PBh9Qpet_u1Mt261tIUySPD6E
+Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+Subject: Re: [PATCH v9 04/11] LoongArch: kexec_file: Load the other segments
+ with common helpers
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
+	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
+	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
+	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
+	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
+	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
+	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
+	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, kexec@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 25, 2026 at 12:53=E2=80=AFAM Mathieu Desnoyers
-<mathieu.desnoyers@efficios.com> wrote:
->
-> Hi Huacai,
->
-> On 2026-12-24, Huacai Chen wrote:
-> > I said that writing to PGDL/ASID has a weaker ibar, but I didn't say
-> > it doesn't have any barrieres. As I now understand, it implies "dbar
-> > 0b11100", while finish_task() implies "dbar 0b10010". So I think the
-> > "Writing PGDL/ASID + finish_task()" combination means "dbar 0b11100 +
-> > dbar 0b10010 =3D dbar 0b10000". And "dbar 0b10000" means smp_mb().
->
-> Thank you for explaining this. I agree that we are not in a hurry.
->
-> I don't think that two dbar hints can be combined like this. Here is
-> an example with two barriers from asm/barrier.h:
->
->   smp_rmb()   dbar 0b10101   earlier loads before later loads
->   smp_wmb()   dbar 0b11010   earlier stores before later stores
->
-> Combining the bits in the same way also gives 0b10000. But smp_rmb()
-> followed by smp_wmb() is not an smp_mb(). Neither of them orders an
-> earlier store before a later load.
+Hi, Jinjie,
 
-Do you means
+Just some bikesheedings.
 
-write sth
-dbar 0b11100
-dbar 0b10010
-read sth
+On Mon, Dec 14, 2026 at 4:02=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
+>
+>
+>
+> =E5=9C=A8 2026/11/27 18:09, Jinjie Ruan =E5=86=99=E9=81=93:
+> > Use the common segment helpers to load the elf core header and the init=
+rd
+> > instead of open coding them. The initrd and the command line come from
+> > the image.
+> >
+> > Cc: Huacai Chen <chenhuacai@kernel.org>
+> > Cc: Andrew Morton <akpm@linux-foundation.org>
+> > Cc: Baoquan He <baoquan.he@linux.dev>
+> > Cc: Mike Rapoport <rppt@kernel.org>
+> > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> > ---
+>
+> Hi Huacai, Xuerui,
+>
+> Do you agree with this rework? As Mike pointed out, your acked-by and
+> reviewed-by are very much needed.
+>
+> Thanks,
+> Jinjie
+>
+>
+> >  arch/loongarch/include/asm/kexec.h         |  3 +-
+> >  arch/loongarch/kernel/kexec_efi.c          |  3 +-
+> >  arch/loongarch/kernel/kexec_elf.c          |  3 +-
+> >  arch/loongarch/kernel/machine_kexec_file.c | 71 +++++++---------------
+> >  4 files changed, 25 insertions(+), 55 deletions(-)
+> >
+> > diff --git a/arch/loongarch/include/asm/kexec.h b/arch/loongarch/includ=
+e/asm/kexec.h
+> > index 6be136e9f0a0..b000e97c95f6 100644
+> > --- a/arch/loongarch/include/asm/kexec.h
+> > +++ b/arch/loongarch/include/asm/kexec.h
+> > @@ -51,8 +51,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage =
+*image);
+> >  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_=
+cleanup
+> >
+> >  extern int load_other_segments(struct kimage *image,
+> > -             unsigned long kernel_load_addr, unsigned long kernel_size=
+,
+> > -             char *initrd, unsigned long initrd_len, char *cmdline, un=
+signed long cmdline_len);
+> > +             unsigned long kernel_load_addr, unsigned long kernel_size=
+);
+> >  #endif
+> >
+> >  typedef void (*do_kexec_t)(unsigned long efi_boot,
+> > diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/=
+kexec_efi.c
+> > index 28a1d0420ba3..4824c47907ac 100644
+> > --- a/arch/loongarch/kernel/kexec_efi.c
+> > +++ b/arch/loongarch/kernel/kexec_efi.c
+> > @@ -77,8 +77,7 @@ static void *efi_kexec_load(struct kimage *image,
+> >               /* Try to load additional data */
+> >               kernel_segment =3D &image->segment[kernel_segment_number]=
+;
+> >               ret =3D load_other_segments(image, kernel_segment->mem,
+> > -                                       kernel_segment->memsz, initrd,
+> > -                                       initrd_len, cmdline, cmdline_le=
+n);
+> > +                                       kernel_segment->memsz);
+This can be put in one line because no 80 chars limit now.
 
-can be reordered as
+> >               if (!ret)
+> >                       break;
+> >
+> > diff --git a/arch/loongarch/kernel/kexec_elf.c b/arch/loongarch/kernel/=
+kexec_elf.c
+> > index 1b6b64744c7f..6fda49de330f 100644
+> > --- a/arch/loongarch/kernel/kexec_elf.c
+> > +++ b/arch/loongarch/kernel/kexec_elf.c
+> > @@ -83,8 +83,7 @@ static void *elf_kexec_load(struct kimage *image,
+> >
+> >       /* Load additional data */
+> >       kernel_segment =3D &image->segment[kernel_segment_number];
+> > -     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz,
+> > -                               initrd, initrd_len, cmdline, cmdline_le=
+n);
+> > +     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz);
+> >       if (ret < 0)
+> >               goto out;
+> >
+> > diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarc=
+h/kernel/machine_kexec_file.c
+> > index f16d9ab14726..00940f20b45e 100644
+> > --- a/arch/loongarch/kernel/machine_kexec_file.c
+> > +++ b/arch/loongarch/kernel/machine_kexec_file.c
+> > @@ -115,19 +115,20 @@ static void cmdline_add_elfcorehdr(struct kimage =
+*image, unsigned long *cmdline_
+> >   * locations, this function will undo changes to the image and return =
+non zero.
+> >   */
+> >  int load_other_segments(struct kimage *image,
+> > -                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size,
+> > -                     char *initrd, unsigned long initrd_len, char *cmd=
+line, unsigned long cmdline_len)
+> > +                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size)
+> >  {
+> > -     int ret =3D 0;
+> > +     struct kexec_buf kbuf =3D {
+> > +             .image =3D image,
+> > +             /* Don't allocate anything below the kernel */
+> > +             .buf_min =3D kernel_load_addr + kernel_size,
+> > +             .buf_max =3D ULONG_MAX,
+> > +     };
+> >       unsigned long cmdline_tmplen =3D 0;
+> >       unsigned long initrd_load_addr =3D 0;
+> >       unsigned long orig_segments =3D image->nr_segments;
+> > +     char *cmdline =3D image->cmdline_buf;
+> >       char *modified_cmdline =3D NULL;
+> > -     struct kexec_buf kbuf =3D {};
+> > -
+> > -     kbuf.image =3D image;
+> > -     /* Don't allocate anything below the kernel */
+> > -     kbuf.buf_min =3D kernel_load_addr + kernel_size;
+> > +     int ret =3D 0;
+Just my own preference, I want to declare variables from simple to
+complex, so I want to keep ret at the beginning and kbuf at the end.
 
-dbar 0b11100
-read sth
-write sth
-dbar 0b10010
+I know there is a "reverse fir tree" style, but I don't like it ...
 
-So smp_rmb() followed by smp_wmb() is not enough for this case? (In
-other words, these two dbars are full in the high level but have a
-hole inside).
+> >
+> >       modified_cmdline =3D kzalloc(COMMAND_LINE_SIZE, GFP_KERNEL);
+> >       if (!modified_cmdline)
+> > @@ -140,79 +141,51 @@ int load_other_segments(struct kimage *image,
+> >  #ifdef CONFIG_CRASH_DUMP
+> >       /* Load elf core header */
+> >       if (image->type =3D=3D KEXEC_TYPE_CRASH) {
+> > -             void *headers;
+> > -             unsigned long headers_sz;
+> > -
+> > -             ret =3D crash_prepare_headers(true, &headers, &headers_sz=
+, NULL);
+> > -             if (ret < 0) {
+> > -                     pr_err("Preparing elf core header failed\n");
+> > +             ret =3D kexec_prepare_elf_core_header(image, true, NULL);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> >
+> > -             kbuf.buffer =3D headers;
+> > -             kbuf.bufsz =3D headers_sz;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D headers_sz;
+> >               kbuf.buf_align =3D SZ_64K; /* largest supported page size=
+ */
+> > -             kbuf.buf_max =3D ULONG_MAX;
+> >               kbuf.top_down =3D true;
+> > +             kbuf.memsz =3D image->elf_headers_sz;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0) {
+> > -                     vfree(headers);
+> > +             ret =3D kexec_add_elf_core_header(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> > -
+> > -             if (unlikely(image->elf_headers))
+> > -                     vfree(image->elf_headers);
+> > -
+> > -             image->elf_headers =3D headers;
+> > -             image->elf_load_addr =3D kbuf.mem;
+> > -             image->elf_headers_sz =3D headers_sz;
+> > -
+> > -             kexec_dprintk("Loaded elf core header at 0x%lx bufsz=3D0x=
+%lx memsz=3D0x%lx\n",
+> > -                           image->elf_load_addr, kbuf.bufsz, kbuf.mems=
+z);
+> >
+> >               /* Add the mem=3Dsize@start parameter to the command line=
+ */
+> >               cmdline_add_mem(&cmdline_tmplen, modified_cmdline);
+> >
+> >               /* Add the elfcorehdr=3Dsize@start parameter to the comma=
+nd line */
+> > -             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline, headers_sz);
+> > +             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline,
+> > +                                    image->elf_headers_sz);
+The same, this can be put in one line.
 
-I think read sth won't be before dbar 0b11100 and write sth won't be
-after dbar 0b10010.
 
 Huacai
 
+> >       }
+> >  #endif
+> >
+> >       /* Load initrd */
+> > -     if (initrd) {
+> > -             kbuf.buffer =3D initrd;
+> > -             kbuf.bufsz =3D initrd_len;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D initrd_len;
+> > +     if (image->initrd_buf) {
+> >               kbuf.buf_align =3D 0;
+> >               /* within 1GB-aligned window of up to 32GB in size */
+> >               kbuf.buf_max =3D round_down(kernel_load_addr, SZ_1G) + (u=
+nsigned long)SZ_1G * 32;
+> >               kbuf.top_down =3D false;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0)
+> > +             ret =3D kexec_add_initrd(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> >               initrd_load_addr =3D kbuf.mem;
+> >
+> > -             kexec_dprintk("Loaded initrd at 0x%lx bufsz=3D0x%lx memsz=
+=3D0x%lx\n",
+> > -                           initrd_load_addr, kbuf.bufsz, kbuf.memsz);
+> > -
+> >               /* Add the initrd=3Dstart,size parameter to the command l=
+ine */
+> >               cmdline_add_initrd(image, &cmdline_tmplen, modified_cmdli=
+ne, initrd_load_addr);
+> >       }
+> >
+> > -     if (cmdline_len + cmdline_tmplen > COMMAND_LINE_SIZE) {
+> > +     if (image->cmdline_buf_len + cmdline_tmplen > COMMAND_LINE_SIZE) =
+{
+> >               pr_err("Appending command line exceeds COMMAND_LINE_SIZE\=
+n");
+> >               ret =3D -EINVAL;
+> >               goto out_err;
+> >       }
+> >
+> > -     memcpy(modified_cmdline + cmdline_tmplen, cmdline, cmdline_len);
+> > -     cmdline =3D modified_cmdline;
+> > -     image->arch.cmdline_ptr =3D (unsigned long)cmdline;
+> > +     memcpy(modified_cmdline + cmdline_tmplen, cmdline, image->cmdline=
+_buf_len);
+> > +     image->arch.cmdline_ptr =3D (unsigned long)modified_cmdline;
+> >
+> >       return 0;
+> >
 >
-> membarrier needs exactly this order: the store to rq->curr before the
-> user-space loads. As I read the comment in asm/barrier.h, neither hint
-> gives it:
->
-> - "dbar 0b11100" (CSR writes) does not order earlier stores.
-> - "dbar 0b10010" (finish_task()) does not order later loads.
->
-> The CSR writes may do more than this hint says. Could you ask the chip
-> designers about the test below? It has the same CPUs as the example in
-> my previous mail. curr stands for rq->curr. curr and x are initially 0,
-> and on_cpu is initially 1:
->
->   CPU 0 (membarrier)         CPU 1 (context switch)
->   ------------------         ----------------------
->   x =3D 1                      curr =3D 1
->   dbar 0b10000               write PGDL
->   r0 =3D curr                  write ASID
->                              dbar 0b10010
->                              on_cpu =3D 0
->                              r1 =3D x
->
-> Does the architecture guarantee that r0 and r1 are never both 0, on
-> current and future processors?
->
-> - If yes, the context switch already has the order which membarrier
->   needs. I will then drop this patch, and add the comment in
->   atomic_update_pgd_asid() which we discussed.
-> - If no, membarrier needs the smp_mb(), and I will keep this patch.
->
-> I will wait for the answer before I send the next version of this
-> patch.
->
-> Thanks,
->
-> Mathieu
->
-> --
-> Mathieu Desnoyers
-> EfficiOS Inc.
-> https://www.efficios.com
