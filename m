@@ -1,66 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895227;
-	b=5BpIpPd8owSfvfZAZi07gdx3xU4pdcbLqE34Y1t9btKf9qhgOBkPRM9yCYpGmdCiQYZq
-	 SxEwqIzsri3dK0DRNJtOtvQf1PiwihY6vOIh6jDDt/Ew232b9+IScD+e5TpsbrqROaWHz
-	 y7w752uEdm2jpuBD65kvpITLhjiEKOXwNVDPGF1NJlhGMrdv+tp3RbcR9R1yfoYFnY0lu
-	 ArjM4fmI5cQPeIktuyfEf4jIQF7lew6x+MVehHg32HSAtx0r5uKhCBEr9SjkqvIiV5xD1
-	 mP23JHvVNMXAe1ON4yvhiwuJFZc6JjU25W6hDJxy+AIjBAzPHSn7rasO33T1qzvnrRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895227;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5iQWRk1p/nC0/RB7u14gFMw4L0bgxQIh+9s42ihboKI=;
-	b=RvRO61M7wCmIHIHkyTB6omXFFvLMpIuUODs9VWPZMwDUgfw8+ui7u40TIgPjS+t4dpDV
-	 3DrmIOGLPY5rmwi1xGXzIDgfg5vC/qvCk4DjCRAsl14NjnaiYxYKhbEZnXNADisr/ESf8
-	 ogYGSuXjNkCw939fnr3pNjiBodqscn5P/DWWphUI5VQOgq0fwCOp0fzJvEYVBL7mqZc+V
-	 AVHpIJtNip0elpqwaRfE1BPYCWOyPFwudXqjR2cs/gc9LH/Ck+4yv/XYboPKujVr9WM0W
-	 mIjIMDOd+k3mJaJ1cwtrEPbMKAzwD06GatRb60ZSJrA3H9fFL4POT5cCR+9ifQBKOoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m6vgq86W;
-	arc=none smtp.remote-ip=95.215.58.179
-Received: from out-179.mta1.migadu.com (out-179.mta1.migadu.com [95.215.58.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.102
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798897124;
+	b=vuOunTbUSwRJfTZzhFM5+krKVR3k+Zcrd7l18ke3/I+UxDUtQv26wYCnAKtYSZpxGLZg
+	 wAZLrAIq9p691uxRiu+FMepQYChxBjQQ5NQuznQd61+b7IEoO56zhWp0AosoRX1zaDJ8T
+	 C/EwK+37JcY1s3pXKwZE6cDTqvHorf2TQyMtekQbyj11xNKcHB/RCXKKh06KIwos9oBBZ
+	 cP7HlB49cVFQ3ZCb7AsF8yJg46ZoxpqvwvVUvYGk9gGbbYsBWCkDffjfrrdvsjNTKbwkB
+	 wYsshNpiCZPfFcA6sNw/xfNGzA7/PYiytmnLN4NKxpD+XhfUdb3Pind9RRyQMyNKIzA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897124;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sUv2x5fpC17YcGWumM+S52D9rVgQ/ZtGAmV965x/E40=;
+	b=pUZxNWPQ2WH1SDkH7MTW107u5sSqzlWwlhuR4jGuqjAOZ+7w4evOnXiQ+KKC3zQAG7n6
+	 gO6Y/5laiqXXRBd58OEyFYqhqX2sYsROGOBTrd6xb1B8/vKaBIIiMmAMYASKRO5/eDAG2
+	 +K8tOPpHBa4TvNqdi3VDCEO1rhYfKDFpkzKJCQoDe6gj8/dfzu/NrvcrTUkJht7jbS14r
+	 waunKzixMTwkqO74C2qrfILfO/cV3OaR0cjkWaO2nMJICRn4q4lxNzaXulEnmNAtCHKgs
+	 0tIzjjCOGMlc0Gys2pJyzFFIREERHQAfVt3hsY0ccDDYEEnZD9GdUBGDPyThJbxxAMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=M9m3Vxwg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.102
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020102.outbound.protection.outlook.com [52.101.189.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C550606A683
-	for <loongarch@lists.linux.dev>; Sat,  2 Jan 2027 13:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C550606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24173606A683
+	for <loongarch@lists.linux.dev>; Sat,  2 Jan 2027 13:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24173606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m6vgq86W
-X-Envelope-To: loongarch@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=McGNzJbNMqgVOxuhd9jlkAlK9HNVUCjAZxnIPNVsMUQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798895224; v=1; x=1799500024;
- b=m6vgq86Wcdl3nDhWwv3Q0aGTHofOl+60JZbVYddJhAyTt7MucXQBRyx6973fT5Kie0XTrC5A
- kJWa+cPkGhMZELIjWkNMPCrqeQDWUhsNk7UrCc9iHAhlSBI/UC6O7phVfU3bIhJwUOg2j2oXJMu
- 2JWsQqzNuMmLWp1ULFVDlwsY=
-X-Envelope-To: loongarch@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 7d603dcaa0dffdd5;
-	Sat, 02 Jan 2027 13:07:04 +0000
-X-Mizu-Trace-ID: 7d603dcaa0dffdd5
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: hengqi.chen@gmail.com,
-	vincent.mc.li@gmail.com,
-	guodongtai@kylinos.cn,
-	bpf@vger.kernel.org,
-	loongarch@lists.linux.dev
-Subject: [RFC PATCH bpf-next 7/7] bpf: Allow CONFIG_BPF_FMODRET_SCAN on LoongArch
-Date: Sat,  2 Jan 2027 05:06:00 -0800
-Message-ID: <20270102130601.362621-8-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270102130601.362621-1-dongtai.guo@linux.dev>
-References: <20270102130601.362621-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=M9m3Vxwg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r/R4oRK4Tas5TepeqUzn3HSAJ+a2yNrN/kBTOOYrvcO0S/cuLSKPHuvFD31WbJCu3nJ4lVKtmL8TrBTXifp8d5Lu6NxVPO/2kYMfYikcMqtvTXdfQImr4t2elNSnddJdrGavKLaBC1BD1i3q+f/LxGmpaZtJt5dZ37bbAajVIOSG/2B5w5qJK7+0KpVSvAjkKsr5zf5FSFcOTk8R0wfa0Jr8Otm+KFomTJ1j51KZFjFNXqPMi+EkuMwjCr+fENkBFB5b/ffYLi9Iy99DO4/nJyHA+AgC/GffqDyiVE0IQOlotz6N61OM3StT6g3mY50u6tCQCjoiFL9EGDhDcAkG5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sUv2x5fpC17YcGWumM+S52D9rVgQ/ZtGAmV965x/E40=;
+ b=noyXc3byF3rjjGZamF3GtS5jGbgNFJnzVD2N9MkrynZbCsY5bbNqr9gmKePr/DM3bcfnAgGgO4SN2R7PMqqbVNNyDrxX2MJPhTuwdhc8OrjuVqOQINTDU63bIva4mNraJGq0ovKg3Ldp4CRk+eTUAVE1EuHza3e0PVyTEJJsB+fln78qDo8q/RogihJbnDhsAwg5hKrZ9rIIgFouZekWwSx4bsM/Pkr8sHPCAfJ4Q9XtM44y88zfNqjt+/rrUqIH9E7hv3mvNtIiM/GGySLKDhOK87JnQezVyowZSMLWnDr6ml9czMxc1nTbvZqHgD1i6sgM5wht87I+kwSr3SpKIA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sUv2x5fpC17YcGWumM+S52D9rVgQ/ZtGAmV965x/E40=;
+ b=M9m3VxwgEJAOuzq+TfWLeMrP1MeQpsK3VaVm9VajU2vMftp3iesYK/3E25c9CdqnGHc5nJM7p7CXVHI5KMMOPNLuX12UO25yhYvpgMIiuZKIi9HnbSC4kjSy9/E6y380OYyt/EldysvxjsNHowNcq9JLWb/AfX5JymFm8qpH6dNXFT0Mvw3dtQw9NIXyP4lkpCFfQBwqwejP7H+y4jkxZJ/57ly1G2rOmju4ZH+E07oG/H/N/gZntZYzQkDFMFiMXLdI3UFFwFjm9WhfIMhGQ1hlosPqL6JawdHnNKq4ddp+iP0sL96B+uo+4BeyHlI6b98tmPIEHoKHUAKW2XdZug==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT4PR01MB11681.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:159::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.12; Sat, 2 Jan
+ 2027 13:38:40 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
+ 13:38:40 +0000
+Message-ID: <29667926-1013-40c2-8f73-b7e9a5234f3c@efficios.com>
+Date: Sat, 2 Jan 2027 08:38:40 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
+ <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+ <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
+ <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+ <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
+ <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+ <f8422cad-3d83-4416-b391-292f996da156@efficios.com>
+ <CAAhV-H4+R8gp2StKjwo5oyP5unpDBPJT04A4w3V6w+izOQOW_g@mail.gmail.com>
+ <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
+ <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YQZPR01CA0124.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:87::14) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -70,67 +111,168 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT4PR01MB11681:EE_
+X-MS-Office365-Filtering-Correlation-Id: c939bd8a-63d2-4248-5f68-08df68d5b5ea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|10070799003|23010399003|366016|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	z2xThkbEntLxN+1KUkTdyHvcvqO7vuNOpEM1IesteasE8UPRSVG6ki6Ay8+bZg2UYsq71/GbdmMTaKGyN6CC2u+XDXta6UJPHFHAGPUZK0XJr3c5JxK/W4GOFuWnEpdHjA7O/SdaAy6Uvp9vaXjaKBDVL9YPnwXnKQNpHBZq2wQO4XyMK+ynv4vz48rs07kl1WiEPnbUKHpE0vt/4PX0wx4B6c/JIXqNgmcIoMA5liUSOvd4YgGgiptJfuLRs599wnY0Eutv66XMYFRXh8znKycZQFaOrDtzyM78jnpZ2IyIknvKj7tUFymeZCPYLGOylBDC+iiv6Xvi5qmAu0lgA2BAOijRzZOd97yAF1pZtMdR5cUpy74ClbnTVGGb80pjfVjDnu9UJlfU57lA29jmgxWasABNl8Wr/yyIFVODXW7vdHlojg2i7KM1MU/lYOmpunxLDGRLSGLPI9dGUruNPhttcNCjqI9SDPJuopFMmIlF/Gq2FPS3Gfi6OYlNgq5DU6QcgUrnCXwX3w8NOyMtJf6alGUM0Jv4A04BH26Q/fVSelNapgMoXQb7C1ESmquLsnv0blBRqki7UBruSknPOghteOJCTejzHi66iq6AqkE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(10070799003)(23010399003)(366016)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?LzA3dDdobWtQOFRWUVlXZ2RUcnNPNjNuZmNVeUs3aGprZXhHQ1ByVzRRdG54?=
+ =?utf-8?B?R0p2QWgvZEVrTXoxbyt3c09Pa0ZqUkh0VlU4OHRWQlRzREpiaFNrQ01QVFMy?=
+ =?utf-8?B?a1Qyc3Q5RHc1K2lYYnNzQnJ3SjZXSkE1ZGdnSDNDNTJYZDdIZkZlcEZTNmk4?=
+ =?utf-8?B?ZWFoZmNzTUJZNTdMSGJJOW5LWjNmTXFsQXFZWTRIbjFtUGdhdWF5Qklua3Fo?=
+ =?utf-8?B?a005WE4rNmR2VDZ1SEQwSW9NSG1adnJhU2R6UGJ4MHR3dUUwTHhCOXlQVHhP?=
+ =?utf-8?B?aWExQ2xGWnlHRTZWalB2Rkg4MHVDcVU2R05yOEJQVm1aRzNNTGltRTJWSXV4?=
+ =?utf-8?B?MVV6d3h3Q2hYSVpDbkFaMDAySTJJOUtrRnVkejRGZHNabzdYREgwbzBZbGo4?=
+ =?utf-8?B?VWtXRlYzRm1HdnV1ejVGQ2g4Z3krbHk0ZTNjaGxRa3F2d0FjT1V2SEJPTm4x?=
+ =?utf-8?B?M0ZTVlhIWjlyekovSFROR3g0REV5UnlGYStVUFFUYjR6RWQ5K0dCOURaOGVC?=
+ =?utf-8?B?UnY5UzVraldiNjViOUF3SkorS1pXQy9RSzF3bU1QV0pWNmRkY2lqeW1PYkVN?=
+ =?utf-8?B?SnloQkpXZWZSekpDTzhENmxwMnA0cW5VRm5neGRoc2tIeWZWNDNURHdpKytn?=
+ =?utf-8?B?OEhPRnprTnpHNjlsVnVIeUhkU2dIWlRlY29NU2R4b2EreFd6bnNvN2s5emht?=
+ =?utf-8?B?QS9UcmdGUXcxY1lQamJPRHRNemtUSm0wcGdEQ1dCbEx6Z1B3ck01blIxMUJX?=
+ =?utf-8?B?dTJCVnc3Z3lXOEVEaGtJUTI5c3oxR0ZxTzlBazNpZ1RxcHFXd1htbVJsZUFM?=
+ =?utf-8?B?azBQRWZHdmxMakJOQ1orWEM0UHhlQ3VoMjg2cFhkNWJSVlljQkppei9ER05s?=
+ =?utf-8?B?RDZPcGFseFp2eVBhRGcySDhHVE04RnhIV0NSRkV0aEV2TVE5ZjNwYnhvTEV2?=
+ =?utf-8?B?WTdNUWQyQ016QzV2VmgzN0Q3VURTeS9va0VZVytHclJJcmQvc0JyeTMzYWhS?=
+ =?utf-8?B?Z3h3eHgxdUJCeWovZzhXQmNEYStNYkFmT0RIemNlaG1UMTJWQjYwZDNPSWpv?=
+ =?utf-8?B?NzNMOUhiNFBHTkpqQlFxRjdhYldudmZ4bm1xOGowYW01QUVGSEIzQTFObzRv?=
+ =?utf-8?B?RjRBdzFZK2M3eW1TUHlETUNmTmR4OVZ1TmhqODQ1NFlEVWJtUCtIbWJXa0pW?=
+ =?utf-8?B?K2NZeTJ6cXZ5c3FJWEQvOXppdnJzdlVtcUQrZFlUNWpBYmQvOWQ2Q0V1TTRn?=
+ =?utf-8?B?KzhFbzhQTHNzWTNuc29IUHVlWkI4VDE3Nk9tRjNmbitpbmJHZGdYb0tBUzdj?=
+ =?utf-8?B?S2VQeW5uOEpTUys4S1FOVjNXZjRUTVFXLzBWRmNrbVp2czJOTzNDU2d4SlY4?=
+ =?utf-8?B?Q1VMWVVuMGZWTzVtVklXT1VlK1g4ZXcweVp0ZjgxRythMDNQenFkVml6eVlo?=
+ =?utf-8?B?UDlvbHVVUVlaUXh4ZC9ZbGUxR1plWTlJby9ReDBRMlZ1SVNmTVdSRXpTdUta?=
+ =?utf-8?B?TnBtTE8rSXkwby9uNzVDaTlzUmQ4bW8wL29ZQ3RJWHM5bEx1aWVuNitFdzVI?=
+ =?utf-8?B?aWdRT20xcVVUSkRwTENveWVDWXBMbkZXcDhjUVhlK3BMK2hvc1BaZ1Y3VzBh?=
+ =?utf-8?B?eHpPUFo0VSt4NEtVazJTdWJKRkJyWkg2eXFVNjlwcWc5enIzRXFUSDBKMFpJ?=
+ =?utf-8?B?Qm9iNUNOQzFIbW9Zbis5MFJqYTd0U3FSVjZRZjRvcUtTdkZISFNqWk5xL01x?=
+ =?utf-8?B?RS9ZeVpvV002cWY3YTBrM2xqYmd6TTAwdXNGL29VekI1SkpibXUrdmxROW5Z?=
+ =?utf-8?B?Rzh5dlZqOFhvYm1TelVhR0J5VXRYNHRpd29kd0lYeCtFUDRRZHlmeFFwdjhC?=
+ =?utf-8?B?RDlkUjJKQzJqQ05YcytrVWFWV1VRVGI0aS9OUit5MGF1Mm1MV0NIbzFJL1VU?=
+ =?utf-8?B?NWJGTEVxdjJnMCtsNEFTMUVBblZ0bU5yUTZqTjBIK2dYVzNaYTJkTkFxOGE2?=
+ =?utf-8?B?dGhGSklpRVMyMFdKMlVCNVdpTUxpUnphRFp5Vy8zVUF5dE11UThrUlV2WDFT?=
+ =?utf-8?B?U0JNMHNITUpoRFpIOW8rYnlRSk14TkFNU2l6U3BoZTUrZmdGVnRVcFNHQUM2?=
+ =?utf-8?B?dUxsQ096OVBqaE95cXprQ3ZUd2lGVGo0L0xnOVZ5VVA5Y2JQMkRQN3ovMDg4?=
+ =?utf-8?B?UTZGZy95YVMwSDFHME1weU9iT1FneXpYUERPSnVsRCtQTTZjTkFFYzdVRXUx?=
+ =?utf-8?B?d29kNG9KNitxNDVKYmxSVkE0VHZwZDliSWI2L2dXRVNSTDJMOFIxbUFHTzRJ?=
+ =?utf-8?B?aUx6eG5sWnJ2UVIwNkx1WWsrMWxvT2FrT2RuUk5oN1NLRitIa29LSzlJSWVT?=
+ =?utf-8?Q?qXGg4wy4sy+mUsLAUPAcJp5MFo66byXRrVoEef4aY1kr4?=
+X-MS-Exchange-AntiSpam-MessageData-1: 15fBWy8zp+DL7UI6NLARzZd2mkU5P6OvN8c=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c939bd8a-63d2-4248-5f68-08df68d5b5ea
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 13:38:40.0649
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: w72+WdPA2mtqrQYIjIghJqkczppiK2rx9CAnYsMaLQXYZNZOZP+hXZwLG8dbE9MONdAS9f27bb2rY44oG4O057Plsxom7MZCiCv/HhmbV0M=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT4PR01MB11681
 
-From: George Guo <guodongtai@kylinos.cn>
+Hi Huacai,
 
-Now that resolve_btfids can decode LoongArch64 code, allow the scan on
-64-bit LoongArch. The checks for BTF, direct ftrace calls and LLVM on
-the build host stay as they are.
+On 2027-01-01, Huacai Chen wrote:
+> Do you means
+>
+> write sth
+> dbar 0b11100
+> dbar 0b10010
+> read sth
+>
+> can be reordered as
+>
+> dbar 0b11100
+> read sth
+> write sth
+> dbar 0b10010
+>
+> So smp_rmb() followed by smp_wmb() is not enough for this case? (In
+> other words, these two dbars are full in the high level but have a
+> hole inside).
 
-The trampoline of LoongArch hands a0 to the caller, which the epilogue
-of the program sets to the low 32 bits of BPF R0, sign-extended. So a
-program which returns "w0 = -22" for an int function gives -22 to the
-caller, as check_fmodret_retval() expects. Add LoongArch to the list in
-its comment.
+Yes, this is exactly what I mean. Both pairs have this hole: your two
+dbar, and smp_rmb() followed by smp_wmb().
 
-With GCC 15.2 and LLVM 21 on the build host, the scan of a LoongArch
-kernel reports:
+> I think read sth won't be before dbar 0b11100 and write sth won't be
+> after dbar 0b10010.
 
-  FMODRET 9092 of 78423 functions are tagged, 0 of the 39614 which were scanned cannot be decoded
+Your second sequence respects both of these rules. But the read is now
+before the write. Neither rule orders the write before the read.
 
-and the modules have 20786 tags. vfs_fallocate() gets
--95,-30,-29,-27,-26,-22,-21,-19,-9,-1 and do_dup2() no tag, as on
-x86-64. Of the 55 functions in the table of the fmodret_retval
-selftest, the tags of bpf_testmod.ko match for 54.
-bpf_testmod_retval_compared() keeps -ENOENT, because GCC compiles
-"err == -ENOENT ? 0 : err" in its caller to xor and maskeqz, which are
-not a compare to the scan.
+I think this is the key point: the hint bits describe one dbar.
+Combining the bits of two dbar can give an order which neither of them
+has. Section 2.2.8.1 of the Chinese edition of Volume 1 (V1.11) defines
+the bits. The English edition (V1.10) does not. The translations below
+are LLM-assisted. Please correct them if they are wrong.
 
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- kernel/bpf/Kconfig    | 2 +-
- kernel/bpf/verifier.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+  Bit1 为 1 表示该 dbar 指令后的所有 load 操作不受此栅障约束
+  Bit1 = 1: all the loads after this dbar are not constrained by this
+            barrier.
 
-diff --git a/kernel/bpf/Kconfig b/kernel/bpf/Kconfig
-index 307aa5a2b293..91f59b26309c 100644
---- a/kernel/bpf/Kconfig
-+++ b/kernel/bpf/Kconfig
-@@ -115,7 +115,7 @@ source "kernel/bpf/preload/Kconfig"
- config BPF_FMODRET_SCAN
- 	bool "Find the functions which fmod_ret programs can attach to"
- 	depends on BPF_SYSCALL && DEBUG_INFO_BTF
--	depends on X86_64 || ARM64
-+	depends on X86_64 || ARM64 || (LOONGARCH && 64BIT)
- 	depends on DYNAMIC_FTRACE_WITH_DIRECT_CALLS
- 	depends on $(success,$(srctree)/tools/bpf/resolve_btfids/llvm-mc.sh $(SRCARCH))
- 	help
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 03817f2f7ab4..2d410e629a78 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -20835,8 +20835,8 @@ static int check_fmodret_retval(struct bpf_verifier_env *env, int regno,
- 	 * the value for an int function, so its caller sees -22. The low 32 bits
- 	 * decide if the high ones are 0. Else the 64 bits have to be in the list.
- 	 *
--	 * The trampolines of x86-64, arm64 and s390x do that: look here before
--	 * another architecture is added to CONFIG_BPF_FMODRET_SCAN.
-+	 * The trampolines of x86-64, arm64, s390x and LoongArch do that: look here
-+	 * before another architecture is added to CONFIG_BPF_FMODRET_SCAN.
- 	 *
- 	 * A pointer is compared in 64 bits. Its t->size is the id of the type it points to.
- 	 */
+  Bit2 为 1 表示该 dbar 指令前的所有 store 操作不影响此栅障执行
+  Bit2 = 1: all the stores before this dbar do not affect the execution
+            of this barrier.
+
+Bit 3 does the same for the earlier loads, and bit 0 for the later
+stores. So a bit set to 0 selects its accesses, and a bit set to 1
+leaves them out.
+
+Bit 4 is set in all the hints below. It gives the rule which links the
+other bits:
+
+  Bit4 为 1 表示仅有该 dbar 指令前后的 Cached load/store 访存操作与此
+  栅障有关，此时该 dbar 指令后由 hint[1:0]的值确定的的访存操作的执行
+  效果全局可见不得早于 dbar 指令前所有由 hint[3:2]的值确定的的访存操作
+  的执行效果全局可见。
+  Bit4 = 1: only the cached loads and stores before and after this dbar
+            are concerned by this barrier. The effects of the accesses
+            after this dbar, selected by hint[1:0], must not become
+            globally visible earlier than the effects of all the
+            accesses before the dbar, selected by hint[3:2].
+
+This rule links the accesses before a dbar to the accesses after the
+same dbar. So each dbar gives its own order, and the rule adds no order
+across the two. In your first sequence, only the second dbar selects the
+write, and only the first dbar selects the read. So the rule does not
+order the write before the read:
+
+  hint                      earlier        later          write before
+                            accesses       accesses       read?
+  0b11100 (CSR writes)      none           loads, stores  no
+  0b10010 (finish_task())   loads, stores  stores         no
+  0b10000 (smp_mb())        loads, stores  loads, stores  yes
+
+Section 2.1.9, which is in both editions, lists dbar as a
+synchronization operation. It says that all the earlier accesses
+complete before such an operation, and that all the later accesses wait
+for it. It does not mention the hints. If this applied to every hint,
+smp_wmb() alone would be a full barrier. So I use section 2.2.8.1 for a
+dbar with a hint. Do you agree?
+
+If the CSR writes only imply "dbar 0b11100", membarrier needs the
+smp_mb(). The manual does not say if they do more. So the test in my
+previous mail is still open. Can you ask the following question to the
+chip designers?
+
+  Does the architecture guarantee that r0 and r1 are never both 0?
+
+- If yes, I will drop this patch and add the comment in
+  atomic_update_pgd_asid().
+- If no, I will keep the smp_mb().
+
+Thanks,
+
+Mathieu
+
 -- 
-2.53.0
-
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
