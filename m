@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809465;
-	b=RA7SBMb/oClXTb5hQDaqs55oC23U2n47vOlv+B6hUwcj+Ygq+Mw1JKn6AyIF3gDV4Qcp
-	 5BC1lb51oQ775G3rDcvNAIZMC2J3CpFc71kseQqX1Rzj5WETRycLjz+gANvJgFI8AwT9e
-	 CHFSy+6/5o+aXEef/8jfPaJ1Dhw8MXiXAEaq8+ZHlmeX688R4+zDvebLaxVuHqoM56jTL
-	 sqzUdwHaACOViR8a4X6rLXBlu7WVXZr6sSISvub1rIg2udvHwdZ8AM3flZI4LWKYTG5sN
-	 nybDOY7+AcDLtRN4FwrVgpfcz6QKlj4/iomdYP/Rmc0Ftj8LybwnXwkNT7H1rdMPfgA==
+	t=1798895179;
+	b=BmAJBECzdwcwnCf1n2xNeji5QLM67xv1cO+aN2RyzF3yQLdpq6/T44/enAlS1avaSbAp
+	 R0d8djy6dpv+qQ1odw7trfRyZ7LS14cw35fJRHFS7SFiYmp5B/h3UMzVLN6sOUjv5hJXs
+	 pNQdpbMn4Wk+m7cx1DAaZCWaSUYIo6jxYUrZEp9xqvwJnXvQNjXe75TLAqyuSYY3fP8kZ
+	 uEmIMGIjZ7jti16k1awKCoDoou3G+FGEB8WcysuHK65Zam/nIP+PmXw1LWtXo4n0dp7rn
+	 ukcx/p6OahqO42CwzbibRQuY8WxbHTGlIddqb9WH9vfdrdJYdrTsCCwOZVENI/QGsEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809465;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9jmskdALJgckHr7lcR/2SmcKqqTXpPV65fdaGG5beEA=;
-	b=fFRFl9nO3m2wlVKoKNS5j/uo4BX45AUmv1QVmJ8p2tz+/IpvLzajRjIQ6YgLJ23gXw/v
-	 m7O+eOBKsZs7paKSfcwvFmHz+UToUBoe1onfJHZVNK9ANXGmbnoYvJ8+3EzToRh5kCkLl
-	 /Ss2ewLeUCUYlWiTDg4vjXfh1LTGiofMQxUDlbtpwRpil0Y5MANXCvEKZp/KMaaAm/0FC
-	 S7uhzASaQrEfBqYMP2bP5TB3uaOtDm2Ww192J7YISbfxWCvyiSsLjDLT1M8/5Nmq/TgkV
-	 EDGdFURLnzOy4iSuhBNyPMQlGFrd9Vy8qMYtiIjF+3YfChPH4kWmY4JsMIZhxaZ8kjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895179;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hxdd+DllkOR41ZPbZH+vnDicbYcBhBdpzKFHVi22mzU=;
+	b=KLnF0cdTQzYnQFul/gLquNYbqRqatZ4v+kx+kDcF5LWI1xEfOV59nC0H0hYTDT2/cKBW
+	 as80+GrUm7HjHPcqhK49YdLw1LKTTpbAY5P8Q3pPlgjNgbO2xOwenSHBmxm2UdCPA19CS
+	 6/MO3kDeRd1nMabqICa5nROj5nRaP+pGHtgZwZKwKY6NUZtdFQR4nGV6uJLPdN7DftrW6
+	 MgWQAnrF0lcCvN8btIT1iKzU2IFuf4F7+57cMNEMVjRm7m1LYnJ9LRbmw/eShhq//Ce3B
+	 X8UcOmYedWHruiTn0L0bCwyUlq+j3wOlRvyAjaIo5myUr/Hsu9MrRaoJ64ikG8Q45GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/WfmVYT";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="aEuA/8xE";
+	arc=none smtp.remote-ip=91.218.175.80
+Received: from out-80.mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D60606A684
-	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 13:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93941606A683
+	for <loongarch@lists.linux.dev>; Sat,  2 Jan 2027 13:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93941606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/WfmVYT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC051F0283D
-	for <loongarch@lists.linux.dev>; Fri,  1 Jan 2027 13:17:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798809465;
-	bh=9jmskdALJgckHr7lcR/2SmcKqqTXpPV65fdaGG5beEA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=F/WfmVYT2Kpw9usj4+lgjG8qlBiudPt37ieNK983cREhHFTb/TYD5khQmTPHaYamo
-	 T8uCNh0Uv08tPKqNOAcp46Tsd6mKpgXJJM3CSFAkCKU0U47u9WmGjIF1CxLq3Y4obD
-	 +p7bASaO3gysJSqf7+W8IRQzD3WB4A11LhZEAI+ILsAK/1TlsH4iSWr0zyTl5xBC45
-	 ptoA7iMUUV0yhFcp8CoA4Q0zqkB2EpPSKArofy5f33kD+jja4X1vMRsm5UJve28jXF
-	 dwaeDYuoUc+TbCd8ZuMsLoEoupMCVC+VmSjNxNqJZUarC4q3n6NVfmwSmPUtdmuYqg
-	 iDCwHSnTQQWuw==
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so11655315a12.3
-        for <loongarch@lists.linux.dev>; Fri, 01 Jan 2027 05:17:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGB0Dj+LiYVc+YYlrF5oX8BH7UOm1nBJLI6DDmCEErfml1cFB6+lBs/kQEpLE8kiLxkA3vz5dO5FYU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGwoVpxv+Cf6b0K1LUboLA8Ank05GJCCmBR1vgJS100Zj7+zJki
-	p1R8/VRAKrPxV5MA95bqwgUMO503hX7ol3X5+OcfXCxAzclXt8EMNFPnUO7zNAtt2UD4F3VFXmc
-	Llw03Ti5T/D4eG4woRyPCY11KpT5ip0k=
-X-Received: by 2002:a05:6402:2811:b0:6d4:55ba:6443 with SMTP id
- 4fb4d7f45d1cf-6d455ba6786mr14062971a12.20.1798809463623; Fri, 01 Jan 2027
- 05:17:43 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aEuA/8xE
+X-Envelope-To: loongarch@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=3sNECm58cwkWMDS+D4KjIENSg1fzSIOU8d1LSs5XIFg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798895176; v=1; x=1799499976;
+ b=aEuA/8xE9GilMVVlGL8HAqdZ/GBOEGkxK37h6gLrawMzNu8lqCFKOL2+0YV1c6DsLMpV0Iwv
+ qCYa6SuSiIWdvyw6JVgMbcM/q6kIBGlTE81ft8yHwsQEhSOm1p1I397yTZiNgL4Z/oPNaq0ukwF
+ yG7glIRhqC2lCpPhJUilmJ8U=
+X-Envelope-To: loongarch@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 4bf782713dcaa3d0;
+	Sat, 02 Jan 2027 13:06:16 +0000
+X-Mizu-Trace-ID: 4bf782713dcaa3d0
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	yangtiezhu@loongson.cn
+Cc: hengqi.chen@gmail.com,
+	vincent.mc.li@gmail.com,
+	guodongtai@kylinos.cn,
+	bpf@vger.kernel.org,
+	loongarch@lists.linux.dev
+Subject: [RFC PATCH bpf-next 0/7] resolve_btfids: Add LoongArch support for CONFIG_BPF_FMODRET_SCAN
+Date: Sat,  2 Jan 2027 05:05:53 -0800
+Message-ID: <20270102130601.362621-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: loongarch@lists.linux.dev
 List-Id: <loongarch.lists.linux.dev>
 List-Post: <mailto:loongarch@lists.linux.dev>
@@ -59,136 +67,114 @@ List-Unsubscribe: <mailto:loongarch+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:loongarch+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com> <20261127100925.3019877-12-ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-12-ruanjinjie@huawei.com>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 1 Jan 2027 21:17:32 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7ZxwYB0Wa08XjJmTB6h66HiJm5qNB448rCquD7OfZV-A@mail.gmail.com>
-X-Gm-Features: Aa3M54qvMvAUnginbKZvwzOuKnHBIPVB3viL2z2_-Qn97vtMSsvPegV14iMEoHo
-Message-ID: <CAAhV-H7ZxwYB0Wa08XjJmTB6h66HiJm5qNB448rCquD7OfZV-A@mail.gmail.com>
-Subject: Re: [PATCH v9 11/11] LoongArch: kexec_file: Fix CMA segment placement retries
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
-	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
-	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
-	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
-	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
-	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
-	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
-	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
-	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
-	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
-	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
-	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
-	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, kexec@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Acked-by: Huacai Chen <chenhuacai@loongson.cn>
+From: George Guo <guodongtai@kylinos.cn>
+
+I am working on LoongArch support for CONFIG_BPF_FMODRET_SCAN. I want
+to get feedback on the generic changes before going further.
+
+This series lets CONFIG_BPF_FMODRET_SCAN be enabled on 64-bit
+LoongArch, so that fmod_ret programs can attach to the functions that
+resolve_btfids tags there, as on x86-64 and arm64. Vincent Li asked
+for this on the LoongArch list [1].
+
+LoongArch code needs a few things from the generic part of the scan
+that x86 and arm64 do not:
+
+  - A return is "jr $ra", which is a JIRL like indirect calls and
+    jumps. Patch 1 lets the return pattern carry predicates, so that
+    the decoder matches only JIRL zero, ra.
+  - IS_ERR() compares with a register that holds -MAX_ERRNO:
+
+	lu12i.w t0, -1
+	sltu    t0, t0, a0
+	masknez a0, a0, t0
+
+    Patch 2 folds a constant in a register into the compare, for
+    sltu and for the branches bltu and bgeu.
+  - "c ? -EFAULT : -ENOSPC" becomes maskeqz, masknez and an OR.
+    Patch 3 follows such an OR as a select. Without it,
+    bpf_testmod_retval_called() has no tag and the fmodret_retval
+    selftest checks nothing.
+  - R0 is the zero register and has to be register 0 to keep the
+    numbers of the ABI. Patch 4 lets a zero register be in the
+    register list, and keeps the condition of "blt a0, zero" (bltz)
+    from being inverted.
+  - LLVM does not say isTrap() of the break instruction. Patch 5 lets
+    a pattern mark "break 1", the BUG() and WARN() of LoongArch, as a
+    trap.
+
+Patch 6 adds the LoongArch decoder, and patch 7 allows the option.
+Nothing changes for x86 and arm64: their self tests pass with LLVM 21
+and 22, as do those of LoongArch.
+
+With GCC 15.2 and LLVM 21 on the build host, the scan of a LoongArch
+kernel (about 2300 modules) reports:
+
+  FMODRET 9092 of 78423 functions are tagged, 0 of the 39614 which were scanned cannot be decoded
+
+and the modules have 20786 tags. The tags of bpf_testmod.ko match the
+table of the fmodret_retval selftest for 54 of its 55 functions,
+including the WARN(), store and spill cases. See the open points for
+the one which does not.
+
+The trampoline of LoongArch sign-extends the low 32 bits of the return
+value of a program for an int function, as check_fmodret_retval()
+expects. For bool, char and short it does not narrow the value yet,
+which "LoongArch: BPF: Fit the return value of a prog to the return
+type" fixes. A v2 of that fix will be sent to the LoongArch tree
+separately [2]. modify_return_width will be enabled for LoongArch once
+that fix is in mainline.
+
+This is an RFC because patches 1 to 5 change the generic decoder, and
+I would like feedback on whether this is the right way for a third arch
+to fit in. Open points:
+
+  - The conditions cover beqz, bnez, bltz and bgez. Other compares of
+    two registers are left without a condition.
+  - "x ? -1 : 0", which is sltu and sub.d, and selects of two
+    constants other than the masked ones above, are not followed. That
+    only loses errors.
+  - bpf_testmod_retval_compared() keeps -ENOENT in its tag. GCC
+    compiles "err == -ENOENT ? 0 : err" in its caller to
+
+	li.w    t0, -2
+	xor     t0, a0, t0
+	maskeqz a0, a0, t0
+
+    which has no compare, so the rule for the errnos a caller tests
+    for does not see it. This only leaves an error in a tag. Should
+    such an xor count as a compare with a constant?
+  - Not yet run in a VM: fmodret_retval and fmodret_untagged are
+    still to be tested at run time.
+
+[1] https://lore.kernel.org/loongarch/c5f9ff8-ecec-e033-a1d8-4fb53392c41f@gmail.com/
+[2] v1: https://lore.kernel.org/loongarch/20261213084828.176663-1-dongtai.guo@linux.dev/
+
+George Guo (7):
+  resolve_btfids: Allow predicates on return instructions
+  resolve_btfids: Recognize comparisons with constants in registers
+  resolve_btfids: Fold complementary masked selects
+  resolve_btfids: Allow a zero register in the register list
+  resolve_btfids: Let a pattern mark a trap
+  resolve_btfids: Add LoongArch64 instruction decoder
+  bpf: Allow CONFIG_BPF_FMODRET_SCAN on LoongArch
+
+ kernel/bpf/Kconfig                           |   2 +-
+ kernel/bpf/verifier.c                        |   4 +-
+ tools/bpf/resolve_btfids/llvm-mc.sh          |   1 +
+ tools/bpf/resolve_btfids/text_flow.c         | 101 ++++++++++-
+ tools/bpf/resolve_btfids/text_flow.h         |   4 +-
+ tools/bpf/resolve_btfids/text_insn.h         |  14 +-
+ tools/bpf/resolve_btfids/text_mc.cpp         |  57 ++++--
+ tools/bpf/resolve_btfids/text_mc.h           |  19 +-
+ tools/bpf/resolve_btfids/text_mc_loongarch.c | 181 +++++++++++++++++++
+ 9 files changed, 356 insertions(+), 27 deletions(-)
+ create mode 100644 tools/bpf/resolve_btfids/text_mc_loongarch.c
 
 
-On Fri, Nov 27, 2026 at 6:10=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
- wrote:
->
-> The file-based kexec system call places segments with kexec_add_buffer(),
-> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
-> copying the payload at kexec time.
->
-> When load_other_segments() cannot place the initrd, the segments of the
-> attempt are dropped but their CMA pages are leaked.  Release them with
-> kexec_rollback_segments() in the retry loop and in the error path of
-> load_other_segments().
->
-> The loop makes progress by advancing buf_min past a segment placed by the
-> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
-> segment are released, the next attempt can get the same region again and
-> the retry makes no progress.  Disable CMA for the retry.
->
-> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
-> raise the walk's lower bound close to the top of memory and leave the
-> retry with too little space for the initrd, failing with -EADDRNOTAVAIL.
-> Only advance buf_min for segments found by the walk.
->
-> Tested with a non-crash kexec_file_load() on QEMU virt, 2 GiB RAM and
-> cma=3D64M@0xe8000000, which leaves only 64 MiB above the CMA area.
->
-> Before the fix:
->         The retry leaks the CMA pages and kexec_file_load() returns
->         -EADDRNOTAVAIL even though RAM below CMA is free.
->
-> After the fix:
->         The kernel and initrd are placed below CMA and the second
->         kernel boots.
->
-> Fixes: 55d990f0084c ("LoongArch: Add EFI binary support for kexec_file")
-> Cc: Huacai Chen <chenhuacai@kernel.org>
-> Cc: WANG Xuerui <kernel@xen0n.name>
-> Cc: Youling Tang <tangyouling@kylinos.cn>
-> Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> Cc: Sourabh Jain <sourabhjain@linux.ibm.com>
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Link: https://sashiko.dev/#/patchset/20260729031235.2840255-1-ruanjinjie%=
-40huawei.com
-> ---
->  arch/loongarch/kernel/kexec_efi.c          | 12 ++++++++----
->  arch/loongarch/kernel/machine_kexec_file.c |  2 +-
->  2 files changed, 9 insertions(+), 5 deletions(-)
->
-> diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/ke=
-xec_efi.c
-> index 4824c47907ac..1fbd0ee1deb6 100644
-> --- a/arch/loongarch/kernel/kexec_efi.c
-> +++ b/arch/loongarch/kernel/kexec_efi.c
-> @@ -82,11 +82,15 @@ static void *efi_kexec_load(struct kimage *image,
->                         break;
->
->                 /*
-> -                * We couldn't find space for the other segments; erase t=
-he
-> -                * kernel segment and try the next available hole.
-> +                * kexec_alloc_contig() ignores buf_min and always return=
-s
-> +                * CMA memory, so disable it and keep buf_min.
->                  */
-> -               image->nr_segments -=3D 1;
-> -               kbuf.buf_min =3D kernel_segment->mem + kernel_segment->me=
-msz;
-> +               if (image->segment_cma[kernel_segment_number])
-> +                       image->no_cma =3D true;
-> +               else
-> +                       kbuf.buf_min =3D kernel_segment->mem + kernel_seg=
-ment->memsz;
-> +
-> +               kexec_rollback_segments(image, kernel_segment_number);
->                 kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
->         }
->
-> diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/=
-kernel/machine_kexec_file.c
-> index 00940f20b45e..adf7416ff49f 100644
-> --- a/arch/loongarch/kernel/machine_kexec_file.c
-> +++ b/arch/loongarch/kernel/machine_kexec_file.c
-> @@ -190,7 +190,7 @@ int load_other_segments(struct kimage *image,
->         return 0;
->
->  out_err:
-> -       image->nr_segments =3D orig_segments;
-> +       kexec_rollback_segments(image, orig_segments);
->         kfree(modified_cmdline);
->         return ret;
->  }
-> --
-> 2.34.1
->
->
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.53.0
+
